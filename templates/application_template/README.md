@@ -1,5 +1,5 @@
 # Application Template
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 Template for complete application workspaces.

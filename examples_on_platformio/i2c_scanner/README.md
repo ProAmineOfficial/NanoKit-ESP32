@@ -1,6 +1,6 @@
 # I2C Scanner
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 The first thing to do with any new I2C module is to find out whether NanoKit can see it, and at which address. This example turns NanoKit Integrated ESP32 into a bus scanner: it probes every legal 7-bit address on the I2C0 bus, prints the ones that answer, and tells you what to check when nothing does.
 
@@ -29,6 +29,10 @@ Scan addresses 0x08 to 0x77 on the NanoKit I2C0 bus every 5 s, print each respon
 ## NanoKit Pin Mapping
 
 <!-- GENIUS:PIN_MAP:START -->
+![Circuit view: how I2C Scanner is wired to NanoKit Integrated ESP32](images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | Component Pin | Direction | Reason | Electrical Notes |
 |---:|---|---|---|---|---|
 | 23 | GPIO21 | I2C SDA | Bidirectional | NanoKit I2C0 data line; open-drain, so it needs a pull-up to 3.3 V | 3.3 V logic; external pull-ups per module |

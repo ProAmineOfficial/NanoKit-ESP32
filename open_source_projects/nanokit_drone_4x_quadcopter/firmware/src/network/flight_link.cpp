@@ -11,7 +11,7 @@
 
 #include "config/board_config.h" // Shared network ports, protocol limits, and command bounds come from board configuration.
 
-namespace nanokit { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 namespace {
 

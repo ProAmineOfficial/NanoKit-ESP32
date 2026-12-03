@@ -1,6 +1,6 @@
 # Genius Generator Specification
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 Design record for the automatic hardware-documentation system of NanoKit-ESP32. Approved 2026-10-25. Implementation: `tools/genius/generate.py`; user guide: `tools/genius/README.md`.
 

@@ -1,6 +1,6 @@
 # PlatformIO Application Engineering Standard
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 This standard applies to every new or substantially extended application inside `applications_on_platformio/`. It defines the expected project package; it does not run automatically in the background.
 

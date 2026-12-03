@@ -5,7 +5,7 @@
 
 #include "config/board_config.h" // The zero-throttle arming limit comes from the shared board configuration.
 
-namespace nanokit { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 SafetyState SafetyManager::update(const SafetyInputs &inputs) { // Evaluate safety checks in priority order so the most serious condition wins.
   if (inputs.emergencyStop) { // Emergency stop has the highest priority and immediately latches the arm inhibit.

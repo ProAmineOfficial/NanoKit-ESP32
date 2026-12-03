@@ -1,6 +1,6 @@
 # Open-Source Project Engineering Standard
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 This standard applies to every new or substantially extended project inside `open_source_projects/`. It establishes the expected engineering package and does not claim unattended automation.
 

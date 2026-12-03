@@ -6,7 +6,7 @@
 #include "config/board_config.h" // Board configuration provides confirmed pins and pulse limits.
 #include "config/feature_flags.h" // Feature flags enforce the compile-time ESC safety lock.
 
-namespace nanokit { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 namespace {
 uint16_t clampPulse(float pulse) { // Limit one floating-point mixer result before converting it to a pulse width.

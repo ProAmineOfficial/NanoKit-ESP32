@@ -1,4 +1,4 @@
-#include <Arduino.h> // NanoKit Drone 4X camera and audio node. Developed by Amine Saoud ibn al-Bashir. Arduino supplies setup(), loop(), serial output, timing, and String.
+#include <Arduino.h> // NanoKit Drone 4X camera and audio node. © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir. Arduino supplies setup(), loop(), serial output, timing, and String.
 // SPDX-License-Identifier: AGPL-3.0-only
 #include <ESPmDNS.h> // mDNS publishes an optional human-readable local hostname.
 #include <WebServer.h> // WebServer exposes status and future payload-control endpoints.
@@ -108,7 +108,7 @@ void setup() { // Arduino calls setup() once to initialize diagnostics, services
   delay(200);
   Serial.println();
   Serial.println("NanoKit Drone 4X - Camera + Audio Node");
-  Serial.println("Developed by Amine Saoud ibn al-Bashir.");
+  Serial.println("(c) 2026 Pro_Amine LLC - Created & Developed by Amine Saoud ibn al-Bashir");
   Serial.println("[SAFE] This node has no motor-control authority.");
 
   cameraService.begin(); // Initialize each service; disabled hardware returns a diagnostic instead of fake data.

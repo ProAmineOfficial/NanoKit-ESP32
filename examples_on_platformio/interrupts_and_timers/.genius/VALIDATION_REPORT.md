@@ -1,17 +1,17 @@
 # Genius Validation Report - Interrupts and Timers
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
-- Generator: NanoKit Genius Generator 1.0.0
+- Generator: NanoKit Genius Generator 1.1.0
 - Command: `python tools/genius/generate.py`
-- Generated: 2026-11-01 00:07:34 UTC
+- Generated: 2026-12-03 15:59:37 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
 ## Inputs
 
-- `examples_on_platformio/interrupts_and_timers/nanokit.yaml` · sha256 6352123a9671
-- `examples_on_platformio/interrupts_and_timers/src/main.cpp` · sha256 3875ff4696ad
+- `examples_on_platformio/interrupts_and_timers/nanokit.yaml` · sha256 88446a6b61cc
+- `examples_on_platformio/interrupts_and_timers/src/main.cpp` · sha256 18aaa655194c
 
 ## Hardware Classification
 

@@ -1,6 +1,6 @@
 # Legacy Bluetooth Protocol Note - NanoKit Drone 4X
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 This filename is retained so existing repository links do not break. The active NanoKit Drone 4X controller no longer uses browser Web Bluetooth or BLE GATT.
 

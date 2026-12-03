@@ -3,7 +3,7 @@
 
 #include "core/flight_types.h" // FlightMode and SensorState are required to validate requested navigation modes.
 
-namespace nanokit { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 class NavigationManager { // NavigationManager rejects modes whose sensors or compile-time features are unavailable.
  public:

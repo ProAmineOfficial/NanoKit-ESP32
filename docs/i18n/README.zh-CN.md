@@ -44,7 +44,7 @@
 <img src="https://img.shields.io/badge/PlatformIO-Arduino%20ESP32-F5822A" alt="PlatformIO Arduino ESP32">
 </p>
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>
 
@@ -100,9 +100,12 @@ pio device monitor -b 115200
 
 每个示例、应用、开源项目和毕业设计都只在一个 `nanokit.yaml` 清单文件中描述一次自己的硬件。`python tools/genius/generate.py` 会对照开发板注册表 [`registry/nanokit-esp32.yaml`](../../registry/nanokit-esp32.yaml) 以及固件中的引脚常量对清单进行校验，然后重新生成：
 
+- `images/circuit-view.svg`：动态电路视图，在真实的开发板图片上画出每一根从 NanoKit Pin 到元件引脚的连线；
 - 带有 `Pin <NanoKit pin> / GPIO<n>` 标签以及 Confirmed / Proposed / Blocked（已确认 / 拟议 / 已阻止）样式的 `images/connection-diagram.md` 和 `images/system-diagram.md`；
 - 每个项目 README 中的 NanoKit 引脚表，以及每个 `docs/Wiring.md` 中的连接表；
 - `.genius/VALIDATION_REPORT.md`，其中包含已检查的规则、发现的问题以及代码证据。
+
+![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
 
 只要出现以下任一情况，提交（commit）和拉取请求（pull request）都会被阻止：引脚位于内部闪存上、在仅输入引脚上配置输出、5 V 信号未经电平转换，或清单与代码不一致。参考项目是 [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/)。清单结构（schema）与规则：[`tools/genius/README.md`](../../tools/genius/README.md)。设计记录：[`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md)。
 
@@ -233,7 +236,7 @@ NanoKit Pin -> GPIO -> Component Pin -> Description
 
 NanoKit-ESP32 采用 [GNU Affero General Public License v3.0 only](../../LICENSE)（`AGPL-3.0-only`）许可，并附有依据第 7 条订立的附加条款，详见 [NOTICE](../../NOTICE)：
 
-- **署名：** 每份副本或修改版本都必须保留 "Developed by Amine Saoud ibn al-Bashir." 这一行，并注明其基于 Amine Saoud ibn al-Bashir（Pro_Amine LLC）的 NanoKit-ESP32。
+- **署名：** 每份副本或修改版本都必须保留 "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir" 这一行，并注明其基于 Amine Saoud ibn al-Bashir（Pro_Amine LLC）的 NanoKit-ESP32。
 - **修改版本**必须标明与原版不同，且不得以官方 NanoKit-ESP32 仓库的名义呈现。
 - **名称：** 不授予对 NanoKit、Pro_Amine 或 UMT 这些名称及其徽标的任何权利；再分发的版本须使用自己的名称。
 - **网络使用：** 如果您将修改版本作为网络服务运行，AGPL 要求您向其用户提供该版本的源代码。
@@ -242,6 +245,6 @@ NanoKit-ESP32 采用 [GNU Affero General Public License v3.0 only](../../LICENSE
 
 <div align="center">
 
-**Developed by Amine Saoud ibn al-Bashir · © 2026 Pro_Amine LLC**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>

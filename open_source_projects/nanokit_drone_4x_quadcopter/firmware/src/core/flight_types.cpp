@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 #include "core/flight_types.h" // Import the enum declarations that are converted to readable text here.
 
-namespace nanokit { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 const char *safetyStateName(SafetyState state) { // Convert every SafetyState value into a stable protocol label.
   switch (state) { // Explicit cases keep telemetry independent of compiler-specific enum formatting.

@@ -1,10 +1,10 @@
 # Project Backlog
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 The complete list of examples, applications, and tutorials planned for NanoKit Integrated ESP32, grouped in waves. Every entry is implemented from scratch for NanoKit (original code and documentation, NanoKit pin numbers, `nanokit.yaml` manifest, generated diagrams, CI build). Simple, interface-free projects go to `examples_on_platformio/`; projects with a web interface (buttons, sliders, dashboards served from the board) go to `applications_on_platformio/`.
 
-The **Status** column is maintained by `python tools/update_repository_index.py`: `done` when the folder exists and carries `nanokit.yaml` (or, for tutorials and articles, when the file exists), `in progress` when the folder exists without a manifest, `planned` otherwise. Edit every other column by hand.
+The **Status** column is maintained by `python tools/update_repository_index.py`: `done` when the folder carries a `nanokit.yaml` whose `status:` is `complete` (or, for tutorials and articles, when the file exists), `in progress` when the folder exists without a manifest or its manifest has another status such as `bench-development`, `planned` otherwise. Edit every other column by hand.
 
 Rules for new entries: pick pins from `registry/nanokit-esp32.yaml`; analog inputs on ADC1 (GPIO32-39) so Wi-Fi never breaks them; I2C on I2C0 (Pin 23 / GPIO21, Pin 18 / GPIO22); UART2 on Pin 39 / Pin 40; VSPI on Pin 24 / Pin 16 / Pin 38 with CS on Pin 36; never GPIO6-11, never outputs on GPIO34-39; 5 V signals always behind a level shifter.
 
@@ -81,6 +81,9 @@ Rules for new entries: pick pins from `registry/nanokit-esp32.yaml`; analog inpu
 | Async web server with live updates (SSE) | application | applications_on_platformio/web_async_sse | 3 | BME280 | planned |
 | Web server with WebSocket control panel | application | applications_on_platformio/web_websocket_panel | 3 | LEDs | planned |
 | Face rotation tracking camera | application | applications_on_platformio/face_rotation_tracking_camera | 3 | 2 servos | done |
+| Smart home touch and web control: four 220 V loads | application | applications_on_platformio/smart_home_touch_control | 3 | 4-channel relay module, 4 touch pads | in progress |
+| Live readings with Server-Sent Events | application | applications_on_platformio/web_server_sent_events | 3 | BME280 | planned |
+| Web serial monitor in the browser | application | applications_on_platformio/web_serial_monitor | 3 | none | planned |
 
 ## Wave 4 - Protocols, cloud, and messaging
 
@@ -99,6 +102,8 @@ Rules for new entries: pick pins from `registry/nanokit-esp32.yaml`; analog inpu
 | Bluetooth Classic serial | example | examples_on_platformio/bluetooth_classic_serial | 4 | phone | planned |
 | Email alert over SMTP | example | examples_on_platformio/email_alert_smtp | 4 | none | planned |
 | NTP time, date, and time zones | example | examples_on_platformio/ntp_time_and_timezones | 4 | none | planned |
+| Epoch time from NTP for timestamps | example | examples_on_platformio/ntp_epoch_time | 4 | none | planned |
+| Voice assistant control of outputs (Alexa-compatible) | application | applications_on_platformio/voice_assistant_output_control | 4 | LEDs or relay module | planned |
 | OTA firmware update | example | examples_on_platformio/ota_update | 4 | none | planned |
 | Wi-Fi manager (configure credentials from a web page) | application | applications_on_platformio/web_wifi_manager | 4 | none | planned |
 | ESP-NOW receiver with web dashboard | application | applications_on_platformio/web_espnow_dashboard | 4 | 2 NanoKit boards | planned |
@@ -135,6 +140,7 @@ Rules for new entries: pick pins from `registry/nanokit-esp32.yaml`; analog inpu
 |---|---|---|---|
 | NanoKit Integrated ESP32 introduction | tutorial | tutorials/beginner/nanokit-introduction.md | planned |
 | VS Code and PlatformIO setup | tutorial | tutorials/beginner/vscode-platformio-setup.md | planned |
+| VS Code workspaces for several PlatformIO projects | tutorial | tutorials/beginner/vscode-workspaces.md | planned |
 | Pinout walkthrough | tutorial | tutorials/beginner/pinout-walkthrough.md | planned |
 | Troubleshooting uploads and Serial | tutorial | tutorials/beginner/troubleshooting-upload-serial.md | planned |
 | LittleFS upload from PlatformIO | tutorial | tutorials/intermediate/littlefs-upload.md | planned |

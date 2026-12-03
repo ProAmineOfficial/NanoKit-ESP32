@@ -1,6 +1,6 @@
 # Repository Audit - 2026-10-25
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 Scope: the `main` snapshot of `ProAmineOfficial/NanoKit-ESP32` (327 files) and the Git Architecture Diagram export of commit `5b30d5c` (structural analysis, Deep Genius not run). Method: every Mermaid block rendered with `mmdc`, every pin constant compared with `assets/images/nanokit-integrated-esp32-pinout-v2020-smd-tht.jpg`, every generated catalog compared with the folders on disk.
 

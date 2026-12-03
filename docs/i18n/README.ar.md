@@ -44,7 +44,7 @@
 <img src="https://img.shields.io/badge/PlatformIO-Arduino%20ESP32-F5822A" alt="PlatformIO Arduino ESP32">
 </p>
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>
 
@@ -102,9 +102,12 @@ pio device monitor -b 115200
 
 يصف كل مثال وتطبيق ومشروع مفتوح المصدر ومشروع تخرّج عتادَه مرةً واحدة فقط، في ملف بيان (manifest) باسم `nanokit.yaml`. ويتحقق الأمر `python tools/genius/generate.py` من صحته بمقارنته بسجلّ اللوحة [`registry/nanokit-esp32.yaml`](../../registry/nanokit-esp32.yaml) وبثوابت الأطراف المعرَّفة في البرنامج الثابت، ثم يعيد توليد ما يلي:
 
+- `images/circuit-view.svg`: عرض متحرك للدارة يرسم كل سلك من Pin في NanoKit إلى طرف المكوّن فوق الصورة الحقيقية للوحة،
 - الملفين `images/connection-diagram.md` و`images/system-diagram.md` مع تسميات من الشكل `Pin <NanoKit pin> / GPIO<n>` وتنسيقٍ يميّز الحالات Confirmed / Proposed / Blocked (مؤكَّد / مقترَح / محظور)،
 - جدول أطراف NanoKit في ملف README لكل مشروع، وجدول التوصيلات في كل ملف `docs/Wiring.md`،
 - الملف `.genius/VALIDATION_REPORT.md` متضمّنًا القواعد التي جرى فحصها، والنتائج، والأدلة المستخرجة من الشيفرة.
+
+![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
 
 يُوقَف الإيداع (commit) وطلب الدمج (pull request) في أيٍّ من الحالات الآتية: طرفٌ موصول بذاكرة الفلاش الداخلية، أو خرجٌ على طرفٍ مخصّص للإدخال فقط، أو إشارة بجهد 5 V دون محوِّل لمستوى الجهد، أو ملف بيان لا يتطابق مع الشيفرة. والمشروع المرجعي هو [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/). المخطط (Schema) والقواعد: [`tools/genius/README.md`](../../tools/genius/README.md). سجلّ التصميم: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
 
@@ -235,7 +238,7 @@ NanoKit Pin -> GPIO -> Component Pin -> Description
 
 يخضع NanoKit-ESP32 لترخيص [GNU Affero General Public License v3.0 only](../../LICENSE) (`AGPL-3.0-only`، أي رخصة جنو العمومية العامة أفيرو، الإصدار 3.0 فقط)، مع شروط إضافية بموجب القسم 7 مذكورة في [NOTICE](../../NOTICE):
 
-- **الإسناد:** تحتفظ كل نسخة، أصلية كانت أو معدَّلة، بالسطر "Developed by Amine Saoud ibn al-Bashir." وتذكر أنها مبنية على NanoKit-ESP32 من تطوير Amine Saoud ibn al-Bashir (Pro_Amine LLC).
+- **الإسناد:** تحتفظ كل نسخة، أصلية كانت أو معدَّلة، بالسطر "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir" وتذكر أنها مبنية على NanoKit-ESP32 من تطوير Amine Saoud ibn al-Bashir (Pro_Amine LLC).
 - **النسخ المعدَّلة** يُشار فيها بوضوح إلى أنها مختلفة عن الأصل، ولا تُقدَّم على أنها المستودع الرسمي لـ NanoKit-ESP32.
 - **الأسماء:** لا تُمنح أي حقوق على الأسماء NanoKit أو Pro_Amine أو UMT ولا على شعاراتها؛ وتحمل أي نسخة يُعاد توزيعها اسمًا خاصًا بها.
 - **الاستخدام عبر الشبكة:** إذا شغّلت نسخة معدَّلة بوصفها خدمة شبكية، فإن رخصة AGPL تُلزمك بإتاحة شيفرتها المصدرية لمستخدميها.
@@ -244,7 +247,7 @@ NanoKit Pin -> GPIO -> Component Pin -> Description
 
 <div align="center">
 
-**Developed by Amine Saoud ibn al-Bashir · © 2026 Pro_Amine LLC**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>
 

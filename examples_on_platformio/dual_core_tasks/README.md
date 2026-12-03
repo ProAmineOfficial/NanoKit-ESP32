@@ -1,6 +1,6 @@
 # Dual Core Tasks
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 The ESP32 inside NanoKit Integrated ESP32 has two processor cores, and the Arduino `loop()` only ever uses one of them. This example creates two FreeRTOS tasks, pins one to each core, and lets each blink its own LED at its own rhythm while `loop()` keeps an eye on memory.
 
@@ -32,6 +32,10 @@ The onboard LED on NanoKit Pin 17 / GPIO2 is blinked by the core 1 task, so the 
 ## NanoKit Pin Mapping
 
 <!-- GENIUS:PIN_MAP:START -->
+![Circuit view: how Dual Core Tasks is wired to NanoKit Integrated ESP32](images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | Component Pin | Direction | Reason | Electrical Notes |
 |---:|---|---|---|---|---|
 | 37 | GPIO26 | Anode via 220 ohm | Output | Safe general-purpose output toggled by the core 0 task | 3.3 V logic |

@@ -44,7 +44,7 @@
 <img src="https://img.shields.io/badge/PlatformIO-Arduino%20ESP32-F5822A" alt="PlatformIO Arduino ESP32">
 </p>
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>
 
@@ -100,9 +100,12 @@ README ของทุกโปรเจกต์จะระบุรายก�
 
 ทุกตัวอย่าง แอปพลิเคชัน โปรเจกต์โอเพนซอร์ส และโปรเจกต์จบการศึกษา จะอธิบายฮาร์ดแวร์ของตนเพียงครั้งเดียวในแมนิเฟสต์ `nanokit.yaml` คำสั่ง `python tools/genius/generate.py` จะตรวจสอบแมนิเฟสต์เทียบกับรีจิสทรีของบอร์ด [`registry/nanokit-esp32.yaml`](../../registry/nanokit-esp32.yaml) และค่าคงที่ของขาในเฟิร์มแวร์ จากนั้นจึงสร้างไฟล์ต่อไปนี้ขึ้นใหม่:
 
+- `images/circuit-view.svg` ภาพวงจรแบบเคลื่อนไหวที่วาดสายทุกเส้นจาก NanoKit Pin ไปยังขาของอุปกรณ์บนภาพบอร์ดจริง,
 - `images/connection-diagram.md` และ `images/system-diagram.md` พร้อมป้ายกำกับ `Pin <NanoKit pin> / GPIO<n>` และสไตล์ Confirmed / Proposed / Blocked (ยืนยันแล้ว / เสนอ / ถูกบล็อก)
 - ตารางขาของ NanoKit ใน README ของแต่ละโปรเจกต์ และตารางการเชื่อมต่อในไฟล์ `docs/Wiring.md` แต่ละไฟล์
 - `.genius/VALIDATION_REPORT.md` ซึ่งระบุกฎที่ตรวจสอบ สิ่งที่ตรวจพบ และหลักฐานจากโค้ด
+
+![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
 
 หากมีขาที่ไปใช้แฟลชภายใน มีการกำหนดเอาต์พุตบนขาที่เป็นอินพุตอย่างเดียว มีสัญญาณ 5 V ที่ไม่ผ่านการแปลงระดับแรงดัน หรือแมนิเฟสต์ไม่ตรงกับโค้ด คอมมิตและพูลรีเควสต์จะถูกหยุดไว้ โปรเจกต์อ้างอิงคือ [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/) สคีมาและกฎ: [`tools/genius/README.md`](../../tools/genius/README.md) บันทึกการออกแบบ: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md)
 
@@ -233,7 +236,7 @@ README นี้มีให้อ่าน 23 ภาษาผ่านแถบ
 
 NanoKit-ESP32 เผยแพร่ภายใต้ [GNU Affero General Public License v3.0 only](../../LICENSE) (`AGPL-3.0-only`) พร้อมข้อกำหนดเพิ่มเติมตามมาตรา 7 ซึ่งระบุไว้ใน [NOTICE](../../NOTICE):
 
-- **การระบุที่มา:** ทุกสำเนาหรือฉบับดัดแปลงต้องคงบรรทัด "Developed by Amine Saoud ibn al-Bashir." ไว้ และระบุว่าพัฒนาต่อยอดจาก NanoKit-ESP32 โดย Amine Saoud ibn al-Bashir (Pro_Amine LLC)
+- **การระบุที่มา:** ทุกสำเนาหรือฉบับดัดแปลงต้องคงบรรทัด "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir" ไว้ และระบุว่าพัฒนาต่อยอดจาก NanoKit-ESP32 โดย Amine Saoud ibn al-Bashir (Pro_Amine LLC)
 - **ฉบับดัดแปลง** ต้องระบุว่าแตกต่างจากต้นฉบับ และต้องไม่นำเสนอว่าเป็นรีโพสิทอรี NanoKit-ESP32 อย่างเป็นทางการ
 - **ชื่อ:** ไม่มีการให้สิทธิ์ใด ๆ ในชื่อ NanoKit, Pro_Amine หรือ UMT รวมถึงโลโก้ของชื่อเหล่านั้น ฉบับที่นำไปเผยแพร่ต่อต้องใช้ชื่อของตนเอง
 - **การใช้งานผ่านเครือข่าย:** หากคุณรันฉบับดัดแปลงเป็นบริการบนเครือข่าย AGPL กำหนดให้คุณต้องเปิดให้ผู้ใช้บริการนั้นเข้าถึงซอร์สโค้ดของฉบับดังกล่าว
@@ -242,6 +245,6 @@ NanoKit-ESP32 เผยแพร่ภายใต้ [GNU Affero General Public
 
 <div align="center">
 
-**Developed by Amine Saoud ibn al-Bashir · © 2026 Pro_Amine LLC**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>

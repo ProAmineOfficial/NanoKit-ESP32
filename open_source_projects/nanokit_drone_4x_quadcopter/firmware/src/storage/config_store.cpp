@@ -3,7 +3,7 @@
 
 #include "config/feature_flags.h" // The AT24C256 feature flag prevents access before wiring is confirmed.
 
-namespace nanokit { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 bool ConfigStore::begin() { // Initialize persistent storage conservatively and report whether it is usable.
 #if NANOKIT_FEATURE_AT24C256 // Compile storage integration only after the hardware feature is explicitly enabled.

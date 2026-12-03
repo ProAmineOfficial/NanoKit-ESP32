@@ -1,6 +1,6 @@
 # NanoKit Drone 4X Flight Deck
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 The Flight Deck is a responsive browser Ground Control Station for the NanoKit Drone 4X Wi-Fi/WebSocket link. It provides dual-stick commands, hold-to-arm, disarm, emergency stop, mode gates, mission planning, payload status, and real telemetry presentation.
 

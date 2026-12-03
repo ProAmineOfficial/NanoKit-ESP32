@@ -1,6 +1,6 @@
 # Face Rotation Tracking Camera
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 A real-world NanoKit Integrated ESP32 application for rotating a pan/tilt camera platform based on face coordinates produced by a companion vision process.
 
@@ -33,6 +33,10 @@ NOFACE
 
 
 <!-- GENIUS:PIN_MAP:START -->
+![Circuit view: how Face Rotation Tracking Camera is wired to NanoKit Integrated ESP32](images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | Component Pin | Direction | Reason | Electrical Notes |
 |---:|---|---|---|---|---|
 | 37 | GPIO26 | Signal | Output | PWM output for horizontal camera rotation | 3.3 V logic; PWM / LEDC |

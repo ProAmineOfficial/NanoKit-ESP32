@@ -1,6 +1,6 @@
 # Deep Sleep Wakeup
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 Battery projects spend most of their life waiting. This example shows how the NanoKit Integrated ESP32 sleeps with its CPU and RAM switched off, wakes up on a timer or on a button press, and still remembers how many times it has booted.
 
@@ -30,6 +30,10 @@ Put the ESP32 into deep sleep for 10 s, wake it earlier with a push button on an
 ## NanoKit Pin Mapping
 
 <!-- GENIUS:PIN_MAP:START -->
+![Circuit view: how Deep Sleep Wakeup is wired to NanoKit Integrated ESP32](images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | Component Pin | Direction | Reason | Electrical Notes |
 |---:|---|---|---|---|---|
 | 20 | GPIO33 | Button leg 1 | Input | RTC GPIO used as the ext0 wake-up source; the pull-down keeps it LOW, pressing drives it HIGH | 3.3 V logic |

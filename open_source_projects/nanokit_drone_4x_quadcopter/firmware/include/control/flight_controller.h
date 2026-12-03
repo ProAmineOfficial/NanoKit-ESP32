@@ -4,7 +4,7 @@
 #include "control/pid_controller.h" // The flight controller combines reusable PID logic with shared flight data types.
 #include "core/flight_types.h" // Import the dependency required by this module.
 
-namespace nanokit { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 struct ControlCorrection { // This structure carries the three axis corrections produced during one control cycle.
   float roll = 0.0f; // Roll correction changes the left-to-right motor balance.

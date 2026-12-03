@@ -3,7 +3,7 @@
 
 #include "core/flight_types.h" // Shared flight types define the safety state and command-related data.
 
-namespace nanokit { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 struct SafetyInputs { // SafetyInputs contains only the facts needed to make an arming decision.
   bool networkClientConnected = false; // A live client and a fresh command are both required for remote control.

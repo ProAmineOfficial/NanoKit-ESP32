@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 #include "control/flight_controller.h" // Import the FlightController contract and its embedded PID members.
 
-namespace nanokit { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 ControlCorrection FlightController::update(const PilotCommand &command, // Produce corrections only from a healthy, calibrated, and valid attitude source.
                                            const SensorState &sensors, // Continue the current project declaration or implementation.

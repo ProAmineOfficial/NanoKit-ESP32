@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 #pragma once
 
-#define NANOKIT_FEATURE_ICM20948 0 // Developed by Amine Saoud ibn al-Bashir. Unverified hardware stays disabled. Enable one flag only after wiring, voltage, address, and driver behaviour have been validated on a propeller-free bench. Each sensor flag protects code whose pins or electrical details are still unverified.
+#define NANOKIT_FEATURE_ICM20948 0 // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir. Unverified hardware stays disabled. Enable one flag only after wiring, voltage, address, and driver behaviour have been validated on a propeller-free bench. Each sensor flag protects code whose pins or electrical details are still unverified.
 #define NANOKIT_FEATURE_DPS310 0 // Barometric altitude on I2C0; address (0x76/0x77) may collide with BME280.
 #define NANOKIT_FEATURE_BME280 0 // Temperature, humidity, pressure on I2C0; address (0x76/0x77) may collide with DPS310.
 #define NANOKIT_FEATURE_GNSS_M9N 0 // u-blox M9N over UART2 (proposed NanoKit Pin 39/Pin 40, GPIO17/GPIO16); pins and voltage unverified.

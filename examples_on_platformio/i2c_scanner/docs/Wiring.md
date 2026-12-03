@@ -1,10 +1,14 @@
 # Wiring Guide - I2C Scanner
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 ## Connection Table
 
 <!-- GENIUS:CONNECTION_TABLE:START -->
+![Circuit view: how I2C Scanner is wired to NanoKit Integrated ESP32](../images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](../nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](../images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | VR Address | Component | Component Pin | Direction | Status | Description |
 |---:|---|---|---|---|---|---|---|
 | 23 | GPIO21 | 0x30 | I2C bus i2c0 | SDA | Bidirectional | Confirmed | NanoKit I2C0 data line; open-drain, so it needs a pull-up to 3.3 V |

@@ -1,6 +1,6 @@
 # PWM LED Fade
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 The first analog-looking output for NanoKit Integrated ESP32: fade an LED smoothly up and down with the LEDC peripheral. A GPIO can only be on or off, so the hardware switches it thousands of times per second and the *fraction* of the time it is on becomes the brightness.
 
@@ -30,6 +30,10 @@ Fade an LED from off to full and back without blocking the program, write the du
 ## NanoKit Pin Mapping
 
 <!-- GENIUS:PIN_MAP:START -->
+![Circuit view: how PWM LED Fade is wired to NanoKit Integrated ESP32](images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | Component Pin | Direction | Reason | Electrical Notes |
 |---:|---|---|---|---|---|
 | 37 | GPIO26 | Anode via 220 ohm | Output | LEDC output sets the LED brightness | 3.3 V logic; PWM / LEDC |

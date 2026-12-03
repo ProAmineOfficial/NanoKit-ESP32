@@ -1,10 +1,14 @@
 # Wiring Guide - Ultrasonic Distance
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 ## Connection Table
 
 <!-- GENIUS:CONNECTION_TABLE:START -->
+![Circuit view: how Ultrasonic Distance is wired to NanoKit Integrated ESP32](../images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](../nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](../images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | VR Address | Component | Component Pin | Direction | Status | Description |
 |---:|---|---|---|---|---|---|---|
 | 36 | GPIO5 | 0x17 | HC-SR04 ultrasonic sensor | TRIG | Output | Confirmed | Safe digital output for the 10 us trigger pulse |

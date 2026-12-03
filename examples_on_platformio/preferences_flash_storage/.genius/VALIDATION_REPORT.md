@@ -1,17 +1,17 @@
 # Genius Validation Report - Preferences Flash Storage
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
-- Generator: NanoKit Genius Generator 1.0.0
+- Generator: NanoKit Genius Generator 1.1.0
 - Command: `python tools/genius/generate.py`
-- Generated: 2026-10-31 23:35:27 UTC
+- Generated: 2026-12-03 15:59:37 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
 ## Inputs
 
-- `examples_on_platformio/preferences_flash_storage/nanokit.yaml` · sha256 33a220a6f870
-- `examples_on_platformio/preferences_flash_storage/src/main.cpp` · sha256 291f8c81f915
+- `examples_on_platformio/preferences_flash_storage/nanokit.yaml` · sha256 a21ae10de2e3
+- `examples_on_platformio/preferences_flash_storage/src/main.cpp` · sha256 253769545529
 
 ## Hardware Classification
 

@@ -1,17 +1,17 @@
 # Genius Validation Report - Hall Sensor
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
-- Generator: NanoKit Genius Generator 1.0.0
+- Generator: NanoKit Genius Generator 1.1.0
 - Command: `python tools/genius/generate.py`
-- Generated: 2026-10-31 23:35:27 UTC
+- Generated: 2026-12-03 15:59:37 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
 ## Inputs
 
-- `examples_on_platformio/hall_sensor/nanokit.yaml` · sha256 962c76256faf
-- `examples_on_platformio/hall_sensor/src/main.cpp` · sha256 d3d3b522a226
+- `examples_on_platformio/hall_sensor/nanokit.yaml` · sha256 0beda6aa0c53
+- `examples_on_platformio/hall_sensor/src/main.cpp` · sha256 5b334b3a86bb
 
 ## Hardware Classification
 

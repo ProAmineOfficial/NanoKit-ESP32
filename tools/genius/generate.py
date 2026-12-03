@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Developed by Amine Saoud ibn al-Bashir.
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 # SPDX-License-Identifier: AGPL-3.0-only
 """Genius hardware generator for NanoKit-ESP32.
 
@@ -30,6 +30,7 @@ Requires PyYAML: pip install pyyaml
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as _dt
 import hashlib
 import json
@@ -42,6 +43,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import circuit_view  # noqa: E402  (animated wiring picture, same folder)
+
 try:
     import yaml
 except ImportError:  # pragma: no cover - friendly message for a fresh machine
@@ -49,7 +53,7 @@ except ImportError:  # pragma: no cover - friendly message for a fresh machine
     sys.exit(2)
 
 GENERATOR_NAME = "NanoKit Genius Generator"
-GENERATOR_VERSION = "1.0.0"
+GENERATOR_VERSION = "1.1.0"
 MANIFEST_NAME = "nanokit.yaml"
 SCHEMA_VERSION = 1
 
@@ -73,6 +77,29 @@ BUS_PIN_KEYS = {"role", "gpio", "symbol", "note", "header"}
 
 MARK_README = ("<!-- GENIUS:PIN_MAP:START -->", "<!-- GENIUS:PIN_MAP:END -->")
 MARK_WIRING = ("<!-- GENIUS:CONNECTION_TABLE:START -->", "<!-- GENIUS:CONNECTION_TABLE:END -->")
+
+# Copyright and credit notice written into every generated file. A project that was built with someone
+# else lists the name under `co_developers:` in its manifest and the notice then names both developers.
+AUTHOR = "Amine Saoud ibn al-Bashir"
+COPYRIGHT_HOLDER = "Pro_Amine LLC"
+COPYRIGHT_URL = "https://proamine.tech/"
+COPYRIGHT_YEAR = 2026
+
+
+def credit_names(manifest: dict[str, Any] | None = None) -> str:
+    """'Amine Saoud ibn al-Bashir' or 'Amine Saoud ibn al-Bashir and <co-developer>'."""
+    extra = [str(name).strip() for name in ((manifest or {}).get("co_developers") or []) if str(name).strip()]
+    if not extra:
+        return AUTHOR
+    return ", ".join([AUTHOR] + extra[:-1]) + " and " + extra[-1]
+
+
+def credit_plain(manifest: dict[str, Any] | None = None) -> str:
+    return f"© {COPYRIGHT_YEAR} {COPYRIGHT_HOLDER} · Created & Developed by {credit_names(manifest)}"
+
+
+def credit_markdown(manifest: dict[str, Any] | None = None) -> str:
+    return f"**© {COPYRIGHT_YEAR} [{COPYRIGHT_HOLDER}]({COPYRIGHT_URL}) · Created & Developed by {credit_names(manifest)}**"
 
 # Mermaid class definitions shared by every generated diagram (dark-theme friendly).
 MERMAID_CLASSES = """  classDef controller fill:#102936,stroke:#4dd4ff,stroke-width:2px,color:#f4fbff
@@ -254,6 +281,9 @@ def validate_schema(project: Project) -> None:
         project.error("schema", f"category {m['category']!r} does not match the folder area {area!r}.")
     if m.get("board") != "nanokit-esp32":
         project.error("schema", "board must be `nanokit-esp32` (the registry id).")
+    co_developers = m.get("co_developers")
+    if co_developers is not None and (not isinstance(co_developers, list) or not all(isinstance(n, str) and n.strip() for n in co_developers)):
+        project.error("schema", "`co_developers` must be a list of names, for example `co_developers: [Full Name]`.")
     ids: set[str] = set()
     for comp in _components(project):
         cid = comp.get("id")
@@ -805,6 +835,175 @@ def render_pin_rows(project: Project, registry: Registry, style: str) -> list[st
     return header + body
 
 
+# ---------------------------------------------------------------- circuit view
+
+
+_STATUS_RANK = {"confirmed": 0, "proposed": 1, "blocked": 2}
+
+
+def build_circuit_model(project: Project, registry: Registry) -> dict[str, Any]:
+    """Neutral description of the wiring for `circuit_view.render`: one node per firmware target."""
+    manifest = project.manifest
+    firmwares = _firmwares(project)
+    single = len(firmwares) == 1
+    buses = {bus["id"]: bus for bus in _buses(project)}
+    externals = {ext["id"]: ext for ext in (manifest.get("externals") or [])}
+    components = {comp["id"]: comp for comp in _components(project)}
+    firmware_ids = {fw.get("id", "main") for fw in firmwares}
+    nodes: dict[str, dict[str, Any]] = {}
+    for fw in firmwares:
+        fw_id = fw.get("id", "main")
+        label = str(fw.get("name") or fw_id)
+        nodes[fw_id] = {
+            "id": fw_id,
+            "title": project.name if single else label,
+            "subtitle": str(manifest.get("summary") or "") if single else f"{project.name}: {fw.get('role') or 'firmware node ' + fw_id}",
+            "wifi": bool(fw.get("wifi")),
+            "components": [],
+            "actors": [],
+        }
+    cards: dict[str, dict[str, Any]] = {}
+    for comp in components.values():
+        status = _status(comp)
+        pins: list[dict[str, Any]] = []
+        bus = buses.get(comp.get("bus"))
+        if bus:
+            bus_status = max(status, _status(bus), key=lambda value: _STATUS_RANK[value])
+            for bpin in bus.get("pins") or []:
+                gpio = bpin.get("gpio")
+                role = str(bpin.get("role"))
+                direction = "bidir" if bus["type"] in {"i2c", "onewire"} else ("out" if role.upper() in {"SCL", "SCLK", "SCK", "MOSI", "CS", "TX"} else "in")
+                pins.append({"label": f"{role} ({bus['id']})", "gpio": None if gpio is None else int(gpio),
+                             "header": None if gpio is None else registry.header_of(int(gpio)), "rail": None, "dir": direction, "status": bus_status})
+        for pin in comp.get("pins") or []:
+            rail = pin.get("rail")
+            gpio = None if rail or pin.get("gpio") is None else int(pin["gpio"])
+            pins.append({"label": str(pin.get("pin")), "gpio": gpio, "header": None if gpio is None else registry.header_of(gpio),
+                         "rail": None if not rail else (str(rail) if rail in registry.rails else ("none" if rail == "none" else "external")),
+                         "dir": str(pin.get("dir") or "in"), "status": status,
+                         "warn": f"{pin.get('level')} in" if pin.get("level_shift") and gpio is not None else ""})
+        card = {"id": comp["id"], "name": str(comp.get("name") or comp["id"]), "kind": str(comp.get("kind") or "other"),
+                "status": status, "pins": pins, "links": [], "chips": []}
+        cards[comp["id"]] = card
+        nodes[_firmware_of(project, comp).get("id", "main")]["components"].append(card)
+
+    def name_of(identifier: str) -> str:
+        if identifier in components:
+            return str(components[identifier].get("name") or identifier)
+        if identifier in externals:
+            return str(externals[identifier].get("name") or identifier)
+        return str(nodes[identifier]["title"]) if identifier in nodes else identifier
+
+    linked_externals: set[str] = set()
+    for link in manifest.get("links") or []:
+        src, dst, label = str(link.get("from")), str(link.get("to")), str(link.get("label") or "linked")
+        if src in components and dst in components:
+            cards[src]["links"].append(f"→ {name_of(dst)}: {label}")
+            cards[dst]["links"].append(f"← {name_of(src)}: {label}")
+            cards[src].setdefault("partner", dst)
+            cards[dst].setdefault("partner", src)
+        elif (src in components and dst in externals) or (dst in components and src in externals):
+            comp_id, ext_id = (src, dst) if src in components else (dst, src)
+            cards[comp_id]["chips"].append({"name": name_of(ext_id), "label": label})
+            linked_externals.add(ext_id)
+        elif src in firmware_ids and dst in firmware_ids:
+            nodes[src]["actors"].append({"name": name_of(dst), "label": label})
+            nodes[dst]["actors"].append({"name": name_of(src), "label": label})
+        elif src in firmware_ids or dst in firmware_ids:
+            fw_id, other = (src, dst) if src in firmware_ids else (dst, src)
+            if other in components:
+                cards[other]["links"].append(f"↔ {name_of(fw_id)}: {label}")
+            else:
+                nodes[fw_id]["actors"].append({"name": name_of(other), "label": label})
+                linked_externals.add(other)
+    first = nodes[firmwares[0].get("id", "main")]
+    for ext_id in externals:
+        if ext_id not in linked_externals:
+            first["actors"].append({"name": name_of(ext_id), "label": "external"})
+    return {
+        "name": project.name,
+        "rel": project.rel,
+        "description": f"Wiring of {project.name} generated from {project.rel}/{MANIFEST_NAME}: "
+                       + "; ".join(f"{card['name']} ({len(card['pins'])} pins)" for card in cards.values()),
+        "credit": credit_plain(manifest),
+        "generator": f"{GENERATOR_NAME} {GENERATOR_VERSION} · {project.rel}/{MANIFEST_NAME}",
+        "nodes": [nodes[fw.get("id", "main")] for fw in firmwares],
+    }
+
+
+_EMBED_CACHE: dict[str, str] = {}
+
+
+def write_circuit_view(project: Project, registry: Registry) -> Path | None:
+    """Write `<images>/circuit-view.svg`, the animated wiring picture of the project."""
+    art = registry.data.get("artwork")
+    if not art:
+        project.info("circuit-view", "registry has no `artwork` block; circuit view not written.")
+        return None
+    embed_path = ROOT / art["embed"]
+    if art["embed"] not in _EMBED_CACHE:
+        if not embed_path.is_file():
+            project.warn("circuit-view", f"{art['embed']} is missing; circuit view not written.")
+            return None
+        _EMBED_CACHE[art["embed"]] = "data:image/webp;base64," + base64.b64encode(embed_path.read_bytes()).decode("ascii")
+    svg = circuit_view.render(build_circuit_model(project, registry), art, _EMBED_CACHE[art["embed"]])
+    images_dir = project.path / (project.manifest.get("docs", {}) or {}).get("images", "images")
+    target = images_dir / "circuit-view.svg"
+    write_if_changed(target, svg)
+    return target
+
+
+STUDIO_DATA = ROOT / "docs" / "circuit-studio" / "studio-data.json"
+
+
+def write_studio_data(projects: list[Project], registry: Registry) -> None:
+    """Project list and board pins for the interactive Circuit Studio page (docs/circuit-studio/)."""
+    if not STUDIO_DATA.parent.is_dir():
+        return
+    pins = []
+    for pin in registry.pins:
+        notes = []
+        if pin.get("flash"):
+            notes.append("Internal SPI flash: never use this pin.")
+        if pin.get("input_only"):
+            notes.append("Input only, with no internal pull-up or pull-down.")
+        if pin.get("uart0"):
+            notes.append("USB-serial console: keep it free for upload and the Serial Monitor.")
+        for key in ("strapping", "strapping_minor"):
+            if pin.get(key):
+                notes.append("Boot strapping: " + str(pin[key]) + ".")
+        if pin.get("builtin_led"):
+            notes.append("The onboard LED is on this pin.")
+        if (pin.get("adc") or {}).get("unit") == 2:
+            notes.append("ADC2 channel: analog readings stop while Wi-Fi is on.")
+        if pin.get("rail"):
+            notes.append(str(registry.rails.get(pin["rail"], {}).get("note", "")))
+        if pin.get("note"):
+            notes.append(str(pin["note"]))
+        pins.append({"pin": pin["header"], "label": pin.get("label"), "gpio": pin.get("gpio"), "vr": pin.get("vr"),
+                     "functions": pin.get("functions") or [], "rail": pin.get("rail"), "notes": [n for n in notes if n]})
+    data = {
+        "board": {"name": registry.board.get("name"), "revision": registry.board.get("revision"), "pins": pins,
+                  "power": registry.data.get("power") or {}},
+        "projects": [{"path": p.rel, "name": p.name, "category": p.manifest.get("category"), "status": p.manifest.get("status"),
+                      "summary": p.manifest.get("summary") or "", "credit": credit_plain(p.manifest),
+                      "components": len(_components(p))} for p in projects],
+    }
+    write_if_changed(STUDIO_DATA, json.dumps(data, indent=1, ensure_ascii=False) + "\n")
+
+
+def circuit_view_block(project: Project, view: Path | None, document: str) -> str:
+    """Markdown that shows the circuit view above a generated pin table, with the right relative path."""
+    if view is None:
+        return ""
+    doc_dir = (project.path / document).parent
+    rel = os.path.relpath(view, doc_dir).replace(os.sep, "/")
+    manifest_rel = os.path.relpath(project.path / MANIFEST_NAME, doc_dir).replace(os.sep, "/")
+    return (f"![Circuit view: how {project.name} is wired to NanoKit Integrated ESP32]({rel})\n\n"
+            f"*Animated circuit view generated from [`{MANIFEST_NAME}`]({manifest_rel}): every wire runs from a NanoKit Pin to a component pin. "
+            f"[Open it full size]({rel}).*\n\n")
+
+
 # ---------------------------------------------------------------------- output
 
 
@@ -853,7 +1052,7 @@ def write_diagram(project: Project, name: str, title: str, body: str, footer: st
     target = images_dir / f"{name}.md"
     content = (
         f"# {title} - {project.name}\n\n"
-        f"**Developed by Amine Saoud ibn al-Bashir.**\n\n"
+        f"{credit_markdown(project.manifest)}\n\n"
         f"{_header_comment(project)}\n\n"
         f"```mermaid\n{body}\n```\n\n{footer}\n"
     )
@@ -903,7 +1102,7 @@ def write_genius_reports(project: Project, registry: Registry, command: str, dry
     lines = [
         f"# Genius Validation Report - {project.name}",
         "",
-        "**Developed by Amine Saoud ibn al-Bashir.**",
+        credit_markdown(project.manifest),
         "",
         f"- Generator: {GENERATOR_NAME} {GENERATOR_VERSION}",
         f"- Command: `{command}`",
@@ -968,7 +1167,7 @@ def write_genius_reports(project: Project, registry: Registry, command: str, dry
     readme = "\n".join([
         "# Genius Guides",
         "",
-        "**Developed by Amine Saoud ibn al-Bashir.**",
+        credit_markdown(project.manifest),
         "",
         "## Current Status",
         "",
@@ -1035,10 +1234,12 @@ def process(project: Project, registry: Registry, command: str, check_only: bool
     c_path = write_diagram(project, "connection-diagram", "Connection Diagram", connection, legend + " Render to PNG/SVG with `python tools/genius/generate.py --render`.", False)
     s_path = write_diagram(project, "system-diagram", "System Diagram", system,
                            legend + f" Every component declared in `nanokit.yaml` appears here, including those still blocked ({len(buckets['blocked'])}) or proposed ({len(buckets['proposed'])}), so the diagram never silently drops planned hardware.", False)
-    readme_block = "\n".join(render_pin_rows(project, registry, "readme"))
-    wiring_block = "\n".join(render_pin_rows(project, registry, "wiring"))
-    replace_block(project, docs.get("readme", "README.md"), MARK_README, readme_block, False)
-    replace_block(project, docs.get("wiring", "docs/Wiring.md"), MARK_WIRING, wiring_block, False)
+    view = write_circuit_view(project, registry)
+    readme_doc, wiring_doc = docs.get("readme", "README.md"), docs.get("wiring", "docs/Wiring.md")
+    readme_block = circuit_view_block(project, view, readme_doc) + "\n".join(render_pin_rows(project, registry, "readme"))
+    wiring_block = circuit_view_block(project, view, wiring_doc) + "\n".join(render_pin_rows(project, registry, "wiring"))
+    replace_block(project, readme_doc, MARK_README, readme_block, False)
+    replace_block(project, wiring_doc, MARK_WIRING, wiring_block, False)
     write_genius_reports(project, registry, command, False)
     if render:
         for path in (c_path, s_path):
@@ -1076,6 +1277,8 @@ def main(argv: list[str] | None = None) -> int:
             if finding.level != "info":
                 print(f"    {finding.level:7} {finding.rule:18} {finding.where:28} {finding.message}")
         summary.append({"project": project.rel, "result": verdict, "errors": len(project.errors), "warnings": len(project.warnings)})
+    if not args.check and not args.project:               # the studio lists every project, so only a full run writes it
+        write_studio_data(projects, registry)
     if args.json:
         print(json.dumps(summary, indent=2))
     return 1 if total_errors else 0

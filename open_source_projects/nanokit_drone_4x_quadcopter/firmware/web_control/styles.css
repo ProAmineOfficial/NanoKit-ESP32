@@ -11,7 +11,7 @@
  * telemetry cards, status indicators, and user-interface states of the
  * NanoKit Flight Deck.
  *
- * Developed by Amine Saoud ibn al-Bashir
+ * © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
  * Pro_Amine LLC
  * Official website: https://proamine.tech
  *
@@ -19,7 +19,7 @@
  * License: GNU AGPL v3.0 only, with the additional terms in NOTICE
  */
 
-:root { /* NanoKit Drone 4X Flight Deck. Developed by Amine Saoud ibn al-Bashir. These shared design tokens keep colour, shadows, timing, and typography consistent. */
+:root { /* NanoKit Drone 4X Flight Deck. © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir. These shared design tokens keep colour, shadows, timing, and typography consistent. */
   color-scheme: dark; /* Set this visual property for the current component. */
   --bg: #070b0e; /* Set this visual property for the current component. */
   --surface: rgba(13, 22, 27, 0.84); /* Set this visual property for the current component. */

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 #pragma once
 
-namespace nanokit_camera { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit_camera { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 class AudioService { // AudioService reports the availability of separate input and output audio paths.
  public:

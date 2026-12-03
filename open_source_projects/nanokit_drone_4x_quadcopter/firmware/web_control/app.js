@@ -11,7 +11,7 @@
  * real-time telemetry updates, interface state management, and camera controls
  * for the NanoKit Flight Deck.
  *
- * Developed by Amine Saoud ibn al-Bashir
+ * © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
  * Pro_Amine LLC
  * Official website: https://proamine.tech
  *
@@ -19,7 +19,7 @@
  * License: GNU AGPL v3.0 only, with the additional terms in NOTICE
  */
 
-"use strict"; // NanoKit Drone 4X Wi-Fi Flight Deck. Developed by Amine Saoud ibn al-Bashir. Only validated telemetry is rendered. Missing sensors remain visibly offline.
+"use strict"; // NanoKit Drone 4X Wi-Fi Flight Deck. © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir. Only validated telemetry is rendered. Missing sensors remain visibly offline.
 
 const PROTOCOL_VERSION = "3"; // Keep browser packets synchronized with firmware protocol version 3.
 const COMMAND_PERIOD_MS = 100; // Send commands often enough to remain inside the firmware's 600 ms timeout.

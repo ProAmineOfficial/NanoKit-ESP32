@@ -3,7 +3,7 @@
 
 #include "config/feature_flags.h" // Feature flags define which advanced flight modes are compiled as available.
 
-namespace nanokit { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 FlightMode NavigationManager::validateRequestedMode(FlightMode requested, // Validate a requested mode against both compile-time features and live sensor validity.
                                                     const SensorState &sensors) const { // Open this implementation block.

@@ -1,6 +1,6 @@
 # NanoKit Integrated ESP32 Pinout Reference
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 This document is the repository reference for selecting pins in NanoKit-ESP32 PlatformIO examples and applications.
 
@@ -16,6 +16,27 @@ Use normal ESP32 GPIO numbers in code. Always document the NanoKit board pin num
 - GPIO1 and GPIO3 are UART0 pins shared with USB serial. Avoid using them when Serial Monitor is needed.
 - EN is Reset / Enable. It is not a GPIO.
 - GPIO12 has ESP32 boot-strapping considerations. Use it carefully and avoid external circuits that force an unsafe boot level.
+
+## Power and Battery
+
+Values printed on the board datasheet (`assets/images/nanokit-integrated-esp32-pinout-v2020-smd-tht.jpg`, updated 2026-12-03):
+
+| Situation | What the datasheet states |
+|---|---|
+| Board on a computer USB port | 0.5 A x 5 V = 2.5 W reaches the board. |
+| Board on a phone charger | 1 A x 5 V, about 5 W. At about 5.5 W the protection trips and the board resumes by itself once the current settles. |
+| 5 V output, Pin 11 or Pin 32 (`+5V_IN/OUT`) | About 1 W for external circuits from a computer, about 3 W from a charger. |
+| 5 V input, Pin 11 or Pin 32 (`+5V_IN/OUT`) | An external battery or supply runs the board with about 2.6 W. |
+| 3.3 V output, Pin 13 or Pin 14 (`+3V3_OUT`) | About 0.5 W for sensors from a computer, about 1 W from a charger. |
+| Two sources at once | Automatic dual power switching: USB power is disconnected while an external 5 V source is present, so the two never fight and the USB data link stays usable. |
+| Battery operation | One Li-ion or LiPo cell (1S, 3.0 V to 4.2 V, 3.7 V nominal) through a TP4056 charger with a TPS61023 boost converter, or through an IP5306 charger and 5 V boost module. The 5 V output of the module goes to Pin 11 or Pin 32. |
+| Cooling | Optional 0.5 W fan for the microcontroller. |
+
+Practical consequences for projects:
+
+- Count the current of everything fed from the board. Four 5 V relay coils (about 70 mA each) plus the ESP32 with Wi-Fi already exceed the 1 W that Pin 11 or Pin 32 can give from a computer port: use a charger or a separate 5 V supply with a common ground.
+- A battery never connects to a GPIO or to the 3.3 V pins. It goes through its charger and boost module to Pin 11 or Pin 32, with ground on Pin 12 or Pin 31.
+- In a `nanokit.yaml` manifest a battery module is a component of `kind: power` whose output pin uses `rail: 5V`.
 
 ## Quick Pin Table
 

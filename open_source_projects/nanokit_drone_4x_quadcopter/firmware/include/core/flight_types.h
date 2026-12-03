@@ -3,7 +3,7 @@
 
 #include <Arduino.h> // Arduino supplies fixed-width integer types and the UINT32_MAX constant.
 
-namespace nanokit { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 enum class FlightMode : uint8_t { Manual = 0, AltitudeHold, PositionHold, Mission }; // FlightMode identifies which command strategy the pilot requested.
 enum class SafetyState : uint8_t { // SafetyState is the authoritative lifecycle used to decide whether motors may run.

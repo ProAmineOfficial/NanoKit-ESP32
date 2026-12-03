@@ -1,17 +1,17 @@
 # Genius Validation Report - Digital Input Output
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
-- Generator: NanoKit Genius Generator 1.0.0
-- Command: `python tools/genius/generate.py`
-- Generated: 2026-10-31 23:35:27 UTC
+- Generator: NanoKit Genius Generator 1.1.0
+- Command: `python tools/genius/generate.py --project examples_on_platformio/digital_input_output`
+- Generated: 2026-12-03 15:56:22 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
 ## Inputs
 
-- `examples_on_platformio/digital_input_output/nanokit.yaml` · sha256 05bce87439ff
-- `examples_on_platformio/digital_input_output/src/main.cpp` · sha256 bf175b9f0ee0
+- `examples_on_platformio/digital_input_output/nanokit.yaml` · sha256 3a1772dcac88
+- `examples_on_platformio/digital_input_output/src/main.cpp` · sha256 4b2a58b3d03e
 
 ## Hardware Classification
 

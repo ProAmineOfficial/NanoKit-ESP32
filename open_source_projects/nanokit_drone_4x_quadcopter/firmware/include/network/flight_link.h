@@ -8,7 +8,7 @@
 
 #include "core/flight_types.h" // Shared packet structures define the data crossing the network boundary.
 
-namespace nanokit { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 class FlightLink { // FlightLink owns the Wi-Fi SoftAP, HTTP server, WebSocket server, and packet parser.
  public:

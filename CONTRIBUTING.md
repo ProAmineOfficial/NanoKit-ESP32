@@ -1,6 +1,6 @@
 # Contributing to NanoKit-ESP32
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 Thank you for helping improve NanoKit-ESP32.
 
@@ -40,7 +40,7 @@ When relevant, examples should include:
 - `src/main.cpp` with pin constants named in the manifest `symbol:` fields
 - `docs/Wiring.md` with the `GENIUS:CONNECTION_TABLE` markers
 - `docs/Implementation_Guide.md` (algorithm, flowchart, pseudocode, components, testing, troubleshooting, learning notes, exercises)
-- Generated `images/connection-diagram.md`, `images/system-diagram.md`, and `.genius/` reports (run `python tools/genius/generate.py`)
+- Generated `images/circuit-view.svg`, `images/connection-diagram.md`, `images/system-diagram.md`, and `.genius/` reports (run `python tools/genius/generate.py`)
 - PDF-ready documentation structure
 
 ## Definition of Done
@@ -70,10 +70,10 @@ When the repository already contains content:
 
 ## License of Contributions
 
-NanoKit-ESP32 is licensed under the GNU Affero General Public License v3.0 only (`LICENSE`), with the additional section 7 terms in `NOTICE` (author attribution, marking of modified versions, no trademark rights in the NanoKit, Pro_Amine and UMT names). By opening a pull request you agree that your contribution is licensed under the same terms. Every new source file starts with:
+NanoKit-ESP32 is licensed under the GNU Affero General Public License v3.0 only (`LICENSE`), with the additional section 7 terms in `NOTICE` (copyright and author notice, marking of modified versions, no trademark rights in the NanoKit, Pro_Amine and UMT names). By opening a pull request you agree that your contribution is licensed under the same terms. Every new source file starts with:
 
 ```cpp
-// Developed by Amine Saoud ibn al-Bashir.
+// © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 // SPDX-License-Identifier: AGPL-3.0-only
 ```
 

@@ -44,7 +44,7 @@
 <img src="https://img.shields.io/badge/PlatformIO-Arduino%20ESP32-F5822A" alt="PlatformIO Arduino ESP32">
 </p>
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>
 
@@ -100,9 +100,12 @@ pio device monitor -b 115200
 
 ഓരോ ഉദാഹരണവും ആപ്ലിക്കേഷനും ഓപ്പൺ സോഴ്‌സ് പ്രോജക്റ്റും ബിരുദ പ്രോജക്റ്റും അതിന്റെ ഹാർഡ്‌വെയർ ഒരു `nanokit.yaml` മാനിഫെസ്റ്റിൽ ഒരിക്കൽ മാത്രം വിവരിക്കുന്നു. `python tools/genius/generate.py` അതിനെ ബോർഡ് രജിസ്ട്രിയായ [`registry/nanokit-esp32.yaml`](../../registry/nanokit-esp32.yaml)-നോടും ഫേംവെയറിലെ പിൻ കോൺസ്റ്റന്റുകളോടും ഒത്തുനോക്കി സാധൂകരിക്കുകയും, തുടർന്ന് താഴെപ്പറയുന്നവ വീണ്ടും ജനറേറ്റ് ചെയ്യുകയും ചെയ്യുന്നു:
 
+- `images/circuit-view.svg`: യഥാർത്ഥ ബോർഡ് ചിത്രത്തിന് മുകളിൽ NanoKit Pin മുതൽ ഘടകത്തിന്റെ പിൻ വരെ ഓരോ വയറും വരച്ചുകാണിക്കുന്ന ആനിമേറ്റഡ് സർക്യൂട്ട് വ്യൂ,
 - `Pin <NanoKit pin> / GPIO<n>` ലേബലുകളും Confirmed / Proposed / Blocked (സ്ഥിരീകരിച്ചത് / നിർദ്ദേശിച്ചത് / തടഞ്ഞത്) സ്റ്റൈലിംഗും ഉള്ള `images/connection-diagram.md`, `images/system-diagram.md` എന്നിവ,
 - ഓരോ പ്രോജക്റ്റ് README-യിലെയും NanoKit പിൻ ടേബിളും ഓരോ `docs/Wiring.md`-യിലെയും കണക്ഷൻ ടേബിളും,
 - പരിശോധിച്ച നിയമങ്ങൾ, കണ്ടെത്തലുകൾ, കോഡിൽ നിന്നുള്ള തെളിവുകൾ എന്നിവ ഉൾക്കൊള്ളുന്ന `.genius/VALIDATION_REPORT.md`.
+
+![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
 
 ഇന്റേണൽ ഫ്ലാഷിലുള്ള ഒരു പിൻ, ഇൻപുട്ട് മാത്രം സ്വീകരിക്കുന്ന പിന്നിലെ ഒരു ഔട്ട്‌പുട്ട്, ലെവൽ ഷിഫ്റ്റിംഗ് ഇല്ലാത്ത 5 V സിഗ്നൽ, അല്ലെങ്കിൽ കോഡുമായി പൊരുത്തപ്പെടാത്ത മാനിഫെസ്റ്റ് എന്നിവയിൽ ഏതെങ്കിലും ഉണ്ടെങ്കിൽ കമ്മിറ്റും പുൾ റിക്വസ്റ്റും തടയപ്പെടും. റഫറൻസ് പ്രോജക്റ്റ് [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/) ആണ്. സ്കീമയും നിയമങ്ങളും: [`tools/genius/README.md`](../../tools/genius/README.md). ഡിസൈൻ രേഖ: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
 
@@ -233,7 +236,7 @@ NanoKit Pin -> GPIO -> Component Pin -> Description
 
 NanoKit-ESP32 [GNU Affero General Public License v3.0 only](../../LICENSE) (`AGPL-3.0-only`; ഗ്നു അഫെറോ ജനറൽ പബ്ലിക് ലൈസൻസ്, പതിപ്പ് 3.0 മാത്രം) പ്രകാരമാണ് ലൈസൻസ് ചെയ്തിരിക്കുന്നത്; സെക്ഷൻ 7 പ്രകാരമുള്ള അധിക വ്യവസ്ഥകൾ [NOTICE](../../NOTICE)-ൽ നൽകിയിരിക്കുന്നു:
 
-- **കർതൃത്വ അംഗീകാരം:** ഓരോ പകർപ്പും പരിഷ്കരിച്ച പതിപ്പും "Developed by Amine Saoud ibn al-Bashir." എന്ന വരി നിലനിർത്തുകയും, അത് Amine Saoud ibn al-Bashir (Pro_Amine LLC) വികസിപ്പിച്ച NanoKit-ESP32-നെ അടിസ്ഥാനമാക്കിയുള്ളതാണെന്ന് വ്യക്തമാക്കുകയും ചെയ്യുന്നു.
+- **കർതൃത്വ അംഗീകാരം:** ഓരോ പകർപ്പും പരിഷ്കരിച്ച പതിപ്പും "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir" എന്ന വരി നിലനിർത്തുകയും, അത് Amine Saoud ibn al-Bashir (Pro_Amine LLC) വികസിപ്പിച്ച NanoKit-ESP32-നെ അടിസ്ഥാനമാക്കിയുള്ളതാണെന്ന് വ്യക്തമാക്കുകയും ചെയ്യുന്നു.
 - **പരിഷ്കരിച്ച പതിപ്പുകൾ** യഥാർത്ഥ പതിപ്പിൽ നിന്ന് വ്യത്യസ്തമാണെന്ന് അടയാളപ്പെടുത്തുന്നു; അവ ഔദ്യോഗിക NanoKit-ESP32 റിപ്പോസിറ്ററിയായി അവതരിപ്പിക്കപ്പെടുന്നില്ല.
 - **പേരുകൾ:** NanoKit, Pro_Amine, UMT എന്നീ പേരുകളിലോ അവയുടെ ലോഗോകളിലോ യാതൊരു അവകാശവും നൽകുന്നില്ല; പുനർവിതരണം ചെയ്യുന്ന പതിപ്പ് സ്വന്തം പേര് ഉപയോഗിക്കുന്നു.
 - **നെറ്റ്‌വർക്ക് ഉപയോഗം:** പരിഷ്കരിച്ച ഒരു പതിപ്പ് നിങ്ങൾ നെറ്റ്‌വർക്ക് സേവനമായി പ്രവർത്തിപ്പിക്കുകയാണെങ്കിൽ, അതിന്റെ സോഴ്‌സ് കോഡ് അതിന്റെ ഉപയോക്താക്കൾക്ക് ലഭ്യമാക്കണമെന്ന് AGPL ആവശ്യപ്പെടുന്നു.
@@ -242,6 +245,6 @@ NanoKit-ESP32 [GNU Affero General Public License v3.0 only](../../LICENSE) (`AGP
 
 <div align="center">
 
-**Developed by Amine Saoud ibn al-Bashir · © 2026 Pro_Amine LLC**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>

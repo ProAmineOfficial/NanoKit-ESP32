@@ -44,7 +44,7 @@
 <img src="https://img.shields.io/badge/PlatformIO-Arduino%20ESP32-F5822A" alt="PlatformIO Arduino ESP32">
 </p>
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>
 
@@ -100,9 +100,12 @@ README của mỗi dự án đều liệt kê linh kiện, bảng chân NanoKit,
 
 Mỗi ví dụ, ứng dụng, dự án mã nguồn mở và đồ án tốt nghiệp chỉ mô tả phần cứng của mình một lần, trong tệp manifest `nanokit.yaml`. Lệnh `python tools/genius/generate.py` kiểm tra tệp này đối chiếu với registry của bo mạch [`registry/nanokit-esp32.yaml`](../../registry/nanokit-esp32.yaml) và với các hằng số chân trong firmware, sau đó tạo lại:
 
+- `images/circuit-view.svg`: sơ đồ mạch động vẽ từng dây nối từ NanoKit Pin đến chân linh kiện trên hình ảnh thật của bo mạch,
 - `images/connection-diagram.md` và `images/system-diagram.md` với nhãn `Pin <NanoKit pin> / GPIO<n>` và kiểu hiển thị Confirmed / Proposed / Blocked (đã xác nhận / đề xuất / bị chặn),
 - bảng chân NanoKit trong README của từng dự án và bảng kết nối trong từng tệp `docs/Wiring.md`,
 - `.genius/VALIDATION_REPORT.md` với các quy tắc đã kiểm tra, các phát hiện và bằng chứng từ mã nguồn.
+
+![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
 
 Một chân nằm trên flash nội, một đầu ra trên chân chỉ dành cho đầu vào, một tín hiệu 5 V không qua chuyển đổi mức logic, hoặc một tệp manifest không khớp với mã nguồn đều sẽ chặn commit và pull request. Dự án tham chiếu là [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/). Lược đồ (schema) và quy tắc: [`tools/genius/README.md`](../../tools/genius/README.md). Hồ sơ thiết kế: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
 
@@ -233,7 +236,7 @@ README này có sẵn bằng 23 ngôn ngữ thông qua thanh ngôn ngữ ở đ�
 
 NanoKit-ESP32 được cấp phép theo [GNU Affero General Public License v3.0 only](../../LICENSE) (`AGPL-3.0-only`), kèm các điều khoản bổ sung theo mục 7 được liệt kê trong [NOTICE](../../NOTICE):
 
-- **Ghi công:** mọi bản sao hoặc phiên bản sửa đổi đều phải giữ nguyên dòng "Developed by Amine Saoud ibn al-Bashir." và nêu rõ rằng nó dựa trên NanoKit-ESP32 của Amine Saoud ibn al-Bashir (Pro_Amine LLC).
+- **Ghi công:** mọi bản sao hoặc phiên bản sửa đổi đều phải giữ nguyên dòng "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir" và nêu rõ rằng nó dựa trên NanoKit-ESP32 của Amine Saoud ibn al-Bashir (Pro_Amine LLC).
 - **Phiên bản sửa đổi** phải được đánh dấu là khác với bản gốc và không được trình bày như kho mã NanoKit-ESP32 chính thức.
 - **Tên gọi:** không có quyền nào được cấp đối với các tên NanoKit, Pro_Amine hoặc UMT, hay đối với logo của chúng; phiên bản phân phối lại phải dùng tên riêng của mình.
 - **Sử dụng qua mạng:** nếu bạn vận hành một phiên bản sửa đổi như một dịch vụ mạng, AGPL yêu cầu bạn cung cấp mã nguồn của phiên bản đó cho người dùng của dịch vụ.
@@ -242,6 +245,6 @@ Bạn được tự do nghiên cứu, sử dụng và sửa đổi mã này cho 
 
 <div align="center">
 
-**Developed by Amine Saoud ibn al-Bashir · © 2026 Pro_Amine LLC**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>

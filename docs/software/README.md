@@ -1,6 +1,6 @@
 # Software
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 Software architecture and tooling documentation for NanoKit-ESP32.
 

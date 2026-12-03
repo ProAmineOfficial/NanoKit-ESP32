@@ -3,7 +3,7 @@
 
 #include "camera_node_config.h" // Camera feature flags and the required PSRAM capacity come from one configuration.
 
-namespace nanokit_camera { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit_camera { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 void CameraService::begin() { // Validate memory first, then apply the compile-time OV2640 integration gate.
   psramBytes_ = ESP.getPsramSize(); // Read the ESP32's actual external RAM capacity instead of assuming the module type.

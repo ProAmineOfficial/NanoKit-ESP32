@@ -44,7 +44,7 @@
 <img src="https://img.shields.io/badge/PlatformIO-Arduino%20ESP32-F5822A" alt="PlatformIO Arduino ESP32">
 </p>
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>
 
@@ -100,9 +100,12 @@ pio device monitor -b 115200
 
 すべてのサンプル、アプリケーション、オープンソースプロジェクト、卒業研究プロジェクトは、自身のハードウェア構成を `nanokit.yaml` マニフェストに一度だけ記述します。`python tools/genius/generate.py` は、ボードレジストリ [`registry/nanokit-esp32.yaml`](../../registry/nanokit-esp32.yaml) およびファームウェア内のピン定数と照合してマニフェストを検証し、次のものを再生成します。
 
+- `images/circuit-view.svg`：実際のボード画像の上に、NanoKit の Pin から部品のピンまでのすべての配線を描くアニメーション付き回路ビュー,
 - `Pin <NanoKit pin> / GPIO<n>` ラベルと Confirmed / Proposed / Blocked（確定／提案／ブロック）のスタイルを持つ `images/connection-diagram.md` と `images/system-diagram.md`
 - 各プロジェクト README の NanoKit ピン表と、各 `docs/Wiring.md` の接続表
 - チェックしたルール、検出事項、コード上の根拠を記載した `.genius/VALIDATION_REPORT.md`
+
+![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
 
 内部フラッシュに使われているピン、入力専用ピンへの出力割り当て、レベル変換なしの 5 V 信号、あるいはコードと食い違うマニフェストがあると、コミットとプルリクエストは停止されます。リファレンスプロジェクトは [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/) です。スキーマとルール：[`tools/genius/README.md`](../../tools/genius/README.md)。設計記録：[`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md)。
 
@@ -233,7 +236,7 @@ NanoKit Pin -> GPIO -> Component Pin -> Description
 
 NanoKit-ESP32 は [GNU Affero General Public License v3.0 only](../../LICENSE)（`AGPL-3.0-only`）のもとでライセンスされており、第 7 条に基づく追加条項が [NOTICE](../../NOTICE) に記載されています。
 
-- **帰属表示：** すべての複製物および改変版は、"Developed by Amine Saoud ibn al-Bashir." という一文を保持し、Amine Saoud ibn al-Bashir（Pro_Amine LLC）による NanoKit-ESP32 に基づいていることを明記します。
+- **帰属表示：** すべての複製物および改変版は、"© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir" という一文を保持し、Amine Saoud ibn al-Bashir（Pro_Amine LLC）による NanoKit-ESP32 に基づいていることを明記します。
 - **改変版**は、オリジナルとは異なるものであることを明示し、公式の NanoKit-ESP32 リポジトリとして提示してはなりません。
 - **名称：** NanoKit、Pro_Amine、UMT の各名称およびそれらのロゴに関する権利は一切付与されません。再配布する版は独自の名称を使用します。
 - **ネットワーク利用：** 改変版をネットワークサービスとして運用する場合、AGPL により、その利用者にソースコードを提供する必要があります。
@@ -242,6 +245,6 @@ NanoKit-ESP32 は [GNU Affero General Public License v3.0 only](../../LICENSE)�
 
 <div align="center">
 
-**Developed by Amine Saoud ibn al-Bashir · © 2026 Pro_Amine LLC**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>

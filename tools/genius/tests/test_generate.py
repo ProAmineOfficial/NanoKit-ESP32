@@ -1,4 +1,4 @@
-# Developed by Amine Saoud ibn al-Bashir.
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 # SPDX-License-Identifier: AGPL-3.0-only
 """Self-tests for the Genius generator. Run: python -m pytest tools/genius/tests -q
 
@@ -8,6 +8,7 @@ hardware, and assert that each rule fires. They never touch real projects.
 
 from __future__ import annotations
 
+import json
 import shutil
 import sys
 import textwrap
@@ -257,3 +258,125 @@ def test_input_fingerprint_ignores_line_endings(tmp_path):
     norm = lambda p: hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     assert norm(lf) == norm(crlf)
     assert 'replace(b"\\r\\n", b"\\n")' in (ROOT / "tools" / "genius" / "generate.py").read_text(encoding="utf-8")
+
+
+# ------------------------------------------------------------------ circuit view
+
+
+def test_registry_artwork_places_forty_pads_in_header_order():
+    art = generate.load_registry().data["artwork"]
+    pads = art["pads"]
+    assert sorted(pads) == list(range(1, 41))
+    assert (ROOT / art["embed"]).is_file() and (ROOT / art["full"]).is_file()
+    left = [pads[h] for h in range(1, 21)]
+    right = [pads[h] for h in range(40, 20, -1)]
+    assert len({x for x, _ in left}) == 1 and len({x for x, _ in right}) == 1
+    assert left[0][0] < right[0][0], "Pin 1 is on the left header, Pin 40 on the right"
+    for column in (left, right):                       # Pin 1 and Pin 40 at the top, Pin 20 and Pin 21 at the bottom
+        assert all(b[1] > a[1] for a, b in zip(column, column[1:]))
+    assert abs(pads[1][1] - pads[40][1]) < 3 and abs(pads[20][1] - pads[21][1]) < 3
+
+
+CIRCUIT_MANIFEST = """
+    genius: 1
+    name: Circuit View Test
+    category: example
+    board: nanokit-esp32
+    summary: One LED, one button and one proposed sensor.
+    co_developers: [Second Developer]
+    firmware:
+      - { id: main, path: ., code_roots: [src], wifi: true }
+    components:
+      - id: led
+        name: External LED
+        kind: display
+        status: confirmed
+        pins:
+          - { pin: Anode, gpio: 26, dir: out, symbol: LED_PIN }
+          - { pin: Cathode, rail: GND }
+      - id: button
+        name: Push button
+        kind: sensor
+        status: proposed
+        pins:
+          - { pin: Leg 1, gpio: 4, dir: in, symbol: BUTTON_PIN }
+          - { pin: Leg 2, rail: GND }
+      - id: later
+        name: Sensor without a pin yet
+        kind: sensor
+        status: blocked
+        pins:
+          - { pin: OUT, gpio: null, dir: in }
+    externals:
+      - { id: phone, name: Phone browser }
+    links:
+      - { from: phone, to: main, label: Wi-Fi, kind: both }
+"""
+
+
+def _circuit_svg() -> str:
+    project = _write_project(CIRCUIT_MANIFEST, "constexpr uint8_t LED_PIN = 26;\nconstexpr uint8_t BUTTON_PIN = 4;\n")
+    registry = generate.load_registry()
+    assert not _rules(project)
+    art = registry.data["artwork"]
+    return generate.circuit_view.render(generate.build_circuit_model(project, registry), art, "data:image/webp;base64,AAAA")
+
+
+def test_circuit_view_draws_every_connection_with_full_pin_labels():
+    svg = _circuit_svg()
+    import xml.dom.minidom
+    document = xml.dom.minidom.parseString(svg)            # well-formed XML
+    wires = [g for g in document.getElementsByTagName("g") if g.getAttribute("class").split()[:1] == ["wire"]]
+    assert sorted((w.getAttribute("data-component"), w.getAttribute("data-pin")) for w in wires) == [
+        ("button", "10"), ("button", "12"), ("led", "31"), ("led", "37")]
+    assert "Pin 37 / GPIO26" in svg and "Pin 10 / GPIO4" in svg
+    # what the interactive Circuit Studio page reads: pin name on each wire, full name on each card, 40 pad targets
+    led = next(w for w in wires if (w.getAttribute("data-component"), w.getAttribute("data-pin")) == ("led", "37"))
+    assert led.getAttribute("data-gpio") == "26" and led.getAttribute("data-label") and led.getAttribute("data-signal") == "out"
+    cards = [g for g in document.getElementsByTagName("g") if g.getAttribute("class").split()[:1] == ["card"]]
+    assert all(c.getAttribute("data-name") for c in cards if c.getAttribute("data-component"))
+    hits = [c.getAttribute("data-pin") for c in document.getElementsByTagName("circle") if c.getAttribute("class") == "hit"]
+    assert sorted(int(v) for v in hits) == list(range(1, 41))
+    assert "not assigned yet" in svg                        # the blocked sensor still appears
+    assert "Phone browser" in svg and 'class="wave"' in svg  # the Wi-Fi link and the antenna waves
+    numbers = [t.firstChild.data for t in document.getElementsByTagName("text") if "padno" in t.getAttribute("class")]
+    assert sorted(int(v) for v in numbers) == list(range(1, 41))
+    import re
+    assert not re.search(r"(?<![A-Za-z0-9_/.#\-])[pP]\d{1,2}(?![A-Za-z0-9_x])", re.sub(r"<path[^>]*>|<style>.*?</style>", "", svg, flags=re.S))
+
+
+def test_circuit_view_is_deterministic_and_names_co_developers():
+    first, second = _circuit_svg(), _circuit_svg()
+    assert first == second
+    assert "Created &amp; Developed by Amine Saoud ibn al-Bashir and Second Developer" in first
+    project = _write_project(CIRCUIT_MANIFEST.replace("co_developers: [Second Developer]", "co_developers: nobody"))
+    assert "schema" in _rules(project)
+
+
+def test_generated_blocks_embed_the_circuit_view(tmp_path):
+    project = _write_project(CIRCUIT_MANIFEST, "constexpr uint8_t LED_PIN = 26;\nconstexpr uint8_t BUTTON_PIN = 4;\n")
+    (TMP / "README.md").write_text("# T\n\n<!-- GENIUS:PIN_MAP:START -->\n<!-- GENIUS:PIN_MAP:END -->\n", encoding="utf-8")
+    (TMP / "docs" / "Wiring.md").write_text("# W\n\n<!-- GENIUS:CONNECTION_TABLE:START -->\n<!-- GENIUS:CONNECTION_TABLE:END -->\n", encoding="utf-8")
+    generate.process(project, generate.load_registry(), "test", check_only=False, render=False)
+    assert (TMP / "images" / "circuit-view.svg").is_file()
+    assert "](images/circuit-view.svg)" in (TMP / "README.md").read_text(encoding="utf-8")
+    assert "](../images/circuit-view.svg)" in (TMP / "docs" / "Wiring.md").read_text(encoding="utf-8")
+    assert "and Second Developer**" in (TMP / "images" / "connection-diagram.md").read_text(encoding="utf-8")
+
+
+def test_studio_data_lists_projects_and_all_forty_pins(tmp_path, monkeypatch):
+    project = _write_project(CIRCUIT_MANIFEST, "constexpr uint8_t LED_PIN = 26;\nconstexpr uint8_t BUTTON_PIN = 4;\n")
+    registry = generate.load_registry()
+    target = tmp_path / "circuit-studio" / "studio-data.json"
+    monkeypatch.setattr(generate, "STUDIO_DATA", target)
+    generate.write_studio_data([project], registry)            # the folder does not exist: nothing is written
+    assert not target.exists()
+    target.parent.mkdir()
+    generate.write_studio_data([project], registry)
+    data = json.loads(target.read_text(encoding="utf-8"))
+    assert [pin["pin"] for pin in data["board"]["pins"]] == list(range(1, 41))
+    by_pin = {pin["pin"]: pin for pin in data["board"]["pins"]}
+    assert by_pin[37]["gpio"] == 26 and by_pin[31]["rail"] == "GND"
+    assert any("Input only" in note for note in by_pin[2]["notes"])
+    assert data["board"]["power"]["output_3v3"].startswith("Pin 13 or Pin 14")
+    assert data["projects"][0]["path"] == project.rel and "Second Developer" in data["projects"][0]["credit"]

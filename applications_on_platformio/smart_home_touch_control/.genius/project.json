@@ -1,0 +1,294 @@
+{
+  "generator": {
+    "name": "NanoKit Genius Generator",
+    "version": "1.1.0"
+  },
+  "generated_at": "2026-12-03 16:09:18 UTC",
+  "project": "applications_on_platformio/smart_home_touch_control",
+  "manifest": {
+    "genius": 1,
+    "name": "Smart Home Touch and Web Control",
+    "co_developers": [
+      "Abdel Azim Anwar"
+    ],
+    "category": "application",
+    "status": "bench-development",
+    "board": "nanokit-esp32",
+    "summary": "Switches four 220 V loads (oven, lamp, TV, air conditioner) from four touch pads and from a web page served by the board.",
+    "firmware": [
+      {
+        "id": "main",
+        "path": ".",
+        "code_roots": [
+          "src",
+          "include"
+        ],
+        "wifi": true
+      }
+    ],
+    "docs": {
+      "readme": "README.md",
+      "wiring": "docs/Wiring.md",
+      "images": "images"
+    },
+    "components": [
+      {
+        "id": "touch_pads",
+        "name": "Four touch pads (coins)",
+        "kind": "sensor",
+        "status": "confirmed",
+        "power": {
+          "rail": "none"
+        },
+        "note": "One metal coin per load on a single jumper wire. The ESP32 measures the capacitance of each wire, so a pad needs no supply and no ground.",
+        "pins": [
+          {
+            "pin": "Pad 1 (oven)",
+            "gpio": 32,
+            "dir": "in",
+            "type": "touch",
+            "symbol": "TOUCH_OVEN_PIN",
+            "note": "Touch channel T9; no boot role, so a finger on the coin cannot disturb start-up"
+          },
+          {
+            "pin": "Pad 2 (lamp)",
+            "gpio": 4,
+            "dir": "in",
+            "type": "touch",
+            "symbol": "TOUCH_LAMP_PIN",
+            "note": "Touch channel T0"
+          },
+          {
+            "pin": "Pad 3 (TV)",
+            "gpio": 27,
+            "dir": "in",
+            "type": "touch",
+            "symbol": "TOUCH_TV_PIN",
+            "note": "Touch channel T7"
+          },
+          {
+            "pin": "Pad 4 (AC)",
+            "gpio": 33,
+            "dir": "in",
+            "type": "touch",
+            "symbol": "TOUCH_AC_PIN",
+            "note": "Touch channel T8"
+          }
+        ]
+      },
+      {
+        "id": "relay_module",
+        "name": "4-channel 5 V relay module (HW-280)",
+        "kind": "driver",
+        "status": "proposed",
+        "power": {
+          "rail": "5V"
+        },
+        "note": "Proposed until measured on the bench with this pin assignment: set the four trigger jumpers to H (high-level trigger) and check that no relay clicks during reset. The module family is the one used in the original build by Abdel Azim Anwar.",
+        "pins": [
+          {
+            "pin": "IN1 (oven)",
+            "gpio": 16,
+            "dir": "out",
+            "symbol": "RELAY_OVEN_PIN",
+            "note": "HIGH switches relay 1 on; the pin has no role at boot"
+          },
+          {
+            "pin": "IN2 (lamp)",
+            "gpio": 17,
+            "dir": "out",
+            "symbol": "RELAY_LAMP_PIN",
+            "note": "HIGH switches relay 2 on"
+          },
+          {
+            "pin": "IN3 (TV)",
+            "gpio": 18,
+            "dir": "out",
+            "symbol": "RELAY_TV_PIN",
+            "note": "HIGH switches relay 3 on"
+          },
+          {
+            "pin": "IN4 (AC)",
+            "gpio": 26,
+            "dir": "out",
+            "symbol": "RELAY_AC_PIN",
+            "note": "HIGH switches relay 4 on"
+          },
+          {
+            "pin": "DC+",
+            "rail": "5V",
+            "note": "Coil supply: about 70 mA per energised relay, so use a charger or a separate 5 V supply"
+          },
+          {
+            "pin": "DC-",
+            "rail": "GND",
+            "note": "Common ground between the module and NanoKit"
+          }
+        ]
+      },
+      {
+        "id": "builtin_led",
+        "name": "Onboard LED",
+        "kind": "display",
+        "status": "confirmed",
+        "power": {
+          "rail": "none"
+        },
+        "note": "Heartbeat. One short flash per second means the firmware is running and serving the page.",
+        "pins": [
+          {
+            "pin": "LED",
+            "gpio": 2,
+            "dir": "out",
+            "symbol": "STATUS_LED_PIN",
+            "note": "Onboard LED on the PWM_OUT0 pin"
+          }
+        ]
+      }
+    ],
+    "externals": [
+      {
+        "id": "browser",
+        "name": "Phone, tablet or PC browser"
+      },
+      {
+        "id": "load_oven",
+        "name": "Oven"
+      },
+      {
+        "id": "load_lamp",
+        "name": "Lamp"
+      },
+      {
+        "id": "load_tv",
+        "name": "TV"
+      },
+      {
+        "id": "load_ac",
+        "name": "Air conditioner"
+      }
+    ],
+    "links": [
+      {
+        "from": "browser",
+        "to": "main",
+        "label": "Wi-Fi · HTTP port 80 · JSON API",
+        "kind": "both"
+      },
+      {
+        "from": "relay_module",
+        "to": "load_oven",
+        "label": "relay 1 → contactor",
+        "kind": "one"
+      },
+      {
+        "from": "relay_module",
+        "to": "load_lamp",
+        "label": "relay 2 · 220 V",
+        "kind": "one"
+      },
+      {
+        "from": "relay_module",
+        "to": "load_tv",
+        "label": "relay 3 · 220 V",
+        "kind": "one"
+      },
+      {
+        "from": "relay_module",
+        "to": "load_ac",
+        "label": "relay 4 → contactor",
+        "kind": "one"
+      }
+    ]
+  },
+  "board": {
+    "id": "nanokit-esp32",
+    "name": "NanoKit Integrated ESP32",
+    "revision": "V2020 SMD/THT"
+  },
+  "classification": {
+    "confirmed": [
+      "Four touch pads (coins)",
+      "Onboard LED"
+    ],
+    "proposed": [
+      "4-channel 5 V relay module (HW-280)"
+    ],
+    "blocked": []
+  },
+  "findings": [
+    {
+      "level": "info",
+      "rule": "strapping",
+      "message": "GPIO2 (NanoKit Pin 17): must be low or floating at boot for download mode; the onboard LED and a signal output are acceptable loads.",
+      "where": "builtin_led.LED"
+    }
+  ],
+  "evidence": [
+    {
+      "symbol": "TOUCH_OVEN_PIN",
+      "expected": 32,
+      "found": 32,
+      "location": "applications_on_platformio/smart_home_touch_control/src/main.cpp:27",
+      "status": "match"
+    },
+    {
+      "symbol": "TOUCH_LAMP_PIN",
+      "expected": 4,
+      "found": 4,
+      "location": "applications_on_platformio/smart_home_touch_control/src/main.cpp:28",
+      "status": "match"
+    },
+    {
+      "symbol": "TOUCH_TV_PIN",
+      "expected": 27,
+      "found": 27,
+      "location": "applications_on_platformio/smart_home_touch_control/src/main.cpp:29",
+      "status": "match"
+    },
+    {
+      "symbol": "TOUCH_AC_PIN",
+      "expected": 33,
+      "found": 33,
+      "location": "applications_on_platformio/smart_home_touch_control/src/main.cpp:30",
+      "status": "match"
+    },
+    {
+      "symbol": "RELAY_OVEN_PIN",
+      "expected": 16,
+      "found": 16,
+      "location": "applications_on_platformio/smart_home_touch_control/src/main.cpp:21",
+      "status": "match"
+    },
+    {
+      "symbol": "RELAY_LAMP_PIN",
+      "expected": 17,
+      "found": 17,
+      "location": "applications_on_platformio/smart_home_touch_control/src/main.cpp:22",
+      "status": "match"
+    },
+    {
+      "symbol": "RELAY_TV_PIN",
+      "expected": 18,
+      "found": 18,
+      "location": "applications_on_platformio/smart_home_touch_control/src/main.cpp:23",
+      "status": "match"
+    },
+    {
+      "symbol": "RELAY_AC_PIN",
+      "expected": 26,
+      "found": 26,
+      "location": "applications_on_platformio/smart_home_touch_control/src/main.cpp:24",
+      "status": "match"
+    },
+    {
+      "symbol": "STATUS_LED_PIN",
+      "expected": 2,
+      "found": 2,
+      "location": "applications_on_platformio/smart_home_touch_control/src/main.cpp:32",
+      "status": "match"
+    }
+  ],
+  "result": "PASSED",
+  "command": "python tools/genius/generate.py --project applications_on_platformio/smart_home_touch_control"
+}

@@ -1,10 +1,10 @@
 # Genius Guides
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 ## Current Status
 
-This directory is written by NanoKit Genius Generator 1.0.0 (`tools/genius/generate.py`). Last run: 2026-10-25 22:56:18 UTC — result **PASSED**.
+This directory is written by NanoKit Genius Generator 1.1.0 (`tools/genius/generate.py`). Last run: 2026-12-03 15:59:37 UTC — result **PASSED**.
 
 Inputs: `nanokit.yaml` in this project, `registry/nanokit-esp32.yaml`, and the firmware source constants listed in the report.
 

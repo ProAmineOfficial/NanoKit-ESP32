@@ -1,6 +1,6 @@
 # Preferences Flash Storage
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 Variables in RAM vanish at every reset. This example shows how NanoKit Integrated ESP32 remembers things across resets and power loss with the `Preferences` library, which stores key/value pairs in the Non-Volatile Storage (NVS) area of the flash chip. A boot counter and the state of the onboard LED are kept there; a push button changes the LED and saves it.
 
@@ -31,6 +31,10 @@ The LED is the onboard one on NanoKit Pin 17 / GPIO2, so no extra LED or resisto
 ## NanoKit Pin Mapping
 
 <!-- GENIUS:PIN_MAP:START -->
+![Circuit view: how Preferences Flash Storage is wired to NanoKit Integrated ESP32](images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | Component Pin | Direction | Reason | Electrical Notes |
 |---:|---|---|---|---|---|
 | 10 | GPIO4 | Leg 1 | Input | Internal pull-up keeps the pin HIGH; pressing reads LOW | 3.3 V logic |

@@ -1,10 +1,14 @@
 # Wiring Guide - Interrupts and Timers
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 ## Connection Table
 
 <!-- GENIUS:CONNECTION_TABLE:START -->
+![Circuit view: how Interrupts and Timers is wired to NanoKit Integrated ESP32](../images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](../nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](../images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | VR Address | Component | Component Pin | Direction | Status | Description |
 |---:|---|---|---|---|---|---|---|
 | 10 | GPIO4 | 0x81 | Push button | Leg 1 | Input | Confirmed | FALLING-edge interrupt; internal pull-up keeps the pin HIGH, pressing reads LOW |

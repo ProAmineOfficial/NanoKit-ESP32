@@ -44,7 +44,7 @@
 <img src="https://img.shields.io/badge/PlatformIO-Arduino%20ESP32-F5822A" alt="PlatformIO Arduino ESP32">
 </p>
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>
 
@@ -100,9 +100,12 @@ Har project ki README mein parts ki fehrist, NanoKit pin table, wiring ki tartee
 
 Har example, application, open-source project aur graduation project apna hardware sirf ek baar, ek `nanokit.yaml` manifest mein bayan karta hai. `python tools/genius/generate.py` is manifest ko board registry [`registry/nanokit-esp32.yaml`](../../registry/nanokit-esp32.yaml) aur firmware ke pin constants se mila kar validate karta hai, phir yeh cheezein dobara generate karta hai:
 
+- `images/circuit-view.svg`: animated circuit view jo asli board ki tasveer par NanoKit Pin se component ke pin tak har taar dikhata hai,
 - `images/connection-diagram.md` aur `images/system-diagram.md`, jin mein `Pin <NanoKit pin> / GPIO<n>` labels aur Confirmed / Proposed / Blocked (tasdeeq-shuda / tajweez-kardah / mamnoo) ki styling hoti hai,
 - har project ki README mein NanoKit pin table aur har `docs/Wiring.md` mein connection table,
 - `.genius/VALIDATION_REPORT.md`, jis mein check kiye gaye qawaid, nataij aur code se liye gaye saboot shamil hote hain.
+
+![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
 
 Internal flash wala pin, sirf input wale pin par output, level shifting ke baghair 5 V signal, ya aisa manifest jo code se mel na khata ho: in mein se koi bhi cheez commit aur pull request dono ko rok deti hai. Reference project [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/) hai. Schema aur qawaid: [`tools/genius/README.md`](../../tools/genius/README.md). Design ka record: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
 
@@ -233,7 +236,7 @@ Yeh README oopar diye gaye language bar ke zariye 23 zabanon mein dastiyab hai. 
 
 NanoKit-ESP32 [GNU Affero General Public License v3.0 only](../../LICENSE) (`AGPL-3.0-only`) ke tehat licensed hai, aur section 7 ke tehat izafi sharait [NOTICE](../../NOTICE) mein darj hain:
 
-- **Nisbat:** har copy ya tabdeel shuda version "Developed by Amine Saoud ibn al-Bashir." wali line barqarar rakhta hai aur yeh bayan karta hai ke woh Amine Saoud ibn al-Bashir (Pro_Amine LLC) ke NanoKit-ESP32 par mabni hai.
+- **Nisbat:** har copy ya tabdeel shuda version "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir" wali line barqarar rakhta hai aur yeh bayan karta hai ke woh Amine Saoud ibn al-Bashir (Pro_Amine LLC) ke NanoKit-ESP32 par mabni hai.
 - **Tabdeel shuda versions** par wazeh nishan lagaya jata hai ke woh original se mukhtalif hain, aur unhein official NanoKit-ESP32 repository ke taur par pesh nahi kiya jata.
 - **Naam:** NanoKit, Pro_Amine ya UMT ke naamon ya un ke logos par koi huqooq nahi diye jate; dobara taqseem kiya gaya version apna alag naam istemal karta hai.
 - **Network par istemal:** agar aap koi tabdeel shuda version network service ke taur par chalate hain to AGPL ke mutabiq aap ko us ka source code us ke users ko faraham karna hoga.
@@ -242,6 +245,6 @@ In sharait ke tehat aap seekhne, parhane, tehqeeq aur apne projects ke liye is c
 
 <div align="center">
 
-**Developed by Amine Saoud ibn al-Bashir · © 2026 Pro_Amine LLC**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>

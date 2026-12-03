@@ -1,0 +1,680 @@
+{
+ "board": {
+  "name": "NanoKit Integrated ESP32",
+  "revision": "V2020 SMD/THT",
+  "pins": [
+   {
+    "pin": 1,
+    "label": "Pull-down",
+    "gpio": null,
+    "vr": null,
+    "functions": [],
+    "rail": null,
+    "notes": [
+     "10 kOhm pull-down reference for MOSFET/transistor circuits, not a GPIO"
+    ]
+   },
+   {
+    "pin": 2,
+    "label": "VR_ADC_IN6",
+    "gpio": 34,
+    "vr": "0x56",
+    "functions": [
+     "ADC1_CH6"
+    ],
+    "rail": null,
+    "notes": [
+     "Input only, with no internal pull-up or pull-down."
+    ]
+   },
+   {
+    "pin": 3,
+    "label": "VR_DAC_OUT1",
+    "gpio": 25,
+    "vr": "0x71",
+    "functions": [
+     "DAC1",
+     "ADC2_CH8"
+    ],
+    "rail": null,
+    "notes": [
+     "ADC2 channel: analog readings stop while Wi-Fi is on."
+    ]
+   },
+   {
+    "pin": 4,
+    "label": "VR_ADC_IN3",
+    "gpio": 39,
+    "vr": "0x53",
+    "functions": [
+     "SensorVN",
+     "ADC1_CH3"
+    ],
+    "rail": null,
+    "notes": [
+     "Input only, with no internal pull-up or pull-down."
+    ]
+   },
+   {
+    "pin": 5,
+    "label": "VR_ADC_IN0",
+    "gpio": 36,
+    "vr": "0x50",
+    "functions": [
+     "SensorVP",
+     "ADC1_CH0"
+    ],
+    "rail": null,
+    "notes": [
+     "Input only, with no internal pull-up or pull-down."
+    ]
+   },
+   {
+    "pin": 6,
+    "label": "VR_GPIO00",
+    "gpio": 35,
+    "vr": "0x80",
+    "functions": [
+     "ADC1_CH7"
+    ],
+    "rail": null,
+    "notes": [
+     "Input only, with no internal pull-up or pull-down."
+    ]
+   },
+   {
+    "pin": 7,
+    "label": "VR_ADC_IN4",
+    "gpio": 32,
+    "vr": "0x54",
+    "functions": [
+     "ADC1_CH4",
+     "TOUCH9",
+     "XTAL_P"
+    ],
+    "rail": null,
+    "notes": []
+   },
+   {
+    "pin": 8,
+    "label": "VR_SPI_MOSI0",
+    "gpio": 13,
+    "vr": "0x10",
+    "functions": [
+     "HSPI_MOSI",
+     "ADC2_CH4",
+     "TOUCH4"
+    ],
+    "rail": null,
+    "notes": [
+     "ADC2 channel: analog readings stop while Wi-Fi is on."
+    ]
+   },
+   {
+    "pin": 9,
+    "label": "VR_SPI_CS0",
+    "gpio": 15,
+    "vr": "0x13",
+    "functions": [
+     "HSPI_CS",
+     "ADC2_CH3",
+     "TOUCH3"
+    ],
+    "rail": null,
+    "notes": [
+     "Boot strapping: Must not be pulled low at boot (disables boot log); keep free of pull-downs.",
+     "ADC2 channel: analog readings stop while Wi-Fi is on."
+    ]
+   },
+   {
+    "pin": 10,
+    "label": "VR_GPIO01",
+    "gpio": 4,
+    "vr": "0x81",
+    "functions": [
+     "ADC2_CH0",
+     "TOUCH0"
+    ],
+    "rail": null,
+    "notes": [
+     "ADC2 channel: analog readings stop while Wi-Fi is on."
+    ]
+   },
+   {
+    "pin": 11,
+    "label": "+5V_IN/OUT",
+    "gpio": null,
+    "vr": null,
+    "functions": [],
+    "rail": "5V",
+    "notes": [
+     "5 V in/out rail, approx. 1 W (PC) / 3 W (charger); also the external power input"
+    ]
+   },
+   {
+    "pin": 12,
+    "label": "VR_GND",
+    "gpio": null,
+    "vr": "0xD0",
+    "functions": [],
+    "rail": "GND",
+    "notes": [
+     "Ground rail"
+    ]
+   },
+   {
+    "pin": 13,
+    "label": "+3V3_OUT",
+    "gpio": null,
+    "vr": null,
+    "functions": [],
+    "rail": "3V3",
+    "notes": [
+     "3.3 V output rail, approx. 0.5 W (PC) / 1 W (charger) available for sensors"
+    ]
+   },
+   {
+    "pin": 14,
+    "label": "+3V3_OUT",
+    "gpio": null,
+    "vr": null,
+    "functions": [],
+    "rail": "3V3",
+    "notes": [
+     "3.3 V output rail, approx. 0.5 W (PC) / 1 W (charger) available for sensors"
+    ]
+   },
+   {
+    "pin": 15,
+    "label": "VR_SPI_SCLK0",
+    "gpio": 14,
+    "vr": "0x12",
+    "functions": [
+     "HSPI_CLK",
+     "ADC2_CH6",
+     "TOUCH6"
+    ],
+    "rail": null,
+    "notes": [
+     "ADC2 channel: analog readings stop while Wi-Fi is on."
+    ]
+   },
+   {
+    "pin": 16,
+    "label": "VR_SPI_MISO1",
+    "gpio": 19,
+    "vr": "0x15",
+    "functions": [
+     "VSPI_MISO"
+    ],
+    "rail": null,
+    "notes": []
+   },
+   {
+    "pin": 17,
+    "label": "VR_PWM_OUT0",
+    "gpio": 2,
+    "vr": "0xC0",
+    "functions": [
+     "PWM",
+     "ADC2_CH2",
+     "TOUCH2",
+     "BUILTIN_LED"
+    ],
+    "rail": null,
+    "notes": [
+     "Boot strapping: must be low or floating at boot for download mode; the onboard LED and a signal output are acceptable loads.",
+     "The onboard LED is on this pin.",
+     "ADC2 channel: analog readings stop while Wi-Fi is on."
+    ]
+   },
+   {
+    "pin": 18,
+    "label": "VR_I2C_SCL0",
+    "gpio": 22,
+    "vr": "0x31",
+    "functions": [
+     "I2C_SCL"
+    ],
+    "rail": null,
+    "notes": []
+   },
+   {
+    "pin": 19,
+    "label": "VR_GPIO02",
+    "gpio": 27,
+    "vr": "0x82",
+    "functions": [
+     "ADC2_CH7",
+     "TOUCH7"
+    ],
+    "rail": null,
+    "notes": [
+     "ADC2 channel: analog readings stop while Wi-Fi is on."
+    ]
+   },
+   {
+    "pin": 20,
+    "label": "VR_GPIO03",
+    "gpio": 33,
+    "vr": "0x83",
+    "functions": [
+     "ADC1_CH5",
+     "TOUCH8",
+     "XTAL_N"
+    ],
+    "rail": null,
+    "notes": []
+   },
+   {
+    "pin": 21,
+    "label": "VR_GPIO04",
+    "gpio": 11,
+    "vr": "0x84",
+    "functions": [
+     "HSPI_FLASH_CMD"
+    ],
+    "rail": null,
+    "notes": [
+     "Internal SPI flash: never use this pin."
+    ]
+   },
+   {
+    "pin": 22,
+    "label": "VR_GPIO05",
+    "gpio": 10,
+    "vr": "0x85",
+    "functions": [
+     "HSPI_FLASH_D3"
+    ],
+    "rail": null,
+    "notes": [
+     "Internal SPI flash: never use this pin."
+    ]
+   },
+   {
+    "pin": 23,
+    "label": "VR_I2C_SDA0",
+    "gpio": 21,
+    "vr": "0x30",
+    "functions": [
+     "I2C_SDA"
+    ],
+    "rail": null,
+    "notes": []
+   },
+   {
+    "pin": 24,
+    "label": "VR_SPI_MOSI1",
+    "gpio": 23,
+    "vr": "0x14",
+    "functions": [
+     "VSPI_MOSI"
+    ],
+    "rail": null,
+    "notes": []
+   },
+   {
+    "pin": 25,
+    "label": "VR_UART_TX0",
+    "gpio": 1,
+    "vr": "0x01",
+    "functions": [
+     "UART0_TX"
+    ],
+    "rail": null,
+    "notes": [
+     "USB-serial console: keep it free for upload and the Serial Monitor."
+    ]
+   },
+   {
+    "pin": 26,
+    "label": "VR_UART_RX0",
+    "gpio": 3,
+    "vr": "0x00",
+    "functions": [
+     "UART0_RX"
+    ],
+    "rail": null,
+    "notes": [
+     "USB-serial console: keep it free for upload and the Serial Monitor."
+    ]
+   },
+   {
+    "pin": 27,
+    "label": "VR_GPIO06",
+    "gpio": 9,
+    "vr": "0x86",
+    "functions": [
+     "HSPI_FLASH_D2"
+    ],
+    "rail": null,
+    "notes": [
+     "Internal SPI flash: never use this pin."
+    ]
+   },
+   {
+    "pin": 28,
+    "label": "VR_GPIO07",
+    "gpio": 6,
+    "vr": "0x87",
+    "functions": [
+     "HSPI_FLASH_SCK"
+    ],
+    "rail": null,
+    "notes": [
+     "Internal SPI flash: never use this pin."
+    ]
+   },
+   {
+    "pin": 29,
+    "label": "VR_GPIO08",
+    "gpio": 7,
+    "vr": "0x88",
+    "functions": [
+     "HSPI_FLASH_D0"
+    ],
+    "rail": null,
+    "notes": [
+     "Internal SPI flash: never use this pin."
+    ]
+   },
+   {
+    "pin": 30,
+    "label": "VR_GPIO09",
+    "gpio": 8,
+    "vr": "0x89",
+    "functions": [
+     "HSPI_FLASH_D1"
+    ],
+    "rail": null,
+    "notes": [
+     "Internal SPI flash: never use this pin."
+    ]
+   },
+   {
+    "pin": 31,
+    "label": "VR_GND",
+    "gpio": null,
+    "vr": "0xD0",
+    "functions": [],
+    "rail": "GND",
+    "notes": [
+     "Ground rail"
+    ]
+   },
+   {
+    "pin": 32,
+    "label": "+5V_IN/OUT",
+    "gpio": null,
+    "vr": null,
+    "functions": [],
+    "rail": "5V",
+    "notes": [
+     "5 V in/out rail, approx. 1 W (PC) / 3 W (charger); also the external power input"
+    ]
+   },
+   {
+    "pin": 33,
+    "label": "VR_SPI_MISO0",
+    "gpio": 12,
+    "vr": "0x11",
+    "functions": [
+     "HSPI_MISO",
+     "ADC2_CH5",
+     "TOUCH5"
+    ],
+    "rail": null,
+    "notes": [
+     "Boot strapping: Must not be pulled high at reset (selects 1.8 V flash and prevents boot).",
+     "ADC2 channel: analog readings stop while Wi-Fi is on."
+    ]
+   },
+   {
+    "pin": 34,
+    "label": "VR_BOOT",
+    "gpio": 0,
+    "vr": "0x38",
+    "functions": [
+     "BOOT",
+     "ADC2_CH1",
+     "TOUCH1"
+    ],
+    "rail": null,
+    "notes": [
+     "Boot strapping: BOOT pin, must be high at power-on; avoid for normal applications.",
+     "ADC2 channel: analog readings stop while Wi-Fi is on."
+    ]
+   },
+   {
+    "pin": 35,
+    "label": "VR_RST",
+    "gpio": null,
+    "vr": "0xFF",
+    "functions": [
+     "EN"
+    ],
+    "rail": null,
+    "notes": [
+     "Reset / Enable, not a GPIO"
+    ]
+   },
+   {
+    "pin": 36,
+    "label": "VR_SPI_CS1",
+    "gpio": 5,
+    "vr": "0x17",
+    "functions": [
+     "VSPI_CS"
+    ],
+    "rail": null,
+    "notes": [
+     "Boot strapping: affects SDIO slave timing only; safe as a general output."
+    ]
+   },
+   {
+    "pin": 37,
+    "label": "VR_GPIO10",
+    "gpio": 26,
+    "vr": "0x8A",
+    "functions": [
+     "DAC2",
+     "ADC2_CH9"
+    ],
+    "rail": null,
+    "notes": [
+     "ADC2 channel: analog readings stop while Wi-Fi is on."
+    ]
+   },
+   {
+    "pin": 38,
+    "label": "VR_SPI_SCLK1",
+    "gpio": 18,
+    "vr": "0x16",
+    "functions": [
+     "VSPI_CLK"
+    ],
+    "rail": null,
+    "notes": []
+   },
+   {
+    "pin": 39,
+    "label": "VR_UART_TX2",
+    "gpio": 17,
+    "vr": "0x05",
+    "functions": [
+     "UART2_TX"
+    ],
+    "rail": null,
+    "notes": []
+   },
+   {
+    "pin": 40,
+    "label": "VR_UART_RX2",
+    "gpio": 16,
+    "vr": "0x04",
+    "functions": [
+     "UART2_RX"
+    ],
+    "rail": null,
+    "notes": []
+   }
+  ],
+  "power": {
+   "usb_computer": "0.5 A x 5 V = 2.5 W into the board",
+   "usb_charger": "1 A x 5 V, about 5 W; protection trips near 5.5 W and recovers automatically",
+   "output_5v": "Pin 11 or Pin 32: about 1 W from a computer, about 3 W from a charger",
+   "input_5v": "Pin 11 or Pin 32: an external battery or supply runs the board with about 2.6 W",
+   "output_3v3": "Pin 13 or Pin 14: about 0.5 W from a computer, about 1 W from a charger",
+   "source_switching": "USB power is disconnected automatically while an external 5 V source is present",
+   "battery": "1S Li-ion/LiPo (3.0-4.2 V, 3.7 V nominal) through TP4056 + TPS61023 or through IP5306, 5 V output into Pin 11 or Pin 32",
+   "cooling": "optional 0.5 W fan for the microcontroller"
+  }
+ },
+ "projects": [
+  {
+   "path": "examples_on_platformio/analog_input_potentiometer",
+   "name": "Analog Input Potentiometer",
+   "category": "example",
+   "status": "complete",
+   "summary": "Reads a potentiometer with ADC1 (16-sample average, calibrated millivolts) and shows the value as a text bar and as onboard LED brightness.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 2
+  },
+  {
+   "path": "examples_on_platformio/camera_tracking",
+   "name": "Camera Tracking",
+   "category": "example",
+   "status": "complete",
+   "summary": "Moves a pan/tilt servo pair toward target coordinates received over Serial from a vision process.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 2
+  },
+  {
+   "path": "examples_on_platformio/deep_sleep_wakeup",
+   "name": "Deep Sleep Wakeup",
+   "category": "example",
+   "status": "complete",
+   "summary": "Puts the ESP32 into deep sleep, wakes it with a 10 s timer or a push button on an RTC GPIO, and keeps a boot counter alive in RTC memory.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 2
+  },
+  {
+   "path": "examples_on_platformio/digital_input_output",
+   "name": "Digital Input Output",
+   "category": "example",
+   "status": "complete",
+   "summary": "Reads a push button with the internal pull-up, debounces it without delay(), and toggles an LED on each press.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 3
+  },
+  {
+   "path": "examples_on_platformio/dual_core_tasks",
+   "name": "Dual Core Tasks",
+   "category": "example",
+   "status": "complete",
+   "summary": "Runs one FreeRTOS blink task pinned to each ESP32 core and reports free heap and task stack usage from loop().",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 2
+  },
+  {
+   "path": "examples_on_platformio/hall_sensor",
+   "name": "Hall Sensor",
+   "category": "example",
+   "status": "complete",
+   "summary": "Reads the Hall-effect sensor built into the ESP32 chip, averages the noisy value, and lights the onboard LED when a magnet comes near the module.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 2
+  },
+  {
+   "path": "examples_on_platformio/i2c_scanner",
+   "name": "I2C Scanner",
+   "category": "example",
+   "status": "complete",
+   "summary": "Scans the NanoKit I2C0 bus every 5 s, prints every responding 7-bit address with a hint of the usual chip, and explains what to check when nothing answers.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 1
+  },
+  {
+   "path": "examples_on_platformio/interrupts_and_timers",
+   "name": "Interrupts and Timers",
+   "category": "example",
+   "status": "complete",
+   "summary": "Blinks an LED from a hardware timer alarm and changes the blink period from a debounced GPIO interrupt, with all work done in loop() behind flags.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 2
+  },
+  {
+   "path": "examples_on_platformio/preferences_flash_storage",
+   "name": "Preferences Flash Storage",
+   "category": "example",
+   "status": "complete",
+   "summary": "Stores a boot counter and the LED state in NVS flash with the Preferences library, so both survive reset and power loss; a button toggles and saves the LED.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 2
+  },
+  {
+   "path": "examples_on_platformio/pwm_led_fade",
+   "name": "PWM LED Fade",
+   "category": "example",
+   "status": "complete",
+   "summary": "Fades an LED up and down with the ESP32 LEDC peripheral at 5 kHz / 8 bits, scheduled with millis() and corrected for perceived brightness.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 2
+  },
+  {
+   "path": "examples_on_platformio/stepper_motor_control",
+   "name": "Stepper Motor Control",
+   "category": "example",
+   "status": "complete",
+   "summary": "Drives a 28BYJ-48 geared stepper through a ULN2003 driver with half-step sequencing and Serial commands.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 2
+  },
+  {
+   "path": "examples_on_platformio/touch_sensor",
+   "name": "Touch Sensor",
+   "category": "example",
+   "status": "complete",
+   "summary": "Reads the ESP32 built-in capacitive touch channel T0 through a bare wire, calibrates a baseline at start-up, and lights an LED while the pad is touched.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 2
+  },
+  {
+   "path": "examples_on_platformio/ultrasonic_distance",
+   "name": "Ultrasonic Distance",
+   "category": "example",
+   "status": "complete",
+   "summary": "Measures distance with an HC-SR04-style ultrasonic sensor and prints median-filtered centimeters.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 1
+  },
+  {
+   "path": "applications_on_platformio/face_rotation_tracking_camera",
+   "name": "Face Rotation Tracking Camera",
+   "category": "application",
+   "status": "complete",
+   "summary": "Rotates a camera on a pan/tilt mount toward a detected face reported by a companion vision process.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 3
+  },
+  {
+   "path": "applications_on_platformio/smart_home_touch_control",
+   "name": "Smart Home Touch and Web Control",
+   "category": "application",
+   "status": "bench-development",
+   "summary": "Switches four 220 V loads (oven, lamp, TV, air conditioner) from four touch pads and from a web page served by the board.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir and Abdel Azim Anwar",
+   "components": 3
+  },
+  {
+   "path": "open_source_projects/nanokit_drone_4x_quadcopter",
+   "name": "NanoKit Drone 4X",
+   "category": "open_source",
+   "status": "bench-development",
+   "summary": "Safety-first Quad-X flight controller with a browser Flight Deck and an isolated camera/audio payload node.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 21
+  }
+ ]
+}

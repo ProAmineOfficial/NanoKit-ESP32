@@ -1,6 +1,6 @@
 # Bill of Materials - NanoKit Drone 4X
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 This list separates required bench hardware from planned, unverified expansion hardware. It is not a flight-ready purchasing specification.
 

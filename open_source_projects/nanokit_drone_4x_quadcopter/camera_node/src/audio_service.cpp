@@ -3,7 +3,7 @@
 
 #include "camera_node_config.h" // Feature flags decide whether verified I2S integration may be compiled.
 
-namespace nanokit_camera { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit_camera { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 void AudioService::begin() { // Publish audio availability without starting unverified pins or drivers.
 #if NANOKIT_AUDIO_INMP441_ENABLED || NANOKIT_AUDIO_MAX98357A_ENABLED // This branch remains guarded until at least one audio path is explicitly enabled.

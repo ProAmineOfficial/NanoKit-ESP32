@@ -1,6 +1,6 @@
 # Camera Tracking
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 A complete PlatformIO example that demonstrates pan/tilt tracking logic using two servo PWM outputs and simple target coordinates.
 
@@ -29,6 +29,10 @@ Receive target coordinates over Serial, calculate error from the image center, a
 
 
 <!-- GENIUS:PIN_MAP:START -->
+![Circuit view: how Camera Tracking is wired to NanoKit Integrated ESP32](images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | Component Pin | Direction | Reason | Electrical Notes |
 |---:|---|---|---|---|---|
 | 17 | GPIO2 | Signal | Output | PWM-capable output; the onboard LED also shows activity | 3.3 V logic; PWM / LEDC |

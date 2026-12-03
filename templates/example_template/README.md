@@ -1,6 +1,6 @@
 # Example Template
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 Template for new focused PlatformIO examples. Copy `examples_on_platformio/ultrasonic_distance/` and replace its content; the layout below is what the generator and the catalogs expect.
 
@@ -12,7 +12,7 @@ example_name/
 ├── src/main.cpp         # name pin constants exactly as the manifest `symbol:` fields
 ├── docs/Wiring.md       # keep the GENIUS:CONNECTION_TABLE markers under "## Connection Table"
 ├── docs/Implementation_Guide.md
-├── images/              # connection-diagram.md and system-diagram.md are generated
+├── images/              # circuit-view.svg, connection-diagram.md and system-diagram.md are generated
 ├── .genius/             # generated validation report
 ├── include/ lib/ test/ assets/   # README.md in each until real content exists
 ```

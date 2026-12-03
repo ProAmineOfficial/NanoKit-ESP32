@@ -44,7 +44,7 @@
 <img src="https://img.shields.io/badge/PlatformIO-Arduino%20ESP32-F5822A" alt="PlatformIO Arduino ESP32">
 </p>
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>
 
@@ -100,9 +100,12 @@ Le README de chaque projet indique les composants, la table des broches NanoKit,
 
 Chaque exemple, application, projet open source et projet de fin d'études décrit son matériel une seule fois, dans un manifeste `nanokit.yaml`. `python tools/genius/generate.py` le valide par rapport au registre de la carte [`registry/nanokit-esp32.yaml`](../../registry/nanokit-esp32.yaml) et aux constantes de broches du firmware, puis régénère :
 
+- `images/circuit-view.svg`, une vue animée du circuit qui trace chaque fil d'un Pin NanoKit jusqu'à la broche du composant sur l'image réelle de la carte,
 - `images/connection-diagram.md` et `images/system-diagram.md` avec des libellés `Pin <NanoKit pin> / GPIO<n>` et les styles Confirmed / Proposed / Blocked,
 - la table des broches NanoKit dans le README de chaque projet et la table de connexions dans chaque `docs/Wiring.md`,
 - `.genius/VALIDATION_REPORT.md` avec les règles vérifiées, les constats et les preuves tirées du code.
+
+![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
 
 Une broche sur la flash interne, une sortie sur une broche en entrée seule, un signal 5 V sans adaptation de niveau ou un manifeste en désaccord avec le code bloque le commit et la pull request. Le projet de référence est [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/). Schéma et règles : [`tools/genius/README.md`](../../tools/genius/README.md). Dossier de conception : [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
 
@@ -233,7 +236,7 @@ Ce README est disponible en 23 langues grâce à la barre de langues en haut de 
 
 NanoKit-ESP32 est distribué sous la [GNU Affero General Public License v3.0 only](../../LICENSE) (`AGPL-3.0-only`), avec des conditions supplémentaires au titre de la section 7, énumérées dans [NOTICE](../../NOTICE) :
 
-- **Attribution :** chaque copie ou version modifiée conserve la ligne « Developed by Amine Saoud ibn al-Bashir. » et indique qu'elle est basée sur NanoKit-ESP32 d'Amine Saoud ibn al-Bashir (Pro_Amine LLC).
+- **Attribution :** chaque copie ou version modifiée conserve la ligne « © 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir » et indique qu'elle est basée sur NanoKit-ESP32 d'Amine Saoud ibn al-Bashir (Pro_Amine LLC).
 - **Les versions modifiées** sont signalées comme différentes de l'original et ne sont pas présentées comme le dépôt officiel NanoKit-ESP32.
 - **Noms :** aucun droit n'est accordé sur les noms NanoKit, Pro_Amine ou UMT, ni sur leurs logos ; une version redistribuée utilise son propre nom.
 - **Utilisation en réseau :** si vous exploitez une version modifiée en tant que service réseau, l'AGPL vous oblige à en proposer le code source à ses utilisateurs.
@@ -242,6 +245,6 @@ Vous êtes libre d'étudier, d'utiliser et de modifier ce code pour apprendre, e
 
 <div align="center">
 
-**Developed by Amine Saoud ibn al-Bashir · © 2026 Pro_Amine LLC**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>

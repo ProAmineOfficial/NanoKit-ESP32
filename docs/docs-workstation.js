@@ -1,4 +1,4 @@
-// Developed by Amine Saoud ibn al-Bashir.
+// © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 // SPDX-License-Identifier: AGPL-3.0-only
 import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
 

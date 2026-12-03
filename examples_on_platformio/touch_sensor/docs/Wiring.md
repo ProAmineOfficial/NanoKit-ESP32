@@ -1,10 +1,14 @@
 # Wiring Guide - Touch Sensor
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 ## Connection Table
 
 <!-- GENIUS:CONNECTION_TABLE:START -->
+![Circuit view: how Touch Sensor is wired to NanoKit Integrated ESP32](../images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](../nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](../images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | VR Address | Component | Component Pin | Direction | Status | Description |
 |---:|---|---|---|---|---|---|---|
 | 10 | GPIO4 | 0x81 | Touch pad (jumper wire / foil) | Pad wire | Input | Confirmed | Touch channel T0; the count drops when a finger adds capacitance to the wire |

@@ -1,9 +1,9 @@
 {
   "generator": {
     "name": "NanoKit Genius Generator",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
-  "generated_at": "2026-10-31 23:35:27 UTC",
+  "generated_at": "2026-12-03 15:56:22 UTC",
   "project": "examples_on_platformio/digital_input_output",
   "manifest": {
     "genius": 1,
@@ -144,5 +144,5 @@
     }
   ],
   "result": "PASSED",
-  "command": "python tools/genius/generate.py"
+  "command": "python tools/genius/generate.py --project examples_on_platformio/digital_input_output"
 }

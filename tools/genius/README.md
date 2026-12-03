@@ -1,6 +1,6 @@
 # NanoKit Genius Generator
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 `generate.py` turns one small file per project, `nanokit.yaml`, into validated hardware documentation. It is the automation that the `.genius/` directories reserve space for.
 
@@ -10,12 +10,14 @@ registry/nanokit-esp32.yaml   the board as data (header pin <-> GPIO <-> VR addr
 <project>/src/**              firmware constants, read as evidence
             |
             v  python tools/genius/generate.py
+<project>/images/circuit-view.svg           animated wiring picture on the real board artwork, Pin 1-40 numbered
 <project>/images/connection-diagram.md      physical wiring, labels "Pin 36 / GPIO5 · TRIG"
 <project>/images/system-diagram.md          every component grouped by node and bus
-<project>/README.md            (block)      NanoKit Pin Mapping table
-<project>/docs/Wiring.md       (block)      Connection table with VR addresses and status
+<project>/README.md            (block)      circuit view + NanoKit Pin Mapping table
+<project>/docs/Wiring.md       (block)      circuit view + connection table with VR addresses and status
 <project>/.genius/VALIDATION_REPORT.md      generator, command, inputs, rules, findings, evidence
 <project>/.genius/project.json              the same for machines
+docs/circuit-studio/studio-data.json        project list and the 40 board pins for the interactive page (full run only)
 ```
 
 ## Run
@@ -36,6 +38,7 @@ Exit status 1 when any project has an error, so the pre-commit hook and the GitH
 ```yaml
 genius: 1                       # schema version (required)
 name: Ultrasonic Distance       # human name (required)
+co_developers: [Second Name]    # optional: people who built the project with the author; added to every credit line
 category: example               # example | application | open_source | graduation (must match the folder area)
 status: complete                # complete | bench-development | in-progress | planned (free text, shown in catalogs)
 board: nanokit-esp32            # registry id (required)
@@ -111,6 +114,44 @@ Pin keys: `pin`, `gpio`, `dir` (`out` | `in` | `bidir`), `type` (`gpio` default 
 | `evidence` | error / warning | Manifest GPIO differs from the firmware constant (error) or the symbol is missing (warning). |
 | `markers` | warning | README/Wiring lacks the generated-block markers. |
 
+## Circuit view
+
+`images/circuit-view.svg` is drawn by [`circuit_view.py`](circuit_view.py) from the same manifest. It shows the top view of NanoKit Integrated ESP32 with all 40 header pads numbered (Pin 1 top-left, Pin 20 bottom-left, Pin 21 bottom-right, Pin 40 top-right), one card per component beside the pads it uses, and one wire per connection:
+
+| Colour | Meaning | Animation |
+|---|---|---|
+| cyan | signal from the board (`dir: out`) | dots move from the pad to the component |
+| amber | signal to the board (`dir: in`) | dots move from the component to the pad |
+| violet | both directions (`dir: bidir`, I2C, one-wire) | dots move back and forth |
+| orange / red | 3V3 / 5 V supply (`rail: 3V3`, `rail: 5V`) | dots move from the rail to the component |
+| silver | ground (`rail: GND`) | dots move back to the board |
+| dashed | `proposed` hardware; short dashes for `blocked` | blocked wires do not move |
+
+How the picture is built, so a manifest can be written with the result in mind:
+
+- A component sits on the side of the header where most of its pins are; rows keep the order of `pins:` in the manifest, so write them in the order they have on the real part.
+- `rail:` pins go to the nearest rail pad: GND to Pin 12 or Pin 31, 5 V to Pin 11 or Pin 32, 3V3 to Pin 13 or Pin 14. A wire whose pad is on the other side of the board is routed around the bottom of the board.
+- A component attached to a bus (`bus: i2c0`) gets one row per bus pin; a pin with `gpio: null` appears as "not assigned yet" without a wire.
+- `externals:` linked to a firmware node (a browser, a PC) are drawn beside the antenna; externals linked to a component (a load behind a relay) are drawn inside that component's card; a link between two components is written on both cards.
+- `level_shift:` on a 5 V signal adds a warning mark to the row.
+- Firmware with `wifi: true` shows animated waves at the antenna. Projects with several firmware nodes get one board per node.
+- `co_developers: [Name]` at the top of the manifest adds the name to the credit line of every generated file.
+
+The artwork and the pad coordinates are data in `registry/nanokit-esp32.yaml` (`artwork:`); the 640 px copy in `tools/genius/assets/` is embedded in each SVG, so GitHub shows the picture inside a README without loading anything else. The file is deterministic: the same manifest gives the same bytes.
+
+### Circuit Studio
+
+[`docs/circuit-studio/`](../../docs/circuit-studio/) is the interactive page of the documentation site. It loads a project's `circuit-view.svg` and lets the reader select a wire, a part or a pad and step through the wiring. The page draws nothing itself; it reads what the generator writes into the picture, so keep these attributes when `circuit_view.py` changes:
+
+| Element | Attributes | Used for |
+|---|---|---|
+| `<g class="section" data-node>` | firmware node | one board per node |
+| `<g class="wire s-<status>">` | `data-pin`, `data-gpio`, `data-component`, `data-label`, `data-signal` (`out`, `in`, `bi`, `gnd`, `v5`, `v33`), `data-order` | the wiring steps and their sentences |
+| `<g class="card s-<status>">` | `data-component`, `data-name` | selecting a part |
+| `<circle class="hit">` | `data-pin` | selecting one of the 40 pads |
+
+A full run of the generator (no `--project`, no `--check`) also writes `docs/circuit-studio/studio-data.json` with the project list, the pin data of the registry and its `power:` figures. The pre-commit hook and the Repository Index workflow stage it with the other generated files, and the documentation workflow copies every picture into the published site.
+
 ## Markers
 
 ```markdown
@@ -125,7 +166,7 @@ in `README.md`, and
 <!-- GENIUS:CONNECTION_TABLE:END -->
 ```
 
-in `docs/Wiring.md`. Everything between the markers is replaced; everything outside is left alone, so prose, wiring order, and electrical notes stay hand-written.
+in `docs/Wiring.md`. Everything between the markers is replaced; everything outside is left alone, so prose, wiring order, and electrical notes stay hand-written. The block starts with the circuit view image, followed by the table.
 
 ## What stays hand-authored
 

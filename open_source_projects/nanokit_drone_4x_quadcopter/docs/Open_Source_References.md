@@ -1,6 +1,6 @@
 # Open-Source References - NanoKit Drone 4X
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 This project is an original NanoKit integration and teaching reference. Established open-source flight-control projects may be studied for architecture, estimator design, safety review, test strategy, and protocol ideas, but their code and gains must not be copied without checking license compatibility and hardware assumptions.
 

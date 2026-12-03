@@ -1,10 +1,14 @@
 # Wiring Guide - Analog Input Potentiometer
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 ## Connection Table
 
 <!-- GENIUS:CONNECTION_TABLE:START -->
+![Circuit view: how Analog Input Potentiometer is wired to NanoKit Integrated ESP32](../images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](../nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](../images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | VR Address | Component | Component Pin | Direction | Status | Description |
 |---:|---|---|---|---|---|---|---|
 | 2 | GPIO34 | 0x56 | 10 kOhm potentiometer | Wiper (middle leg) | Input | Confirmed | ADC1_CH6 on an input-only pin; 11 dB attenuation covers the full 0-3.3 V range |

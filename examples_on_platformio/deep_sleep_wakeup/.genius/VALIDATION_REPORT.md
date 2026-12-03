@@ -1,17 +1,17 @@
 # Genius Validation Report - Deep Sleep Wakeup
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
-- Generator: NanoKit Genius Generator 1.0.0
+- Generator: NanoKit Genius Generator 1.1.0
 - Command: `python tools/genius/generate.py`
-- Generated: 2026-10-31 23:35:27 UTC
+- Generated: 2026-12-03 15:59:37 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
 ## Inputs
 
-- `examples_on_platformio/deep_sleep_wakeup/nanokit.yaml` · sha256 f1238810f36e
-- `examples_on_platformio/deep_sleep_wakeup/src/main.cpp` · sha256 0e991cc2f403
+- `examples_on_platformio/deep_sleep_wakeup/nanokit.yaml` · sha256 bf9cbb87e67d
+- `examples_on_platformio/deep_sleep_wakeup/src/main.cpp` · sha256 451b8f97f858
 
 ## Hardware Classification
 

@@ -1,6 +1,6 @@
 # NanoKit Drone 4X (Quadcopter)
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 NanoKit Drone 4X is an open-source, safety-first Quad-X engineering reference for the NanoKit Integrated ESP32. This revision separates deterministic flight control, the browser Flight Deck, and the optional camera/audio payload into explicit modules.
 
@@ -21,6 +21,10 @@ The flight controller creates the `NanoKit-Drone-4X` Wi-Fi access point, serves 
 Only the I2C0 bus and the four motor signal pins are confirmed in this revision. Every other peripheral is declared as **Blocked/TODO** in [`nanokit.yaml`](nanokit.yaml) so it appears in the generated diagrams without claiming a pin.
 
 <!-- GENIUS:PIN_MAP:START -->
+![Circuit view: how NanoKit Drone 4X is wired to NanoKit Integrated ESP32](images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | Component Pin | Direction | Reason | Electrical Notes |
 |---:|---|---|---|---|---|
 | 23 | GPIO21 | [flight] I2C SDA | Bidirectional | Confirmed I2C0 SDA, module pull-ups | 3.3 V logic; external pull-ups per module |
@@ -115,4 +119,4 @@ The node refuses camera startup unless 8 MB PSRAM is detected at runtime. Every 
 
 ## Development Credit
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**

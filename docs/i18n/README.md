@@ -1,6 +1,6 @@
 # Translations
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 The root [README](../../README.md) is translated into 22 languages. Every page carries the same language bar, so readers can switch language from any translation.
 
@@ -33,7 +33,7 @@ The root [README](../../README.md) is translated into 22 languages. Every page c
 
 - The English README is authoritative. When the root README changes, update every translation in the same pull request.
 - Keep code blocks, the Mermaid diagram, URLs, relative paths, badges, and icons exactly as in the English README; translate prose, headings, table text, and link text.
-- Keep `**Developed by Amine Saoud ibn al-Bashir.**` in English: the attribution term in [NOTICE](../../NOTICE) requires it.
+- Keep `**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**` in English: the attribution term in [NOTICE](../../NOTICE) requires it.
 - Keep NanoKit pin labels in the form `Pin 36 / GPIO5`; never abbreviate them.
 - Arabic and Persian pages are wrapped in `<div dir="rtl">` for right-to-left reading.
 - The generated repository tree appears only in the English README; translations link to [REPOSITORY_TREE.md](../../REPOSITORY_TREE.md).

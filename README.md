@@ -44,7 +44,7 @@
 <img src="https://img.shields.io/badge/PlatformIO-Arduino%20ESP32-F5822A" alt="PlatformIO Arduino ESP32">
 </p>
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>
 
@@ -98,9 +98,12 @@ Every project README lists the parts, the NanoKit pin table, the wiring order, a
 
 Every example, application, open-source project, and graduation project describes its hardware once, in a `nanokit.yaml` manifest. `python tools/genius/generate.py` validates it against the board registry [`registry/nanokit-esp32.yaml`](registry/nanokit-esp32.yaml) and against the pin constants in the firmware, then regenerates:
 
+- `images/circuit-view.svg`, an animated circuit view that draws every wire from a NanoKit Pin to the component pin on the real board artwork,
 - `images/connection-diagram.md` and `images/system-diagram.md` with `Pin <NanoKit pin> / GPIO<n>` labels and Confirmed / Proposed / Blocked styling,
 - the NanoKit pin table in each project README and the connection table in each `docs/Wiring.md`,
 - `.genius/VALIDATION_REPORT.md` with the rules checked, the findings, and the code evidence.
+
+![NanoKit Circuit View](applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
 
 A pin on the internal flash, an output on an input-only pin, a 5 V signal without level shifting, or a manifest that disagrees with the code stops the commit and the pull request. The reference project is [`examples_on_platformio/ultrasonic_distance/`](examples_on_platformio/ultrasonic_distance/). Schema and rules: [`tools/genius/README.md`](tools/genius/README.md). Design record: [`docs/software/genius-generator-spec.md`](docs/software/genius-generator-spec.md).
 
@@ -154,6 +157,7 @@ NanoKit-ESP32/
 |   |   |   |   `-- README.md
 |   |   |   `-- platformio.ini
 |   |   |-- images/
+|   |   |   |-- circuit-view.svg
 |   |   |   |-- connection-diagram.md
 |   |   |   `-- system-diagram.md
 |   |   |-- vision/
@@ -163,6 +167,43 @@ NanoKit-ESP32/
 |   |-- industrial_monitoring/
 |   |   `-- README.md
 |   |-- smart_home_controller/
+|   |   `-- README.md
+|   |-- smart_home_touch_control/
+|   |   |-- .genius/
+|   |   |   |-- project.json
+|   |   |   |-- README.md
+|   |   |   `-- VALIDATION_REPORT.md
+|   |   |-- .vscode/
+|   |   |   `-- extensions.json
+|   |   |-- assets/
+|   |   |   |-- README.md
+|   |   |   `-- web-interface.png
+|   |   |-- data/
+|   |   |   |-- app.js
+|   |   |   |-- index.html
+|   |   |   `-- style.css
+|   |   |-- docs/
+|   |   |   |-- Implementation_Guide.md
+|   |   |   |-- Safety.md
+|   |   |   |-- Web_API.md
+|   |   |   `-- Wiring.md
+|   |   |-- images/
+|   |   |   |-- circuit-view.svg
+|   |   |   |-- connection-diagram.md
+|   |   |   `-- system-diagram.md
+|   |   |-- include/
+|   |   |   |-- README.md
+|   |   |   `-- secrets.example.h
+|   |   |-- lib/
+|   |   |   `-- README.md
+|   |   |-- src/
+|   |   |   `-- main.cpp
+|   |   |-- test/
+|   |   |   |-- mock_board.py
+|   |   |   `-- README.md
+|   |   |-- .gitignore
+|   |   |-- nanokit.yaml
+|   |   |-- platformio.ini
 |   |   `-- README.md
 |   |-- weather_station/
 |   |   `-- README.md
@@ -229,6 +270,7 @@ NanoKit-ESP32/
 |   |   `-- .gitkeep
 |   |-- images/
 |   |   |-- .gitkeep
+|   |   |-- nanokit-integrated-esp32-board-top.webp
 |   |   `-- nanokit-integrated-esp32-pinout-v2020-smd-tht.jpg
 |   |-- logos/
 |   |   `-- .gitkeep
@@ -242,6 +284,12 @@ NanoKit-ESP32/
 |   |   `-- README.md
 |   |-- audits/
 |   |   `-- 2026-10-25-repository-audit.md
+|   |-- circuit-studio/
+|   |   |-- index.html
+|   |   |-- README.md
+|   |   |-- studio-data.json
+|   |   |-- studio.css
+|   |   `-- studio.js
 |   |-- getting_started/
 |   |   `-- README.md
 |   |-- hardware/
@@ -300,6 +348,7 @@ NanoKit-ESP32/
 |   |   |   |-- Implementation_Guide.md
 |   |   |   `-- Wiring.md
 |   |   |-- images/
+|   |   |   |-- circuit-view.svg
 |   |   |   |-- connection-diagram.md
 |   |   |   `-- system-diagram.md
 |   |   |-- include/
@@ -325,6 +374,7 @@ NanoKit-ESP32/
 |   |   |   |-- Implementation_Guide.md
 |   |   |   `-- Wiring.md
 |   |   |-- images/
+|   |   |   |-- circuit-view.svg
 |   |   |   |-- connection-diagram.md
 |   |   |   `-- system-diagram.md
 |   |   |-- include/
@@ -351,6 +401,7 @@ NanoKit-ESP32/
 |   |   |   |-- Implementation_Guide.md
 |   |   |   `-- Wiring.md
 |   |   |-- images/
+|   |   |   |-- circuit-view.svg
 |   |   |   |-- connection-diagram.md
 |   |   |   `-- system-diagram.md
 |   |   |-- include/
@@ -378,6 +429,7 @@ NanoKit-ESP32/
 |   |   |   |-- Implementation_Guide.md
 |   |   |   `-- Wiring.md
 |   |   |-- images/
+|   |   |   |-- circuit-view.svg
 |   |   |   |-- connection-diagram.md
 |   |   |   `-- system-diagram.md
 |   |   |-- include/
@@ -405,6 +457,7 @@ NanoKit-ESP32/
 |   |   |   |-- Implementation_Guide.md
 |   |   |   `-- Wiring.md
 |   |   |-- images/
+|   |   |   |-- circuit-view.svg
 |   |   |   |-- connection-diagram.md
 |   |   |   `-- system-diagram.md
 |   |   |-- include/
@@ -432,6 +485,7 @@ NanoKit-ESP32/
 |   |   |   |-- Implementation_Guide.md
 |   |   |   `-- Wiring.md
 |   |   |-- images/
+|   |   |   |-- circuit-view.svg
 |   |   |   |-- connection-diagram.md
 |   |   |   `-- system-diagram.md
 |   |   |-- include/
@@ -459,6 +513,7 @@ NanoKit-ESP32/
 |   |   |   |-- Implementation_Guide.md
 |   |   |   `-- Wiring.md
 |   |   |-- images/
+|   |   |   |-- circuit-view.svg
 |   |   |   |-- connection-diagram.md
 |   |   |   `-- system-diagram.md
 |   |   |-- include/
@@ -486,6 +541,7 @@ NanoKit-ESP32/
 |   |   |   |-- Implementation_Guide.md
 |   |   |   `-- Wiring.md
 |   |   |-- images/
+|   |   |   |-- circuit-view.svg
 |   |   |   |-- connection-diagram.md
 |   |   |   `-- system-diagram.md
 |   |   |-- include/
@@ -513,6 +569,7 @@ NanoKit-ESP32/
 |   |   |   |-- Implementation_Guide.md
 |   |   |   `-- Wiring.md
 |   |   |-- images/
+|   |   |   |-- circuit-view.svg
 |   |   |   |-- connection-diagram.md
 |   |   |   `-- system-diagram.md
 |   |   |-- include/
@@ -540,6 +597,7 @@ NanoKit-ESP32/
 |   |   |   |-- Implementation_Guide.md
 |   |   |   `-- Wiring.md
 |   |   |-- images/
+|   |   |   |-- circuit-view.svg
 |   |   |   |-- connection-diagram.md
 |   |   |   `-- system-diagram.md
 |   |   |-- include/
@@ -565,6 +623,7 @@ NanoKit-ESP32/
 |   |   |   |-- Implementation_Guide.md
 |   |   |   `-- Wiring.md
 |   |   |-- images/
+|   |   |   |-- circuit-view.svg
 |   |   |   |-- connection-diagram.md
 |   |   |   `-- system-diagram.md
 |   |   |-- include/
@@ -591,6 +650,7 @@ NanoKit-ESP32/
 |   |   |   |-- Implementation_Guide.md
 |   |   |   `-- Wiring.md
 |   |   |-- images/
+|   |   |   |-- circuit-view.svg
 |   |   |   |-- connection-diagram.md
 |   |   |   `-- system-diagram.md
 |   |   |-- include/
@@ -618,6 +678,7 @@ NanoKit-ESP32/
 |   |   |   |-- Implementation_Guide.md
 |   |   |   `-- Wiring.md
 |   |   |-- images/
+|   |   |   |-- circuit-view.svg
 |   |   |   |-- connection-diagram.md
 |   |   |   `-- system-diagram.md
 |   |   |-- include/
@@ -747,6 +808,7 @@ NanoKit-ESP32/
 |   |   |   `-- platformio.ini
 |   |   |-- images/
 |   |   |   |-- camera-wiring.md
+|   |   |   |-- circuit-view.svg
 |   |   |   |-- connection-diagram.md
 |   |   |   |-- control-loop.md
 |   |   |   |-- motor-layout.md
@@ -785,8 +847,11 @@ NanoKit-ESP32/
 |   `-- README.md
 |-- tools/
 |   |-- genius/
+|   |   |-- assets/
+|   |   |   `-- nanokit-board-top.webp
 |   |   |-- tests/
 |   |   |   `-- test_generate.py
+|   |   |-- circuit_view.py
 |   |   |-- generate.py
 |   |   `-- README.md
 |   |-- README.md
@@ -932,7 +997,7 @@ This README is available in 23 languages through the language bar at the top. Th
 
 NanoKit-ESP32 is licensed under the [GNU Affero General Public License v3.0 only](LICENSE) (`AGPL-3.0-only`), with additional terms under section 7 listed in [NOTICE](NOTICE):
 
-- **Attribution:** every copy or modified version keeps the line "Developed by Amine Saoud ibn al-Bashir." and states that it is based on NanoKit-ESP32 by Amine Saoud ibn al-Bashir (Pro_Amine LLC).
+- **Attribution:** every copy or modified version keeps the line "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir" and states that it is based on NanoKit-ESP32 by Amine Saoud ibn al-Bashir (Pro_Amine LLC).
 - **Modified versions** are marked as different from the original and are not presented as the official NanoKit-ESP32 repository.
 - **Names:** no rights are granted to the names NanoKit, Pro_Amine, or UMT, or to their logos; a redistributed version uses its own name.
 - **Network use:** if you run a modified version as a network service, the AGPL requires you to offer its source code to its users.
@@ -941,6 +1006,6 @@ You are free to study, use, and modify this code for learning, teaching, researc
 
 <div align="center">
 
-**Developed by Amine Saoud ibn al-Bashir · © 2026 Pro_Amine LLC**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>

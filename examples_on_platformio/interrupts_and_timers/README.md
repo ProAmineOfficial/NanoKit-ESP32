@@ -1,6 +1,6 @@
 # Interrupts and Timers
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 The first event-driven example for NanoKit Integrated ESP32: let the hardware call your code instead of polling. A GPIO interrupt reacts to a button edge the instant it happens, and a hardware timer fires at an exact period while `loop()` is free to do anything else.
 
@@ -31,6 +31,10 @@ Blink an LED from a hardware timer, change the blink period with a button handle
 ## NanoKit Pin Mapping
 
 <!-- GENIUS:PIN_MAP:START -->
+![Circuit view: how Interrupts and Timers is wired to NanoKit Integrated ESP32](images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | Component Pin | Direction | Reason | Electrical Notes |
 |---:|---|---|---|---|---|
 | 10 | GPIO4 | Leg 1 | Input | FALLING-edge interrupt; internal pull-up keeps the pin HIGH, pressing reads LOW | 3.3 V logic |

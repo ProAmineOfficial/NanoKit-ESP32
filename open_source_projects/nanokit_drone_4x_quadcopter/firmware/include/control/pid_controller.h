@@ -3,7 +3,7 @@
 
 #include <algorithm> // std::min and std::max provide portable limits without custom clamp code.
 
-namespace nanokit { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 class PidController { // PidController is a small reusable proportional-integral-derivative controller.
  public:

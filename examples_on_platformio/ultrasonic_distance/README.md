@@ -1,6 +1,6 @@
 # Ultrasonic Distance
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 A complete PlatformIO example that measures distance with an HC-SR04-style ultrasonic sensor on NanoKit Integrated ESP32.
 
@@ -28,6 +28,10 @@ Measure object distance, filter noisy readings, and print stable centimeter valu
 ## NanoKit Pin Mapping
 
 <!-- GENIUS:PIN_MAP:START -->
+![Circuit view: how Ultrasonic Distance is wired to NanoKit Integrated ESP32](images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | Component Pin | Direction | Reason | Electrical Notes |
 |---:|---|---|---|---|---|
 | 36 | GPIO5 | TRIG | Output | Safe digital output for the 10 us trigger pulse | 3.3 V logic |

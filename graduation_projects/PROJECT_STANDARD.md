@@ -1,6 +1,6 @@
 # Graduation Project Engineering Standard
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 This standard applies to bachelor, master, engineering, institute, capstone, and university-thesis projects inside `graduation_projects/`. It defines a reproducible academic project package; it is not a background automation service.
 

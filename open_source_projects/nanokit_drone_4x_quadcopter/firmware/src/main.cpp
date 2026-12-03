@@ -35,7 +35,7 @@
  * - PlatformIO
  * - Arduino Framework for ESP32
  *
- * Developed by Amine Saoud ibn al-Bashir
+ * © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
  * Pro_Amine LLC
  * Official website: https://proamine.tech
  *
@@ -192,7 +192,7 @@ void setup() { // Arduino calls setup() once after boot to initialize safe hardw
   delay(200);
   Serial.println();
   Serial.println("NanoKit Drone 4X - Wi-Fi Flight Controller");
-  Serial.println("Developed by Amine Saoud ibn al-Bashir.");
+  Serial.println("(c) 2026 Pro_Amine LLC - Created & Developed by Amine Saoud ibn al-Bashir");
   Serial.println("[SAFE] Propellers must remain removed during integration.");
 
   motorMixer.begin(); // Motor outputs are configured first and forced to minimum before any other subsystem starts.

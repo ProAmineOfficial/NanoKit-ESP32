@@ -1,6 +1,6 @@
 # Stepper Motor Control
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 A complete PlatformIO example for controlling a small four-wire stepper motor through a ULN2003-style driver board.
 
@@ -29,6 +29,10 @@ Drive a stepper motor with a half-step sequence and control direction, speed, an
 
 
 <!-- GENIUS:PIN_MAP:START -->
+![Circuit view: how Stepper Motor Control is wired to NanoKit Integrated ESP32](images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | Component Pin | Direction | Reason | Electrical Notes |
 |---:|---|---|---|---|---|
 | 3 | GPIO25 | IN1 | Output | First coil control input, general GPIO safe output | 3.3 V logic |

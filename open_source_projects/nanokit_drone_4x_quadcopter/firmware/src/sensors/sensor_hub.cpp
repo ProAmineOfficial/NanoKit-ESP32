@@ -7,7 +7,7 @@
 #include "config/board_config.h" // Board constants hold the verified I2C pins and bus speed.
 #include "config/feature_flags.h" // Feature flags prevent unverified sensor code from becoming active.
 
-namespace nanokit { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 void SensorHub::begin() { // Start only the confirmed shared bus and publish an explicitly invalid sensor state.
   Wire.begin(config::I2C_SDA_PIN, config::I2C_SCL_PIN); // Initialize I2C on NanoKit GPIO21/GPIO22 at the configured standard speed.

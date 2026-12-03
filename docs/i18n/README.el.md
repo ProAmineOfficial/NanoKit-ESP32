@@ -44,7 +44,7 @@
 <img src="https://img.shields.io/badge/PlatformIO-Arduino%20ESP32-F5822A" alt="PlatformIO Arduino ESP32">
 </p>
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>
 
@@ -100,9 +100,12 @@ pio device monitor -b 115200
 
 Κάθε παράδειγμα, εφαρμογή, έργο ανοιχτού κώδικα και πτυχιακή εργασία περιγράφει το υλικό του μία φορά, σε ένα μανιφέστο `nanokit.yaml`. Η εντολή `python tools/genius/generate.py` το επικυρώνει έναντι του μητρώου της πλακέτας [`registry/nanokit-esp32.yaml`](../../registry/nanokit-esp32.yaml) και των σταθερών ακροδεκτών στο υλικολογισμικό και στη συνέχεια αναδημιουργεί:
 
+- `images/circuit-view.svg`, μια κινούμενη προβολή κυκλώματος που σχεδιάζει κάθε καλώδιο από ένα Pin του NanoKit έως τον ακροδέκτη του εξαρτήματος πάνω στην πραγματική εικόνα της πλακέτας,
 - τα `images/connection-diagram.md` και `images/system-diagram.md` με ετικέτες `Pin <NanoKit pin> / GPIO<n>` και μορφοποίηση Confirmed / Proposed / Blocked,
 - τον πίνακα ακροδεκτών του NanoKit στο README κάθε έργου και τον πίνακα συνδέσεων σε κάθε `docs/Wiring.md`,
 - το `.genius/VALIDATION_REPORT.md` με τους κανόνες που ελέγχθηκαν, τα ευρήματα και τα τεκμήρια από τον κώδικα.
+
+![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
 
 Ένας ακροδέκτης που δεσμεύεται από την εσωτερική μνήμη flash, μια έξοδος σε ακροδέκτη μόνο εισόδου, ένα σήμα 5 V χωρίς μετατροπή στάθμης ή ένα μανιφέστο που δεν συμφωνεί με τον κώδικα σταματούν το commit και το pull request. Το έργο αναφοράς είναι το [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/). Σχήμα και κανόνες: [`tools/genius/README.md`](../../tools/genius/README.md). Τεκμηρίωση σχεδιασμού: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
 
@@ -233,7 +236,7 @@ NanoKit Pin -> GPIO -> Component Pin -> Description
 
 Το NanoKit-ESP32 διατίθεται με την άδεια [GNU Affero General Public License v3.0 only](../../LICENSE) (`AGPL-3.0-only`), με πρόσθετους όρους βάσει της ενότητας 7 που αναφέρονται στο [NOTICE](../../NOTICE):
 
-- **Αναφορά δημιουργού:** κάθε αντίγραφο ή τροποποιημένη έκδοση διατηρεί τη γραμμή «Developed by Amine Saoud ibn al-Bashir.» και δηλώνει ότι βασίζεται στο NanoKit-ESP32 του Amine Saoud ibn al-Bashir (Pro_Amine LLC).
+- **Αναφορά δημιουργού:** κάθε αντίγραφο ή τροποποιημένη έκδοση διατηρεί τη γραμμή «© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir» και δηλώνει ότι βασίζεται στο NanoKit-ESP32 του Amine Saoud ibn al-Bashir (Pro_Amine LLC).
 - **Οι τροποποιημένες εκδόσεις** επισημαίνονται ως διαφορετικές από το πρωτότυπο και δεν παρουσιάζονται ως το επίσημο αποθετήριο NanoKit-ESP32.
 - **Ονόματα:** δεν παραχωρείται κανένα δικαίωμα στα ονόματα NanoKit, Pro_Amine ή UMT ούτε στα λογότυπά τους· μια αναδιανεμόμενη έκδοση χρησιμοποιεί το δικό της όνομα.
 - **Χρήση μέσω δικτύου:** αν εκτελείτε μια τροποποιημένη έκδοση ως υπηρεσία δικτύου, η AGPL σας υποχρεώνει να προσφέρετε τον πηγαίο κώδικά της στους χρήστες της.
@@ -242,6 +245,6 @@ NanoKit Pin -> GPIO -> Component Pin -> Description
 
 <div align="center">
 
-**Developed by Amine Saoud ibn al-Bashir · © 2026 Pro_Amine LLC**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>

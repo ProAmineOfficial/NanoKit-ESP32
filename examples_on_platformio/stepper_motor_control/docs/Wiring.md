@@ -1,11 +1,15 @@
 # Wiring Guide - Stepper Motor Control
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 ## Connection Table
 
 
 <!-- GENIUS:CONNECTION_TABLE:START -->
+![Circuit view: how Stepper Motor Control is wired to NanoKit Integrated ESP32](../images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](../nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](../images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | VR Address | Component | Component Pin | Direction | Status | Description |
 |---:|---|---|---|---|---|---|---|
 | 3 | GPIO25 | 0x71 | ULN2003 driver board | IN1 | Output | Confirmed | First coil control input, general GPIO safe output |

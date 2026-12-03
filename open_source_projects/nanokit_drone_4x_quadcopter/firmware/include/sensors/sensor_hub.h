@@ -3,7 +3,7 @@
 
 #include "core/flight_types.h" // SensorState is the truthful data contract shared with safety and telemetry.
 
-namespace nanokit { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 class SensorHub { // SensorHub owns sensor initialization and publishes one coherent sensor snapshot.
  public:

@@ -1,4 +1,4 @@
-# Developed by Amine Saoud ibn al-Bashir.
+# (c) 2026 Pro_Amine LLC - Created & Developed by Amine Saoud ibn al-Bashir
 param(
     [switch]$SkipPull
 )

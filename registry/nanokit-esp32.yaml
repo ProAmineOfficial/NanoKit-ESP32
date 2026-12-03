@@ -1,4 +1,4 @@
-# Developed by Amine Saoud ibn al-Bashir.
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 # NanoKit Integrated ESP32 Dev Board V2020 SMD/THT - machine-readable board registry.
 #
 # This file is the single source of truth that `tools/genius/generate.py` uses to
@@ -33,6 +33,18 @@ rails:
   GND:  { header: [12, 31], label: VR_GND, vr: "0xD0", note: Ground rail }
   3V3:  { header: [13, 14], label: +3V3_OUT, note: "3.3 V output rail, approx. 0.5 W (PC) / 1 W (charger) available for sensors" }
   5V:   { header: [11, 32], label: +5V_IN/OUT, note: "5 V in/out rail, approx. 1 W (PC) / 3 W (charger); also the external power input" }
+
+# Power figures printed on the board datasheet (updated 2026-12-03). Documentation only: the generator
+# does not add up currents, so every project states its own power budget in docs/Wiring.md.
+power:
+  usb_computer: "0.5 A x 5 V = 2.5 W into the board"
+  usb_charger: "1 A x 5 V, about 5 W; protection trips near 5.5 W and recovers automatically"
+  output_5v: "Pin 11 or Pin 32: about 1 W from a computer, about 3 W from a charger"
+  input_5v: "Pin 11 or Pin 32: an external battery or supply runs the board with about 2.6 W"
+  output_3v3: "Pin 13 or Pin 14: about 0.5 W from a computer, about 1 W from a charger"
+  source_switching: "USB power is disconnected automatically while an external 5 V source is present"
+  battery: "1S Li-ion/LiPo (3.0-4.2 V, 3.7 V nominal) through TP4056 + TPS61023 or through IP5306, 5 V output into Pin 11 or Pin 32"
+  cooling: "optional 0.5 W fan for the microcontroller"
 
 pins:
   - { header: 1,  label: Pull-down,     gpio: null, kind: pulldown, note: "10 kOhm pull-down reference for MOSFET/transistor circuits, not a GPIO" }
@@ -85,3 +97,56 @@ recommended:
   hspi:  { mosi: 13, miso: 12, sclk: 14, cs: 15 }
   safe_outputs: [25, 26, 27, 32, 33, 4, 2, 5, 18, 19, 23, 16, 17, 13, 14]
   safe_inputs:  [34, 35, 36, 39, 32, 33, 25, 26, 27, 4, 16, 17, 18, 19, 23, 5]
+
+# Top-view artwork of the board, used by the generated circuit views (tools/genius/circuit_view.py).
+# Coordinates are pixels of the 820 x 1393 artwork: Pin 1 is the top-left pad, Pin 20 the bottom-left,
+# Pin 21 the bottom-right and Pin 40 the top-right, exactly as printed on the board.
+artwork:
+  embed: tools/genius/assets/nanokit-board-top.webp        # 640 px wide copy embedded in every circuit view
+  full: assets/images/nanokit-integrated-esp32-board-top.webp
+  width: 820
+  height: 1393
+  stem: { left: 139, right: 444, top: 492 }
+  antenna: [640, 62]      # centre of the PCB antenna, where Wi-Fi links are drawn
+  usb: [62, 322]          # micro-USB connector: power, upload and Serial Monitor
+  pads:
+    1: [153, 528.0]
+    2: [153, 570.7]
+    3: [153, 613.4]
+    4: [153, 656.0]
+    5: [153, 698.7]
+    6: [153, 741.4]
+    7: [153, 784.1]
+    8: [153, 826.8]
+    9: [153, 869.4]
+    10: [153, 912.1]
+    11: [153, 954.8]
+    12: [153, 997.5]
+    13: [153, 1040.2]
+    14: [153, 1082.8]
+    15: [153, 1125.5]
+    16: [153, 1168.2]
+    17: [153, 1210.9]
+    18: [153, 1253.6]
+    19: [153, 1296.2]
+    20: [153, 1338.9]
+    21: [430, 1340.5]
+    22: [430, 1297.7]
+    23: [430, 1254.9]
+    24: [430, 1212.1]
+    25: [430, 1169.3]
+    26: [430, 1126.6]
+    27: [430, 1083.8]
+    28: [430, 1041.0]
+    29: [430, 998.2]
+    30: [430, 955.4]
+    31: [430, 912.6]
+    32: [430, 869.8]
+    33: [430, 827.0]
+    34: [430, 784.2]
+    35: [430, 741.5]
+    36: [430, 698.7]
+    37: [430, 655.9]
+    38: [430, 613.1]
+    39: [430, 570.3]
+    40: [430, 527.5]

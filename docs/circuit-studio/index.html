@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NanoKit Circuit Studio</title>
+    <meta name="description" content="Interactive wiring pictures for every NanoKit Integrated ESP32 project: follow each wire from a board Pin to the component pin, step by step.">
+    <meta name="theme-color" content="#080d13">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237a1d22'/%3E%3Ccircle cx='9' cy='10' r='3' fill='%23e0b16c'/%3E%3Ccircle cx='9' cy='22' r='3' fill='%23e0b16c'/%3E%3Cpath d='M9 10h9a5 5 0 0 1 5 5v7' fill='none' stroke='%234dd4ff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="studio.css">
+  </head>
+  <body>
+    <header class="cs-top">
+      <div class="cs-brand">
+        <a href="../" aria-label="NanoKit documentation home">NanoKit</a>
+        <h1>Circuit Studio</h1>
+      </div>
+      <p class="cs-tagline">Follow every wire from a board Pin to the part it belongs to.</p>
+      <nav class="cs-links" aria-label="Site">
+        <a href="../">Documentation</a>
+        <a href="https://github.com/ProAmineOfficial/NanoKit-ESP32" target="_blank" rel="noreferrer">GitHub repository</a>
+      </nav>
+    </header>
+
+    <main class="cs-bench">
+      <aside class="cs-projects" aria-label="Projects">
+        <label class="cs-field">
+          <span>Project</span>
+          <select id="cs-project-select"></select>
+        </label>
+        <label class="cs-field cs-search">
+          <span class="cs-hidden">Find a project</span>
+          <input id="cs-search" type="search" placeholder="Find a project" autocomplete="off">
+        </label>
+        <nav id="cs-project-list" aria-label="Project list"></nav>
+      </aside>
+
+      <section class="cs-work" aria-label="Circuit view">
+        <div class="cs-toolbar">
+          <div class="cs-group" role="group" aria-label="Zoom">
+            <button type="button" id="cs-zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" id="cs-zoom-fit">Fit</button>
+            <button type="button" id="cs-zoom-in" aria-label="Zoom in">+</button>
+          </div>
+          <button type="button" id="cs-motion" aria-pressed="false">Pause motion</button>
+          <button type="button" id="cs-clear">Show all wires</button>
+          <a id="cs-folder" class="cs-out" href="https://github.com/ProAmineOfficial/NanoKit-ESP32" target="_blank" rel="noreferrer">Open project folder</a>
+        </div>
+        <div class="cs-stage" id="cs-stage" tabindex="0" aria-label="Board and wiring. Select a wire, a part or a pad.">
+          <div id="cs-host"></div>
+          <p id="cs-message" class="cs-message" role="status">Loading the project list.</p>
+        </div>
+      </section>
+
+      <aside class="cs-inspector" aria-label="Inspector">
+        <section class="cs-panel" aria-labelledby="cs-steps-title">
+          <h2 id="cs-steps-title">Wiring order</h2>
+          <p class="cs-count" id="cs-count">Choose a project to begin.</p>
+          <p class="cs-sentence" id="cs-sentence" aria-live="polite"></p>
+          <div class="cs-group cs-stepper" role="group" aria-label="Step through the wiring">
+            <button type="button" id="cs-prev">Back</button>
+            <button type="button" id="cs-next">Next wire</button>
+            <button type="button" id="cs-play" aria-pressed="false">Play</button>
+          </div>
+          <ol class="cs-steps" id="cs-steps"></ol>
+        </section>
+
+        <section class="cs-panel" aria-labelledby="cs-pin-title">
+          <h2 id="cs-pin-title">Selection</h2>
+          <div id="cs-detail" class="cs-detail"><p class="cs-quiet">Select a wire, a part, or a pad on the board to see what it is and what it is connected to.</p></div>
+        </section>
+
+        <section class="cs-panel" aria-labelledby="cs-header-title">
+          <h2 id="cs-header-title">The 40 pins</h2>
+          <p class="cs-quiet">Coloured pads are used by this project. Select any pad to read what the Pin can do.</p>
+          <div class="cs-header" id="cs-header"></div>
+        </section>
+
+        <details class="cs-panel cs-power">
+          <summary>Powering the board</summary>
+          <dl id="cs-power"></dl>
+        </details>
+      </aside>
+    </main>
+
+    <footer class="cs-foot">
+      <span>© 2026 <a href="https://proamine.tech/">Pro_Amine LLC</a> · Created &amp; Developed by Amine Saoud ibn al-Bashir</span>
+      <span>Pictures are generated from each project's <code>nanokit.yaml</code>.</span>
+    </footer>
+
+    <noscript><p class="cs-message">Circuit Studio needs JavaScript. Every project also shows the same picture in its README.</p></noscript>
+    <script src="studio.js" defer></script>
+  </body>
+</html>

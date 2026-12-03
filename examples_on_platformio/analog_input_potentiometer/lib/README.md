@@ -1,5 +1,5 @@
 # Local Libraries
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 No local library is required for this example. The firmware uses only Arduino framework APIs (the ADC and LEDC functions are part of the ESP32 Arduino core) so it can compile on a clean PlatformIO ESP32 setup.

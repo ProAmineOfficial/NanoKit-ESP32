@@ -1,6 +1,6 @@
 # Analog Input Potentiometer
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 The first analog input for NanoKit Integrated ESP32: read the voltage on a potentiometer wiper with the ADC, turn it into a number, and show it three ways. Everything that measures a voltage later, from light sensors to battery monitors, starts here.
 
@@ -29,6 +29,10 @@ Read a 10 kOhm potentiometer on an ADC1 pin, average 16 samples, print the raw c
 ## NanoKit Pin Mapping
 
 <!-- GENIUS:PIN_MAP:START -->
+![Circuit view: how Analog Input Potentiometer is wired to NanoKit Integrated ESP32](images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | Component Pin | Direction | Reason | Electrical Notes |
 |---:|---|---|---|---|---|
 | 2 | GPIO34 | Wiper (middle leg) | Input | ADC1_CH6 on an input-only pin; 11 dB attenuation covers the full 0-3.3 V range | input-only pin; 3.3 V logic; ADC1_CH6 |

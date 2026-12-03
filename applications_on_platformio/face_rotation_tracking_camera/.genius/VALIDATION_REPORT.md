@@ -1,17 +1,17 @@
 # Genius Validation Report - Face Rotation Tracking Camera
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
-- Generator: NanoKit Genius Generator 1.0.0
+- Generator: NanoKit Genius Generator 1.1.0
 - Command: `python tools/genius/generate.py`
-- Generated: 2026-11-01 00:07:34 UTC
+- Generated: 2026-12-03 15:59:37 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
 ## Inputs
 
-- `applications_on_platformio/face_rotation_tracking_camera/esp32/src/main.cpp` · sha256 7916577df61c
-- `applications_on_platformio/face_rotation_tracking_camera/nanokit.yaml` · sha256 4ac7b84bf3eb
+- `applications_on_platformio/face_rotation_tracking_camera/esp32/src/main.cpp` · sha256 3feae86c2525
+- `applications_on_platformio/face_rotation_tracking_camera/nanokit.yaml` · sha256 12fc0e71e621
 
 ## Hardware Classification
 

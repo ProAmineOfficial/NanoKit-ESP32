@@ -3,7 +3,7 @@
 
 #include "core/flight_types.h" // MotorOutput is shared with safety, telemetry, and control modules.
 
-namespace nanokit { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 class MotorMixer { // MotorMixer maps throttle and axis corrections to the four Quad-X motors.
  public:

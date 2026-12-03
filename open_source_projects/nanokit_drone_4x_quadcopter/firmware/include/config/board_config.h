@@ -3,7 +3,7 @@
 
 #include <Arduino.h> // Arduino provides the fixed-width types and FreeRTOS task types used below.
 
-namespace nanokit { // Developed by Amine Saoud ibn al-Bashir. Keep all board-specific constants in one namespace so other modules do not duplicate pin numbers, timing limits, or communication settings.
+namespace nanokit { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir. Keep all board-specific constants in one namespace so other modules do not duplicate pin numbers, timing limits, or communication settings.
 namespace config {
 
 constexpr uint8_t I2C_SDA_PIN = 21; // NanoKit Pin 23, GPIO21, VR 0x30. Confirmed I2C0 SDA; GPIO21/GPIO22 are the only verified I2C pins for this project.

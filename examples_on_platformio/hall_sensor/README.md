@@ -1,6 +1,6 @@
 # Hall Sensor
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 The ESP32 chip carries a small Hall-effect sensor that reacts to magnetic fields. This example needs no wiring at all: bring a magnet near the metal shield of the NanoKit-iM module and watch the onboard LED and the Serial Monitor respond.
 
@@ -28,6 +28,10 @@ No jumper wires, no breadboard, no resistor.
 ## NanoKit Pin Mapping
 
 <!-- GENIUS:PIN_MAP:START -->
+![Circuit view: how Hall Sensor is wired to NanoKit Integrated ESP32](images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | Component Pin | Direction | Reason | Electrical Notes |
 |---:|---|---|---|---|---|
 | 17 | GPIO2 | LED | Output | Onboard LED on the PWM_OUT0 pin | 3.3 V logic |

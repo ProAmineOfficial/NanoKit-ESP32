@@ -23,8 +23,8 @@ Everything generated for this repository must be production-ready, educational, 
 - Do not overwrite existing work unnecessarily.
 - Analyze existing files before creating new ones.
 - Build upon what already exists.
-- Add the exact attribution `Developed by Amine Saoud ibn al-Bashir.` to each new NanoKit example, application, and open-source project README, and to the header of each new firmware source file.
-- Add `SPDX-License-Identifier: AGPL-3.0-only` on the line after the attribution in every new source file (C/C++, Python, JavaScript, CSS, HTML). The repository is licensed under the GNU AGPL v3 only with the additional terms in `NOTICE`.
+- Add the copyright and credit notice to every new file. In Markdown, under the title: `**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**`. In source, style, script and configuration files, as the first comment: `© 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir`. In a web interface, as a visible footer. A project with a co-developer lists the name in `co_developers:` of its `nanokit.yaml` and writes `... Created & Developed by Amine Saoud ibn al-Bashir and <co-developer>` in its own files; `applications_on_platformio/smart_home_touch_control/` (with Abdel Azim Anwar) is the only such project today.
+- Add `SPDX-License-Identifier: AGPL-3.0-only` on the line after the notice in every new source file (C/C++, Python, JavaScript, CSS, HTML). The repository is licensed under the GNU AGPL v3 only with the additional terms in `NOTICE`.
 
 ## Target Platform
 
@@ -127,7 +127,7 @@ include/
 lib/
 test/
 assets/
-images/           (connection-diagram.md and system-diagram.md are generated)
+images/           (circuit-view.svg, connection-diagram.md and system-diagram.md are generated)
 docs/
 .genius/          (generated validation report)
 ```
@@ -192,7 +192,7 @@ NanoKit Pin -> GPIO -> Electronic Component Pin -> Description
 
 Use `docs/hardware/nanokit-integrated-esp32-pinout.md` as the primary pinout reference; its machine-readable twin is `registry/nanokit-esp32.yaml`, which the generator enforces.
 
-Describe the hardware once, in the project `nanokit.yaml`. The pin tables and the connection/system diagrams are generated from it and from the firmware constants, so the three can never disagree.
+Describe the hardware once, in the project `nanokit.yaml`. The animated circuit view, the pin tables and the connection/system diagrams are generated from it and from the firmware constants, so the three can never disagree.
 
 ## 4. Applications
 

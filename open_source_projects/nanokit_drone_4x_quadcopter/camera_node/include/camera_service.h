@@ -3,7 +3,7 @@
 
 #include <Arduino.h> // Arduino supplies ESP32 runtime types and PSRAM helper APIs used by the implementation.
 
-namespace nanokit_camera { // Developed by Amine Saoud ibn al-Bashir.
+namespace nanokit_camera { // © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
 class CameraService { // CameraService owns camera readiness and the mandatory PSRAM validation gate.
  public:

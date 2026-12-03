@@ -1,11 +1,15 @@
 # Wiring Guide - Camera Tracking
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 ## Connection Table
 
 
 <!-- GENIUS:CONNECTION_TABLE:START -->
+![Circuit view: how Camera Tracking is wired to NanoKit Integrated ESP32](../images/circuit-view.svg)
+
+*Animated circuit view generated from [`nanokit.yaml`](../nanokit.yaml): every wire runs from a NanoKit Pin to a component pin. [Open it full size](../images/circuit-view.svg).*
+
 | NanoKit Pin | GPIO | VR Address | Component | Component Pin | Direction | Status | Description |
 |---:|---|---|---|---|---|---|---|
 | 17 | GPIO2 | 0xC0 | Pan servo | Signal | Output | Confirmed | PWM-capable output; the onboard LED also shows activity |

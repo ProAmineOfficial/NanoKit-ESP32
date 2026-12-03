@@ -1,17 +1,17 @@
 # Genius Validation Report - Dual Core Tasks
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
-- Generator: NanoKit Genius Generator 1.0.0
+- Generator: NanoKit Genius Generator 1.1.0
 - Command: `python tools/genius/generate.py`
-- Generated: 2026-10-31 23:35:27 UTC
+- Generated: 2026-12-03 15:59:37 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
 ## Inputs
 
-- `examples_on_platformio/dual_core_tasks/nanokit.yaml` · sha256 1eba9a574346
-- `examples_on_platformio/dual_core_tasks/src/main.cpp` · sha256 eb02b94e8971
+- `examples_on_platformio/dual_core_tasks/nanokit.yaml` · sha256 244286df6411
+- `examples_on_platformio/dual_core_tasks/src/main.cpp` · sha256 0768301f1c65
 
 ## Hardware Classification
 

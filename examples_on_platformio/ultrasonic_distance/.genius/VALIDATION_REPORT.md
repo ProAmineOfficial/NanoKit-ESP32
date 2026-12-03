@@ -1,17 +1,17 @@
 # Genius Validation Report - Ultrasonic Distance
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
-- Generator: NanoKit Genius Generator 1.0.0
+- Generator: NanoKit Genius Generator 1.1.0
 - Command: `python tools/genius/generate.py`
-- Generated: 2026-10-31 23:35:27 UTC
+- Generated: 2026-12-03 15:59:37 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED WITH WARNINGS** (0 errors, 1 warnings)
 
 ## Inputs
 
-- `examples_on_platformio/ultrasonic_distance/nanokit.yaml` · sha256 c43793c0b92f
-- `examples_on_platformio/ultrasonic_distance/src/main.cpp` · sha256 e21e291d5872
+- `examples_on_platformio/ultrasonic_distance/nanokit.yaml` · sha256 f4655843a543
+- `examples_on_platformio/ultrasonic_distance/src/main.cpp` · sha256 0e2c635c7912
 
 ## Hardware Classification
 

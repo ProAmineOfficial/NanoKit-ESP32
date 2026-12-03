@@ -23,9 +23,13 @@ apply to all material in this repository authored by the copyright holder.
 
 1. Author attribution - section 7(b)
    Any copy or modified version of this work, or of any part of it, must
-   preserve the line "Developed by Amine Saoud ibn al-Bashir." wherever it
-   appears in source files and documentation, and must keep this NOTICE
-   file. A redistributed or modified version must state, in its README or
+   preserve the notice "© 2026 Pro_Amine LLC · Created & Developed by
+   Amine Saoud ibn al-Bashir" wherever it appears in source files,
+   documentation and user interfaces, in each of its written forms (with
+   or without the link to https://proamine.tech/, with "(c)" in place of
+   the copyright sign, and with the names of the co-developers that a
+   project lists after the author), and must keep this NOTICE file.
+   A redistributed or modified version must state, in its README or
    equivalent documentation, that it is based on NanoKit-ESP32 by
    Amine Saoud ibn al-Bashir (Pro_Amine LLC), with a link to
    https://github.com/ProAmineOfficial/NanoKit-ESP32.
@@ -51,6 +55,16 @@ apply to all material in this repository authored by the copyright holder.
    Descriptive references required by term 1, such as "based on
    NanoKit-ESP32", and references to the NanoKit Integrated ESP32 board as
    the hardware a program runs on, are permitted.
+
+
+CO-DEVELOPED PROJECTS
+---------------------
+
+applications_on_platformio/smart_home_touch_control/
+    Created and developed by Amine Saoud ibn al-Bashir and Abdel Azim Anwar.
+    It extends the 220 V four-load touch control project built by
+    Abdel Azim Anwar on NanoKit Integrated ESP32. The notice in its files
+    names both developers and term 1 applies to it in that form.
 
 
 EARLIER RELEASES

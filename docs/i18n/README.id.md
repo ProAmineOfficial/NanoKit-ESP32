@@ -44,7 +44,7 @@
 <img src="https://img.shields.io/badge/PlatformIO-Arduino%20ESP32-F5822A" alt="PlatformIO Arduino ESP32">
 </p>
 
-**Developed by Amine Saoud ibn al-Bashir.**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>
 
@@ -100,9 +100,12 @@ README setiap proyek mencantumkan komponen, tabel pin NanoKit, urutan pengkabela
 
 Setiap contoh, aplikasi, proyek open source, dan proyek tugas akhir menjelaskan perangkat kerasnya satu kali saja, dalam manifes `nanokit.yaml`. `python tools/genius/generate.py` memvalidasinya terhadap registri papan [`registry/nanokit-esp32.yaml`](../../registry/nanokit-esp32.yaml) dan terhadap konstanta pin di firmware, lalu membuat ulang:
 
+- `images/circuit-view.svg`, tampilan rangkaian beranimasi yang menggambar setiap kabel dari Pin NanoKit ke pin komponen di atas gambar papan yang sebenarnya,
 - `images/connection-diagram.md` dan `images/system-diagram.md` dengan label `Pin <NanoKit pin> / GPIO<n>` serta gaya Confirmed / Proposed / Blocked,
 - tabel pin NanoKit di README setiap proyek dan tabel koneksi di setiap `docs/Wiring.md`,
 - `.genius/VALIDATION_REPORT.md` yang berisi aturan yang diperiksa, temuan, dan bukti dari kode.
+
+![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
 
 Pin yang terhubung ke flash internal, output pada pin khusus input, sinyal 5 V tanpa penyesuaian level tegangan, atau manifes yang tidak sesuai dengan kode akan menghentikan commit dan pull request. Proyek acuannya adalah [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/). Skema dan aturan: [`tools/genius/README.md`](../../tools/genius/README.md). Catatan desain: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
 
@@ -233,7 +236,7 @@ README ini tersedia dalam 23 bahasa melalui bilah bahasa di bagian atas. Terjema
 
 NanoKit-ESP32 dilisensikan di bawah [GNU Affero General Public License v3.0 only](../../LICENSE) (`AGPL-3.0-only`), dengan ketentuan tambahan berdasarkan bagian 7 yang tercantum dalam [NOTICE](../../NOTICE):
 
-- **Atribusi:** setiap salinan atau versi modifikasi mempertahankan baris "Developed by Amine Saoud ibn al-Bashir." dan menyatakan bahwa versi tersebut didasarkan pada NanoKit-ESP32 karya Amine Saoud ibn al-Bashir (Pro_Amine LLC).
+- **Atribusi:** setiap salinan atau versi modifikasi mempertahankan baris "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir" dan menyatakan bahwa versi tersebut didasarkan pada NanoKit-ESP32 karya Amine Saoud ibn al-Bashir (Pro_Amine LLC).
 - **Versi modifikasi** ditandai sebagai berbeda dari versi asli dan tidak ditampilkan sebagai repositori resmi NanoKit-ESP32.
 - **Nama:** tidak ada hak yang diberikan atas nama NanoKit, Pro_Amine, atau UMT, maupun atas logonya; versi yang didistribusikan ulang menggunakan namanya sendiri.
 - **Penggunaan jaringan:** jika Anda menjalankan versi modifikasi sebagai layanan jaringan, AGPL mewajibkan Anda menyediakan kode sumbernya bagi para penggunanya.
@@ -242,6 +245,6 @@ Anda bebas mempelajari, menggunakan, dan memodifikasi kode ini untuk belajar, me
 
 <div align="center">
 
-**Developed by Amine Saoud ibn al-Bashir · © 2026 Pro_Amine LLC**
+**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 </div>
