@@ -9,6 +9,7 @@ NanoKit hardware notes, board documentation, and pinout references.
 | Document | Purpose |
 |---|---|
 | [NanoKit Integrated ESP32 Pinout Reference](nanokit-integrated-esp32-pinout.md) | Official repository pinout table, GPIO restrictions, wiring template, and recommended pin choices. |
+| [USB Driver and Connection](usb-driver.md) | The USB bridge of the board, installing its signed driver on Windows, which name appears where, and connecting from the browser. |
 
 ## Documentation Rule
 

@@ -167,6 +167,15 @@ NanoKit-ESP32/
 |   |-- audits/
 |   |   `-- 2026-10-25-repository-audit.md
 |   |-- circuit-studio/
+|   |   |-- vendor/
+|   |   |   `-- esptool-js/
+|   |   |       |-- bundle.js
+|   |   |       |-- LICENSE
+|   |   |       |-- LICENSE-atob-lite.md
+|   |   |       |-- LICENSE-pako.txt
+|   |   |       `-- README.md
+|   |   |-- board-tools.css
+|   |   |-- board-tools.js
 |   |   |-- index.html
 |   |   |-- README.md
 |   |   |-- studio-data.json
@@ -176,7 +185,8 @@ NanoKit-ESP32/
 |   |   `-- README.md
 |   |-- hardware/
 |   |   |-- nanokit-integrated-esp32-pinout.md
-|   |   `-- README.md
+|   |   |-- README.md
+|   |   `-- usb-driver.md
 |   |-- i18n/
 |   |   |-- README.ar.md
 |   |   |-- README.de.md
@@ -736,6 +746,9 @@ NanoKit-ESP32/
 |   |   |-- circuit_view.py
 |   |   |-- generate.py
 |   |   `-- README.md
+|   |-- tests/
+|   |   `-- test_firmware_bundle.py
+|   |-- firmware_bundle.py
 |   |-- README.md
 |   |-- sync_with_github.ps1
 |   `-- update_repository_index.py

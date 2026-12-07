@@ -18,8 +18,8 @@ jobs:
           python-version: "3.x"
       - name: Install generator dependencies
         run: python -m pip install --quiet pyyaml pytest
-      - name: Generator self-tests
-        run: python -m pytest tools/genius/tests -q
+      - name: Generator and tool self-tests
+        run: python -m pytest tools/genius/tests tools/tests -q
       - name: Validate every nanokit.yaml against the board registry and firmware sources
         run: python tools/genius/generate.py --check
 

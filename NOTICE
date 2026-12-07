@@ -81,3 +81,12 @@ THIRD-PARTY MATERIAL
 
 assets/icons/fluent/  Fluent Emoji 3D icons by Microsoft Corporation,
                       MIT License, see assets/icons/fluent/LICENSE.
+
+docs/circuit-studio/vendor/esptool-js/
+                      esptool-js 0.7.1 by Espressif Systems (Shanghai) CO LTD,
+                      Apache License 2.0, unmodified browser build. It contains
+                      pako 2.1.0 by Vitaly Puzrin and Andrei Tuputcyn (MIT and
+                      Zlib licenses) and atob-lite 2.0.0 by Hugh Kennedy (MIT
+                      License). See the LICENSE files and README.md in that
+                      folder. Used by the board tools of Circuit Studio to talk
+                      to the ESP32 bootloader.

@@ -11,6 +11,8 @@ libdeps/
 .vscode/ipch/
 
 # Firmware and build outputs
+# docs/firmware/ is what tools/firmware_bundle.py collects for Circuit Studio; GitHub Actions builds the published copy.
+docs/firmware/
 build/
 dist/
 *.bin

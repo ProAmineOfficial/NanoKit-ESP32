@@ -1,0 +1,207 @@
+/* © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+/* Board tools of Circuit Studio: a glass dock under the board picture, with a sheet per tool.
+   Every class is prefixed with bt- and the colours come from the variables of studio.css. */
+.bt-root {
+  --bt-ok: #7fd6a4;
+  --bt-bad: #f09a9a;
+  --bt-glass: linear-gradient(180deg, rgba(40, 60, 78, 0.74), rgba(12, 22, 32, 0.82));
+  --bt-edge: rgba(176, 216, 240, 0.24);
+  position: sticky;
+  bottom: 14px;
+  z-index: 5;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  pointer-events: none;                 /* the picture stays reachable around the dock */
+}
+.bt-root > * { pointer-events: auto; }
+.bt-root [hidden] { display: none !important; }
+
+/* ------------------------------------------------------------------------------------------- dock */
+.bt-dock {
+  display: flex;
+  align-items: center;
+  gap: 8px 18px;
+  max-width: 100%;
+  padding: 10px 12px 10px 18px;
+  border: 1px solid var(--bt-edge);
+  border-radius: 26px;
+  background: var(--bt-glass);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.35), 0 22px 44px -20px rgba(0, 0, 0, 0.85);
+}
+
+.bt-board { display: flex; align-items: center; gap: 12px; min-width: 0; padding-right: 18px; border-right: 1px solid var(--cs-line); }
+.bt-led { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #4d5c68; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35); }
+.bt-dock[data-mode="on"] .bt-led { background: var(--bt-ok); box-shadow: 0 0 0 3px rgba(127, 214, 164, 0.16), 0 0 12px var(--bt-ok); }
+.bt-dock[data-mode="busy"] .bt-led { background: var(--cs-pad); box-shadow: 0 0 12px var(--cs-pad); animation: bt-pulse 0.9s ease-in-out infinite; }
+.bt-dock[data-mode="warn"] .bt-led { background: var(--bt-bad); box-shadow: 0 0 10px rgba(240, 154, 154, 0.7); }
+.bt-names { display: grid; min-width: 0; max-width: 46ch; line-height: 1.3; }
+.bt-title { font-size: 14px; font-weight: 650; letter-spacing: 0.005em; overflow-wrap: anywhere; }
+.bt-detail { color: var(--cs-muted); font-size: 12.5px; overflow-wrap: anywhere; }
+
+/* The two lights follow the traffic on the port, like the TX and RX LEDs beside the USB bridge. */
+.bt-lamps { display: grid; gap: 4px; flex: none; }
+.bt-lamp { display: flex; align-items: center; gap: 6px; color: var(--cs-muted); font-size: 10.5px; font-weight: 650; letter-spacing: 0.06em; line-height: 1; }
+.bt-lamp::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3b4853; transition: background 0.12s, box-shadow 0.12s; }
+.bt-tx.bt-lit::before { background: var(--cs-pad); box-shadow: 0 0 9px var(--cs-pad); transition: none; }
+.bt-rx.bt-lit::before { background: var(--cs-accent); box-shadow: 0 0 9px var(--cs-accent); transition: none; }
+
+.bt-tools { display: flex; align-items: flex-end; gap: 6px; }
+.bt-tool {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  width: 78px;
+  padding: 0 0 9px;
+  border: 0;
+  background: none;
+  color: var(--cs-text);
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.35);
+}
+.bt-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(190, 224, 244, 0.22);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(134, 210, 237, 0.2), rgba(16, 28, 38, 0.6) 62%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 16px -10px rgba(0, 0, 0, 0.9);
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.bt-label { font-size: 11.5px; font-weight: 550; line-height: 1.1; white-space: nowrap; color: var(--cs-muted); transition: color 0.15s; }
+/* Magnification: the tool under the pointer grows, its neighbours grow a little. */
+.bt-tool:hover, .bt-tool:focus-visible { transform: translateY(-5px) scale(1.14); }
+.bt-tool:hover + .bt-tool, .bt-tool:has(+ .bt-tool:hover) { transform: translateY(-2px) scale(1.05); }
+.bt-tool:hover .bt-label, .bt-tool:focus-visible .bt-label, .bt-tool[aria-expanded="true"] .bt-label { color: var(--cs-text); }
+.bt-tool:focus-visible { outline: none; }
+.bt-tool:focus-visible .bt-icon { outline: 2px solid var(--cs-accent); outline-offset: 2px; }
+.bt-tool[aria-expanded="true"] .bt-icon { border-color: var(--cs-accent); color: var(--cs-accent); background: linear-gradient(160deg, rgba(134, 210, 237, 0.34), rgba(16, 28, 38, 0.7) 70%); }
+.bt-tool:disabled { opacity: 0.4; cursor: default; transform: none; }
+/* A dot under a tool means it is in use: the board is connected, an upload runs, the monitor reads. */
+.bt-tool::after { content: ""; position: absolute; bottom: 0; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: transparent; transition: background 0.2s; }
+.bt-tool[data-active="true"]::after { background: var(--bt-ok); box-shadow: 0 0 8px var(--bt-ok); }
+.bt-tool[data-tool="upload"][data-active="true"]::after { background: var(--cs-pad); box-shadow: 0 0 8px var(--cs-pad); }
+/* Upload progress runs around the Upload tool. */
+.bt-ring {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  padding: 2.5px;
+  border-radius: 18px;
+  background: conic-gradient(var(--cs-pad) var(--bt-progress, 0%), transparent 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------------------------------ sheets */
+.bt-sheet {
+  width: min(560px, 100%);
+  max-height: min(76vh, 680px);
+  overflow: auto;
+  border: 1px solid var(--bt-edge);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(30, 46, 60, 0.9), rgba(10, 18, 27, 0.94));
+  -webkit-backdrop-filter: blur(26px) saturate(1.5);
+  backdrop-filter: blur(26px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 28px 60px -24px rgba(0, 0, 0, 0.9);
+  animation: bt-rise 0.2s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.bt-sheet > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 14px 0 20px; }
+.bt-sheet h2 { font-size: 16px; font-weight: 650; }
+.bt-sheet h2:focus { outline: none; }
+.bt-body { display: grid; gap: 12px; padding: 12px 20px 18px; }
+.bt-lead { max-width: 62ch; }
+.bt-quiet, .bt-phase { color: var(--cs-muted); font-size: 13.5px; }
+.bt-name { font-size: 17px; font-weight: 650; line-height: 1.3; }
+
+.bt-sheet button, .bt-sheet select, .bt-line { padding: 7px 14px; border: 1px solid var(--cs-line); border-radius: 10px; background: rgba(16, 28, 38, 0.8); }
+.bt-sheet button { cursor: pointer; }
+.bt-sheet button:hover:not(:disabled), .bt-sheet select:hover { border-color: var(--cs-line-strong); }
+.bt-sheet button:disabled { opacity: 0.45; cursor: default; }
+.bt-sheet .bt-primary { border-color: var(--cs-accent); background: var(--cs-accent); color: #06202b; font-weight: 650; }
+.bt-sheet .bt-primary:hover:not(:disabled) { background: #a4def2; border-color: #a4def2; }
+.bt-sheet .bt-close { width: 32px; height: 32px; padding: 0; border-radius: 50%; font-size: 18px; line-height: 1; color: var(--cs-muted); }
+.bt-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.bt-note-slot { display: grid; gap: 6px; }
+.bt-note-slot:empty { display: none; }
+.bt-note { padding: 10px 12px; border-radius: 12px; border: 1px solid; max-width: 68ch; }
+.bt-ok { border-color: rgba(127, 214, 164, 0.5); background: rgba(127, 214, 164, 0.09); }
+.bt-error { border-color: rgba(240, 154, 154, 0.55); background: rgba(240, 154, 154, 0.09); }
+.bt-technical { color: var(--cs-muted); font-size: 12.5px; overflow-wrap: anywhere; }
+
+.bt-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; font-size: 14px; }
+.bt-facts dt { color: var(--cs-muted); }
+.bt-facts dd { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+.bt-field { display: grid; gap: 5px; font-size: 13.5px; color: var(--cs-muted); }
+.bt-field select { color: var(--cs-text); }
+.bt-check { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; cursor: pointer; }
+.bt-check input { margin-top: 4px; accent-color: var(--cs-accent); }
+
+.bt-parts { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; }
+.bt-parts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(224, 177, 108, 0.24) var(--bt-done, 0%), rgba(164, 202, 225, 0.06) 0);
+}
+.bt-part-size { color: var(--cs-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bt-parts .bt-written { background: rgba(127, 214, 164, 0.13); }
+.bt-parts .bt-written .bt-part-name::before { content: "✓ "; color: var(--bt-ok); }
+.bt-parts .bt-failed { background: rgba(240, 154, 154, 0.14); }
+
+.bt-bar { height: 6px; border-radius: 3px; background: rgba(164, 202, 225, 0.14); overflow: hidden; }
+.bt-bar > span { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--cs-pad); transition: width 0.15s linear; }
+
+.bt-screen {
+  height: 250px;
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border: 1px solid var(--cs-line);
+  border-radius: 12px;
+  background: #04080d;
+  color: #cfe9d9;
+  font: 12.5px/1.45 ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bt-screen:empty::before { content: "Nothing received yet."; color: var(--cs-muted); }
+.bt-send { display: flex; gap: 8px; }
+.bt-line { flex: 1; min-width: 0; }
+.bt-line:disabled { opacity: 0.45; }
+
+.bt-help { display: grid; gap: 4px; font-size: 14px; }
+.bt-help dt { margin-top: 8px; font-weight: 650; }
+.bt-help dd { max-width: 66ch; color: #c6d4dc; }
+
+@keyframes bt-rise { from { opacity: 0; transform: translateY(12px) scale(0.985); } }
+@keyframes bt-pulse { 50% { opacity: 0.45; } }
+
+@media (max-width: 820px) {
+  .bt-root { bottom: 8px; }
+  .bt-dock { flex-wrap: wrap; justify-content: center; padding: 12px 12px 8px; border-radius: 22px; }
+  .bt-board { width: 100%; padding: 0 4px 10px; border-right: 0; border-bottom: 1px solid var(--cs-line); }
+  .bt-names { flex: 1; }
+  .bt-tool { width: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bt-tool, .bt-sheet, .bt-dock[data-mode="busy"] .bt-led { transition: none; animation: none; }
+  .bt-tool:hover, .bt-tool:focus-visible, .bt-tool:hover + .bt-tool, .bt-tool:has(+ .bt-tool:hover) { transform: none; }
+}

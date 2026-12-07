@@ -263,6 +263,8 @@
     renderSteps();
     renderHeader();
     render();
+    // The board tools (board-tools.js) follow the open project through this event.
+    document.dispatchEvent(new CustomEvent("cs:project", { detail: window.circuitStudio.current() }));
   }
 
   // ------------------------------------------------------------------ selection
@@ -527,6 +529,10 @@
   });
 
   const projectFromAddress = () => decodeURIComponent(window.location.hash.replace(/^#\/?/, ""));
+  // What is open right now, for tools that load after the first project did.
+  window.circuitStudio = {
+    current: () => (state.project ? { path: state.project.path, name: state.project.name, view: state.svg } : null),
+  };
   window.addEventListener("hashchange", () => { if (state.data) openProject(projectFromAddress()); });
 
   // ------------------------------------------------------------------ start

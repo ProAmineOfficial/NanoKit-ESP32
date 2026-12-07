@@ -1,4 +1,10 @@
 # © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Publishes the documentation site, Circuit Studio included.
+#
+# The board tools of Circuit Studio flash a project from the browser, and a browser can only fetch
+# files that live on the site itself. So this workflow also builds every PlatformIO project (one job
+# per project, by PlatformIO, exactly as on a PC) and publishes what was built under firmware/.
+# A project that fails to build is left out of the firmware list; the site is published all the same.
 name: Deploy NanoKit Documentation
 
 on:
@@ -9,20 +15,96 @@ on:
       - "docs/**"
       - "assets/images/**"
       - "**/images/circuit-view.svg"
+      - "**/platformio.ini"
+      - "**/src/**"
+      - "**/include/**"
+      - "**/lib/**"
+      - "**/data/**"
+      - "**/web_control/**"
+      - "tools/firmware_bundle.py"
       - ".github/workflows/deploy-documentation.yml"
   workflow_dispatch:
 
+# Jobs that compile project code only read the repository. Publishing rights belong to the last job.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "github-pages"
   cancel-in-progress: false
 
 jobs:
+  discover:
+    name: Find PlatformIO projects
+    runs-on: ubuntu-latest
+    outputs:
+      projects: ${{ steps.list.outputs.projects }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: list
+        name: List every project folder that contains platformio.ini
+        run: |
+          projects=$(find examples_on_platformio applications_on_platformio open_source_projects graduation_projects \
+            -name platformio.ini -not -path '*/.pio/*' | sed 's|/platformio.ini$||' | sort | jq -R . | jq -cs .)
+          echo "projects=$projects" >> "$GITHUB_OUTPUT"
+          echo "Projects: $projects"
+
+  firmware:
+    name: Firmware of ${{ matrix.project }}
+    needs: discover
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJson(needs.discover.outputs.projects) }}
+    env:
+      PROJECT: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Cache PlatformIO platforms, toolchains and libraries
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio/platforms
+            ~/.platformio/packages
+            ~/.cache/pip
+          key: pio-${{ runner.os }}-${{ hashFiles('**/platformio.ini') }}
+          restore-keys: |
+            pio-${{ runner.os }}-
+      - name: Install PlatformIO Core
+        run: python -m pip install --quiet --upgrade platformio
+      - name: Build the firmware
+        run: pio run -d "$PROJECT"
+      - name: Build the web interface image
+        # Only projects that keep an interface on the board's file system declare one.
+        run: |
+          if grep -Eq '^[[:space:]]*board_build\.filesystem[[:space:]]*=' "$PROJECT/platformio.ini"; then
+            pio run -d "$PROJECT" -t buildfs
+          else
+            echo "No file system declared in platformio.ini: nothing to build."
+          fi
+      - name: Collect the flashable files
+        run: python tools/firmware_bundle.py collect "$PROJECT" --out firmware-bundle
+      - name: Hand the files to the publishing job
+        uses: actions/upload-artifact@v7
+        with:
+          name: firmware-${{ strategy.job-index }}
+          path: firmware-bundle
+          if-no-files-found: error
+          retention-days: 1
+
   deploy:
+    name: Publish the site
+    needs: firmware
+    # Runs even when a firmware job failed: the documentation must not wait for one broken project.
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -44,6 +126,16 @@ jobs:
             mkdir -p "$target"
             cp "$view" "$target/circuit-view.svg"
           done
+      - name: Add the firmware of every project that built
+        uses: actions/download-artifact@v8
+        with:
+          pattern: firmware-*
+          path: _site/firmware
+          merge-multiple: true
+      - name: Write the firmware list that Circuit Studio reads
+        run: |
+          python3 tools/firmware_bundle.py index _site/firmware --commit "$GITHUB_SHA"
+          du -sh _site/firmware
       - name: Upload documentation workstation
         uses: actions/upload-pages-artifact@v4
         with:
