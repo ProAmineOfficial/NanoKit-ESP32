@@ -5,6 +5,10 @@
 # files that live on the site itself. So this workflow also builds every PlatformIO project (one job
 # per project, by PlatformIO, exactly as on a PC) and publishes what was built under firmware/.
 # A project that fails to build is left out of the firmware list; the site is published all the same.
+#
+# Repository setting this workflow depends on: Settings > Pages > Build and deployment > Source must be
+# "GitHub Actions". With "Deploy from a branch", GitHub also publishes the branch itself to the same address
+# on every push, and whichever of the two finishes last replaces the other.
 name: Deploy NanoKit Documentation
 
 on:

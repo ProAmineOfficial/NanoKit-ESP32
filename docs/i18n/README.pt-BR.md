@@ -39,6 +39,11 @@
 </p>
 
 <p>
+<a href="https://proamineofficial.github.io/NanoKit-ESP32/"><img src="https://img.shields.io/badge/NanoKit%20site-open-2EA043?style=for-the-badge" alt="NanoKit site"></a>
+<a href="https://proamineofficial.github.io/NanoKit-ESP32/circuit-studio/"><img src="https://img.shields.io/badge/Circuit%20Studio-open-86D2ED?style=for-the-badge" alt="Circuit Studio"></a>
+</p>
+
+<p>
 <a href="https://proamine.tech"><img src="https://img.shields.io/badge/Website-proamine.tech-0A84FF" alt="Website proamine.tech"></a>
 <a href="https://gitarchitecturediagram.com/ProAmineOfficial/NanoKit-ESP32"><img src="https://img.shields.io/badge/Architecture-Git%20Architecture%20Diagram-7B61FF" alt="Git Architecture Diagram"></a>
 <img src="https://img.shields.io/badge/PlatformIO-Arduino%20ESP32-F5822A" alt="PlatformIO Arduino ESP32">
