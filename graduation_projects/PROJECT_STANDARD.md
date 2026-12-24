@@ -2,7 +2,7 @@
 
 **© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
-This standard applies to bachelor, master, engineering, institute, capstone, and university-thesis projects inside `graduation_projects/`. It defines a reproducible academic project package; it is not a background automation service.
+This single standard applies to students at universities and technical institutes in `graduation_projects/`, regardless of qualification. The academic depth, originality and assessment requirements remain those of the institution; a reference project is not by itself a doctoral contribution or completed thesis. It defines a reproducible academic project package; it is not a background automation service.
 
 ## Academic Project Package
 
@@ -51,3 +51,7 @@ Run `python tools/update_repository_index.py` only after explicitly creating, re
 ## Validation
 
 Build affected code, run available tests and documentation checks, inspect `git diff`, and verify scope with `git diff --name-only`. Report modified files, validation evidence, and Confirmed, Proposed, and Blocked/TODO hardware separately. Never commit or push unless explicitly requested.
+
+## Academic authorship
+
+Use the editable templates, retain original project attribution and cite reused code. Students must document their own contribution, experiments and results. No invented data, automatic claims of originality, or submission of a reference project unchanged.

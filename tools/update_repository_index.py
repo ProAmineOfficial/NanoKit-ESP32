@@ -408,8 +408,8 @@ def main() -> None:
     )
     write_area_catalog(
         "graduation_projects",
-        "Graduation Projects",
-        "Academic project workspaces and templates for NanoKit-ESP32: bachelor, master, engineering, institute, capstone, and university-thesis work.",
+        "Graduation Projects for Universities & Institutes",
+        "Unified engineering project workspaces for students at universities and technical institutes, with one common standard for all academic qualifications.",
     )
     write_roadmap_readme(update_backlog_status())
     print("Updated REPOSITORY_TREE.md, REPOSITORY_INDEX.md, generated catalogs, and the project backlog status.")

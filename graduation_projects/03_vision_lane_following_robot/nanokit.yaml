@@ -1,0 +1,31 @@
+# © 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir
+genius: 1
+name: Camera-Based Lane-Following Robot
+category: graduation
+status: bench-development
+board: nanokit-esp32
+summary: "Follow lane markings on a miniature road; stop when confidence is low."
+firmware:
+  - id: main
+    path: .
+    code_roots: [src]
+    wifi: true
+docs:
+  readme: README.md
+  wiring: docs/Wiring.md
+  images: images
+components:
+  - id: sensing
+    name: "camera node"
+    kind: sensor
+    status: blocked
+    note: Exact module and electrical interface pending bench verification.
+    pins:
+      - {pin: SIGNAL, gpio: null, dir: in}
+  - id: external_load
+    name: "motor driver"
+    kind: other
+    status: blocked
+    note: Physical interface unassigned and disabled in the demonstration.
+    pins:
+      - {pin: INTERFACE, gpio: null, dir: out}
