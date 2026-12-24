@@ -21,6 +21,7 @@ on:
       - "**/images/circuit-view.svg"
       - "**/platformio.ini"
       - "**/src/**"
+      - "**/web_control/**"
       - "**/include/**"
       - "**/lib/**"
       - "**/data/**"

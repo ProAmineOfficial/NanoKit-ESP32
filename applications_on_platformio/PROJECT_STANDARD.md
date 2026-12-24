@@ -51,3 +51,7 @@ Run `python tools/update_repository_index.py` only after explicitly creating, re
 ## Validation
 
 Build every affected firmware target, run available application and documentation tests, inspect `git diff`, and verify scope with `git diff --name-only`. Report modified files and hardware status groups separately. Never commit or push unless explicitly requested.
+
+## PlatformIO & Circuit Studio — embedded web control
+
+Follow [sections 11 and 12 of the master specification](../PROJECT_SPECIFICATION.md#11-platformio-embedded-web-control). Apply the `web_control/` and filesystem convention only to projects requiring an ESP32-served web interface. Keep existing layouts unless migration is explicitly requested. Validate firmware and filesystem builds when supported, document separate uploads, retain the existing protocol, and regenerate Genius/Circuit Studio assets when appropriate. Keep the repository authoring skill synchronized when methodology changes.

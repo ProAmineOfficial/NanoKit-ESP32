@@ -207,3 +207,7 @@ pio run
 ```
 
 If PlatformIO is not installed, install it through the official PlatformIO extension or CLI before building.
+
+## PlatformIO & Circuit Studio — embedded web control
+
+Follow [sections 11 and 12 of the master specification](../../PROJECT_SPECIFICATION.md#11-platformio-embedded-web-control). Apply the `web_control/` and filesystem convention only to projects requiring an ESP32-served web interface. Keep existing layouts unless migration is explicitly requested. Validate firmware and filesystem builds when supported, document separate uploads, retain the existing protocol, and regenerate Genius/Circuit Studio assets when appropriate. Keep the repository authoring skill synchronized when methodology changes.

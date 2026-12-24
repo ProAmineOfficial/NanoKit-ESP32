@@ -76,7 +76,7 @@ Continuously improve these top-level areas:
 
 These folders must not remain empty long term. Fill them with meaningful educational content, practical code, documentation, diagrams, and reusable learning material.
 
-## 1. Examples
+## 1. Examples on PlatformIO & Circuit Studio
 
 Create a complete PlatformIO examples library.
 
@@ -194,7 +194,7 @@ Use `docs/hardware/nanokit-integrated-esp32-pinout.md` as the primary pinout ref
 
 Describe the hardware once, in the project `nanokit.yaml`. The animated circuit view, the pin tables and the connection/system diagrams are generated from it and from the firmware constants, so the three can never disagree.
 
-## 4. Applications
+## 4. Applications on PlatformIO & Circuit Studio
 
 Generate complete real-world applications.
 
@@ -234,7 +234,7 @@ Each application must contain:
 - Images
 - PDF-ready documentation
 
-## 5. Open Source Projects
+## 5. Open Source Projects on PlatformIO & Circuit Studio
 
 Study existing open-source embedded repositories only for engineering ideas.
 
@@ -260,7 +260,9 @@ Each open-source-inspired project should explain:
 
 Always create original implementations.
 
-## 6. Graduation Projects
+## 6. Graduation Projects for Universities and Institutes
+
+One unified academic engineering standard, with PlatformIO & Circuit Studio integration.
 
 Generate complete graduation projects.
 
@@ -392,6 +394,83 @@ Treat this repository as the official NanoKit Integrated ESP32 educational ecosy
 Continuously enrich the repository.
 Never stop at generating templates.
 Always generate complete educational content.
+
+## 11. PLATFORMIO EMBEDDED WEB CONTROL
+
+Apply this rule only when the requested PlatformIO project actually requires an embedded web interface served by the ESP32. PlatformIO and Circuit Studio are complementary; Circuit Studio is not the ESP32-served control application. Do not add a web UI to a project that does not require one.
+
+Use this project structure (the firmware root may be the project itself for a single-target project):
+
+```text
+firmware/
+├── include/
+├── lib/
+├── src/
+├── test/
+├── web_control/
+│   ├── assets/
+│   ├── app.js
+│   ├── index.html
+│   ├── manifest.json
+│   ├── README.md
+│   └── styles.css
+└── platformio.ini
+```
+
+Keep `web_control/` visible as a normal project folder beside `src/`, `include/`, `lib/` and `test/`. Do not duplicate the interface in `data/`, `web_controller/` or another directory unless explicitly requested.
+
+Configure `platformio.ini` to use the visible folder as the filesystem source:
+
+```ini
+[platformio]
+data_dir = web_control
+```
+
+Use the verified filesystem configuration required by the existing project, such as the following in the firmware environment:
+
+```ini
+board_build.filesystem = littlefs
+```
+
+The firmware must:
+
+- Mount the configured filesystem without silently formatting existing user data on failure.
+- Serve `/index.html` at the root URL.
+- Serve CSS, JavaScript, manifest and assets with correct MIME types (e.g. `text/html`, `text/css`, `application/javascript`, `application/manifest+json` and the appropriate image types).
+- Preserve the existing WebSocket or API protocol.
+- Report filesystem mounting or missing-file errors clearly.
+- Keep any actuator interlocks and local emergency stop independent of the browser connection.
+
+Validate, when supported:
+
+```bash
+pio run
+pio run -t buildfs
+```
+
+Explain that firmware and filesystem images are separate uploads when that is true for the project:
+
+```bash
+pio run -t upload
+pio run -t uploadfs
+```
+
+For Circuit Studio, retain the existing Genius manifest, generated views and firmware-bundle workflow. Verify that the published bundle contains the filesystem image at the partition-defined address where applicable. Never claim that the browser compiles firmware.
+
+Do not migrate an existing web interface into this structure unless the current task explicitly requests that migration. A legacy layout must be documented, not silently changed.
+
+## 12. PLATFORMIO AND CIRCUIT STUDIO NAMING AND SKILL SYNCHRONIZATION
+
+Use the following public-facing section names consistently in catalogs, documentation, website navigation and Circuit Studio:
+
+- Examples on PlatformIO & Circuit Studio (`examples_on_platformio/`)
+- Applications on PlatformIO & Circuit Studio (`applications_on_platformio/`)
+- Open Source Projects on PlatformIO & Circuit Studio (`open_source_projects/`)
+- Graduation Projects for Universities and Institutes (`graduation_projects/`), with PlatformIO & Circuit Studio integration.
+
+These are display titles; preserve stable physical paths, generated category IDs, anchors and URLs unless an explicit migration is requested. Graduation projects follow a single engineering standard for all universities and institutes. Academic originality and research depth depend on institutional requirements.
+
+When changing project methodology, update this specification, affected area standards and repository authoring skills in `.agents/skills/`, together with `AGENTS.md` as needed. Update generators rather than only their generated output. Do not claim background updates or edits to external/local skills that were not actually performed.
 
 ## Existing Content Rule
 
