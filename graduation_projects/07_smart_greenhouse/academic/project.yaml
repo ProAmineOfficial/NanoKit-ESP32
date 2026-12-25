@@ -1,0 +1,223 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Design sheet of the project. tools/academic_package.py builds the Word report and the PowerPoint
+# presentation from this file and from nanokit.yaml. Edit the text, then regenerate.
+title: Smart Greenhouse and Irrigation System
+keywords: [greenhouse, irrigation, soil moisture, hysteresis control, interlocks, embedded web server, NanoKit]
+web: true
+
+abstract: >-
+  A controller for a small greenhouse or plant bed measures air temperature, air humidity and soil moisture,
+  and switches a low-voltage water pump. Watering follows a hysteresis rule with a longest run time and a
+  shortest rest time, and is blocked when the tank is empty or the soil probe gives an implausible reading.
+  A NanoKit Integrated ESP32 runs the control and serves a web dashboard from its own Wi-Fi network.
+
+problem: >-
+  Watering by a fixed timer ignores what the soil needs, and a simple threshold switch can flood a bed when a
+  sensor fails or run a pump dry. The project asks how to water from measurements while every failure of a
+  sensor, the tank or the connection leaves the pump off.
+
+objectives:
+  - Measure soil moisture with a calibrated capacitive probe and air climate with a digital sensor.
+  - Control the pump with hysteresis, a longest run and a shortest rest.
+  - Block the pump on an empty tank and on an implausible probe reading.
+  - Serve a responsive dashboard from the board without any external server.
+  - Measure water use, moisture stability and false activations, and compare control rules.
+
+scope: >-
+  Included: SHT31 readout with checksum, two-point probe calibration stored in flash, plausibility check,
+  hysteresis controller with interlocks, automatic and manual mode, JSON API, web dashboard with chart and
+  settings. Not included: ventilation, heating, light control, several beds, logging to a card or a cloud
+  service, user accounts.
+
+bom:
+  - [NanoKit Integrated ESP32, 1, Controller and web server]
+  - [SHT31 temperature and humidity breakout, 1, Air climate]
+  - [Capacitive soil moisture probe (analog output), 1, Soil moisture]
+  - [Float switch, 1, Water level in the tank]
+  - [Logic-level MOSFET switch module, 1, Switches the pump]
+  - ["Diode across the pump (if the module has none)", 1, Flyback protection]
+  - ["Water pump, 5 to 12 V", 1, Irrigation]
+  - ["Pump supply with fuse", 1, Power for the pump]
+  - [10 kOhm resistor, 1, Pull-down on the MOSFET input]
+  - ["Tank, tube and drippers", 1, Hydraulics]
+
+power: >-
+  The board is powered from USB or from a 5 V supply on Pin 11 or Pin 32. The sensors take 3.3 V from Pin 13
+  or Pin 14. The pump has its own fused supply and is switched on its low side by the MOSFET module; only the
+  module's signal input and ground go to the board. Keep the pump supply ground and the board ground joined at
+  the module.
+
+features:
+  - [SHT31 conversion and checksum, host-tested]
+  - [Probe calibration and plausibility check, host-tested]
+  - ["Hysteresis controller with longest run, shortest rest and interlocks", host-tested]
+  - [Sensor readout over I2C and ADC, not hardware-tested]
+  - [Pump switching and float switch, not hardware-tested]
+  - [Web dashboard and JSON API served from LittleFS, not hardware-tested]
+  - [Settings and calibration stored in flash, not hardware-tested]
+  - [Climate control and data logging, not implemented]
+
+interface: |
+  The board creates the Wi-Fi network `NanoKit-Greenhouse` (password `nanokit-lab`, change it in `src/main.cpp`). Join it and open `http://192.168.4.1/`.
+
+  | Route | Effect |
+  |---|---|
+  | `GET /api/state` | All readings, pump, mode, block reason, settings |
+  | `POST /api/mode` | `mode=auto` or `mode=manual`; never starts the pump |
+  | `POST /api/pump` | `on=1` waters once in manual mode, `on=0` stops |
+  | `POST /api/settings` | `start`, `stop` in percent, `run`, `rest` in seconds; refused when out of range |
+  | `POST /api/calibrate` | `point=dry` or `point=wet` stores the current probe reading |
+
+  The Serial Monitor prints one data line every two seconds.
+
+first_run:
+  - Upload the firmware and the web files with the pump supply switched off.
+  - Join the board's network and open the page; the three readings must appear within a few seconds.
+  - Calibrate the probe - save the dry point in air, then the wet point in a glass of water.
+  - Lift the float switch by hand and watch the tank state change; with the tank reported empty the pump must refuse to start.
+  - Switch on the pump supply with the tube in the tank, choose manual mode and water once.
+
+host_test: g++ -std=c++17 -Wall -Wextra -Iinclude test/test_irrigation_logic.cpp -o test_irrigation_logic && ./test_irrigation_logic
+
+theory:
+  - name: Soil moisture from a capacitive probe
+    text: >-
+      The probe's output voltage falls as the water content of the soil around it rises. Two reference
+      readings, one in dry air and one in water, define a linear scale from 0 to 100 percent. The scale is a
+      relative measure for this probe in this soil, not a volumetric water content.
+    equations:
+      - "m [%] = 100 * (raw_dry - raw) / (raw_dry - raw_wet),   clamped to 0..100"
+      - "plausible if raw_wet - span/4 <= raw <= raw_dry + span/4"
+  - name: Hysteresis control
+    text: >-
+      Two thresholds replace one. The pump starts below the lower threshold and stops above the upper one, so
+      noise around a single value cannot switch the pump on and off rapidly.
+    equations:
+      - "pump on   if m < m_start"
+      - "pump off  if m >= m_stop,   with m_stop >= m_start + 2"
+  - name: Time limits
+    text: >-
+      Water needs time to reach the probe. The longest run stops the pump even when the reading has not risen,
+      and the shortest rest keeps it off afterwards. Together they bound the water delivered per hour whatever
+      the sensor says.
+    equations:
+      - "largest duty = t_run / (t_run + t_rest)"
+  - name: Interlocks
+    text: >-
+      Interlocks are checked before any request. An open float switch (empty tank, broken wire) blocks the
+      pump in both modes. An implausible probe reading blocks automatic watering. The control step runs four
+      times per second in the firmware and does not depend on a browser.
+
+flowchart: |
+    A([Power on]) --> B[Pump off, load settings, start Wi-Fi and web server]
+    B --> C[/Every 2 s: read air sensor and soil probe/]
+    C --> D[/Every 0.25 s: read float switch/]
+    D --> E{Water in the tank?}
+    E -- No --> F[Pump off, block: tank empty]
+    E -- Yes --> G{Automatic and probe implausible?}
+    G -- Yes --> H[Pump off, block: probe fault]
+    G -- No --> I{Pump running?}
+    I -- Yes --> J{Longest run, wet enough or released?}
+    J -- Yes --> K[Pump off, start the rest time]
+    J -- No --> L[Keep running]
+    I -- No --> M{Rest time over?}
+    M -- No --> N[Stay off, block: resting]
+    M -- Yes --> O{Dry in automatic, or manual request?}
+    O -- Yes --> P[Pump on]
+    O -- No --> Q[Stay off]
+    F --> C
+    H --> C
+    K --> C
+    L --> C
+    N --> C
+    P --> C
+    Q --> C
+    class A start
+    class E,G,I,J,M,O decision
+    class B,F,H,K,L,N,P,Q process
+    class C,D io
+
+# Short flow for the presentation: at most nine boxes, drawn left to right on one slide.
+overview: |
+    A([Four times per second]) --> B[/Air sensor, soil probe, float switch/]
+    B --> C{Tank empty or probe implausible?}
+    C -- Yes --> D[Pump off, show the reason]
+    C -- No --> E{Soil below the start threshold?}
+    E -- No --> F[Pump stays off]
+    E -- Yes --> G[Pump on until wet enough or the longest run]
+    G --> H[Rest time before the next run]
+
+pseudocode: |
+  setup: pump LOW, load checked settings from flash, mount web files, start access point and server
+
+  every 2 s:    read SHT31 (verify both checksums), average 16 probe samples, compute moisture and plausibility
+  every 0.25 s: water = float switch closed
+                if not water: pump off, block = tank empty
+                else if automatic and probe not plausible: pump off, block = probe fault
+                else if pump on: stop after the longest run, or when wet enough (auto), or when released (manual)
+                else if resting: stay off
+                else: start when moisture < start (auto) or on a manual request
+                a manual request is cleared whenever the pump stops or is blocked
+  always:       serve files from LittleFS and the JSON API
+
+wiring_notes:
+  - The SHT31 and the probe are powered from 3.3 V. The probe output then stays inside the 0 to 3.3 V range of Pin 2 / GPIO34.
+  - SDA and SCL need pull-ups to 3.3 V; most breakout boards carry them.
+  - The float switch is wired so that it is closed while there is water. A broken wire then looks like an empty tank and blocks the pump.
+  - A 10 kOhm resistor from the MOSFET input to ground keeps the pump off while the board resets.
+  - The pump needs a diode across its terminals if the switch module has none; without it the switch-off spike can destroy the MOSFET.
+  - Keep the electronics above and away from the water, and let cables form a drip loop.
+
+wiring_order:
+  - Connect the SHT31 - VIN to Pin 13 or Pin 14, GND to Pin 12 or Pin 31, SDA to Pin 23 / GPIO21, SCL to Pin 18 / GPIO22.
+  - Connect the probe - VCC to Pin 13 or Pin 14, GND, AOUT to Pin 2 / GPIO34.
+  - Connect the float switch between Pin 7 / GPIO32 and ground.
+  - Connect the MOSFET module - SIG to Pin 37 / GPIO26 with the pull-down, GND to the board ground.
+  - Wire the pump circuit last - supply plus through the fuse to the pump, pump minus to the module, module to supply minus.
+
+safety:
+  - Use a low-voltage pump only (12 V or less). Nothing in this project may be connected to mains voltage.
+  - Water and electronics - mount the board in a splash-proof box outside the wet area.
+  - Fuse the pump supply and size the fuse for the pump, not for the supply.
+  - Test every interlock by hand before leaving the system unattended, and place the bed where an overflow does no damage.
+
+calibration:
+  - Save the dry point with the probe in air and the wet point with the probe in water up to its marked line.
+  - Insert the probe in the soil of the bed and note the reading one hour after a thorough watering; choose the stop threshold slightly below it.
+  - Choose the start threshold from the reading at which the plants should be watered.
+  - Measure the pump flow in millilitres per second and set the longest run from the water one watering should deliver.
+
+experiments:
+  - [E1, Probe curve, "Weigh a soil sample while it dries and record the reading", Reading against water mass, Report the curve and its repeatability]
+  - [E2, Air sensor check, "Compare with a reference thermometer and hygrometer at three conditions", Difference to the reference, Defined with the supervisor]
+  - [E3, Control behaviour, "Run automatic mode for several days and log the moisture", "Moisture band, waterings per day", Moisture stays between the thresholds]
+  - [E4, Water use, "Compare a fixed timer and the hysteresis rule on two equal beds", Water volume per day, Report the difference]
+  - [E5, Interlocks, "Empty the tank, unplug the probe and the float switch during a run", Reaction time and pump state, Pump off within 1 s in every case]
+  - [E6, False activations, "Disturb the probe and switch the Wi-Fi off and on", Number of unwanted starts, None]
+
+troubleshooting:
+  - [Page says the web files are missing, "Run `pio run --target uploadfs`; the program and the files are two uploads"]
+  - [Air sensor does not answer, "Check SDA and SCL, the 3.3 V supply and the address 0x44 (ADDR pin low)"]
+  - [Moisture stays at 0 or 100, "Calibrate both points; the dry reading must be the higher one"]
+  - [Probe fault although it is connected, "Reading far outside the calibrated span - recalibrate in this soil"]
+  - [Pump never starts, "Tank reported empty, rest time running, or the module does not switch at 3.3 V"]
+  - [Board resets when the pump switches, "Flyback diode missing or grounds joined far from the module"]
+
+literature:
+  - Soil water content measurement - capacitive, resistive and tensiometric methods and their calibration
+  - Irrigation scheduling from soil moisture and from evapotranspiration models
+  - On-off control with hysteresis and its limit cycle
+  - Safety interlocks and fail-safe design in automation
+  - Embedded web servers and local-first IoT devices
+
+limitations:
+  - No bench or field results exist for this reference implementation.
+  - The moisture scale is relative to one probe and one soil.
+  - One probe represents the whole bed.
+  - The access point has a fixed default password in the source and no user management.
+
+future_work:
+  - Add ventilation and shading from temperature and light.
+  - Log data and show daily water use.
+  - Compare the hysteresis rule with a model-based rule that predicts drying.
+  - Support several beds with one pump and valves.

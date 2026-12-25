@@ -79,7 +79,7 @@ pio run --target uploadfs
 pio device monitor -b 115200
 ```
 
-`uploadfs` writes the `data/` folder to the board. Without it the touch pads still work, and the page explains what is missing.
+`uploadfs` writes the `web_control/` folder to the board. Without it the touch pads still work, and the page explains what is missing.
 
 ## First Run
 

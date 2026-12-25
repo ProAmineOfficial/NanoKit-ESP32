@@ -2,7 +2,7 @@
 
 # NanoKit-ESP32
 
-**The official PlatformIO ecosystem for the NanoKit Integrated ESP32 Dev Board**
+**The official PlatformIO & Circuit Studio ecosystem for the NanoKit Integrated ESP32 Dev Board**
 
 <p>
 <strong>English</strong> ·
@@ -57,7 +57,7 @@
 
 ![ESP32 Pinout (NanoKit Integrated ESP32) Datasheet](assets/images/nanokit-integrated-esp32-pinout-v2020-smd-tht.jpg)
 
-NanoKit Integrated ESP32 Dev Board is an embedded development platform for IoT, AI, robotics, education, and professional prototyping. This repository is organized for PlatformIO examples, complete applications, open-source projects, graduation projects, simulation resources, documentation, articles, tutorials, and reusable templates.
+NanoKit Integrated ESP32 Dev Board is an embedded development platform for IoT, AI, robotics, education, and professional prototyping. This repository is organized for PlatformIO & Circuit Studio examples, complete applications, open-source projects, graduation projects for universities and institutes, simulation resources, documentation, articles, tutorials, and reusable templates.
 
 The NanoKit board is part of the wider UMT hardware vision, but this repository's firmware uses standard PlatformIO Arduino C++ and ESP32 GPIO numbers so every project compiles and runs directly in PlatformIO.
 
@@ -86,10 +86,10 @@ Every project README lists the parts, the NanoKit pin table, the wiring order, a
 
 | Path | Purpose |
 |---|---|
-| [`examples_on_platformio/`](examples_on_platformio/README.md) | Focused PlatformIO examples without a user interface: one board feature, sensor, or module per example. |
-| [`applications_on_platformio/`](applications_on_platformio/README.md) | Complete applications with a user interface, such as web apps served by NanoKit with buttons, sliders, and dashboards. |
-| [`open_source_projects/`](open_source_projects/README.md) | Larger original NanoKit projects such as NanoKit Drone 4X, plus community, contributor, showcase, and hackathon areas. |
-| [`graduation_projects/`](graduation_projects/README.md) | Bachelor, master, engineering, institute, capstone, and thesis project workspaces. |
+| [Examples on PlatformIO & Circuit Studio](examples_on_platformio/README.md) | Focused PlatformIO examples without a user interface: one board feature, sensor, or module per example. |
+| [Applications on PlatformIO & Circuit Studio](applications_on_platformio/README.md) | Complete applications with a user interface, such as web apps served by NanoKit with buttons, sliders, and dashboards. |
+| [Open Source Projects on PlatformIO & Circuit Studio](open_source_projects/README.md) | Larger original NanoKit projects such as NanoKit Drone 4X, plus community, contributor, showcase, and hackathon areas. |
+| [Graduation Projects for Universities and Institutes](graduation_projects/README.md) | Unified engineering project workspaces for universities and institutes, with PlatformIO and Circuit Studio integration. |
 | `tutorials/` | Beginner to advanced tutorials, project guides, and video link indexes. |
 | `articles/` | Technical articles on embedded systems, IoT, AI, robotics, PlatformIO, NanoKit, and UMT. |
 | `docs/` | Getting started, installation, hardware, software, API, troubleshooting, roadmap, architecture, and translations. |
@@ -131,6 +131,14 @@ The tree below is generated from the current repository contents. Select its tit
 <!-- GENERATED_REPOSITORY_TREE:START -->
 ```text
 NanoKit-ESP32/
+|-- .agents/
+|   `-- skills/
+|       `-- nanokit-project-authoring/
+|           `-- SKILL.md
+|-- .claude/
+|   `-- skills/
+|       `-- nanokit-project-authoring/
+|           `-- SKILL.md
 |-- .githooks/
 |   `-- pre-commit
 |-- .github/
@@ -183,10 +191,6 @@ NanoKit-ESP32/
 |   |   |-- assets/
 |   |   |   |-- README.md
 |   |   |   `-- web-interface.png
-|   |   |-- data/
-|   |   |   |-- app.js
-|   |   |   |-- index.html
-|   |   |   `-- style.css
 |   |   |-- docs/
 |   |   |   |-- Implementation_Guide.md
 |   |   |   |-- Safety.md
@@ -206,6 +210,17 @@ NanoKit-ESP32/
 |   |   |-- test/
 |   |   |   |-- mock_board.py
 |   |   |   `-- README.md
+|   |   |-- web_control/
+|   |   |   |-- assets/
+|   |   |   |   |-- icon-192.png
+|   |   |   |   |-- icon-512.png
+|   |   |   |   |-- web-control-app.css
+|   |   |   |   `-- web-control-app.js
+|   |   |   |-- app.js
+|   |   |   |-- index.html
+|   |   |   |-- manifest.json
+|   |   |   |-- service-worker.js
+|   |   |   `-- style.css
 |   |   |-- .gitignore
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
@@ -711,20 +726,355 @@ NanoKit-ESP32/
 |   |-- PROJECT_STANDARD.md
 |   `-- README.md
 |-- graduation_projects/
-|   |-- bachelor_projects/
+|   |-- 01_line_following_robot/
+|   |   |-- .genius/
+|   |   |   |-- project.json
+|   |   |   |-- README.md
+|   |   |   `-- VALIDATION_REPORT.md
+|   |   |-- academic/
+|   |   |   |-- figures/
+|   |   |   |   `-- circuit-view.jpg
+|   |   |   |-- line_following_robot-presentation.pptx
+|   |   |   |-- line_following_robot-report.docx
+|   |   |   |-- package.json
+|   |   |   `-- project.yaml
+|   |   |-- docs/
+|   |   |   |-- Implementation_Guide.md
+|   |   |   `-- Wiring.md
+|   |   |-- images/
+|   |   |   |-- circuit-view.svg
+|   |   |   |-- connection-diagram.md
+|   |   |   `-- system-diagram.md
+|   |   |-- include/
+|   |   |   `-- line_logic.h
+|   |   |-- src/
+|   |   |   `-- main.cpp
+|   |   |-- test/
+|   |   |   `-- test_line_logic.cpp
+|   |   |-- nanokit.yaml
+|   |   |-- platformio.ini
 |   |   `-- README.md
-|   |-- capstone_projects/
+|   |-- 02_obstacle_avoidance_robot/
+|   |   |-- .genius/
+|   |   |   |-- project.json
+|   |   |   |-- README.md
+|   |   |   `-- VALIDATION_REPORT.md
+|   |   |-- academic/
+|   |   |   |-- figures/
+|   |   |   |   `-- circuit-view.jpg
+|   |   |   |-- obstacle_avoidance_robot-presentation.pptx
+|   |   |   |-- obstacle_avoidance_robot-report.docx
+|   |   |   |-- package.json
+|   |   |   `-- project.yaml
+|   |   |-- docs/
+|   |   |   |-- Implementation_Guide.md
+|   |   |   `-- Wiring.md
+|   |   |-- images/
+|   |   |   |-- circuit-view.svg
+|   |   |   |-- connection-diagram.md
+|   |   |   `-- system-diagram.md
+|   |   |-- include/
+|   |   |   |-- avoid_logic.h
+|   |   |   `-- robot_base.h
+|   |   |-- src/
+|   |   |   `-- main.cpp
+|   |   |-- test/
+|   |   |   `-- test_avoid_logic.cpp
+|   |   |-- nanokit.yaml
+|   |   |-- platformio.ini
 |   |   `-- README.md
-|   |-- engineering_projects/
+|   |-- 03_vision_lane_following_robot/
+|   |   |-- .genius/
+|   |   |   |-- project.json
+|   |   |   |-- README.md
+|   |   |   `-- VALIDATION_REPORT.md
+|   |   |-- academic/
+|   |   |   |-- figures/
+|   |   |   |   `-- circuit-view.jpg
+|   |   |   |-- package.json
+|   |   |   |-- project.yaml
+|   |   |   |-- vision_lane_following_robot-presentation.pptx
+|   |   |   `-- vision_lane_following_robot-report.docx
+|   |   |-- camera_node/
+|   |   |   |-- include/
+|   |   |   |   `-- camera_pins.h
+|   |   |   |-- src/
+|   |   |   |   `-- main.cpp
+|   |   |   |-- platformio.ini
+|   |   |   `-- README.md
+|   |   |-- docs/
+|   |   |   |-- Implementation_Guide.md
+|   |   |   `-- Wiring.md
+|   |   |-- images/
+|   |   |   |-- circuit-view.svg
+|   |   |   |-- connection-diagram.md
+|   |   |   `-- system-diagram.md
+|   |   |-- include/
+|   |   |   |-- lane_logic.h
+|   |   |   `-- robot_base.h
+|   |   |-- src/
+|   |   |   `-- main.cpp
+|   |   |-- test/
+|   |   |   `-- test_lane_logic.cpp
+|   |   |-- nanokit.yaml
+|   |   |-- platformio.ini
 |   |   `-- README.md
-|   |-- institute_projects/
+|   |-- 04_maze_mapping_robot/
+|   |   |-- .genius/
+|   |   |   |-- project.json
+|   |   |   |-- README.md
+|   |   |   `-- VALIDATION_REPORT.md
+|   |   |-- academic/
+|   |   |   |-- figures/
+|   |   |   |   `-- circuit-view.jpg
+|   |   |   |-- maze_mapping_robot-presentation.pptx
+|   |   |   |-- maze_mapping_robot-report.docx
+|   |   |   |-- package.json
+|   |   |   `-- project.yaml
+|   |   |-- docs/
+|   |   |   |-- Implementation_Guide.md
+|   |   |   `-- Wiring.md
+|   |   |-- images/
+|   |   |   |-- circuit-view.svg
+|   |   |   |-- connection-diagram.md
+|   |   |   `-- system-diagram.md
+|   |   |-- include/
+|   |   |   |-- maze_logic.h
+|   |   |   `-- robot_base.h
+|   |   |-- src/
+|   |   |   `-- main.cpp
+|   |   |-- test/
+|   |   |   `-- test_maze_logic.cpp
+|   |   |-- nanokit.yaml
+|   |   |-- platformio.ini
 |   |   `-- README.md
-|   |-- master_projects/
+|   |-- 05_cnc_xy_plotter/
+|   |   |-- .genius/
+|   |   |   |-- project.json
+|   |   |   |-- README.md
+|   |   |   `-- VALIDATION_REPORT.md
+|   |   |-- academic/
+|   |   |   |-- figures/
+|   |   |   |   `-- circuit-view.jpg
+|   |   |   |-- cnc_xy_plotter-presentation.pptx
+|   |   |   |-- cnc_xy_plotter-report.docx
+|   |   |   |-- package.json
+|   |   |   `-- project.yaml
+|   |   |-- docs/
+|   |   |   |-- Implementation_Guide.md
+|   |   |   `-- Wiring.md
+|   |   |-- images/
+|   |   |   |-- circuit-view.svg
+|   |   |   |-- connection-diagram.md
+|   |   |   `-- system-diagram.md
+|   |   |-- include/
+|   |   |   `-- plotter_logic.h
+|   |   |-- src/
+|   |   |   `-- main.cpp
+|   |   |-- test/
+|   |   |   `-- test_plotter_logic.cpp
+|   |   |-- nanokit.yaml
+|   |   |-- platformio.ini
+|   |   `-- README.md
+|   |-- 06_cnc_digital_twin/
+|   |   |-- .genius/
+|   |   |   |-- project.json
+|   |   |   |-- README.md
+|   |   |   `-- VALIDATION_REPORT.md
+|   |   |-- academic/
+|   |   |   |-- figures/
+|   |   |   |   `-- circuit-view.jpg
+|   |   |   |-- cnc_digital_twin-presentation.pptx
+|   |   |   |-- cnc_digital_twin-report.docx
+|   |   |   |-- package.json
+|   |   |   `-- project.yaml
+|   |   |-- docs/
+|   |   |   |-- Implementation_Guide.md
+|   |   |   |-- Web_Control.md
+|   |   |   `-- Wiring.md
+|   |   |-- images/
+|   |   |   |-- circuit-view.svg
+|   |   |   |-- connection-diagram.md
+|   |   |   `-- system-diagram.md
+|   |   |-- include/
+|   |   |   |-- twin_logic.h
+|   |   |   `-- web_files.h
+|   |   |-- src/
+|   |   |   `-- main.cpp
+|   |   |-- test/
+|   |   |   `-- test_twin_logic.cpp
+|   |   |-- web_control/
+|   |   |   |-- assets/
+|   |   |   |   |-- icon-192.png
+|   |   |   |   |-- icon-512.png
+|   |   |   |   |-- nanokit-ui.js
+|   |   |   |   |-- web-control-app.css
+|   |   |   |   `-- web-control-app.js
+|   |   |   |-- app.js
+|   |   |   |-- index.html
+|   |   |   |-- manifest.json
+|   |   |   |-- service-worker.js
+|   |   |   `-- style.css
+|   |   |-- nanokit.yaml
+|   |   |-- platformio.ini
+|   |   `-- README.md
+|   |-- 07_smart_greenhouse/
+|   |   |-- .genius/
+|   |   |   |-- project.json
+|   |   |   |-- README.md
+|   |   |   `-- VALIDATION_REPORT.md
+|   |   |-- academic/
+|   |   |   |-- figures/
+|   |   |   |   `-- circuit-view.jpg
+|   |   |   |-- package.json
+|   |   |   |-- project.yaml
+|   |   |   |-- smart_greenhouse-presentation.pptx
+|   |   |   `-- smart_greenhouse-report.docx
+|   |   |-- docs/
+|   |   |   |-- Implementation_Guide.md
+|   |   |   |-- Web_Control.md
+|   |   |   `-- Wiring.md
+|   |   |-- images/
+|   |   |   |-- circuit-view.svg
+|   |   |   |-- connection-diagram.md
+|   |   |   `-- system-diagram.md
+|   |   |-- include/
+|   |   |   |-- irrigation_logic.h
+|   |   |   `-- web_files.h
+|   |   |-- src/
+|   |   |   `-- main.cpp
+|   |   |-- test/
+|   |   |   `-- test_irrigation_logic.cpp
+|   |   |-- web_control/
+|   |   |   |-- assets/
+|   |   |   |   |-- icon-192.png
+|   |   |   |   |-- icon-512.png
+|   |   |   |   |-- nanokit-ui.js
+|   |   |   |   |-- web-control-app.css
+|   |   |   |   `-- web-control-app.js
+|   |   |   |-- app.js
+|   |   |   |-- index.html
+|   |   |   |-- manifest.json
+|   |   |   |-- service-worker.js
+|   |   |   `-- style.css
+|   |   |-- nanokit.yaml
+|   |   |-- platformio.ini
+|   |   `-- README.md
+|   |-- 08_industrial_condition_monitor/
+|   |   |-- .genius/
+|   |   |   |-- project.json
+|   |   |   |-- README.md
+|   |   |   `-- VALIDATION_REPORT.md
+|   |   |-- academic/
+|   |   |   |-- figures/
+|   |   |   |   `-- circuit-view.jpg
+|   |   |   |-- industrial_condition_monitor-presentation.pptx
+|   |   |   |-- industrial_condition_monitor-report.docx
+|   |   |   |-- package.json
+|   |   |   `-- project.yaml
+|   |   |-- docs/
+|   |   |   |-- Implementation_Guide.md
+|   |   |   |-- Web_Control.md
+|   |   |   `-- Wiring.md
+|   |   |-- images/
+|   |   |   |-- circuit-view.svg
+|   |   |   |-- connection-diagram.md
+|   |   |   `-- system-diagram.md
+|   |   |-- include/
+|   |   |   |-- vibration_logic.h
+|   |   |   `-- web_files.h
+|   |   |-- src/
+|   |   |   `-- main.cpp
+|   |   |-- test/
+|   |   |   `-- test_vibration_logic.cpp
+|   |   |-- web_control/
+|   |   |   |-- assets/
+|   |   |   |   |-- icon-192.png
+|   |   |   |   |-- icon-512.png
+|   |   |   |   |-- nanokit-ui.js
+|   |   |   |   |-- web-control-app.css
+|   |   |   |   `-- web-control-app.js
+|   |   |   |-- app.js
+|   |   |   |-- index.html
+|   |   |   |-- manifest.json
+|   |   |   |-- service-worker.js
+|   |   |   `-- style.css
+|   |   |-- nanokit.yaml
+|   |   |-- platformio.ini
+|   |   `-- README.md
+|   |-- 09_smart_energy_monitor/
+|   |   |-- .genius/
+|   |   |   |-- project.json
+|   |   |   |-- README.md
+|   |   |   `-- VALIDATION_REPORT.md
+|   |   |-- academic/
+|   |   |   |-- figures/
+|   |   |   |   `-- circuit-view.jpg
+|   |   |   |-- package.json
+|   |   |   |-- project.yaml
+|   |   |   |-- smart_energy_monitor-presentation.pptx
+|   |   |   `-- smart_energy_monitor-report.docx
+|   |   |-- docs/
+|   |   |   |-- Implementation_Guide.md
+|   |   |   |-- Web_Control.md
+|   |   |   `-- Wiring.md
+|   |   |-- images/
+|   |   |   |-- circuit-view.svg
+|   |   |   |-- connection-diagram.md
+|   |   |   `-- system-diagram.md
+|   |   |-- include/
+|   |   |   |-- energy_logic.h
+|   |   |   `-- web_files.h
+|   |   |-- src/
+|   |   |   `-- main.cpp
+|   |   |-- test/
+|   |   |   `-- test_energy_logic.cpp
+|   |   |-- web_control/
+|   |   |   |-- assets/
+|   |   |   |   |-- icon-192.png
+|   |   |   |   |-- icon-512.png
+|   |   |   |   |-- nanokit-ui.js
+|   |   |   |   |-- web-control-app.css
+|   |   |   |   `-- web-control-app.js
+|   |   |   |-- app.js
+|   |   |   |-- index.html
+|   |   |   |-- manifest.json
+|   |   |   |-- service-worker.js
+|   |   |   `-- style.css
+|   |   |-- nanokit.yaml
+|   |   |-- platformio.ini
+|   |   `-- README.md
+|   |-- 10_smart_conveyor_sorter/
+|   |   |-- .genius/
+|   |   |   |-- project.json
+|   |   |   |-- README.md
+|   |   |   `-- VALIDATION_REPORT.md
+|   |   |-- academic/
+|   |   |   |-- figures/
+|   |   |   |   `-- circuit-view.jpg
+|   |   |   |-- package.json
+|   |   |   |-- project.yaml
+|   |   |   |-- smart_conveyor_sorter-presentation.pptx
+|   |   |   `-- smart_conveyor_sorter-report.docx
+|   |   |-- docs/
+|   |   |   |-- Implementation_Guide.md
+|   |   |   `-- Wiring.md
+|   |   |-- images/
+|   |   |   |-- circuit-view.svg
+|   |   |   |-- connection-diagram.md
+|   |   |   `-- system-diagram.md
+|   |   |-- include/
+|   |   |   `-- sorter_logic.h
+|   |   |-- src/
+|   |   |   `-- main.cpp
+|   |   |-- test/
+|   |   |   `-- test_sorter_logic.cpp
+|   |   |-- nanokit.yaml
+|   |   |-- platformio.ini
 |   |   `-- README.md
 |   |-- templates/
-|   |   `-- README.md
-|   |-- university_thesis/
-|   |   `-- README.md
+|   |   |-- README.md
+|   |   `-- student.example.yaml
 |   |-- PROJECT_STANDARD.md
 |   `-- README.md
 |-- open_source_projects/
@@ -761,6 +1111,7 @@ NanoKit-ESP32/
 |   |   |   |-- Calibration.md
 |   |   |   |-- Camera_Audio_Node.md
 |   |   |   |-- Camera_Integration.md
+|   |   |   |-- Flight_Deck_Web_Control.md
 |   |   |   |-- Open_Source_References.md
 |   |   |   |-- PID_Tuning.md
 |   |   |   |-- Safety.md
@@ -813,12 +1164,16 @@ NanoKit-ESP32/
 |   |   |   |   `-- README.md
 |   |   |   |-- web_control/
 |   |   |   |   |-- assets/
-|   |   |   |   |   `-- nanokit-drone-4x-reference.png
+|   |   |   |   |   |-- icon-192.png
+|   |   |   |   |   |-- icon-512.png
+|   |   |   |   |   |-- nanokit-drone-4x-reference.png
+|   |   |   |   |   |-- web-control-app.css
+|   |   |   |   |   `-- web-control-app.js
 |   |   |   |   |-- app.js
 |   |   |   |   |-- index.html
 |   |   |   |   |-- manifest.json
-|   |   |   |   |-- README.md
-|   |   |   |   `-- styles.css
+|   |   |   |   |-- service-worker.js
+|   |   |   |   `-- style.css
 |   |   |   |-- .gitignore
 |   |   |   `-- platformio.ini
 |   |   |-- images/
@@ -852,6 +1207,18 @@ NanoKit-ESP32/
 |   `-- README.md
 |-- templates/
 |   |-- application_template/
+|   |   |-- web_control/
+|   |   |   |-- assets/
+|   |   |   |   |-- icon-192.png
+|   |   |   |   |-- icon-512.png
+|   |   |   |   |-- nanokit-ui.js
+|   |   |   |   |-- web-control-app.css
+|   |   |   |   `-- web-control-app.js
+|   |   |   |-- app.js
+|   |   |   |-- index.html
+|   |   |   |-- manifest.json
+|   |   |   |-- service-worker.js
+|   |   |   `-- style.css
 |   |   `-- README.md
 |   |-- documentation_template/
 |   |   `-- README.md
@@ -861,6 +1228,16 @@ NanoKit-ESP32/
 |   |   `-- README.md
 |   `-- README.md
 |-- tools/
+|   |-- academic/
+|   |   |-- __init__.py
+|   |   |-- blocks.py
+|   |   |-- docx_kit.py
+|   |   |-- flow.py
+|   |   |-- model.py
+|   |   |-- pptx_kit.py
+|   |   |-- report.py
+|   |   |-- scene.py
+|   |   `-- slides.py
 |   |-- genius/
 |   |   |-- assets/
 |   |   |   `-- nanokit-board-top.webp
@@ -870,11 +1247,16 @@ NanoKit-ESP32/
 |   |   |-- generate.py
 |   |   `-- README.md
 |   |-- tests/
-|   |   `-- test_firmware_bundle.py
+|   |   |-- test_academic_package.py
+|   |   |-- test_firmware_bundle.py
+|   |   |-- test_repository_standards.py
+|   |   `-- test_web_control.py
+|   |-- academic_package.py
 |   |-- firmware_bundle.py
 |   |-- README.md
 |   |-- sync_with_github.ps1
-|   `-- update_repository_index.py
+|   |-- update_repository_index.py
+|   `-- web_control.py
 |-- tutorials/
 |   |-- advanced/
 |   |   `-- README.md
@@ -889,7 +1271,9 @@ NanoKit-ESP32/
 |   `-- README.md
 |-- .gitattributes
 |-- .gitignore
+|-- AGENTS.md
 |-- CHANGELOG.md
+|-- CLAUDE.md
 |-- CONTRIBUTING.md
 |-- DEVELOPMENT_CREDIT.md
 |-- LICENSE

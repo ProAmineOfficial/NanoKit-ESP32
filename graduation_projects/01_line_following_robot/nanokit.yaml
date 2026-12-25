@@ -1,0 +1,89 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+genius: 1
+name: Line-Following Mobile Robot
+category: graduation
+status: bench-development
+board: nanokit-esp32
+summary: Two-wheel robot that follows a dark line with five reflectance sensors and a PD steering controller.
+
+firmware:
+  - id: main
+    name: Robot controller
+    role: line sensing · PD steering · motor safety
+    path: .
+    code_roots: [src, include]
+    wifi: false
+
+docs:
+  readme: README.md
+  wiring: docs/Wiring.md
+  images: images
+
+components:
+  - id: line_sensors
+    name: 5-channel reflectance array
+    kind: sensor
+    status: proposed
+    power: { rail: 3V3 }
+    note: "Analog outputs, powered from 3.3 V so no output can exceed the GPIO limit. Proposed until the exact module is measured on the bench."
+    pins:
+      - { pin: OUT1 far left, gpio: 36, dir: in, type: adc, symbol: SENSOR_1_PIN, note: "ADC1_CH0, input-only pin" }
+      - { pin: OUT2 left, gpio: 39, dir: in, type: adc, symbol: SENSOR_2_PIN, note: "ADC1_CH3, input-only pin" }
+      - { pin: OUT3 centre, gpio: 34, dir: in, type: adc, symbol: SENSOR_3_PIN, note: "ADC1_CH6, input-only pin" }
+      - { pin: OUT4 right, gpio: 35, dir: in, type: adc, symbol: SENSOR_4_PIN, note: "ADC1_CH7, input-only pin" }
+      - { pin: OUT5 far right, gpio: 32, dir: in, type: adc, symbol: SENSOR_5_PIN, note: ADC1_CH4 }
+      - { pin: VCC, rail: 3V3, note: Sensor supply }
+      - { pin: GND, rail: GND, note: Sensor ground }
+
+  - id: motor_driver
+    name: TB6612FNG dual motor driver
+    kind: driver
+    status: proposed
+    power: { rail: 3V3 }
+    note: "Logic from 3.3 V, motors from the fused battery on VM. Proposed until speed, direction and standby are verified on the bench."
+    pins:
+      - { pin: PWMA, gpio: 25, dir: out, type: pwm, symbol: LEFT_PWM_PIN, note: Speed of the left motor }
+      - { pin: AIN1, gpio: 26, dir: out, symbol: LEFT_IN1_PIN, note: Left motor direction input 1 }
+      - { pin: AIN2, gpio: 27, dir: out, symbol: LEFT_IN2_PIN, note: Left motor direction input 2 }
+      - { pin: STBY, gpio: 13, dir: out, symbol: DRIVER_STANDBY_PIN, note: "LOW puts both outputs to sleep; add a 10 kOhm pull-down so the driver sleeps during reset" }
+      - { pin: PWMB, gpio: 14, dir: out, type: pwm, symbol: RIGHT_PWM_PIN, note: Speed of the right motor }
+      - { pin: BIN1, gpio: 18, dir: out, symbol: RIGHT_IN1_PIN, note: Right motor direction input 1 }
+      - { pin: BIN2, gpio: 19, dir: out, symbol: RIGHT_IN2_PIN, note: Right motor direction input 2 }
+      - { pin: VCC, rail: 3V3, note: Logic supply of the driver }
+      - { pin: GND, rail: GND, note: "Common ground of board, driver and battery" }
+
+  - id: start_button
+    name: Start / stop push button
+    kind: sensor
+    status: confirmed
+    power: { rail: none }
+    pins:
+      - { pin: Leg 1, gpio: 4, dir: in, symbol: START_BUTTON_PIN, note: "Internal pull-up keeps the pin HIGH; pressing reads LOW" }
+      - { pin: Leg 2, rail: GND, note: Pressing connects the GPIO to ground }
+
+  - id: status_led
+    name: Onboard LED
+    kind: display
+    status: confirmed
+    power: { rail: none }
+    pins:
+      - { pin: LED, gpio: 2, dir: out, symbol: STATUS_LED_PIN, note: Shows the robot state without extra wiring }
+
+  - id: regulator
+    name: 5 V step-down regulator
+    kind: power
+    status: proposed
+    power: { rail: external }
+    note: "Feeds the board from the motor battery. Size it for at least 1 A and verify 5.0 V before connecting the board."
+    pins:
+      - { pin: OUT+ 5 V, rail: 5V, note: Runs the board; USB power is switched off automatically while it is present }
+      - { pin: OUT-, rail: GND, note: Regulator ground }
+
+externals:
+  - { id: battery, name: Fused 6-9 V battery }
+  - { id: motors, name: 2 DC gear motors }
+
+links:
+  - { from: battery, to: motor_driver, label: "VM via fuse and switch", kind: one }
+  - { from: battery, to: regulator, label: battery voltage, kind: one }
+  - { from: motor_driver, to: motors, label: "AO1/AO2 and BO1/BO2", kind: one }

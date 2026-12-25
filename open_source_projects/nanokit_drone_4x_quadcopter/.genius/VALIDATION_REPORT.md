@@ -4,7 +4,7 @@
 
 - Generator: NanoKit Genius Generator 1.1.0
 - Command: `python tools/genius/generate.py`
-- Generated: 2026-12-03 15:59:37 UTC
+- Generated: 2026-12-25 00:37:39 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED WITH WARNINGS** (0 errors, 1 warnings)
 
@@ -35,7 +35,7 @@
 - `open_source_projects/nanokit_drone_4x_quadcopter/firmware/src/core/safety_manager.cpp` · sha256 3446fe493a07
 - `open_source_projects/nanokit_drone_4x_quadcopter/firmware/src/main.cpp` · sha256 af5b6f858d7d
 - `open_source_projects/nanokit_drone_4x_quadcopter/firmware/src/navigation/navigation_manager.cpp` · sha256 45a922bd3e47
-- `open_source_projects/nanokit_drone_4x_quadcopter/firmware/src/network/flight_link.cpp` · sha256 488b057c75a2
+- `open_source_projects/nanokit_drone_4x_quadcopter/firmware/src/network/flight_link.cpp` · sha256 180a1e2c4294
 - `open_source_projects/nanokit_drone_4x_quadcopter/firmware/src/sensors/sensor_hub.cpp` · sha256 f134f23419c9
 - `open_source_projects/nanokit_drone_4x_quadcopter/firmware/src/storage/config_store.cpp` · sha256 febedac283d4
 - `open_source_projects/nanokit_drone_4x_quadcopter/nanokit.yaml` · sha256 5138faf2da9c

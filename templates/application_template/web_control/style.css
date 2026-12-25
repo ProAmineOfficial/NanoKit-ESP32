@@ -1,0 +1,57 @@
+/* © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* One style sheet for the board's web interface: light and dark, phone to desktop, no external file. */
+:root {
+  color-scheme: light dark;
+  --page: #f2f3f7; --card: rgba(255, 255, 255, 0.72); --line: rgba(15, 23, 42, 0.10);
+  --ink: #0f1723; --muted: #5b6676; --accent: #0a84ff; --good: #1f9d55; --warn: #c27a00; --bad: #d92d20;
+  --radius: 18px; --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #0b1017; --card: rgba(28, 36, 48, 0.72); --line: rgba(255, 255, 255, 0.10);
+          --ink: #f2f5f9; --muted: #9aa7b8; --shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font-size: 16px; line-height: 1.45;
+       -webkit-font-smoothing: antialiased; }
+header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 14px 20px;
+         background: var(--card); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px);
+         border-bottom: 1px solid var(--line); }
+header h1 { flex: 1; margin: 0; font-size: 1.1rem; font-weight: 650; letter-spacing: -0.01em; }
+main { max-width: 1080px; margin: 0 auto; padding: 20px; display: grid; gap: 16px;
+       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px;
+        box-shadow: var(--shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.card.wide { grid-column: 1 / -1; }
+@media (min-width: 640px) { .card.grow { grid-column: span 2; } }   /* A card that takes two columns when there is room. */
+.card h2 { margin: 0 0 10px; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+.value { font-size: 2.2rem; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.value small { font-size: 1rem; font-weight: 500; color: var(--muted); margin-left: 4px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0;
+       border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.row:first-of-type { border-top: 0; }
+.pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; font-size: 0.82rem;
+        font-weight: 600; background: var(--line); transition: background 0.3s, color 0.3s; }
+.pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.pill.good { color: var(--good); } .pill.warn { color: var(--warn); } .pill.bad { color: var(--bad); }
+button { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 11px 18px; cursor: pointer;
+         background: var(--accent); color: #fff; transition: transform 0.12s, opacity 0.2s; }
+button:active { transform: scale(0.97); }
+button.quiet { background: var(--line); color: var(--ink); }
+button.stop { background: var(--bad); font-size: 1.05rem; padding: 14px 22px; min-width: 120px; }
+button:disabled { opacity: 0.45; cursor: default; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+input[type="number"], textarea { font: inherit; width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line);
+                                 background: transparent; color: var(--ink); }
+textarea { min-height: 150px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.86rem; }
+label { display: block; font-size: 0.82rem; color: var(--muted); margin: 10px 0 4px; }
+canvas { display: block; width: 100%; height: 220px; }
+.note { font-size: 0.84rem; color: var(--muted); margin: 8px 0 0; }
+.banner { grid-column: 1 / -1; padding: 12px 16px; border-radius: 14px; font-weight: 600; background: rgba(217, 45, 32, 0.14);
+          color: var(--bad); }
+.banner[hidden] { display: none; }
+footer { max-width: 1080px; margin: 0 auto; padding: 6px 20px 28px; font-size: 0.8rem; color: var(--muted); }
+footer a { color: inherit; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

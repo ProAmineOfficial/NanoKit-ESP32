@@ -1,0 +1,17 @@
+{
+  "tool": "1.0.0",
+  "files": [
+    "vision_lane_following_robot-report.docx",
+    "vision_lane_following_robot-presentation.pptx"
+  ],
+  "circuit_view": "figures/circuit-view.jpg",
+  "student_details": false,
+  "sources": {
+    "tool": "1.0.0",
+    "academic/project.yaml": "fecabe57662446a78099a70a07c0fe28601769c7219273b753104ad9fa66b704",
+    "nanokit.yaml": "e777bce94f60ab4b22479971c7f0848209b189180a976b04935c31615cdc1ff3",
+    "images/circuit-view.svg": "f40eb185ae9286fb8281ca3cfd12b7a519ee0e3cf2e181d2d80f15a99c02e8ff",
+    "registry": "fd4b7a131db5ad7825334024255634fb68419dc576ad26066c392af15ed80b0f",
+    "source files": "c31d24dce6359ee25303c658a38cb0492cd29724aada745caabc0a9625ee7057"
+  }
+}

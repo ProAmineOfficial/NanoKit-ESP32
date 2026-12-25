@@ -1,0 +1,210 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Design sheet of the project. tools/academic_package.py builds the Word report and the PowerPoint
+# presentation from this file and from nanokit.yaml. Edit the text, then regenerate.
+title: Line-Following Mobile Robot
+keywords: [mobile robot, line following, reflectance sensor, PD control, ESP32, NanoKit]
+web: false
+
+abstract: >-
+  A two-wheel differential-drive robot follows a dark line on a bright floor. Five analog reflectance sensors
+  give the lateral position of the line, a proportional-derivative controller turns that position into two
+  wheel speeds, and a small state machine handles calibration, start, stop and a lost line. The controller is
+  a NanoKit Integrated ESP32 programmed with PlatformIO.
+
+problem: >-
+  A robot that follows a line with one or two on/off sensors oscillates and leaves the line in curves. The
+  project asks how a continuous position estimate from an array of sensors and a tuned PD controller improve
+  tracking accuracy and speed, and how the robot should behave when the line disappears.
+
+objectives:
+  - Estimate the line position continuously from five calibrated reflectance readings.
+  - Design and tune a PD steering controller for a differential-drive chassis.
+  - Define safe behaviour for calibration faults, a lost line and operator stop.
+  - Measure tracking error, lap time and recovery, and compare P control with PD control.
+
+scope: >-
+  Included: sensor calibration by sweeping, weighted position estimate, PD steering, lost-line search with
+  timeout, one start/stop button, tuning over the Serial Monitor. Not included: wheel encoders, speed control,
+  junction or branch handling, battery monitoring, wireless telemetry.
+
+bom:
+  - [NanoKit Integrated ESP32, 1, Controller]
+  - [5-channel analog reflectance sensor array, 1, Line position]
+  - [TB6612FNG dual motor driver, 1, Drives both motors]
+  - [Geared DC motor with wheel, 2, Traction]
+  - [Two-wheel chassis with caster, 1, Mechanics]
+  - ["Battery pack, 6 to 9 V, with fuse and switch", 1, Motor supply]
+  - [5 V step-down regulator (1 A or more), 1, Board supply from the battery]
+  - [Push button, 1, Calibrate / start / stop]
+  - [10 kOhm resistor, 1, Pull-down on the driver's STBY input]
+
+power: >-
+  The battery feeds the motor driver (VM) through a fuse and a switch, and a 5 V step-down regulator that runs
+  the board through Pin 11 or Pin 32. The sensors and the driver logic take 3.3 V from Pin 13 or Pin 14. All
+  grounds meet at one point. Never power the motors from the board's 5 V or 3.3 V pins.
+
+features:
+  - [Sensor calibration and normalisation, host-tested]
+  - [Weighted line position with lost-line memory, host-tested]
+  - [PD steering with output clamping, host-tested]
+  - [Motor driver control with standby as the safe state, not hardware-tested]
+  - [State machine with button and status LED, not hardware-tested]
+  - [Tuning commands over the Serial Monitor, not hardware-tested]
+  - [Wheel encoders and speed control, not implemented]
+
+interface: |
+  Serial Monitor at 115200 baud:
+
+  | Command | Effect |
+  |---|---|
+  | `kp <value>` | Proportional gain, 0 to 2 |
+  | `kd <value>` | Derivative gain, 0 to 20 |
+  | `speed <value>` | Base speed, 0 to 220 PWM counts |
+  | `status` | Current state and gains |
+  | `stop` | Stop the motors and return to IDLE |
+
+  The onboard LED shows the state: short flash IDLE, fast blink CALIBRATING, solid READY, slow blink RUNNING, long on FAULT.
+
+first_run:
+  - Lift the robot so the wheels are free and upload the firmware.
+  - Press the button; during the fast blink move the sensors slowly across the line several times.
+  - A solid LED means the calibration is usable. A long-on LED means one sensor never saw both floor and line.
+  - Put the robot on the line and press the button again to start. The same button always stops it.
+
+host_test: g++ -std=c++17 -Wall -Wextra -Iinclude test/test_line_logic.cpp -o test_line_logic && ./test_line_logic
+
+theory:
+  - name: Sensor normalisation
+    text: >-
+      Each sensor has its own offset and gain, so raw readings cannot be compared directly. During calibration
+      the firmware records the smallest and largest raw value of every sensor and afterwards scales each
+      reading to the range 0 (floor) to 1000 (line).
+    equations:
+      - "n_i = 1000 * (raw_i - min_i) / (max_i - min_i),   clamped to 0..1000"
+  - name: Line position
+    text: >-
+      The position is the weighted average of the sensor indices, shifted so that zero means the line is under
+      the centre sensor. When no sensor sees the line, the estimate saturates to the side where the line was
+      seen last.
+    equations:
+      - "p = (sum_i n_i * 1000 * i) / (sum_i n_i) - 2000,   i = 0..4,   p in -2000..+2000"
+  - name: PD steering
+    text: >-
+      The error is the position itself, because the target is zero. The derivative term uses the change of
+      the error between two control steps of 5 ms. The correction is added to one wheel and subtracted from
+      the other, and both results are clamped.
+    equations:
+      - "u = Kp * e + Kd * (e - e_prev)"
+      - "left = clamp(base + u, 0, max)      right = clamp(base - u, 0, max)"
+
+flowchart: |
+    A([Power on]) --> B[Driver in standby, state IDLE]
+    B --> C{Button pressed?}
+    C -- No --> C
+    C -- Yes --> D[/Record min and max of each sensor for 5 s/]
+    D --> E{Every sensor span large enough?}
+    E -- No --> F[State FAULT] --> C
+    E -- Yes --> G[State READY]
+    G --> H{Button pressed?}
+    H -- No --> H
+    H -- Yes --> I[Wake driver, state RUNNING]
+    I --> J[/Read and normalise five sensors/]
+    J --> K{Line seen?}
+    K -- Yes --> L[PD steering, set both speeds]
+    K -- No --> M{Lost longer than 0.8 s?}
+    M -- No --> N[Pivot slowly towards the last side]
+    M -- Yes --> F
+    L --> O{Button pressed?}
+    N --> O
+    O -- No --> J
+    O -- Yes --> B
+    class A start
+    class C,E,H,K,M,O decision
+    class B,F,G,I,L,N process
+    class D,J io
+
+# Short flow for the presentation: at most nine boxes, drawn left to right on one slide.
+overview: |
+    A([Power on]) --> B[Calibrate: min and max of each sensor]
+    B --> C[/Read and normalise five sensors/]
+    C --> D[Locate the line: weighted average]
+    D --> E[PD steering sets both motor speeds]
+    E --> F{Line lost for 0.8 s, or button?}
+    F -- No --> C
+    F -- Yes --> G[Stop the motors]
+
+pseudocode: |
+  setup: driver standby LOW, PWM 20 kHz, state = IDLE
+
+  every loop:
+    read serial commands, update LED, read button
+    IDLE or FAULT: button -> reset calibration, state = CALIBRATING
+    CALIBRATING:   update min/max; after 5 s -> READY if every span >= 400, else FAULT
+    READY:         button -> wake driver, state = RUNNING
+    RUNNING:       button -> stop, state = IDLE
+                   every 5 ms:
+                     normalise readings; position = weighted average - 2000
+                     if line seen: left, right = PD(position)
+                     else if lost > 0.8 s: stop, state = FAULT
+                     else: pivot towards the last side at search speed
+
+wiring_notes:
+  - The sensor array is powered from 3.3 V, so its analog outputs stay inside the 0 to 3.3 V range of the ADC pins.
+  - Four of the five sensor pins are input-only pins (Pin 5, Pin 4, Pin 2, Pin 6); they are used here only as analog inputs.
+  - A 10 kOhm resistor from STBY to GND keeps the driver asleep while the board resets and its pins float.
+  - Pin 15 / GPIO14 shows a short burst of pulses while the ESP32 boots; with the driver in standby the motors do not react.
+  - Mount the sensor array 3 to 6 mm above the floor and shield it from direct sunlight.
+  - Twist the motor wires and keep them away from the sensor cable.
+
+wiring_order:
+  - Connect all grounds - battery minus, regulator, driver, sensor array, Pin 12 or Pin 31.
+  - Adjust the regulator to 5.0 V with a multimeter before connecting it to Pin 11 or Pin 32.
+  - Connect the sensor array - VCC to Pin 13 or Pin 14, the five outputs to Pin 5, Pin 4, Pin 2, Pin 6 and Pin 7.
+  - Connect the driver logic - VCC to Pin 13 or Pin 14, PWMA, AIN1, AIN2, STBY, PWMB, BIN1, BIN2 as in the table, and the pull-down on STBY.
+  - Connect the button between Pin 10 / GPIO4 and ground.
+  - Connect the motors to AO1/AO2 and BO1/BO2, then the battery to VM through the fuse and the switch, last.
+
+safety:
+  - Test with the wheels off the ground first; a wrong gain makes the robot spin at once.
+  - The battery needs a fuse close to its positive terminal and a switch within reach.
+  - The button stops the robot, but it is software. Keep a hand on the power switch during the first runs.
+  - Charge lithium cells only with a proper charger and never leave them unattended.
+
+calibration:
+  - Print the raw readings with the robot on the floor and on the line; the two values of each sensor must differ by at least 400 counts.
+  - Adjust the sensor height until all five spans are similar.
+  - Run the built-in calibration and repeat it whenever the floor or the lighting changes.
+  - Tune Kp with Kd at zero until the robot follows a straight line with a small steady oscillation, then raise Kd until the oscillation dies out.
+  - Raise the base speed in small steps and repeat the tuning.
+
+experiments:
+  - [E1, Sensor span, "Record raw values of each sensor on floor and on line, 20 samples each", Span and noise in ADC counts, Span of at least 400 counts on every sensor]
+  - [E2, Straight tracking, "Follow a 2 m straight line at three base speeds", Mean absolute position error, Defined with the supervisor]
+  - [E3, Curve tracking, "Follow curves of three radii at one base speed", Largest position error and whether the line is kept, Defined with the supervisor]
+  - [E4, P against PD, "Repeat E2 and E3 with Kd at zero and with the tuned Kd", Change of mean error and of lap time, Report the difference with its spread]
+  - [E5, Lost-line recovery, "Interrupt the line with gaps of increasing length", Recovery rate and stop time, Robot stops within 1 s when the gap is too long]
+
+troubleshooting:
+  - [FAULT right after calibration, "One sensor did not see both floor and line; lower the array or sweep wider"]
+  - [Robot turns away from the line, "Swap the wires of one motor, or the order of the sensor outputs is reversed"]
+  - [One wheel never turns, "Check STBY is HIGH while RUNNING and that VM has battery voltage"]
+  - [Strong oscillation on a straight line, "Lower Kp or raise Kd; check that the array is centred"]
+  - [Readings jump when the motors start, "Common ground missing or motor wires too close to the sensor cable"]
+
+literature:
+  - Reflective optical sensors and how surface, distance and ambient light change their reading
+  - PID control of differential-drive mobile robots and methods for tuning the gains
+  - Line-following strategies in robot competitions - sensor count, geometry and look-ahead
+  - Sampling period, derivative noise and filtering in digital controllers
+
+limitations:
+  - No bench or track results exist for this reference implementation.
+  - Speed is set by PWM duty only, so it changes with battery voltage and floor friction.
+  - The position estimate assumes one line; junctions and crossings confuse it.
+  - The motor driver, sensor array and regulator are proposed parts until measured.
+
+future_work:
+  - Add wheel encoders and close a speed loop under the steering loop.
+  - Log position error over Wi-Fi and plot it live.
+  - Adapt the base speed to the curvature seen by the outer sensors.
+  - Handle junctions with a rule set or a small state machine.

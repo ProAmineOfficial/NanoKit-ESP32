@@ -1,0 +1,214 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Design sheet of the project. tools/academic_package.py builds the Word report and the PowerPoint
+# presentation from this file and from nanokit.yaml. Edit the text, then regenerate.
+title: Autonomous Maze-Mapping and Navigation Robot
+keywords: [mobile robot, maze solving, flood fill, odometry, wheel encoders, grid map, NanoKit]
+web: false
+
+abstract: >-
+  A two-wheel robot explores a maze built on a square grid. It moves one cell at a time using wheel encoders,
+  looks for walls in front, to the left and to the right with three ultrasonic sensors, and stores what it
+  sees in a wall map. A flood-fill search on that map chooses every next step, first towards the goal and then
+  back to the start. The controller is a NanoKit Integrated ESP32 programmed with PlatformIO.
+
+problem: >-
+  A robot that follows one wall can circle forever in a maze with islands and never learns anything for the
+  next run. The project asks how a robot with simple sensors can build a map while it moves, plan on an
+  incomplete map, and notice when its own position estimate can no longer be trusted.
+
+objectives:
+  - Move by exact cells and quarter turns using quadrature wheel encoders.
+  - Record walls in a grid map from three distance readings per cell.
+  - Plan the next step with a flood-fill search on the partly known map.
+  - Stop when a wheel stalls or a move times out, because the position is then uncertain.
+  - Compare flood fill with wall following on cells visited, path length and collisions.
+
+scope: >-
+  Included: encoder odometry in ticks, cell and quarter-turn moves with wheel synchronisation, two-of-three wall
+  detection, a 6 x 6 wall map, flood fill with unknown sides treated as open, exploration to a goal cell and
+  return, a printed text map. Not included: position correction from the walls, diagonal or continuous motion,
+  speed profiles, saving the map in flash, a gyroscope.
+
+bom:
+  - [NanoKit Integrated ESP32, 1, Controller]
+  - [Geared DC motor with quadrature encoder and wheel, 2, Traction and odometry]
+  - [TB6612FNG dual motor driver, 1, Drives both motors]
+  - [HC-SR04 ultrasonic sensor, 3, "Walls in front, left and right"]
+  - ["Resistors 1 kOhm and 2 kOhm", 3 each, Dividers for the three 5 V echo signals]
+  - [Two-wheel chassis with caster, 1, Mechanics]
+  - ["Battery pack, 6 to 9 V, with fuse and switch", 1, Motor supply]
+  - [5 V step-down regulator (1 A or more), 1, Board and sensor supply]
+  - [Push button and 10 kOhm resistor, 1 each, Start / stop and STBY pull-down]
+  - ["Maze, 6 x 6 cells of 180 mm with walls", 1, Test environment]
+
+power: >-
+  The battery feeds the motor driver (VM) through a fuse and a switch, and a 5 V step-down regulator. The
+  regulator runs the board through Pin 11 or Pin 32 and the three ultrasonic sensors. The encoders and the
+  driver logic take 3.3 V from Pin 13 or Pin 14, so the encoder outputs are 3.3 V signals. All grounds meet
+  at one point.
+
+features:
+  - [Wall map with both sides of every wall, host-tested]
+  - [Flood-fill distances on a partly known map, host-tested]
+  - [Next-step choice and turn computation, host-tested]
+  - [Exploration and return in a simulated maze, host-tested]
+  - [Encoder counting with interrupts, not hardware-tested]
+  - ["Cell move, quarter turn, stall and timeout detection", not hardware-tested]
+  - [Wall detection with three ultrasonic sensors, not hardware-tested]
+  - [Position correction from side walls, not implemented]
+
+interface: |
+  The Serial Monitor at 115200 baud prints every pose, each fault with its cell, and a text drawing of the map at the goal and back at the start. There are no commands. The values that must be measured first are constants at the top of `src/main.cpp`: `TICKS_PER_MM`, `TICKS_PER_QUARTER_TURN`, `CELL_MM`, `WALL_DISTANCE_CM`.
+
+  The onboard LED shows the state: short flash IDLE, slow blink moving, quick blink at the goal, long on FAULT.
+
+first_run:
+  - Measure `TICKS_PER_MM` - push the robot 500 mm by hand, read the tick count, divide.
+  - With the wheels off the ground, start once and check that both wheels turn forward and both counters rise.
+  - Tune `TICKS_PER_QUARTER_TURN` on the floor until four turns bring the robot back to its heading.
+  - Place the robot in cell (0,0) facing north and press the button. The same button stops any move.
+  - At the goal read the printed map, then press the button to send the robot back.
+
+host_test: g++ -std=c++17 -Wall -Wextra -Iinclude test/test_maze_logic.cpp -o test_maze_logic && ./test_maze_logic
+
+theory:
+  - name: Odometry in cells
+    text: >-
+      Each encoder gives a fixed number of ticks per wheel revolution. The firmware converts a distance to a
+      tick target and drives until the mean of both counters reaches it. A proportional correction on the
+      difference of the two counters keeps the wheels in step, so the robot drives straight and pivots on the
+      spot.
+    equations:
+      - "ticks_per_mm = ticks_per_revolution / (pi * wheel_diameter)"
+      - "target = distance_mm * ticks_per_mm"
+      - "correction = K * (ticks_left - ticks_right)"
+  - name: Wall map
+    text: >-
+      Every cell stores four wall bits and four known bits. A wall belongs to two cells, so each observation is
+      written on both sides. The outer border is known from the start; inner sides count as open until seen.
+  - name: Flood fill
+    text: >-
+      A breadth-first search starts at the target cell and labels every cell with its number of steps to the
+      target, passing only through sides without a known wall. The robot then enters the open neighbour whose
+      label is one smaller, preferring its current heading. New walls change the labels on the next step, so
+      the route repairs itself while the robot explores.
+    equations:
+      - "d(target) = 0"
+      - "d(n) = d(c) + 1   for every unlabelled neighbour n of c with no known wall between c and n"
+      - "next = neighbour with d = d(here) - 1"
+  - name: Uncertain pose
+    text: >-
+      The map is only useful while the robot knows its cell. No encoder tick for 0.7 s during a move, or a
+      move longer than 6 s, means a blocked or slipping wheel; the robot stops and reports the cell where it
+      happened instead of continuing with a wrong position.
+
+flowchart: |
+    A([Power on]) --> B[Driver asleep, empty map, state IDLE]
+    B --> C{Button pressed?}
+    C -- No --> C
+    C -- Yes --> D[/Ping front, left and right, two of three/]
+    D --> E[Write the walls of this cell into the map]
+    E --> F{Target cell reached?}
+    F -- Yes --> G[/Print the map, wait for the button/]
+    G --> H{Was the target the goal?}
+    H -- Yes --> D
+    H -- No --> B
+    F -- No --> I[Flood fill from the target]
+    I --> J{Open neighbour one step closer?}
+    J -- No --> K[Stop, state FAULT] --> C
+    J -- Yes --> L[Quarter turns to face it, then one cell forward]
+    L --> M{Stall, timeout or button?}
+    M -- Yes --> K
+    M -- No --> N[Update cell and heading] --> D
+    class A start
+    class C,F,H,J,M decision
+    class B,E,I,K,L,N process
+    class D,G io
+
+# Short flow for the presentation: at most nine boxes, drawn left to right on one slide.
+overview: |
+    A([Start cell]) --> B[/Three ultrasonic distances/]
+    B --> C[Record the walls in the map]
+    C --> D[Flood fill: distance of every cell to the goal]
+    D --> E[Move to the open neighbour with the lowest distance]
+    E --> F{Goal reached?}
+    F -- No --> B
+    F -- Yes --> G[Return to the start with the same rule]
+
+pseudocode: |
+  setup: driver asleep, encoder interrupts on, map = border only, pose = (0,0) north
+
+  step_towards(target):
+    walls = two-of-three pings front, left, right; write them into the map on both sides
+    if pose is target: return reached
+    distance = flood_fill(map, target)
+    side = open neighbour with distance one smaller (current heading first)
+    if none: FAULT "no open route"
+    pivot by quarter turns until facing side      (stall or timeout -> FAULT)
+    drive CELL_MM forward, wheels kept in step    (stall or timeout -> FAULT)
+    pose = neighbouring cell
+
+  loop: IDLE -> button -> step_towards(goal) until reached -> print map
+        button -> step_towards(start) until reached -> print map -> IDLE
+
+wiring_notes:
+  - Each HC-SR04 runs from 5 V; every ECHO passes its own 1 kOhm / 2 kOhm divider before Pin 2, Pin 6 or Pin 5, which are not 5 V tolerant.
+  - The three echo pins are input-only pins and have no internal pull resistors; the dividers define their level.
+  - Power the encoders from 3.3 V. If your encoders need 5 V, their outputs need dividers too.
+  - Pin 23 / GPIO21 is used as a plain output here, so the I2C bus is not available in this project.
+  - Pin 36 / GPIO5 is a boot strapping pin; an encoder output there must not hold it LOW while the board resets. Verify on the bench that uploads still start.
+  - A 10 kOhm resistor from STBY to GND keeps the driver asleep while the board resets.
+
+wiring_order:
+  - Connect all grounds - battery minus, regulator, driver, encoders, sensors, Pin 12 or Pin 31.
+  - Adjust the regulator to 5.0 V, then connect it to Pin 11 or Pin 32 and to the three sensor VCC pins.
+  - Build the three echo dividers and connect them and the three TRIG lines as in the table.
+  - Connect the encoders - supply from Pin 13 or Pin 14, channels A and B as in the table.
+  - Connect the driver logic and its inputs with the pull-down on STBY, then the button.
+  - Connect the motors, then the battery through fuse and switch.
+
+safety:
+  - Test with the wheels off the ground until both counters rise when both wheels turn forward.
+  - The battery needs a fuse close to its positive terminal and a switch within reach.
+  - Run the robot only inside the closed maze; it does not detect table edges.
+  - After any FAULT put the robot back at the start by hand; its position is no longer known.
+
+calibration:
+  - Measure ticks per millimetre over 500 mm, three times, and use the mean.
+  - Tune the quarter-turn ticks until four consecutive turns return to the starting heading within a few degrees.
+  - In a cell with and without each wall, print the three distances and place `WALL_DISTANCE_CM` half way between them.
+  - Raise the speed only after ten cells in a row end within the cell.
+
+experiments:
+  - [E1, Straight odometry, "Drive 5 cells in a corridor, 10 runs", End position error in millimetres, Defined with the supervisor]
+  - [E2, Turn accuracy, "Four quarter turns each way, 10 runs", Remaining heading error in degrees, Defined with the supervisor]
+  - [E3, Wall detection, "Record three readings in 20 cells with known walls", False and missed walls, No wrong wall in the recorded map]
+  - [E4, Exploration, "Explore three mazes from start to goal", "Cells entered, time, collisions", Goal reached without a FAULT]
+  - [E5, Second run, "Repeat each maze with the recorded map", Path length against the shortest route, Report as measured]
+  - [E6, Strategy, "Repeat E4 with left-wall following", Change of cells entered and failures, Report the difference with its spread]
+  - [E7, Stall, "Block one wheel during a move", Time until the robot stops, Within 1 s]
+
+troubleshooting:
+  - [Counters do not change, "Encoder supply or channel A wiring; print the tick counters with the wheels turned by hand"]
+  - [Robot curves on a straight move, "Channel B swapped on one encoder, or the heading gain is too small"]
+  - [Walls appear where there are none, "Wall distance too large, or the side sensors see the floor"]
+  - [FAULT move failed at once, "Stall timeout shorter than the start-up of your motors; raise the speed slightly"]
+  - [Robot drifts out of the cell grid after many cells, "No position correction exists in this version; recalibrate the tick constants"]
+
+literature:
+  - Maze-solving algorithms - wall following, flood fill, A-star, and their use in micromouse contests
+  - Odometry of differential-drive robots and its systematic and random errors
+  - Occupancy grids and mapping with sparse range sensors
+  - Planning under incomplete information (optimistic planning, replanning)
+
+limitations:
+  - No bench or maze results exist for this reference implementation.
+  - The tick constants in the source are starting values, not measurements.
+  - Position errors add up because nothing corrects the pose from the walls.
+  - Ultrasonic sensors have a wide beam; in narrow cells they may see a neighbouring wall.
+
+future_work:
+  - Centre the robot between side walls and square it against a front wall.
+  - Add a gyroscope for turns.
+  - Save the map in flash and run the known shortest route at higher speed.
+  - Replace the sensors with time-of-flight modules and compare the maps.

@@ -6,3 +6,9 @@
 
 # Third-party code keeps LF line endings on every machine, so it matches the published package byte for byte.
 docs/circuit-studio/vendor/** text eol=lf
+
+# Office files and pictures are binary: never convert line endings in them.
+*.docx binary
+*.pptx binary
+*.png binary
+*.jpg binary

@@ -1,0 +1,17 @@
+{
+  "tool": "1.0.0",
+  "files": [
+    "cnc_digital_twin-report.docx",
+    "cnc_digital_twin-presentation.pptx"
+  ],
+  "circuit_view": "figures/circuit-view.jpg",
+  "student_details": false,
+  "sources": {
+    "tool": "1.0.0",
+    "academic/project.yaml": "bb985010aa455c803b43c6533999d8e39af7c88f0654656871698ae67c04d296",
+    "nanokit.yaml": "745d385e049dc86986e9b5eabad0322aa5b15f2405472ddb0ac95ff05b280fb8",
+    "images/circuit-view.svg": "be5b2336310447bafe17425e3f8a42d26d23b111b18e99c18354c12cd04b93bd",
+    "registry": "fd4b7a131db5ad7825334024255634fb68419dc576ad26066c392af15ed80b0f",
+    "source files": "fb38e9f8fbf39c43ff750539292d9b75da2456b797467b4d50441e9cc691344b"
+  }
+}

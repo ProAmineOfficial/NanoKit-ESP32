@@ -90,7 +90,7 @@ set_device(device, on, source):
 | 4-channel relay module (HW-280) | Isolates and switches the loads | 5 V coils, about 70 mA each, contacts marked 10 A 250 V AC, trigger jumpers on H |
 | 4 coins | Touch pads | Any metal piece of similar size |
 | Contactors | Switch the oven and the air conditioner | Rated for the load, coil switched by relays 1 and 4 |
-| Web page in `data/` | Second way to switch, in English and Arabic | 3 files, no library, about 20 kB |
+| Web page in `web_control/` | Second way to switch, in English and Arabic | 3 files, no library, about 20 kB |
 
 ## Testing
 

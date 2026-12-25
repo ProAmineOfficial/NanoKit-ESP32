@@ -1,0 +1,397 @@
+{
+  "generator": {
+    "name": "NanoKit Genius Generator",
+    "version": "1.1.0"
+  },
+  "generated_at": "2026-12-24 23:46:00 UTC",
+  "project": "graduation_projects/02_obstacle_avoidance_robot",
+  "manifest": {
+    "genius": 1,
+    "name": "Ultrasonic Obstacle-Avoidance Robot",
+    "category": "graduation",
+    "status": "bench-development",
+    "board": "nanokit-esp32",
+    "summary": "Two-wheel robot that stops in front of an obstacle, scans left and right with a servo-mounted ultrasonic sensor and turns to the clearer side.",
+    "firmware": [
+      {
+        "id": "main",
+        "name": "Robot controller",
+        "role": "ranging · servo scan · turn decision",
+        "path": ".",
+        "code_roots": [
+          "src",
+          "include"
+        ],
+        "wifi": false
+      }
+    ],
+    "docs": {
+      "readme": "README.md",
+      "wiring": "docs/Wiring.md",
+      "images": "images"
+    },
+    "components": [
+      {
+        "id": "ultrasonic",
+        "name": "HC-SR04 ultrasonic sensor",
+        "kind": "sensor",
+        "status": "proposed",
+        "power": {
+          "rail": "5V"
+        },
+        "note": "Runs from 5 V, so ECHO is a 5 V signal and must pass a divider. Proposed until range and divider are measured.",
+        "pins": [
+          {
+            "pin": "TRIG",
+            "gpio": 5,
+            "dir": "out",
+            "symbol": "TRIGGER_PIN",
+            "note": "A 10 microsecond pulse starts one measurement"
+          },
+          {
+            "pin": "ECHO",
+            "gpio": 34,
+            "dir": "in",
+            "symbol": "ECHO_PIN",
+            "level": "5V",
+            "level_shift": "divider",
+            "note": "5 V echo pulse reduced by a 1 kOhm / 2 kOhm divider"
+          },
+          {
+            "pin": "VCC",
+            "rail": "5V",
+            "note": "Sensor supply from the regulator"
+          },
+          {
+            "pin": "GND",
+            "rail": "GND",
+            "note": "Sensor ground"
+          }
+        ]
+      },
+      {
+        "id": "scan_servo",
+        "name": "SG90 scan servo",
+        "kind": "actuator",
+        "status": "proposed",
+        "power": {
+          "rail": "external"
+        },
+        "note": "Fed from the 5 V regulator, never from a GPIO. Proposed until the pulse range of the servo is measured.",
+        "pins": [
+          {
+            "pin": "Signal",
+            "gpio": 33,
+            "dir": "out",
+            "type": "pwm",
+            "symbol": "SERVO_PIN",
+            "note": "50 Hz pulse, 0.5 to 2.4 ms sets the angle"
+          },
+          {
+            "pin": "GND",
+            "rail": "GND",
+            "note": "Servo ground joins the common ground"
+          }
+        ]
+      },
+      {
+        "id": "motor_driver",
+        "name": "TB6612FNG dual motor driver",
+        "kind": "driver",
+        "status": "proposed",
+        "power": {
+          "rail": "3V3"
+        },
+        "note": "Logic from 3.3 V, motors from the fused battery on VM. Proposed until speed, direction and standby are verified on the bench.",
+        "pins": [
+          {
+            "pin": "PWMA",
+            "gpio": 25,
+            "dir": "out",
+            "type": "pwm",
+            "symbol": "LEFT_PWM_PIN",
+            "note": "Speed of the left motor"
+          },
+          {
+            "pin": "AIN1",
+            "gpio": 26,
+            "dir": "out",
+            "symbol": "LEFT_IN1_PIN",
+            "note": "Left motor direction input 1"
+          },
+          {
+            "pin": "AIN2",
+            "gpio": 27,
+            "dir": "out",
+            "symbol": "LEFT_IN2_PIN",
+            "note": "Left motor direction input 2"
+          },
+          {
+            "pin": "STBY",
+            "gpio": 13,
+            "dir": "out",
+            "symbol": "DRIVER_STANDBY_PIN",
+            "note": "LOW puts both outputs to sleep; add a 10 kOhm pull-down so the driver sleeps during reset"
+          },
+          {
+            "pin": "PWMB",
+            "gpio": 14,
+            "dir": "out",
+            "type": "pwm",
+            "symbol": "RIGHT_PWM_PIN",
+            "note": "Speed of the right motor"
+          },
+          {
+            "pin": "BIN1",
+            "gpio": 18,
+            "dir": "out",
+            "symbol": "RIGHT_IN1_PIN",
+            "note": "Right motor direction input 1"
+          },
+          {
+            "pin": "BIN2",
+            "gpio": 19,
+            "dir": "out",
+            "symbol": "RIGHT_IN2_PIN",
+            "note": "Right motor direction input 2"
+          },
+          {
+            "pin": "VCC",
+            "rail": "3V3",
+            "note": "Logic supply of the driver"
+          },
+          {
+            "pin": "GND",
+            "rail": "GND",
+            "note": "Common ground of board, driver and battery"
+          }
+        ]
+      },
+      {
+        "id": "start_button",
+        "name": "Start / stop push button",
+        "kind": "sensor",
+        "status": "confirmed",
+        "power": {
+          "rail": "none"
+        },
+        "pins": [
+          {
+            "pin": "Leg 1",
+            "gpio": 4,
+            "dir": "in",
+            "symbol": "START_BUTTON_PIN",
+            "note": "Internal pull-up keeps the pin HIGH; pressing reads LOW"
+          },
+          {
+            "pin": "Leg 2",
+            "rail": "GND",
+            "note": "Pressing connects the GPIO to ground"
+          }
+        ]
+      },
+      {
+        "id": "status_led",
+        "name": "Onboard LED",
+        "kind": "display",
+        "status": "confirmed",
+        "power": {
+          "rail": "none"
+        },
+        "pins": [
+          {
+            "pin": "LED",
+            "gpio": 2,
+            "dir": "out",
+            "symbol": "STATUS_LED_PIN",
+            "note": "Shows the robot state without extra wiring"
+          }
+        ]
+      },
+      {
+        "id": "regulator",
+        "name": "5 V step-down regulator",
+        "kind": "power",
+        "status": "proposed",
+        "power": {
+          "rail": "external"
+        },
+        "note": "Feeds the board from the motor battery. Size it for the board plus every 5 V part and verify 5.0 V before connecting the board.",
+        "pins": [
+          {
+            "pin": "OUT+ 5 V",
+            "rail": "5V",
+            "note": "Runs the board; USB power is switched off automatically while it is present"
+          },
+          {
+            "pin": "OUT-",
+            "rail": "GND",
+            "note": "Regulator ground"
+          }
+        ]
+      }
+    ],
+    "externals": [
+      {
+        "id": "battery",
+        "name": "Fused 6-9 V battery"
+      },
+      {
+        "id": "motors",
+        "name": "2 DC gear motors"
+      }
+    ],
+    "links": [
+      {
+        "from": "battery",
+        "to": "motor_driver",
+        "label": "VM via fuse and switch",
+        "kind": "one"
+      },
+      {
+        "from": "battery",
+        "to": "regulator",
+        "label": "battery voltage",
+        "kind": "one"
+      },
+      {
+        "from": "regulator",
+        "to": "scan_servo",
+        "label": "5 V servo supply",
+        "kind": "one"
+      },
+      {
+        "from": "motor_driver",
+        "to": "motors",
+        "label": "AO1/AO2 and BO1/BO2",
+        "kind": "one"
+      }
+    ]
+  },
+  "board": {
+    "id": "nanokit-esp32",
+    "name": "NanoKit Integrated ESP32",
+    "revision": "V2020 SMD/THT"
+  },
+  "classification": {
+    "confirmed": [
+      "Start / stop push button",
+      "Onboard LED"
+    ],
+    "proposed": [
+      "HC-SR04 ultrasonic sensor",
+      "SG90 scan servo",
+      "TB6612FNG dual motor driver",
+      "5 V step-down regulator"
+    ],
+    "blocked": []
+  },
+  "findings": [
+    {
+      "level": "info",
+      "rule": "strapping",
+      "message": "GPIO5 (NanoKit Pin 36): affects SDIO slave timing only; safe as a general output.",
+      "where": "ultrasonic.TRIG"
+    },
+    {
+      "level": "warning",
+      "rule": "5v-input",
+      "message": "ultrasonic.ECHO: 5 V signal on GPIO34 needs the declared level shifting (divider).",
+      "where": "ultrasonic.ECHO"
+    },
+    {
+      "level": "info",
+      "rule": "strapping",
+      "message": "GPIO2 (NanoKit Pin 17): must be low or floating at boot for download mode; the onboard LED and a signal output are acceptable loads.",
+      "where": "status_led.LED"
+    }
+  ],
+  "evidence": [
+    {
+      "symbol": "TRIGGER_PIN",
+      "expected": 5,
+      "found": 5,
+      "location": "graduation_projects/02_obstacle_avoidance_robot/src/main.cpp:15",
+      "status": "match"
+    },
+    {
+      "symbol": "ECHO_PIN",
+      "expected": 34,
+      "found": 34,
+      "location": "graduation_projects/02_obstacle_avoidance_robot/src/main.cpp:16",
+      "status": "match"
+    },
+    {
+      "symbol": "SERVO_PIN",
+      "expected": 33,
+      "found": 33,
+      "location": "graduation_projects/02_obstacle_avoidance_robot/src/main.cpp:17",
+      "status": "match"
+    },
+    {
+      "symbol": "LEFT_PWM_PIN",
+      "expected": 25,
+      "found": 25,
+      "location": "graduation_projects/02_obstacle_avoidance_robot/include/robot_base.h:12",
+      "status": "match"
+    },
+    {
+      "symbol": "LEFT_IN1_PIN",
+      "expected": 26,
+      "found": 26,
+      "location": "graduation_projects/02_obstacle_avoidance_robot/include/robot_base.h:13",
+      "status": "match"
+    },
+    {
+      "symbol": "LEFT_IN2_PIN",
+      "expected": 27,
+      "found": 27,
+      "location": "graduation_projects/02_obstacle_avoidance_robot/include/robot_base.h:14",
+      "status": "match"
+    },
+    {
+      "symbol": "DRIVER_STANDBY_PIN",
+      "expected": 13,
+      "found": 13,
+      "location": "graduation_projects/02_obstacle_avoidance_robot/include/robot_base.h:18",
+      "status": "match"
+    },
+    {
+      "symbol": "RIGHT_PWM_PIN",
+      "expected": 14,
+      "found": 14,
+      "location": "graduation_projects/02_obstacle_avoidance_robot/include/robot_base.h:15",
+      "status": "match"
+    },
+    {
+      "symbol": "RIGHT_IN1_PIN",
+      "expected": 18,
+      "found": 18,
+      "location": "graduation_projects/02_obstacle_avoidance_robot/include/robot_base.h:16",
+      "status": "match"
+    },
+    {
+      "symbol": "RIGHT_IN2_PIN",
+      "expected": 19,
+      "found": 19,
+      "location": "graduation_projects/02_obstacle_avoidance_robot/include/robot_base.h:17",
+      "status": "match"
+    },
+    {
+      "symbol": "START_BUTTON_PIN",
+      "expected": 4,
+      "found": 4,
+      "location": "graduation_projects/02_obstacle_avoidance_robot/include/robot_base.h:19",
+      "status": "match"
+    },
+    {
+      "symbol": "STATUS_LED_PIN",
+      "expected": 2,
+      "found": 2,
+      "location": "graduation_projects/02_obstacle_avoidance_robot/include/robot_base.h:20",
+      "status": "match"
+    }
+  ],
+  "result": "PASSED WITH WARNINGS",
+  "command": "python tools/genius/generate.py --project graduation_projects/02_obstacle_avoidance_robot"
+}

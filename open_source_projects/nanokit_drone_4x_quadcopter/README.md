@@ -64,7 +64,7 @@ With the repository defaults, the IMU and ESC gates are false. The UI displays u
 | Path | Purpose |
 |---|---|
 | `firmware/` | Modular PlatformIO firmware for the NanoKit flight controller. |
-| `firmware/web_control/` | Independent Flight Deck web interface served by the flight controller from LittleFS. |
+| `firmware/web_control/` | Flight Deck: Web Control and Web Control App, one interface served by the flight controller from LittleFS. See [Flight Deck Web Control](docs/Flight_Deck_Web_Control.md). |
 | `camera_node/` | Separate PlatformIO payload node with runtime PSRAM validation. |
 | `docs/` | Architecture, safety, protocol, wiring, integration, and test gates. |
 | `images/` | Mermaid diagrams. `connection-diagram.md` and `system-diagram.md` are generated from `nanokit.yaml`; the others are hand-authored flow diagrams. |

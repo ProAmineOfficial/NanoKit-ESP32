@@ -2,7 +2,7 @@
 
 # NanoKit-ESP32
 
-**NanoKit Integrated ESP32 开发板的官方 PlatformIO 生态系统**
+**NanoKit Integrated ESP32 开发板的官方 PlatformIO & Circuit Studio 生态系统**
 
 <p>
 <a href="../../README.md">English</a> ·
@@ -59,7 +59,7 @@
 
 ![ESP32 引脚图（NanoKit Integrated ESP32）数据手册](../../assets/images/nanokit-integrated-esp32-pinout-v2020-smd-tht.jpg)
 
-NanoKit Integrated ESP32 开发板是一个面向物联网、AI、机器人、教育和专业原型开发的嵌入式开发平台。本仓库用于收录 PlatformIO 示例、完整应用、开源项目、毕业设计、仿真资源、文档、技术文章、教程以及可复用的模板。
+NanoKit Integrated ESP32 开发板是一个面向物联网、AI、机器人、教育和专业原型开发的嵌入式开发平台。本仓库用于收录 PlatformIO & Circuit Studio 示例、完整应用、开源项目、毕业设计、仿真资源、文档、技术文章、教程以及可复用的模板。
 
 NanoKit 开发板是更宏大的 UMT 硬件愿景的一部分，但本仓库的固件采用标准的 PlatformIO Arduino C++ 和 ESP32 GPIO 编号，因此每个项目都可以直接在 PlatformIO 中编译和运行。
 
@@ -88,10 +88,10 @@ pio device monitor -b 115200
 
 | 路径 | 用途 |
 |---|---|
-| [`examples_on_platformio/`](../../examples_on_platformio/README.md) | 聚焦单一主题、不含用户界面的 PlatformIO 示例：每个示例对应一项开发板功能、一个传感器或一个模块。 |
-| [`applications_on_platformio/`](../../applications_on_platformio/README.md) | 带用户界面的完整应用，例如由 NanoKit 托管、包含按钮、滑块和仪表盘的 Web 应用。 |
-| [`open_source_projects/`](../../open_source_projects/README.md) | 规模更大的 NanoKit 原创项目（如 NanoKit Drone 4X），以及社区、贡献者、作品展示和黑客松专区。 |
-| [`graduation_projects/`](../../graduation_projects/README.md) | 本科、硕士、工程类、专科院校、综合实践（capstone）以及学位论文项目的工作区。 |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | 聚焦单一主题、不含用户界面的 PlatformIO 示例：每个示例对应一项开发板功能、一个传感器或一个模块。 |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | 带用户界面的完整应用，例如由 NanoKit 托管、包含按钮、滑块和仪表盘的 Web 应用。 |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | 规模更大的 NanoKit 原创项目（如 NanoKit Drone 4X），以及社区、贡献者、作品展示和黑客松专区。 |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | 面向高校与院所的统一工程项目工作区，集成 PlatformIO 与 Circuit Studio。 |
 | `tutorials/` | 从入门到进阶的教程、项目指南以及视频链接索引。 |
 | `articles/` | 关于嵌入式系统、物联网、AI、机器人、PlatformIO、NanoKit 和 UMT 的技术文章。 |
 | `docs/` | 入门指南、安装、硬件、软件、API、故障排查、路线图、架构以及翻译。 |

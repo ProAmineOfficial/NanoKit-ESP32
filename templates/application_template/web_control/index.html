@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Starting point of a NanoKit web interface: copy the whole web_control/ folder into the project, beside src/. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1017">
+  <title>NanoKit Web Control</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/web-control-app.css">
+</head>
+<body>
+  <header>
+    <h1>NanoKit Web Control</h1>
+    <span data-web-control-app></span>
+    <span id="link" class="pill bad">No connection</span>
+  </header>
+  <main>
+    <div id="banner" class="banner" hidden></div>
+    <section class="card">
+      <h2>Board</h2>
+      <div class="row"><span>Uptime</span><span id="uptime">--</span></div>
+      <div class="actions"><button id="stopButton" class="stop">Stop</button></div>
+    </section>
+  </main>
+  <footer>© 2026 <a href="https://proamine.tech/">Pro_Amine LLC</a> · Created &amp; Developed by Amine Saoud ibn al-Bashir</footer>
+  <script src="assets/web-control-app.js"></script>
+  <script src="assets/nanokit-ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

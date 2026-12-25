@@ -2,7 +2,7 @@
 
 # NanoKit-ESP32
 
-**NanoKit Integrated ESP32 geliştirme kartı için resmî PlatformIO ekosistemi**
+**NanoKit Integrated ESP32 geliştirme kartı için resmî PlatformIO & Circuit Studio ekosistemi**
 
 <p>
 <a href="../../README.md">English</a> ·
@@ -59,7 +59,7 @@
 
 ![ESP32 Pin Diyagramı (NanoKit Integrated ESP32) Veri Sayfası](../../assets/images/nanokit-integrated-esp32-pinout-v2020-smd-tht.jpg)
 
-NanoKit Integrated ESP32 geliştirme kartı; IoT, yapay zekâ, robotik, eğitim ve profesyonel prototipleme için tasarlanmış bir gömülü geliştirme platformudur. Bu depo; PlatformIO örnekleri, eksiksiz uygulamalar, açık kaynak projeler, bitirme projeleri, simülasyon kaynakları, dokümantasyon, makaleler, eğitimler ve yeniden kullanılabilir şablonlar için düzenlenmiştir.
+NanoKit Integrated ESP32 geliştirme kartı; IoT, yapay zekâ, robotik, eğitim ve profesyonel prototipleme için tasarlanmış bir gömülü geliştirme platformudur. Bu depo; PlatformIO & Circuit Studio örnekleri, eksiksiz uygulamalar, açık kaynak projeler, bitirme projeleri, simülasyon kaynakları, dokümantasyon, makaleler, eğitimler ve yeniden kullanılabilir şablonlar için düzenlenmiştir.
 
 NanoKit kartı daha geniş UMT donanım vizyonunun bir parçasıdır; ancak bu depodaki bellenim standart PlatformIO Arduino C++ ve ESP32 GPIO numaralarını kullanır, böylece her proje doğrudan PlatformIO'da derlenir ve çalışır.
 
@@ -88,10 +88,10 @@ Her projenin README dosyası gerekli parçaları, NanoKit pin tablosunu, bağlan
 
 | Yol | Amaç |
 |---|---|
-| [`examples_on_platformio/`](../../examples_on_platformio/README.md) | Kullanıcı arayüzü olmayan, tek konuya odaklanan PlatformIO örnekleri: her örnekte bir kart özelliği, sensör veya modül. |
-| [`applications_on_platformio/`](../../applications_on_platformio/README.md) | Kullanıcı arayüzüne sahip eksiksiz uygulamalar; örneğin NanoKit'in kendisinin sunduğu, düğmeler, kaydırıcılar ve panolar içeren web uygulamaları. |
-| [`open_source_projects/`](../../open_source_projects/README.md) | NanoKit Drone 4X gibi daha büyük özgün NanoKit projeleri ile topluluk, katkıda bulunanlar, vitrin ve hackathon alanları. |
-| [`graduation_projects/`](../../graduation_projects/README.md) | Lisans, yüksek lisans, mühendislik, enstitü, bitirme (capstone) ve tez projeleri için çalışma alanları. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | Kullanıcı arayüzü olmayan, tek konuya odaklanan PlatformIO örnekleri: her örnekte bir kart özelliği, sensör veya modül. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | Kullanıcı arayüzüne sahip eksiksiz uygulamalar; örneğin NanoKit'in kendisinin sunduğu, düğmeler, kaydırıcılar ve panolar içeren web uygulamaları. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | NanoKit Drone 4X gibi daha büyük özgün NanoKit projeleri ile topluluk, katkıda bulunanlar, vitrin ve hackathon alanları. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | Üniversiteler ve enstitüler için, PlatformIO ve Circuit Studio entegrasyonuna sahip birleşik mühendislik projesi çalışma alanları. |
 | `tutorials/` | Başlangıçtan ileri seviyeye eğitimler, proje kılavuzları ve video bağlantı dizinleri. |
 | `articles/` | Gömülü sistemler, IoT, yapay zekâ, robotik, PlatformIO, NanoKit ve UMT üzerine teknik makaleler. |
 | `docs/` | Başlangıç, kurulum, donanım, yazılım, API, sorun giderme, yol haritası, mimari ve çeviriler. |

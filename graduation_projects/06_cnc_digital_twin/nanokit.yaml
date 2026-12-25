@@ -1,0 +1,64 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+genius: 1
+name: Three-Axis CNC Digital Twin
+category: graduation
+status: bench-development
+board: nanokit-esp32
+summary: Checks a G-code job against the machine envelope, simulates its three-axis motion in real time and shows the moving tool on a web page; the stepper outputs stay disabled in this baseline.
+
+firmware:
+  - id: main
+    name: Motion supervisor
+    role: job validation · motion simulation · web digital twin
+    path: .
+    code_roots: [src, include]
+    wifi: true
+
+docs:
+  readme: README.md
+  wiring: docs/Wiring.md
+  images: images
+
+components:
+  - id: steppers
+    name: Three STEP/DIR stepper drivers
+    kind: driver
+    status: proposed
+    power: { rail: 3V3 }
+    note: "Optional test frame. The baseline firmware holds ENABLE HIGH and sends no steps: the pins are reserved and checked, nothing moves. Proposed until a frame is built."
+    pins:
+      - { pin: X STEP, gpio: 26, dir: out, symbol: X_STEP_PIN, note: Reserved for the X axis }
+      - { pin: X DIR, gpio: 25, dir: out, symbol: X_DIR_PIN, note: Reserved for the X axis }
+      - { pin: Y STEP, gpio: 27, dir: out, symbol: Y_STEP_PIN, note: Reserved for the Y axis }
+      - { pin: Y DIR, gpio: 14, dir: out, symbol: Y_DIR_PIN, note: Reserved for the Y axis }
+      - { pin: Z STEP, gpio: 18, dir: out, symbol: Z_STEP_PIN, note: Reserved for the Z axis }
+      - { pin: Z DIR, gpio: 19, dir: out, symbol: Z_DIR_PIN, note: Reserved for the Z axis }
+      - { pin: ENABLE, gpio: 13, dir: out, symbol: DRIVERS_ENABLE_PIN, note: "Shared, LOW = motors powered; held HIGH by the baseline, with a 10 kOhm pull-up to 3.3 V" }
+      - { pin: VDD, rail: 3V3, note: Logic supply of the drivers }
+      - { pin: GND, rail: GND, note: Logic ground joined with the motor supply ground }
+
+  - id: estop_contact
+    name: Emergency stop monitoring contact
+    kind: sensor
+    status: proposed
+    power: { rail: none }
+    note: "Second, normally-closed contact of the emergency stop switch. The switch itself cuts the motor supply; this contact only tells the firmware. Read only when ESTOP_CONTACT_FITTED is true."
+    pins:
+      - { pin: Contact 1, gpio: 32, dir: in, symbol: ESTOP_PIN, note: "Internal pull-up; LOW = released, HIGH = pressed or wire broken" }
+      - { pin: Contact 2, rail: GND, note: Return of the contact }
+
+  - id: status_led
+    name: Onboard LED
+    kind: display
+    status: confirmed
+    power: { rail: none }
+    pins:
+      - { pin: LED, gpio: 2, dir: out, symbol: STATUS_LED_PIN, note: On while a job is being simulated }
+
+externals:
+  - { id: browser, name: "Phone, tablet or PC browser" }
+  - { id: frame, name: Optional test frame }
+
+links:
+  - { from: browser, to: main, label: "Wi-Fi · HTTP port 80 · JSON API", kind: both }
+  - { from: steppers, to: frame, label: "disabled in baseline", kind: dashed }

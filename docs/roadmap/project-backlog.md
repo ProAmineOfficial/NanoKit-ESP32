@@ -50,7 +50,7 @@ Rules for new entries: pick pins from `registry/nanokit-esp32.yaml`; analog inpu
 | Ultrasonic distance (HC-SR04) | example | examples_on_platformio/ultrasonic_distance | 2 | HC-SR04 | done |
 | Camera pan/tilt tracking from Serial | example | examples_on_platformio/camera_tracking | 2 | 2 servos | done |
 
-## Wave 3 - Web applications (interface served from the board, LittleFS `data/` folder)
+## Wave 3 - Web applications (Web Control and Web Control App served from the board, LittleFS `web_control/` folder)
 
 | Topic | Area | Folder | Wave | Hardware | Status |
 |---|---|---|---:|---|---|
@@ -132,6 +132,25 @@ Rules for new entries: pick pins from `registry/nanokit-esp32.yaml`; analog inpu
 | OV2640 camera module (SPI or parallel) | example | examples_on_platformio/camera_module_capture | 5 | Camera module | planned |
 | ESP-MESH network | example | examples_on_platformio/esp_mesh_network | 5 | 3 NanoKit boards | planned |
 | Status PCB / carrier board | application | applications_on_platformio/status_carrier_board | 5 | Custom PCB | planned |
+<!-- BACKLOG:TABLE:END -->
+
+## Graduation projects for universities and institutes
+
+Reference implementations with an academic package (Word report and PowerPoint presentation). Each stays `in progress` until it was built, measured and its manifest says `complete`.
+
+<!-- BACKLOG:TABLE -->
+| Topic | Area | Folder | Wave | Hardware | Status |
+|---|---|---|---:|---|---|
+| Line-Following Mobile Robot | graduation | graduation_projects/01_line_following_robot | G | 5-channel reflectance array, TB6612FNG dual motor driver, 5 V step-down regulator | in progress |
+| Ultrasonic Obstacle-Avoidance Robot with Servo Scanning | graduation | graduation_projects/02_obstacle_avoidance_robot | G | HC-SR04 ultrasonic sensor, SG90 scan servo, TB6612FNG dual motor driver, 5 V step-down regulator | in progress |
+| Camera-Based Autonomous Lane-Following Robot | graduation | graduation_projects/03_vision_lane_following_robot | G | ESP32-CAM vision node (OV2640), TB6612FNG dual motor driver, 5 V step-down regulator | in progress |
+| Autonomous Maze-Mapping and Navigation Robot | graduation | graduation_projects/04_maze_mapping_robot | G | Two quadrature wheel encoders, Three HC-SR04 sensors, TB6612FNG dual motor driver, 5 V step-down regulator | in progress |
+| Two-Axis CNC Pen Plotter | graduation | graduation_projects/05_cnc_xy_plotter | G | X stepper driver (STEP/DIR), Y stepper driver (STEP/DIR), Pen-lift servo, X and Y end switches | in progress |
+| Three-Axis CNC Digital Twin and Motion Supervisor | graduation | graduation_projects/06_cnc_digital_twin | G | Three STEP/DIR stepper drivers, Emergency stop monitoring contact | in progress |
+| Smart Greenhouse and Irrigation System | graduation | graduation_projects/07_smart_greenhouse | G | SHT31 temperature-humidity sensor, Capacitive soil moisture sensor, Tank float switch, MOSFET switch module fo | in progress |
+| Industrial Motor Condition Monitoring | graduation | graduation_projects/08_industrial_condition_monitor | G | MPU6050 accelerometer, NTC 10 kOhm temperature probe | in progress |
+| Smart Low-Voltage Energy Monitoring | graduation | graduation_projects/09_smart_energy_monitor | G | INA219 current and voltage sensor, MOSFET switch module for the load | in progress |
+| Smart Conveyor and Automatic Object Sorting System | graduation | graduation_projects/10_smart_conveyor_sorter | G | TCS34725 colour sensor, Infrared break-beam sensor, TB6612FNG motor driver (belt), Diverter gate servo | in progress |
 <!-- BACKLOG:TABLE:END -->
 
 ## Tutorials and articles (not hardware projects)

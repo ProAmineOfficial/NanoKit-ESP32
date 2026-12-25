@@ -1,0 +1,223 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Design sheet of the project. tools/academic_package.py builds the Word report and the PowerPoint
+# presentation from this file and from nanokit.yaml. Edit the text, then regenerate.
+title: Three-Axis CNC Digital Twin and Motion Supervisor
+keywords: [digital twin, CNC, G-code validation, trapezoid motion profile, work envelope, web interface, NanoKit]
+web: true
+
+abstract: >-
+  The project is a motion supervisor for a three-axis machine. It receives a G-code job from a web page, checks
+  every line against the machine envelope and the allowed feed, refuses the whole job when one line is wrong, and
+  then plays the planned motion in real time with an acceleration-limited model. The page, served by the board
+  itself, shows the toolpath in three dimensions and the planned tool point. In this baseline the stepper outputs
+  are disabled, so the twin is a simulation and no machine moves. The controller is a NanoKit Integrated ESP32
+  programmed with PlatformIO.
+
+problem: >-
+  A machine that executes a wrong program damages the tool, the part or itself. A supervisor that checks a job
+  before any motion, and a model that shows what the machine is about to do, remove a class of errors at low
+  cost. The project asks which checks are sufficient, how closely a simple motion model predicts the time and
+  the path of a job, and what must be added before a model may be called a twin of a real machine.
+
+objectives:
+  - Parse a defined subset of G-code and refuse everything outside it.
+  - Check every target against a three-axis work envelope and every feed against a limit.
+  - Model the motion of each segment with a trapezoid speed profile and predict the job time.
+  - Serve a responsive web page that draws the path and the planned tool point.
+  - Define and run the experiments that compare the model with a reference and, later, with a real axis.
+
+scope: >-
+  Included: G0, G1, G21, G90, G91, M2, M30 with X, Y, Z and F; comments; envelope and feed checks; a job of up
+  to 200 moves; trapezoid profile per segment with a stop at every corner; run, hold, resume and stop; a web
+  page with an isometric view; an optional monitoring contact for an emergency stop. Not included: step pulse
+  generation, arcs, tool and spindle commands, homing, look-ahead through corners, position feedback, and any
+  comparison with a physical machine.
+
+bom:
+  - [NanoKit Integrated ESP32, 1, Controller and web server]
+  - ["Phone, tablet or computer with a browser", 1, Shows the digital twin]
+  - [USB cable, 1, Power and upload]
+  - ["Optional, later stage: three STEP/DIR stepper drivers and motors", 3, Low-energy test frame]
+  - ["Optional, later stage: emergency stop switch with two contacts", 1, Cuts the motor supply and informs the firmware]
+  - ["Optional, later stage: 10 kOhm resistor", 1, Pull-up on the shared ENABLE line]
+
+power: >-
+  The baseline needs only USB power. When a test frame is added later, the motor supply passes a fuse and the
+  emergency stop switch before the drivers, the driver logic takes 3.3 V from Pin 13 or Pin 14, and all grounds
+  are joined at the drivers.
+
+features:
+  - ["G-code subset parser with modal state", host-tested]
+  - [Envelope and feed checks with line numbers in the answer, host-tested]
+  - [Trapezoid and triangle speed profiles and job time, host-tested]
+  - [Real-time planned position of a running job, host-tested]
+  - ["Web API and page served from LittleFS", not hardware-tested]
+  - [Emergency stop monitoring contact, not hardware-tested]
+  - [Step pulse generation for real axes, not implemented]
+  - [Comparison of the model with a measured machine, not implemented]
+
+interface: |
+  The board creates the Wi-Fi network `NanoKit-CNC-Twin` (default password `nanokit-lab`; change it in `src/main.cpp` before real use). Open `http://192.168.4.1/`.
+
+  | Route | Method | Effect |
+  |---|---|---|
+  | `/api/job` | POST, plain text | Check a job. Answer: `accepted`, `segments`, `seconds`, `errorCount`, `errors` (line, code, text). A job with one error is refused as a whole |
+  | `/api/path` | GET | Envelope and the points of the accepted job, for the drawing |
+  | `/api/state` | GET | State, planned X Y Z, current job line, elapsed and planned time; `simulated` is always true and `outputs` always false in this baseline |
+  | `/api/run`, `/api/hold`, `/api/resume`, `/api/stop` | POST | Control of the simulated run |
+
+  States: 0 no job, 1 ready, 2 running, 3 hold, 4 done, 5 emergency stop. The onboard LED is on while a job runs.
+
+first_run:
+  - Upload the program, then the web files (`pio run --target uploadfs`).
+  - Join the network `NanoKit-CNC-Twin` and open `http://192.168.4.1/`.
+  - Choose "Check job" with the example text; the page must report the number of moves and the planned time.
+  - Change one coordinate to a value outside the envelope and check again; the job must be refused with the line number.
+  - Choose "Run" and watch the planned tool point follow the path; try "Hold" and "Stop".
+
+host_test: g++ -std=c++17 -Wall -Wextra -Iinclude test/test_twin_logic.cpp -o test_twin_logic && ./test_twin_logic
+
+theory:
+  - name: Job validation
+    text: >-
+      Each line is read word by word. A word outside the supported subset, a number that cannot be read, a feed
+      outside the limit or a target outside the envelope is an error with its line number. The job replaces the
+      previous one only when no line has an error, so a partly valid program can never be run.
+    equations:
+      - "accept target  if  x_min <= x <= x_max  and  y_min <= y <= y_max  and  z_min <= z <= z_max"
+      - "accept feed    if  0 < F <= F_max"
+  - name: Trapezoid speed profile
+    text: >-
+      A segment of length L starts and ends at rest. The speed rises with the acceleration a to the feed v,
+      stays there, and falls again. When the segment is too short to reach the feed the profile is a triangle
+      with a lower peak speed.
+    equations:
+      - "t_a = v / a,   d_a = v^2 / (2 a)"
+      - "if L >= 2 d_a:  T = L / v + v / a"
+      - "if L <  2 d_a:  v_peak = sqrt(a L),   T = 2 v_peak / a"
+  - name: Position along a segment
+    text: >-
+      The distance travelled after time t follows from the three phases of the profile. The planned tool point
+      is the start point plus that share of the segment vector, so all axes move in proportion and the path is
+      a straight line.
+    equations:
+      - "s(t) = a t^2 / 2                      for t < t_a"
+      - "s(t) = d_a + v (t - t_a)              during the cruise"
+      - "s(t) = L - a (T - t)^2 / 2            during the deceleration"
+      - "P(t) = P_0 + (P_1 - P_0) s(t) / L"
+  - name: What makes a model a twin
+    text: >-
+      A simulation predicts; a digital twin is kept in step with a physical machine by measurements. This
+      baseline is the first half. It becomes a twin when the planned position is compared with a measured one
+      (encoders or step counts with end switches) and the difference is shown and limited.
+
+flowchart: |
+    A([Power on]) --> B[Drivers disabled, start Wi-Fi and web server, state NO JOB]
+    B --> C[/Request from the page/]
+    C --> D{Job text?}
+    D -- Yes --> E[Check every line: words, numbers, feed, envelope]
+    E --> F{Any error or no move?}
+    F -- Yes --> G[/Answer: refused, with the reason/] --> C
+    F -- No --> H[Store the job, compute planned time, state READY] --> C
+    D -- No --> I{Run?}
+    I -- Yes --> J{Emergency stop pressed or no job?}
+    J -- Yes --> G
+    J -- No --> L[State RUNNING]
+    L --> M[Every 20 ms: advance the motion model]
+    M --> N{Hold, stop or emergency stop?}
+    N -- Hold --> O[State HOLD, position kept] --> C
+    N -- Stop --> P[Back to the start of the job, state READY] --> C
+    N -- No --> Q{Last segment finished?}
+    Q -- No --> M
+    Q -- Yes --> R[State DONE] --> C
+    I -- No --> C
+    class A start
+    class D,F,I,J,N,Q decision
+    class B,E,H,L,M,O,P,R process
+    class C,G io
+
+# Short flow for the presentation: at most nine boxes, drawn left to right on one slide.
+overview: |
+    A([Job text from the page]) --> B[Check every line: words, feed, envelope]
+    B --> C{Any error?}
+    C -- Yes --> D[/Refuse the job, name the lines/]
+    C -- No --> E[Store the job, compute the planned time]
+    E --> F[Run: advance the motion model every 20 ms]
+    F --> G[/Page draws the planned tool point/]
+    G --> H{Last segment finished?}
+    H -- No --> F
+    H -- Yes --> I([State DONE])
+
+pseudocode: |
+  check(job text):
+    for each line: read words G, M, X, Y, Z, F; skip comments
+      unsupported word, unreadable number, feed out of range, target outside the envelope -> error with line number
+      a line with X, Y or Z adds one segment (target, feed, rapid or not)
+    accept only if there is no error and at least one segment
+
+  run, every 20 ms:
+    time in segment += elapsed
+    while the segment is finished: go to the next one; after the last one the job is DONE
+    distance = trapezoid(time in segment);  position = start + (target - start) * distance / length
+
+  the page: sends the job, draws the accepted path, asks for the state five times per second
+
+wiring_notes:
+  - The baseline needs no external wiring; the board alone runs the supervisor and the web page.
+  - The stepper pins in the table are reserved for a later stage. The firmware holds ENABLE HIGH and sends no steps.
+  - If drivers are connected for inspection, fit the 10 kOhm pull-up from ENABLE to 3.3 V so the motors stay off while the board resets.
+  - The monitoring contact of the emergency stop is read only when `ESTOP_CONTACT_FITTED` is set to true in `src/main.cpp`.
+  - Pin 15 / GPIO14 sends a short signal while the board starts; a driver's DIR input tolerates it because ENABLE is HIGH.
+
+wiring_order:
+  - For the baseline, connect only the USB cable.
+  - Later stage - wire the motor supply path first (supply, fuse, emergency stop, driver VMOT) and leave it switched off.
+  - Join the driver grounds and connect them to Pin 12 or Pin 31; connect the driver logic supply to Pin 13 or Pin 14.
+  - Connect ENABLE to Pin 8 / GPIO13 with its pull-up, then STEP and DIR of each axis as in the table.
+  - Connect the monitoring contact between Pin 7 / GPIO32 and GND and set `ESTOP_CONTACT_FITTED` to true.
+
+safety:
+  - This baseline moves nothing. Treat every later stage with motors as a machine - guard it and keep an emergency stop that cuts the motor supply itself.
+  - The page and the firmware never replace the emergency stop switch.
+  - A job accepted here is checked against the envelope in the firmware only; a real machine also needs end switches.
+  - Change the default network password before the board is used outside the laboratory.
+
+calibration:
+  - Set the envelope, the feed limit and the acceleration in `ENVELOPE` to the values of the machine being modelled.
+  - For a later stage with motors, measure the steps per millimetre of each axis and the real acceleration, and enter them in the model.
+  - Record the difference between planned and measured job time after each change.
+
+experiments:
+  - [E1, Validator coverage, "Send a set of valid and invalid jobs prepared in advance", "Accepted and refused jobs against the expected result", All as expected]
+  - [E2, Job time prediction, "Compute the time of ten jobs by hand or with a spreadsheet from the profile equations", Difference to the firmware's planned time, Report as measured]
+  - [E3, Real-time behaviour, "Run a job and time it with a stopwatch", Difference between elapsed and planned time, Report as measured]
+  - [E4, Web interface, "Use the page on a phone and a computer during a run", "Update rate, missed states, behaviour when Wi-Fi is lost", Report as observed]
+  - [E5, Corner model, "Compare stop-at-corner timing with a look-ahead planner in a simulation", Change of job time for jobs with many short segments, Report the difference]
+  - [E6, Twin error (later stage), "Drive one real axis and measure its position", Difference between planned and measured position over time, Defined with the supervisor]
+
+troubleshooting:
+  - [Page shows that the files are missing, "Run `pio run --target uploadfs` once"]
+  - [Job refused with unsupported word, "Only G0 G1 G21 G90 G91 M2 M30 with X Y Z F are accepted; remove arcs, tool and spindle words"]
+  - [Job refused outside the envelope, "Compare the line's target with `ENVELOPE` in `src/main.cpp`"]
+  - [Run is refused, "No job was accepted yet, or the emergency stop contact is open"]
+  - [Planned time much longer than expected, "Many short segments - the model stops at every corner"]
+  - [Tool point does not move on the page, "Connection lost - check the Wi-Fi network and the connection indicator"]
+
+literature:
+  - Digital twins in manufacturing - definitions, levels of integration and the role of measured data
+  - Numerical control programming and the structure of G-code
+  - Trajectory generation - trapezoid and S-curve velocity profiles, look-ahead and corner blending
+  - Verification of machining programs before execution - envelope, collision and feed checks
+  - Embedded web servers and browser-based machine interfaces
+
+limitations:
+  - No motor, driver or machine was connected; every position shown is planned, not measured.
+  - The model stops at every corner, so jobs with many short segments are predicted slower than a planner with look-ahead would run them.
+  - Arcs, tool changes and spindle commands are refused, not simulated.
+  - The page was checked in a desktop browser against fixed data, not on the board.
+
+future_work:
+  - Generate step pulses from the same profile and drive a low-energy test frame.
+  - Add position feedback and show the difference between plan and measurement - the step from simulation to twin.
+  - Add look-ahead through corners and arc support.
+  - Add homing with end switches and soft limits tied to the homed position.

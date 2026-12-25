@@ -14,10 +14,10 @@
   const RAW_FILES = "https://raw.githubusercontent.com/ProAmineOfficial/NanoKit-ESP32/main/";
   const DEFAULT_PROJECT = "applications_on_platformio/smart_home_touch_control";
   const AREAS = [
-    ["examples_on_platformio", "Examples"],
-    ["applications_on_platformio", "Applications"],
-    ["open_source_projects", "Open-source projects"],
-    ["graduation_projects", "Graduation projects"],
+    ["examples_on_platformio", "Examples on PlatformIO & Circuit Studio"],
+    ["applications_on_platformio", "Applications on PlatformIO & Circuit Studio"],
+    ["open_source_projects", "Open Source Projects on PlatformIO & Circuit Studio"],
+    ["graduation_projects", "Graduation Projects for Universities and Institutes"],
   ];
   const SIGNALS = {
     out: "signal from the board",

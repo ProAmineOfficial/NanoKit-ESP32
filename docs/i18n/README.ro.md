@@ -2,7 +2,7 @@
 
 # NanoKit-ESP32
 
-**Ecosistemul PlatformIO oficial pentru placa de dezvoltare NanoKit Integrated ESP32**
+**Ecosistemul PlatformIO & Circuit Studio oficial pentru placa de dezvoltare NanoKit Integrated ESP32**
 
 <p>
 <a href="../../README.md">English</a> ·
@@ -59,7 +59,7 @@
 
 ![Pinout ESP32 (NanoKit Integrated ESP32) – fișă tehnică](../../assets/images/nanokit-integrated-esp32-pinout-v2020-smd-tht.jpg)
 
-Placa de dezvoltare NanoKit Integrated ESP32 este o platformă de dezvoltare pentru sisteme embedded, destinată IoT, inteligenței artificiale, roboticii, educației și prototipării profesionale. Acest depozit este organizat pentru exemple PlatformIO, aplicații complete, proiecte open-source, proiecte de absolvire, resurse de simulare, documentație, articole, tutoriale și șabloane reutilizabile.
+Placa de dezvoltare NanoKit Integrated ESP32 este o platformă de dezvoltare pentru sisteme embedded, destinată IoT, inteligenței artificiale, roboticii, educației și prototipării profesionale. Acest depozit este organizat pentru exemple PlatformIO & Circuit Studio, aplicații complete, proiecte open-source, proiecte de absolvire, resurse de simulare, documentație, articole, tutoriale și șabloane reutilizabile.
 
 Placa NanoKit face parte din viziunea hardware mai largă UMT, însă firmware-ul din acest depozit folosește Arduino C++ standard pentru PlatformIO și numerele GPIO ale ESP32, astfel încât fiecare proiect se compilează și rulează direct în PlatformIO.
 
@@ -88,10 +88,10 @@ README-ul fiecărui proiect enumeră componentele, tabelul pinilor NanoKit, ordi
 
 | Cale | Scop |
 |---|---|
-| [`examples_on_platformio/`](../../examples_on_platformio/README.md) | Exemple PlatformIO concentrate, fără interfață cu utilizatorul: o singură funcție a plăcii, un senzor sau un modul per exemplu. |
-| [`applications_on_platformio/`](../../applications_on_platformio/README.md) | Aplicații complete cu interfață cu utilizatorul, de exemplu aplicații web servite chiar de NanoKit, cu butoane, glisoare și panouri de control. |
-| [`open_source_projects/`](../../open_source_projects/README.md) | Proiecte NanoKit originale mai ample, precum NanoKit Drone 4X, plus secțiuni pentru comunitate, contributori, prezentări și hackathoane. |
-| [`graduation_projects/`](../../graduation_projects/README.md) | Spații de lucru pentru proiecte de licență, master, inginerie, institut, capstone și teză. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | Exemple PlatformIO concentrate, fără interfață cu utilizatorul: o singură funcție a plăcii, un senzor sau un modul per exemplu. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | Aplicații complete cu interfață cu utilizatorul, de exemplu aplicații web servite chiar de NanoKit, cu butoane, glisoare și panouri de control. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | Proiecte NanoKit originale mai ample, precum NanoKit Drone 4X, plus secțiuni pentru comunitate, contributori, prezentări și hackathoane. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | Spații de lucru unificate pentru proiecte de inginerie ale universităților și institutelor, cu integrare PlatformIO și Circuit Studio. |
 | `tutorials/` | Tutoriale de la nivel începător la avansat, ghiduri de proiect și indexuri de linkuri video. |
 | `articles/` | Articole tehnice despre sisteme embedded, IoT, inteligență artificială, robotică, PlatformIO, NanoKit și UMT. |
 | `docs/` | Primii pași, instalare, hardware, software, API, depanare, foaie de parcurs, arhitectură și traduceri. |

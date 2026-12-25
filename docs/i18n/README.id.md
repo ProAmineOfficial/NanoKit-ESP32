@@ -2,7 +2,7 @@
 
 # NanoKit-ESP32
 
-**Ekosistem PlatformIO resmi untuk papan pengembangan NanoKit Integrated ESP32**
+**Ekosistem PlatformIO & Circuit Studio resmi untuk papan pengembangan NanoKit Integrated ESP32**
 
 <p>
 <a href="../../README.md">English</a> ·
@@ -59,7 +59,7 @@
 
 ![Pinout ESP32 (NanoKit Integrated ESP32) – lembar data](../../assets/images/nanokit-integrated-esp32-pinout-v2020-smd-tht.jpg)
 
-Papan pengembangan NanoKit Integrated ESP32 adalah platform pengembangan sistem tertanam untuk IoT, AI, robotika, pendidikan, dan pembuatan prototipe profesional. Repositori ini disusun untuk contoh PlatformIO, aplikasi lengkap, proyek open source, proyek tugas akhir, sumber daya simulasi, dokumentasi, artikel, tutorial, dan templat yang dapat digunakan ulang.
+Papan pengembangan NanoKit Integrated ESP32 adalah platform pengembangan sistem tertanam untuk IoT, AI, robotika, pendidikan, dan pembuatan prototipe profesional. Repositori ini disusun untuk contoh PlatformIO & Circuit Studio, aplikasi lengkap, proyek open source, proyek tugas akhir, sumber daya simulasi, dokumentasi, artikel, tutorial, dan templat yang dapat digunakan ulang.
 
 Papan NanoKit merupakan bagian dari visi perangkat keras UMT yang lebih luas, tetapi firmware di repositori ini menggunakan C++ Arduino standar di PlatformIO dan nomor GPIO ESP32, sehingga setiap proyek dapat dikompilasi dan dijalankan langsung di PlatformIO.
 
@@ -88,10 +88,10 @@ README setiap proyek mencantumkan komponen, tabel pin NanoKit, urutan pengkabela
 
 | Jalur | Fungsi |
 |---|---|
-| [`examples_on_platformio/`](../../examples_on_platformio/README.md) | Contoh PlatformIO yang terfokus tanpa antarmuka pengguna: satu fitur papan, sensor, atau modul per contoh. |
-| [`applications_on_platformio/`](../../applications_on_platformio/README.md) | Aplikasi lengkap dengan antarmuka pengguna, misalnya aplikasi web yang disajikan oleh NanoKit dengan tombol, slider, dan dasbor. |
-| [`open_source_projects/`](../../open_source_projects/README.md) | Proyek NanoKit orisinal berskala lebih besar seperti NanoKit Drone 4X, serta area untuk komunitas, kontributor, etalase proyek, dan hackathon. |
-| [`graduation_projects/`](../../graduation_projects/README.md) | Ruang kerja untuk proyek sarjana, magister, teknik, institut, capstone, dan tesis. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | Contoh PlatformIO yang terfokus tanpa antarmuka pengguna: satu fitur papan, sensor, atau modul per contoh. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | Aplikasi lengkap dengan antarmuka pengguna, misalnya aplikasi web yang disajikan oleh NanoKit dengan tombol, slider, dan dasbor. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | Proyek NanoKit orisinal berskala lebih besar seperti NanoKit Drone 4X, serta area untuk komunitas, kontributor, etalase proyek, dan hackathon. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | Ruang kerja proyek rekayasa terpadu untuk universitas dan institut, dengan integrasi PlatformIO dan Circuit Studio. |
 | `tutorials/` | Tutorial dari tingkat pemula hingga mahir, panduan proyek, dan indeks tautan video. |
 | `articles/` | Artikel teknis tentang sistem tertanam, IoT, AI, robotika, PlatformIO, NanoKit, dan UMT. |
 | `docs/` | Panduan memulai, instalasi, perangkat keras, perangkat lunak, API, pemecahan masalah, peta jalan, arsitektur, dan terjemahan. |

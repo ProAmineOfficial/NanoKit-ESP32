@@ -31,7 +31,10 @@
     <meta name="color-scheme" content="dark"> <!-- Configure browser metadata for the responsive Flight Deck. -->
     <title>NanoKit Drone 4X Flight Deck</title> <!-- Define this Flight Deck markup element and its accessible interface role. -->
     <link rel="manifest" href="manifest.json"> <!-- Load this browser resource required by the Flight Deck. -->
-    <link rel="stylesheet" href="styles.css"> <!-- Load this browser resource required by the Flight Deck. -->
+    <link rel="stylesheet" href="style.css"> <!-- Load this browser resource required by the Flight Deck. -->
+    <link rel="icon" href="assets/icon-192.png" type="image/png"> <!-- The application icon doubles as the browser tab icon. -->
+    <link rel="apple-touch-icon" href="assets/icon-192.png"> <!-- iPhone and iPad use this icon for a Home Screen shortcut. -->
+    <link rel="stylesheet" href="assets/web-control-app.css"> <!-- Styles of the shared Web Control App control: open in the browser or install. -->
 </head> <!-- Close the current Flight Deck markup element. -->
 <body>
     <!-- Open the browser-visible Flight Deck content. -->
@@ -61,6 +64,7 @@
                 <span class="status-item battery-top" title="Battery"><b>BAT</b><span id="batteryTop">--.- V</span></span> <!-- Define this Flight Deck markup element and its accessible interface role. -->
                 <button id="connectButton" class="primary-action" type="button">Connect</button> <!-- Define this Flight Deck markup element and its accessible interface role. -->
                 <button id="settingsButton" class="icon-action" type="button" title="Connection and camera settings" aria-label="Settings">&#9881;</button> <!-- Define this Flight Deck markup element and its accessible interface role. -->
+                <span data-web-control-app></span> <!-- The shared Web Control App control appears here: Open Web Control or Install Web Control App. -->
             </div> <!-- Close the current Flight Deck markup element. -->
         </header> <!-- Close the current Flight Deck markup element. -->
 
@@ -98,13 +102,13 @@
                 <div class="heading-tape" aria-label="Compass heading">
                     <!-- The heading tape provides a quick compass reference from valid telemetry. -->
                     <div class="heading-scale"><span>W</span><span>NW</span><span>N</span><span>NE</span><span>E</span></div> <!-- Define this Flight Deck markup element and its accessible interface role. -->
-                    <strong id="headingValue">---Â°</strong> <!-- Define this Flight Deck markup element and its accessible interface role. -->
+                    <strong id="headingValue">---°</strong> <!-- Define this Flight Deck markup element and its accessible interface role. -->
                 </div> <!-- Close the current Flight Deck markup element. -->
 
                 <aside class="hud-stack hud-left" aria-label="Attitude telemetry">
                     <!-- The left HUD groups attitude and motion values used for spatial awareness. -->
-                    <div class="hud-readout"><span>ROLL</span><strong id="rollValue">--.-Â°</strong></div> <!-- Define this Flight Deck markup element and its accessible interface role. -->
-                    <div class="hud-readout"><span>PITCH</span><strong id="pitchValue">--.-Â°</strong></div> <!-- Define this Flight Deck markup element and its accessible interface role. -->
+                    <div class="hud-readout"><span>ROLL</span><strong id="rollValue">--.-°</strong></div> <!-- Define this Flight Deck markup element and its accessible interface role. -->
+                    <div class="hud-readout"><span>PITCH</span><strong id="pitchValue">--.-°</strong></div> <!-- Define this Flight Deck markup element and its accessible interface role. -->
                     <div class="hud-readout"><span>ALTITUDE</span><strong id="altitudeValue">--.- m</strong></div> <!-- Define this Flight Deck markup element and its accessible interface role. -->
                     <div class="hud-readout"><span>GROUND SPEED</span><strong id="speedValue">--.- m/s</strong></div> <!-- Define this Flight Deck markup element and its accessible interface role. -->
                 </aside> <!-- Close the current Flight Deck markup element. -->
@@ -157,14 +161,14 @@
                         <button id="audioButton" type="button" title="Toggle microphone monitor" disabled><span>&#9835;</span>Monitor</button> <!-- Define this Flight Deck markup element and its accessible interface role. -->
                         <button id="speakerButton" type="button" title="Toggle speaker playback" disabled><span>&#9654;</span>Speaker</button> <!-- Define this Flight Deck markup element and its accessible interface role. -->
                     </div> <!-- Close the current Flight Deck markup element. -->
-                    <label class="servo-control" for="cameraTilt"><span>CAMERA TILT</span><output id="cameraTiltValue">0Â°</output></label> <!-- Define this Flight Deck markup element and its accessible interface role. -->
+                    <label class="servo-control" for="cameraTilt"><span>CAMERA TILT</span><output id="cameraTiltValue">0°</output></label> <!-- Define this Flight Deck markup element and its accessible interface role. -->
                     <input id="cameraTilt" type="range" min="-45" max="45" value="0" step="1" disabled> <!-- Define this Flight Deck markup element and its accessible interface role. -->
                     <button id="fullscreenButton" class="utility-action" type="button">Fullscreen FPV</button> <!-- Define this Flight Deck markup element and its accessible interface role. -->
                 </aside> <!-- Close the current Flight Deck markup element. -->
 
                 <section class="stick-panel left-stick-panel" aria-label="Throttle and yaw control">
                     <!-- The left virtual stick maps operator input to throttle and yaw commands. -->
-                    <header><b>THROTTLE / YAW</b><span id="leftStickReadout">T 0 Â· Y 0</span></header> <!-- Open the document metadata section. -->
+                    <header><b>THROTTLE / YAW</b><span id="leftStickReadout">T 0 · Y 0</span></header> <!-- Open the document metadata section. -->
                     <div id="leftStick" class="stick-zone" role="application" aria-label="Throttle and yaw joystick" tabindex="0">
                         <!-- Define this Flight Deck markup element and its accessible interface role. -->
                         <span class="stick-axis horizontal"></span><span class="stick-axis vertical"></span> <!-- Define this Flight Deck markup element and its accessible interface role. -->
@@ -174,7 +178,7 @@
 
                 <section class="stick-panel right-stick-panel" aria-label="Pitch and roll control">
                     <!-- The right virtual stick maps operator input to pitch and roll commands. -->
-                    <header><b>PITCH / ROLL</b><span id="rightStickReadout">P 0 Â· R 0</span></header> <!-- Open the document metadata section. -->
+                    <header><b>PITCH / ROLL</b><span id="rightStickReadout">P 0 · R 0</span></header> <!-- Open the document metadata section. -->
                     <div id="rightStick" class="stick-zone" role="application" aria-label="Pitch and roll joystick" tabindex="0">
                         <!-- Define this Flight Deck markup element and its accessible interface role. -->
                         <span class="stick-axis horizontal"></span><span class="stick-axis vertical"></span> <!-- Define this Flight Deck markup element and its accessible interface role. -->
@@ -222,7 +226,7 @@
             <div><span>MODE</span><strong id="modeValue">MANUAL</strong></div> <!-- Define this Flight Deck markup element and its accessible interface role. -->
             <div><span>OPTICAL FLOW</span><strong id="flowValue">OFFLINE</strong></div> <!-- Define this Flight Deck markup element and its accessible interface role. -->
             <div><span>OBSTACLE ARRAY</span><strong id="obstacleValue">OFFLINE</strong></div> <!-- Define this Flight Deck markup element and its accessible interface role. -->
-            <div><span>TEMPERATURE</span><strong id="temperatureValue">--.-Â°C</strong></div> <!-- Define this Flight Deck markup element and its accessible interface role. -->
+            <div><span>TEMPERATURE</span><strong id="temperatureValue">--.-°C</strong></div> <!-- Define this Flight Deck markup element and its accessible interface role. -->
             <div><span>HUMIDITY</span><strong id="humidityValue">--%</strong></div> <!-- Define this Flight Deck markup element and its accessible interface role. -->
             <div class="log-cell"><span>EVENT</span><strong id="eventLog">Flight Deck ready</strong></div> <!-- Define this Flight Deck markup element and its accessible interface role. -->
         </section> <!-- Close the current Flight Deck markup element. -->
@@ -252,6 +256,7 @@
         </form> <!-- Close the current Flight Deck markup element. -->
     </dialog> <!-- Close the current Flight Deck markup element. -->
 
+    <script src="assets/web-control-app.js"></script> <!-- Shared Web Control App logic: install control, service worker where allowed, offline notice. -->
     <script src="app.js"></script> <!-- The controller script is loaded last so every referenced interface element already exists. -->
 </body> <!-- Close the current Flight Deck markup element. -->
 </html> <!-- Close the current Flight Deck markup element. -->

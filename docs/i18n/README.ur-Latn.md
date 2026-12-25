@@ -2,7 +2,7 @@
 
 # NanoKit-ESP32
 
-**NanoKit Integrated ESP32 Dev Board ke liye PlatformIO ka official ecosystem**
+**NanoKit Integrated ESP32 Dev Board ke liye PlatformIO & Circuit Studio ka official ecosystem**
 
 <p>
 <a href="../../README.md">English</a> ·
@@ -59,7 +59,7 @@
 
 ![ESP32 Pinout (NanoKit Integrated ESP32) ki Datasheet](../../assets/images/nanokit-integrated-esp32-pinout-v2020-smd-tht.jpg)
 
-NanoKit Integrated ESP32 Dev Board ek embedded development platform hai jo IoT, AI, robotics, taleem aur professional prototyping ke liye banaya gaya hai. Yeh repository PlatformIO examples, mukammal applications, open-source projects, graduation projects, simulation resources, documentation, articles, tutorials aur dobara istemal hone wale templates ke liye tarteeb di gayi hai.
+NanoKit Integrated ESP32 Dev Board ek embedded development platform hai jo IoT, AI, robotics, taleem aur professional prototyping ke liye banaya gaya hai. Yeh repository PlatformIO & Circuit Studio examples, mukammal applications, open-source projects, graduation projects, simulation resources, documentation, articles, tutorials aur dobara istemal hone wale templates ke liye tarteeb di gayi hai.
 
 NanoKit board UMT ke wasee hardware vision ka hissa hai, lekin is repository ka firmware standard PlatformIO Arduino C++ aur ESP32 ke aam GPIO numbers istemal karta hai, taake har project seedha PlatformIO mein compile ho kar chal sake.
 
@@ -88,10 +88,10 @@ Har project ki README mein parts ki fehrist, NanoKit pin table, wiring ki tartee
 
 | Path | Maqsad |
 |---|---|
-| [`examples_on_platformio/`](../../examples_on_platformio/README.md) | User interface ke baghair markooz PlatformIO examples: har example mein board ka ek feature, ek sensor ya ek module. |
-| [`applications_on_platformio/`](../../applications_on_platformio/README.md) | User interface wali mukammal applications, maslan aisi web apps jo khud NanoKit serve karta hai aur jin mein buttons, sliders aur dashboards hote hain. |
-| [`open_source_projects/`](../../open_source_projects/README.md) | NanoKit Drone 4X jaise baray aur original NanoKit projects, saath hi community, contributors, showcase aur hackathon ke hisse. |
-| [`graduation_projects/`](../../graduation_projects/README.md) | Bachelor, master, engineering, institute, capstone aur thesis projects ke liye workspaces. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | User interface ke baghair markooz PlatformIO examples: har example mein board ka ek feature, ek sensor ya ek module. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | User interface wali mukammal applications, maslan aisi web apps jo khud NanoKit serve karta hai aur jin mein buttons, sliders aur dashboards hote hain. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | NanoKit Drone 4X jaise baray aur original NanoKit projects, saath hi community, contributors, showcase aur hackathon ke hisse. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | Universities aur institutes ke liye yaksan engineering project workspaces, PlatformIO aur Circuit Studio integration ke sath. |
 | `tutorials/` | Beginner se advanced level tak tutorials, project guides aur video links ki fehristen. |
 | `articles/` | Embedded systems, IoT, AI, robotics, PlatformIO, NanoKit aur UMT par technical articles. |
 | `docs/` | Shuruaat, installation, hardware, software, API, troubleshooting, roadmap, architecture aur tarjume. |

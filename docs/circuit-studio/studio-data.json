@@ -675,6 +675,96 @@
    "summary": "Safety-first Quad-X flight controller with a browser Flight Deck and an isolated camera/audio payload node.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
    "components": 21
+  },
+  {
+   "path": "graduation_projects/01_line_following_robot",
+   "name": "Line-Following Mobile Robot",
+   "category": "graduation",
+   "status": "bench-development",
+   "summary": "Two-wheel robot that follows a dark line with five reflectance sensors and a PD steering controller.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 5
+  },
+  {
+   "path": "graduation_projects/02_obstacle_avoidance_robot",
+   "name": "Ultrasonic Obstacle-Avoidance Robot",
+   "category": "graduation",
+   "status": "bench-development",
+   "summary": "Two-wheel robot that stops in front of an obstacle, scans left and right with a servo-mounted ultrasonic sensor and turns to the clearer side.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 6
+  },
+  {
+   "path": "graduation_projects/03_vision_lane_following_robot",
+   "name": "Camera-Based Lane-Following Robot",
+   "category": "graduation",
+   "status": "bench-development",
+   "summary": "A camera node finds the lane centre and sends it over a serial link; NanoKit steers the two-wheel robot and stops when the lane is uncertain.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 5
+  },
+  {
+   "path": "graduation_projects/04_maze_mapping_robot",
+   "name": "Maze-Mapping and Navigation Robot",
+   "category": "graduation",
+   "status": "bench-development",
+   "summary": "Two-wheel robot that explores a grid maze cell by cell, records the walls it sees and plans its route with a flood-fill search.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 6
+  },
+  {
+   "path": "graduation_projects/05_cnc_xy_plotter",
+   "name": "Two-Axis CNC Pen Plotter",
+   "category": "graduation",
+   "status": "bench-development",
+   "summary": "XY plotter that reads a small G-code subset from the Serial Monitor, homes on two end switches and draws straight segments with a pen lifted by a servo.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 4
+  },
+  {
+   "path": "graduation_projects/06_cnc_digital_twin",
+   "name": "Three-Axis CNC Digital Twin",
+   "category": "graduation",
+   "status": "bench-development",
+   "summary": "Checks a G-code job against the machine envelope, simulates its three-axis motion in real time and shows the moving tool on a web page; the stepper outputs stay disabled in this baseline.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 3
+  },
+  {
+   "path": "graduation_projects/07_smart_greenhouse",
+   "name": "Smart Greenhouse and Irrigation System",
+   "category": "graduation",
+   "status": "bench-development",
+   "summary": "Measures air temperature, humidity and soil moisture, waters with hysteresis and run-time limits, and shows everything on a web page served by the board.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 4
+  },
+  {
+   "path": "graduation_projects/08_industrial_condition_monitor",
+   "name": "Industrial Motor Condition Monitoring",
+   "category": "graduation",
+   "status": "bench-development",
+   "summary": "Samples the vibration of a low-voltage bench motor, computes RMS and a frequency spectrum, compares them with a learned baseline and shows an advisory status on a web page.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 3
+  },
+  {
+   "path": "graduation_projects/09_smart_energy_monitor",
+   "name": "Smart Low-Voltage Energy Monitoring",
+   "category": "graduation",
+   "status": "bench-development",
+   "summary": "Measures voltage, current and power of a low-voltage DC load, integrates the energy, trips on overcurrent and shows live data on a web page served by the board.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 2
+  },
+  {
+   "path": "graduation_projects/10_smart_conveyor_sorter",
+   "name": "Smart Conveyor and Object Sorting System",
+   "category": "graduation",
+   "status": "bench-development",
+   "summary": "Miniature conveyor that detects each object, classifies its colour against learned references and sets a servo gate so the object leaves the belt into its bin.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 6
   }
  ]
 }

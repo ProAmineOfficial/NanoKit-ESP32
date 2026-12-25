@@ -1,0 +1,515 @@
+{
+  "generator": {
+    "name": "NanoKit Genius Generator",
+    "version": "1.1.0"
+  },
+  "generated_at": "2026-12-24 23:46:00 UTC",
+  "project": "graduation_projects/04_maze_mapping_robot",
+  "manifest": {
+    "genius": 1,
+    "name": "Maze-Mapping and Navigation Robot",
+    "category": "graduation",
+    "status": "bench-development",
+    "board": "nanokit-esp32",
+    "summary": "Two-wheel robot that explores a grid maze cell by cell, records the walls it sees and plans its route with a flood-fill search.",
+    "firmware": [
+      {
+        "id": "main",
+        "name": "Robot controller",
+        "role": "odometry · wall map · flood-fill planner",
+        "path": ".",
+        "code_roots": [
+          "src",
+          "include"
+        ],
+        "wifi": false
+      }
+    ],
+    "docs": {
+      "readme": "README.md",
+      "wiring": "docs/Wiring.md",
+      "images": "images"
+    },
+    "components": [
+      {
+        "id": "encoders",
+        "name": "Two quadrature wheel encoders",
+        "kind": "sensor",
+        "status": "proposed",
+        "power": {
+          "rail": "3V3"
+        },
+        "note": "Powered from 3.3 V so their outputs are 3.3 V. Proposed until counts per millimetre are measured.",
+        "pins": [
+          {
+            "pin": "Left A",
+            "gpio": 16,
+            "dir": "in",
+            "symbol": "LEFT_ENCODER_A_PIN",
+            "note": "Interrupt on every rising edge"
+          },
+          {
+            "pin": "Left B",
+            "gpio": 17,
+            "dir": "in",
+            "symbol": "LEFT_ENCODER_B_PIN",
+            "note": "Its level at the edge gives the direction"
+          },
+          {
+            "pin": "Right A",
+            "gpio": 5,
+            "dir": "in",
+            "symbol": "RIGHT_ENCODER_A_PIN",
+            "note": "Interrupt on every rising edge"
+          },
+          {
+            "pin": "Right B",
+            "gpio": 23,
+            "dir": "in",
+            "symbol": "RIGHT_ENCODER_B_PIN",
+            "note": "Its level at the edge gives the direction"
+          },
+          {
+            "pin": "VCC",
+            "rail": "3V3",
+            "note": "Encoder supply"
+          },
+          {
+            "pin": "GND",
+            "rail": "GND",
+            "note": "Encoder ground"
+          }
+        ]
+      },
+      {
+        "id": "sonars",
+        "name": "Three HC-SR04 sensors",
+        "kind": "sensor",
+        "status": "proposed",
+        "power": {
+          "rail": "5V"
+        },
+        "note": "Front, left and right. Each ECHO is a 5 V signal behind its own divider. Proposed until wall detection is measured in the maze.",
+        "pins": [
+          {
+            "pin": "Front TRIG",
+            "gpio": 33,
+            "dir": "out",
+            "symbol": "FRONT_TRIGGER_PIN",
+            "note": "Starts a front measurement"
+          },
+          {
+            "pin": "Front ECHO",
+            "gpio": 34,
+            "dir": "in",
+            "symbol": "FRONT_ECHO_PIN",
+            "level": "5V",
+            "level_shift": "divider",
+            "note": "1 kOhm / 2 kOhm divider"
+          },
+          {
+            "pin": "Left TRIG",
+            "gpio": 32,
+            "dir": "out",
+            "symbol": "LEFT_TRIGGER_PIN",
+            "note": "Starts a left measurement"
+          },
+          {
+            "pin": "Left ECHO",
+            "gpio": 35,
+            "dir": "in",
+            "symbol": "LEFT_ECHO_PIN",
+            "level": "5V",
+            "level_shift": "divider",
+            "note": "1 kOhm / 2 kOhm divider"
+          },
+          {
+            "pin": "Right TRIG",
+            "gpio": 21,
+            "dir": "out",
+            "symbol": "RIGHT_TRIGGER_PIN",
+            "note": "Starts a right measurement"
+          },
+          {
+            "pin": "Right ECHO",
+            "gpio": 36,
+            "dir": "in",
+            "symbol": "RIGHT_ECHO_PIN",
+            "level": "5V",
+            "level_shift": "divider",
+            "note": "1 kOhm / 2 kOhm divider"
+          },
+          {
+            "pin": "VCC",
+            "rail": "5V",
+            "note": "Sensor supply from the regulator"
+          },
+          {
+            "pin": "GND",
+            "rail": "GND",
+            "note": "Sensor ground"
+          }
+        ]
+      },
+      {
+        "id": "motor_driver",
+        "name": "TB6612FNG dual motor driver",
+        "kind": "driver",
+        "status": "proposed",
+        "power": {
+          "rail": "3V3"
+        },
+        "note": "Logic from 3.3 V, motors from the fused battery on VM. Proposed until speed, direction and standby are verified on the bench.",
+        "pins": [
+          {
+            "pin": "PWMA",
+            "gpio": 25,
+            "dir": "out",
+            "type": "pwm",
+            "symbol": "LEFT_PWM_PIN",
+            "note": "Speed of the left motor"
+          },
+          {
+            "pin": "AIN1",
+            "gpio": 26,
+            "dir": "out",
+            "symbol": "LEFT_IN1_PIN",
+            "note": "Left motor direction input 1"
+          },
+          {
+            "pin": "AIN2",
+            "gpio": 27,
+            "dir": "out",
+            "symbol": "LEFT_IN2_PIN",
+            "note": "Left motor direction input 2"
+          },
+          {
+            "pin": "STBY",
+            "gpio": 13,
+            "dir": "out",
+            "symbol": "DRIVER_STANDBY_PIN",
+            "note": "LOW puts both outputs to sleep; add a 10 kOhm pull-down so the driver sleeps during reset"
+          },
+          {
+            "pin": "PWMB",
+            "gpio": 14,
+            "dir": "out",
+            "type": "pwm",
+            "symbol": "RIGHT_PWM_PIN",
+            "note": "Speed of the right motor"
+          },
+          {
+            "pin": "BIN1",
+            "gpio": 18,
+            "dir": "out",
+            "symbol": "RIGHT_IN1_PIN",
+            "note": "Right motor direction input 1"
+          },
+          {
+            "pin": "BIN2",
+            "gpio": 19,
+            "dir": "out",
+            "symbol": "RIGHT_IN2_PIN",
+            "note": "Right motor direction input 2"
+          },
+          {
+            "pin": "VCC",
+            "rail": "3V3",
+            "note": "Logic supply of the driver"
+          },
+          {
+            "pin": "GND",
+            "rail": "GND",
+            "note": "Common ground of board, driver and battery"
+          }
+        ]
+      },
+      {
+        "id": "start_button",
+        "name": "Start / stop push button",
+        "kind": "sensor",
+        "status": "confirmed",
+        "power": {
+          "rail": "none"
+        },
+        "pins": [
+          {
+            "pin": "Leg 1",
+            "gpio": 4,
+            "dir": "in",
+            "symbol": "START_BUTTON_PIN",
+            "note": "Internal pull-up keeps the pin HIGH; pressing reads LOW"
+          },
+          {
+            "pin": "Leg 2",
+            "rail": "GND",
+            "note": "Pressing connects the GPIO to ground"
+          }
+        ]
+      },
+      {
+        "id": "status_led",
+        "name": "Onboard LED",
+        "kind": "display",
+        "status": "confirmed",
+        "power": {
+          "rail": "none"
+        },
+        "pins": [
+          {
+            "pin": "LED",
+            "gpio": 2,
+            "dir": "out",
+            "symbol": "STATUS_LED_PIN",
+            "note": "Shows the robot state without extra wiring"
+          }
+        ]
+      },
+      {
+        "id": "regulator",
+        "name": "5 V step-down regulator",
+        "kind": "power",
+        "status": "proposed",
+        "power": {
+          "rail": "external"
+        },
+        "note": "Feeds the board from the motor battery. Size it for the board plus every 5 V part and verify 5.0 V before connecting the board.",
+        "pins": [
+          {
+            "pin": "OUT+ 5 V",
+            "rail": "5V",
+            "note": "Runs the board; USB power is switched off automatically while it is present"
+          },
+          {
+            "pin": "OUT-",
+            "rail": "GND",
+            "note": "Regulator ground"
+          }
+        ]
+      }
+    ],
+    "externals": [
+      {
+        "id": "battery",
+        "name": "Fused 6-9 V battery"
+      },
+      {
+        "id": "motors",
+        "name": "2 DC gear motors"
+      }
+    ],
+    "links": [
+      {
+        "from": "battery",
+        "to": "motor_driver",
+        "label": "VM via fuse and switch",
+        "kind": "one"
+      },
+      {
+        "from": "battery",
+        "to": "regulator",
+        "label": "battery voltage",
+        "kind": "one"
+      },
+      {
+        "from": "motor_driver",
+        "to": "motors",
+        "label": "AO1/AO2 and BO1/BO2",
+        "kind": "one"
+      },
+      {
+        "from": "motors",
+        "to": "encoders",
+        "label": "wheel rotation",
+        "kind": "one"
+      }
+    ]
+  },
+  "board": {
+    "id": "nanokit-esp32",
+    "name": "NanoKit Integrated ESP32",
+    "revision": "V2020 SMD/THT"
+  },
+  "classification": {
+    "confirmed": [
+      "Start / stop push button",
+      "Onboard LED"
+    ],
+    "proposed": [
+      "Two quadrature wheel encoders",
+      "Three HC-SR04 sensors",
+      "TB6612FNG dual motor driver",
+      "5 V step-down regulator"
+    ],
+    "blocked": []
+  },
+  "findings": [
+    {
+      "level": "info",
+      "rule": "strapping",
+      "message": "GPIO5 (NanoKit Pin 36): affects SDIO slave timing only; safe as a general output.",
+      "where": "encoders.Right A"
+    },
+    {
+      "level": "warning",
+      "rule": "5v-input",
+      "message": "sonars.Front ECHO: 5 V signal on GPIO34 needs the declared level shifting (divider).",
+      "where": "sonars.Front ECHO"
+    },
+    {
+      "level": "warning",
+      "rule": "5v-input",
+      "message": "sonars.Left ECHO: 5 V signal on GPIO35 needs the declared level shifting (divider).",
+      "where": "sonars.Left ECHO"
+    },
+    {
+      "level": "warning",
+      "rule": "5v-input",
+      "message": "sonars.Right ECHO: 5 V signal on GPIO36 needs the declared level shifting (divider).",
+      "where": "sonars.Right ECHO"
+    },
+    {
+      "level": "info",
+      "rule": "strapping",
+      "message": "GPIO2 (NanoKit Pin 17): must be low or floating at boot for download mode; the onboard LED and a signal output are acceptable loads.",
+      "where": "status_led.LED"
+    }
+  ],
+  "evidence": [
+    {
+      "symbol": "LEFT_ENCODER_A_PIN",
+      "expected": 16,
+      "found": 16,
+      "location": "graduation_projects/04_maze_mapping_robot/src/main.cpp:15",
+      "status": "match"
+    },
+    {
+      "symbol": "LEFT_ENCODER_B_PIN",
+      "expected": 17,
+      "found": 17,
+      "location": "graduation_projects/04_maze_mapping_robot/src/main.cpp:16",
+      "status": "match"
+    },
+    {
+      "symbol": "RIGHT_ENCODER_A_PIN",
+      "expected": 5,
+      "found": 5,
+      "location": "graduation_projects/04_maze_mapping_robot/src/main.cpp:17",
+      "status": "match"
+    },
+    {
+      "symbol": "RIGHT_ENCODER_B_PIN",
+      "expected": 23,
+      "found": 23,
+      "location": "graduation_projects/04_maze_mapping_robot/src/main.cpp:18",
+      "status": "match"
+    },
+    {
+      "symbol": "FRONT_TRIGGER_PIN",
+      "expected": 33,
+      "found": 33,
+      "location": "graduation_projects/04_maze_mapping_robot/src/main.cpp:19",
+      "status": "match"
+    },
+    {
+      "symbol": "FRONT_ECHO_PIN",
+      "expected": 34,
+      "found": 34,
+      "location": "graduation_projects/04_maze_mapping_robot/src/main.cpp:20",
+      "status": "match"
+    },
+    {
+      "symbol": "LEFT_TRIGGER_PIN",
+      "expected": 32,
+      "found": 32,
+      "location": "graduation_projects/04_maze_mapping_robot/src/main.cpp:21",
+      "status": "match"
+    },
+    {
+      "symbol": "LEFT_ECHO_PIN",
+      "expected": 35,
+      "found": 35,
+      "location": "graduation_projects/04_maze_mapping_robot/src/main.cpp:22",
+      "status": "match"
+    },
+    {
+      "symbol": "RIGHT_TRIGGER_PIN",
+      "expected": 21,
+      "found": 21,
+      "location": "graduation_projects/04_maze_mapping_robot/src/main.cpp:23",
+      "status": "match"
+    },
+    {
+      "symbol": "RIGHT_ECHO_PIN",
+      "expected": 36,
+      "found": 36,
+      "location": "graduation_projects/04_maze_mapping_robot/src/main.cpp:24",
+      "status": "match"
+    },
+    {
+      "symbol": "LEFT_PWM_PIN",
+      "expected": 25,
+      "found": 25,
+      "location": "graduation_projects/04_maze_mapping_robot/include/robot_base.h:12",
+      "status": "match"
+    },
+    {
+      "symbol": "LEFT_IN1_PIN",
+      "expected": 26,
+      "found": 26,
+      "location": "graduation_projects/04_maze_mapping_robot/include/robot_base.h:13",
+      "status": "match"
+    },
+    {
+      "symbol": "LEFT_IN2_PIN",
+      "expected": 27,
+      "found": 27,
+      "location": "graduation_projects/04_maze_mapping_robot/include/robot_base.h:14",
+      "status": "match"
+    },
+    {
+      "symbol": "DRIVER_STANDBY_PIN",
+      "expected": 13,
+      "found": 13,
+      "location": "graduation_projects/04_maze_mapping_robot/include/robot_base.h:18",
+      "status": "match"
+    },
+    {
+      "symbol": "RIGHT_PWM_PIN",
+      "expected": 14,
+      "found": 14,
+      "location": "graduation_projects/04_maze_mapping_robot/include/robot_base.h:15",
+      "status": "match"
+    },
+    {
+      "symbol": "RIGHT_IN1_PIN",
+      "expected": 18,
+      "found": 18,
+      "location": "graduation_projects/04_maze_mapping_robot/include/robot_base.h:16",
+      "status": "match"
+    },
+    {
+      "symbol": "RIGHT_IN2_PIN",
+      "expected": 19,
+      "found": 19,
+      "location": "graduation_projects/04_maze_mapping_robot/include/robot_base.h:17",
+      "status": "match"
+    },
+    {
+      "symbol": "START_BUTTON_PIN",
+      "expected": 4,
+      "found": 4,
+      "location": "graduation_projects/04_maze_mapping_robot/include/robot_base.h:19",
+      "status": "match"
+    },
+    {
+      "symbol": "STATUS_LED_PIN",
+      "expected": 2,
+      "found": 2,
+      "location": "graduation_projects/04_maze_mapping_robot/include/robot_base.h:20",
+      "status": "match"
+    }
+  ],
+  "result": "PASSED WITH WARNINGS",
+  "command": "python tools/genius/generate.py --project graduation_projects/04_maze_mapping_robot"
+}

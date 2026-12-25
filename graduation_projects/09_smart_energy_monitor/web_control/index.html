@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NanoKit Energy Monitor</title>
+  <meta name="theme-color" content="#0b1017">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/web-control-app.css">
+</head>
+<body>
+  <header>
+    <h1>Energy Monitor</h1>
+    <span data-web-control-app></span>
+    <span id="link" class="pill bad">No connection</span>
+  </header>
+  <main>
+    <div id="banner" class="banner" hidden></div>
+    <section class="card"><h2>Voltage</h2><div class="value"><span id="volts">--</span><small>V</small></div></section>
+    <section class="card"><h2>Current</h2><div class="value"><span id="amps">--</span><small>A</small></div></section>
+    <section class="card"><h2>Power</h2><div class="value"><span id="watts">--</span><small>W</small></div>
+      <p class="note">Peak <span id="peak">--</span> W</p></section>
+    <section class="card"><h2>Energy</h2><div class="value"><span id="wh">--</span><small>Wh</small></div>
+      <p class="note">Rectangle rule <span id="whRectangle">--</span> Wh · <span id="samples">0</span> samples, <span id="dropped">0</span> dropped</p></section>
+    <section class="card wide"><h2>Power, last two minutes</h2><canvas id="chart" aria-label="Power over time"></canvas></section>
+    <section class="card grow">
+      <h2>Load</h2>
+      <div class="row"><span>Switch</span><span id="load" class="pill">--</span></div>
+      <div class="row"><span>Overcurrent trip</span><span id="trip" class="pill">--</span></div>
+      <div class="actions">
+        <button id="onButton">Connect load</button>
+        <button id="offButton" class="stop">Disconnect</button>
+        <button id="tripButton" class="quiet">Reset trip</button>
+      </div>
+    </section>
+    <section class="card grow">
+      <h2>Settings</h2>
+      <form id="limitForm">
+        <label for="limit">Current limit (A)</label><input id="limit" type="number" min="0.05" max="3" step="0.05" required>
+        <div class="actions"><button type="submit">Save limit</button><button id="energyButton" type="button" class="quiet">Reset energy</button></div>
+      </form>
+      <p class="note">The trip opens the switch after 0.3 s above the limit. The fuse in the circuit is still required.</p>
+    </section>
+  </main>
+  <footer>© 2026 <a href="https://proamine.tech/">Pro_Amine LLC</a> · Created &amp; Developed by Amine Saoud ibn al-Bashir</footer>
+  <script src="assets/web-control-app.js"></script>
+  <script src="assets/nanokit-ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

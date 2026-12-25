@@ -1,0 +1,215 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Design sheet of the project. tools/academic_package.py builds the Word report and the PowerPoint
+# presentation from this file and from nanokit.yaml. Edit the text, then regenerate.
+title: Camera-Based Autonomous Lane-Following Robot
+keywords: [mobile robot, lane detection, embedded vision, OV2640, serial protocol, PD control, NanoKit]
+web: false
+
+abstract: >-
+  A two-wheel robot follows a miniature road with two lane lines. The work is split between two boards: an
+  ESP32-CAM vision node takes small grayscale pictures, finds the lane centre and reports it with a confidence
+  value; a NanoKit Integrated ESP32 receives these reports over a serial link, checks each one and steers the
+  motors. The robot moves only while the reports are fresh and confident, and stops otherwise.
+
+problem: >-
+  Camera processing is slow and can fail without warning, while motor control must stay predictable. The
+  project asks how to separate vision from motion so that a late, damaged or uncertain vision result can never
+  drive the motors, and how much tracking accuracy a low-resolution camera on a small microcontroller reaches.
+
+objectives:
+  - Detect the lane centre in a 160 x 120 grayscale picture with a threshold-based row scan.
+  - Define a checked serial frame between the vision node and the motor controller.
+  - Steer with a PD controller on the lane offset and stop on a stale link or low confidence.
+  - Measure cross-track error, frame latency, missed-lane rate and safe-stop time.
+
+scope: >-
+  Included: grayscale capture, adaptive threshold per row, lane centre and confidence, text frame with
+  checksum, receive-only link, PD steering once per frame, stop on stale or weak frames. Not included: lens
+  correction, perspective transform, curves beyond what the row scan tolerates, signs or obstacles, a learned
+  segmentation model, video streaming.
+
+bom:
+  - [NanoKit Integrated ESP32, 1, Motor controller]
+  - [ESP32-CAM board with OV2640 camera, 1, Vision node]
+  - [USB-serial adapter (3.3 V logic), 1, Programs the camera board]
+  - [TB6612FNG dual motor driver, 1, Drives both motors]
+  - [Geared DC motor with wheel, 2, Traction]
+  - [Two-wheel chassis with caster and camera mast, 1, Mechanics]
+  - ["Battery pack, 6 to 9 V, with fuse and switch", 1, Motor supply]
+  - [5 V step-down regulator (2 A or more), 1, Supplies both boards]
+  - [Push button and 10 kOhm resistor, 1 each, Start / stop and STBY pull-down]
+
+power: >-
+  The battery feeds the motor driver (VM) through a fuse and a switch, and a 5 V step-down regulator. The
+  regulator runs the NanoKit through Pin 11 or Pin 32 and the camera board through its own 5 V pin. The camera
+  board draws current in bursts, so give it short, thick supply wires and a capacitor of 470 uF or more next
+  to it. The serial link is 3.3 V on both sides and needs the common ground.
+
+features:
+  - [Row scan with adaptive threshold and contrast check, host-tested]
+  - [Lane offset and confidence from eight rows, host-tested]
+  - [Frame format with checksum and range checks, host-tested]
+  - [PD steering and the stale / weak frame watch, host-tested]
+  - [Camera capture on the ESP32-CAM, not hardware-tested]
+  - [Serial link between the two boards, not hardware-tested]
+  - [Motor control on the robot, not hardware-tested]
+  - [Curved-lane model or learned segmentation, not implemented]
+
+interface: |
+  Serial link, camera node to NanoKit, 115200 baud, one line per picture:
+
+  ```text
+  $L,<sequence 0-65535>,<offset -1000..1000>,<confidence 0-100>*<XOR checksum, two hex digits>
+  ```
+
+  The offset is the lane centre relative to the picture centre: -1000 is the left edge, +1000 the right edge. The NanoKit prints its state, the last frame and the number of rejected frames on the Serial Monitor; the camera node prints frames per second on its own USB adapter.
+
+first_run:
+  - Upload `camera_node/` to the ESP32-CAM and watch its monitor - it must print frames per second and a confidence that rises when it looks at the lane.
+  - Upload the root project to the NanoKit with the wheels off the ground.
+  - Connect GPIO14 of the camera board to Pin 40 / GPIO16 and the grounds; the NanoKit monitor must show `trusted=1` and zero rejected frames.
+  - Press the button. The robot refuses to start without a fresh, confident frame.
+  - Cover the camera - the wheels must stop within a quarter of a second.
+
+host_test: g++ -std=c++17 -Wall -Wextra -Iinclude test/test_lane_logic.cpp -o test_lane_logic && ./test_lane_logic
+
+theory:
+  - name: Row scan
+    text: >-
+      In each of eight rows of the lower picture the darkest and brightest pixel define a threshold half way
+      between them. From the middle column the row is searched outwards for the first pixel above the
+      threshold on each side; these are the inner edges of the two lane lines. A row with too little contrast,
+      with a line under the middle column, or with only one line is rejected.
+    equations:
+      - "threshold = (min + max) / 2          row valid only if max - min >= contrast"
+      - "centre_row = (x_left + x_right) / 2"
+  - name: Offset and confidence
+    text: >-
+      The lane centre is the mean of the valid row centres. It is reported relative to the picture centre in
+      thousandths of half the picture width. The confidence is the share of rows that were valid.
+    equations:
+      - "offset = (mean(centre_row) - W/2) * 1000 / (W/2)"
+      - "confidence = 100 * valid_rows / scanned_rows"
+  - name: Checked frame
+    text: >-
+      Each result travels as one text line. The checksum is the XOR of all characters between the dollar sign
+      and the star. The controller accepts a line only when the checksum matches and every value is inside
+      its range, and it counts everything else as rejected.
+  - name: Steering and trust
+    text: >-
+      The controller steers once per accepted frame with a PD law on the offset. It trusts the vision node
+      only while the last accepted frame is younger than 250 ms and fewer than five frames in a row were below
+      50 percent confidence. Without trust the driver is put to sleep and a person must restart the robot.
+    equations:
+      - "u = Kp * offset + Kd * (offset - offset_prev)"
+      - "left = clamp(base + u)      right = clamp(base - u)"
+
+flowchart: |
+    A([Camera node: power on]) --> B[/Take a 160 x 120 grayscale picture/]
+    B --> C[Scan eight rows, compute offset and confidence]
+    C --> D[/Send one checked frame/]
+    D --> B
+    E([NanoKit: power on]) --> F[Driver asleep, state IDLE]
+    F --> G{Button and trusted frames?}
+    G -- No --> G
+    G -- Yes --> H[State RUNNING]
+    H --> I[/Read the serial link/]
+    I --> J{Frame valid?}
+    J -- No --> K[Count as rejected]
+    J -- Yes --> L[Update the watch]
+    K --> M{Fresh and confident?}
+    L --> M
+    M -- No --> N[Stop, state STOPPED] --> G
+    M -- Yes --> O[PD steering on the new frame]
+    O --> P{Button pressed?}
+    P -- No --> I
+    P -- Yes --> F
+    class A,E start
+    class G,J,M,P decision
+    class C,F,H,K,L,N,O process
+    class B,D,I io
+
+# Short flow for the presentation: at most nine boxes, drawn left to right on one slide.
+overview: |
+    A([Camera node]) --> B[/Grayscale picture, eight rows/]
+    B --> C[Lane offset and confidence]
+    C --> D[/Checked frame over the serial link/]
+    D --> E{Frame valid, fresh and confident?}
+    E -- Yes --> F[PD steering on the NanoKit]
+    F --> B
+    E -- No --> G[Stop the motors]
+
+pseudocode: |
+  camera node, forever:
+    picture = newest grayscale frame
+    for 8 rows between row 70 and row 110: find both lane lines or reject the row
+    offset, confidence = mean of valid rows
+    send "$L,sequence,offset,confidence*checksum"
+
+  NanoKit, every loop:
+    read characters from UART2; on a full line: parse, check, accept or count as rejected
+    trusted = a frame was accepted within 250 ms and fewer than 5 weak frames in a row
+    IDLE or STOPPED: button -> RUNNING only if trusted
+    RUNNING: button -> IDLE; not trusted -> STOPPED
+             on each accepted frame: left, right = PD(offset); drive
+
+wiring_notes:
+  - The camera board's GPIO14 (TX) goes to Pin 40 / GPIO16 (UART2 RX). Both boards use 3.3 V logic, so no level shifter is needed.
+  - Only one data wire is used - the controller never sends anything to the camera node.
+  - The camera board is supplied from the regulator, never from a NanoKit pin.
+  - GPIO14 of the camera board is shared with its microSD slot; leave the slot empty.
+  - A 10 kOhm resistor from STBY to GND keeps the driver asleep while the board resets.
+  - Mount the camera 15 to 25 cm above the floor, tilted down so the lower half of the picture shows the lane just ahead.
+
+wiring_order:
+  - Connect all grounds - battery minus, regulator, driver, camera board, Pin 12 or Pin 31.
+  - Adjust the regulator to 5.0 V, then connect it to Pin 11 or Pin 32 and to the 5 V pin of the camera board.
+  - Connect GPIO14 of the camera board to Pin 40 / GPIO16.
+  - Connect the driver logic and its inputs as in the table, with the pull-down on STBY.
+  - Connect the button between Pin 10 / GPIO4 and ground, then the motors, then the battery through fuse and switch.
+
+safety:
+  - The robot is blind outside the lane picture - run it only on a closed track without people or drops.
+  - Test with the wheels off the ground until covering the camera reliably stops them.
+  - The battery needs a fuse close to its positive terminal and a switch within reach.
+  - Lighting changes what the camera sees; repeat the contrast check whenever the room changes.
+
+calibration:
+  - Print the darkest and brightest pixel of one row on your track and set `MINIMUM_CONTRAST` to about half their difference.
+  - Choose `FIRST_ROW` and `LAST_ROW` so that both lane lines are visible in all eight rows on a straight.
+  - Measure the frames per second of the camera node; the stale limit must be at least three frame periods.
+  - Tune Kp with Kd at zero at low speed, then add Kd; raise the speed only after that.
+
+experiments:
+  - [E1, Detection on stills, "Hold the camera over the lane at ten known offsets", Reported offset against measured offset, Defined with the supervisor]
+  - [E2, Frame latency, "Toggle an LED in view and time the report", Delay from event to frame in milliseconds, Report as measured]
+  - [E3, Link integrity, "Run for ten minutes with the motors on", Rejected frames per thousand, Defined with the supervisor]
+  - [E4, Tracking, "Follow a straight and a curve at three speeds, five runs each", Mean and largest cross-track error, Defined with the supervisor]
+  - [E5, Safe stop, "Cover the camera and unplug the link while driving", Time until the wheels stop, Within 0.3 s in every run]
+  - [E6, Lighting, "Repeat E1 under three lighting levels", Missed-lane rate, Report as measured]
+
+troubleshooting:
+  - [Camera init failed, "Ribbon cable not seated, or the supply dips when the camera starts; add the capacitor"]
+  - [Confidence stays at zero, "Contrast below the limit, a lane line under the middle column, or the rows look above the road"]
+  - [Many rejected frames, "Ground missing between the boards, or the link wire runs next to the motor wires"]
+  - [Robot refuses to start, "No trusted frame - read `trusted`, `confidence` and `rejected` on the NanoKit monitor"]
+  - [Robot steers away from the lane, "Camera mounted mirrored, or the two motors are swapped"]
+
+literature:
+  - Lane detection - thresholding, edge detection, Hough transform, perspective mapping
+  - Embedded vision on microcontrollers - frame rate, memory and resolution trade-offs
+  - Vision-based lateral control of vehicles - look-ahead distance and delay
+  - Serial protocols with checksums and the design of safety watchdogs
+  - Compact segmentation models for small processors
+
+limitations:
+  - No bench or track results exist for this reference implementation.
+  - The row scan assumes two bright lines on a dark road and a lane that contains the picture centre.
+  - Frame rate and latency of the camera node are not measured yet, so the gains are starting values.
+  - The camera board is a proposed part; its pin map is not checked by the Genius generator.
+
+future_work:
+  - Estimate the lane with one visible line and a known lane width.
+  - Add a perspective transform and a look-ahead point.
+  - Compare the threshold scan with a compact segmentation model.
+  - Send a heartbeat back to the camera node and log both sides.

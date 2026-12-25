@@ -2,7 +2,7 @@
 
 # NanoKit-ESP32
 
-**Oficjalny ekosystem PlatformIO dla płytki rozwojowej NanoKit Integrated ESP32**
+**Oficjalny ekosystem PlatformIO & Circuit Studio dla płytki rozwojowej NanoKit Integrated ESP32**
 
 <p>
 <a href="../../README.md">English</a> ·
@@ -59,7 +59,7 @@
 
 ![Rozkład wyprowadzeń ESP32 (NanoKit Integrated ESP32) – karta katalogowa](../../assets/images/nanokit-integrated-esp32-pinout-v2020-smd-tht.jpg)
 
-Płytka rozwojowa NanoKit Integrated ESP32 to platforma do tworzenia systemów wbudowanych z zakresu IoT, AI, robotyki, edukacji i profesjonalnego prototypowania. Repozytorium obejmuje przykłady PlatformIO, kompletne aplikacje, projekty open source, projekty dyplomowe, zasoby do symulacji, dokumentację, artykuły, samouczki i szablony wielokrotnego użytku.
+Płytka rozwojowa NanoKit Integrated ESP32 to platforma do tworzenia systemów wbudowanych z zakresu IoT, AI, robotyki, edukacji i profesjonalnego prototypowania. Repozytorium obejmuje przykłady PlatformIO & Circuit Studio, kompletne aplikacje, projekty open source, projekty dyplomowe, zasoby do symulacji, dokumentację, artykuły, samouczki i szablony wielokrotnego użytku.
 
 Płytka NanoKit jest częścią szerszej wizji sprzętowej UMT, ale firmware w tym repozytorium korzysta ze standardowego Arduino C++ w PlatformIO i numerów GPIO układu ESP32, dzięki czemu każdy projekt kompiluje się i działa bezpośrednio w PlatformIO.
 
@@ -88,10 +88,10 @@ Plik README każdego projektu wymienia potrzebne części, tabelę pinów NanoKi
 
 | Ścieżka | Przeznaczenie |
 |---|---|
-| [`examples_on_platformio/`](../../examples_on_platformio/README.md) | Ukierunkowane przykłady PlatformIO bez interfejsu użytkownika: jedna funkcja płytki, jeden czujnik lub moduł na przykład. |
-| [`applications_on_platformio/`](../../applications_on_platformio/README.md) | Kompletne aplikacje z interfejsem użytkownika, np. aplikacje webowe serwowane przez NanoKit, z przyciskami, suwakami i pulpitami. |
-| [`open_source_projects/`](../../open_source_projects/README.md) | Większe, oryginalne projekty NanoKit, takie jak NanoKit Drone 4X, a także sekcje dla społeczności, współtwórców, prezentacji projektów i hackathonów. |
-| [`graduation_projects/`](../../graduation_projects/README.md) | Przestrzenie robocze dla projektów licencjackich, magisterskich, inżynierskich, instytutowych, końcowych (capstone) i prac dyplomowych. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | Ukierunkowane przykłady PlatformIO bez interfejsu użytkownika: jedna funkcja płytki, jeden czujnik lub moduł na przykład. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | Kompletne aplikacje z interfejsem użytkownika, np. aplikacje webowe serwowane przez NanoKit, z przyciskami, suwakami i pulpitami. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | Większe, oryginalne projekty NanoKit, takie jak NanoKit Drone 4X, a także sekcje dla społeczności, współtwórców, prezentacji projektów i hackathonów. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | Ujednolicone przestrzenie robocze projektów inżynierskich dla uniwersytetów i instytutów, z integracją PlatformIO i Circuit Studio. |
 | `tutorials/` | Samouczki od poziomu początkującego do zaawansowanego, przewodniki po projektach i spisy linków do filmów. |
 | `articles/` | Artykuły techniczne o systemach wbudowanych, IoT, AI, robotyce, PlatformIO, NanoKit i UMT. |
 | `docs/` | Pierwsze kroki, instalacja, sprzęt, oprogramowanie, API, rozwiązywanie problemów, plan rozwoju, architektura i tłumaczenia. |

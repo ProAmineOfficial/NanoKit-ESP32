@@ -302,13 +302,14 @@ const char *contentType(const String &path) {
   if (path.endsWith(".css")) return "text/css; charset=utf-8";
   if (path.endsWith(".js")) return "application/javascript; charset=utf-8";
   if (path.endsWith(".svg")) return "image/svg+xml";
+  if (path.endsWith("manifest.json")) return "application/manifest+json";   // The web application manifest has its own type.
   if (path.endsWith(".json")) return "application/json";
   if (path.endsWith(".png")) return "image/png";
   if (path.endsWith(".ico")) return "image/x-icon";
   return "text/plain; charset=utf-8";
 }
 
-void handleFile() {                                      // Everything that is not /api/... is a file from the data/ folder.
+void handleFile() {                                      // Everything that is not /api/... is a file from web_control/.
   String path = server.uri();
   if (path.endsWith("/")) {
     path += "index.html";
@@ -324,12 +325,11 @@ void handleFile() {                                      // Everything that is n
     return;
   }
   if (path == "/index.html") {                           // The firmware was uploaded but the web files were not.
-    server.send(200, "text/html; charset=utf-8",
-                "<!doctype html><meta charset=utf-8><title>NanoKit Smart Home</title>"
-                "<body style='font-family:sans-serif;max-width:34rem;margin:3rem auto;padding:0 1rem'>"
-                "<h1>Web files are missing</h1><p>The firmware is running, and the touch pads work, but the page files "
-                "were not uploaded yet.</p><p>Run <code>pio run --target uploadfs</code> in the project folder, then "
-                "reload this page.</p><p>The API is available at <a href='/api/state'>/api/state</a>.</p>");
+    server.send(503, "text/plain; charset=utf-8",
+                "NanoKit Smart Home: the web interface files are not on the board.\n"
+                "The firmware is running and the touch pads work.\n"
+                "Run \"pio run --target uploadfs\" in the project folder, then reload this page.\n"
+                "The API answers at /api/state.\n");
     return;
   }
   server.send(404, "text/plain", "Not found");
@@ -401,10 +401,13 @@ void setup() {
 
   calibrateTouchPads();                                  // Keep hands away from the coins during the first second.
 
-  filesystemReady = LittleFS.begin(true);                // Mount the web files; format only if the area was never written.
-  Serial.println(filesystemReady && LittleFS.exists("/index.html")
-                     ? "[WEB] Page files found on LittleFS."
-                     : "[WEB] Page files missing: run \"pio run --target uploadfs\".");
+  filesystemReady = LittleFS.begin(false);               // Mount the web files. Never format here: a failed mount is reported below.
+  if (!filesystemReady) {
+    Serial.println("[WEB] LittleFS could not be mounted: run \"pio run --target uploadfs\" to write the web files.");
+  } else {
+    Serial.println(LittleFS.exists("/index.html") ? "[WEB] Page files found on LittleFS."
+                                                  : "[WEB] Page files missing: run \"pio run --target uploadfs\".");
+  }
 
   startNetwork();
   server.on("/api/state", HTTP_GET, sendState);
