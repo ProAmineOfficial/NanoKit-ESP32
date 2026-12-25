@@ -1,0 +1,17 @@
+{
+  "tool": "1.0.0",
+  "files": [
+    "smart_conveyor_sorter-report.docx",
+    "smart_conveyor_sorter-presentation.pptx"
+  ],
+  "circuit_view": "figures/circuit-view.jpg",
+  "student_details": false,
+  "sources": {
+    "tool": "1.0.0",
+    "academic/project.yaml": "38a226ab4b855b067d331833a3da6ca7d8bd77c33b96053bb4eed6dc4ac50d90",
+    "nanokit.yaml": "d45b95e5bc4dfe8c8d1b65d61270034bc8cbf2bf135ecf03ce8a41a859d934c4",
+    "images/circuit-view.svg": "e2f2c3b056166b6faa4e8bacf05c78a62fd72255f826b0324a2985a91e736272",
+    "registry": "fd4b7a131db5ad7825334024255634fb68419dc576ad26066c392af15ed80b0f",
+    "source files": "5f6f3c599e1ef456ad1f47db77aa9696651b25e507347321c89d58b1c915db27"
+  }
+}

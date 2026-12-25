@@ -2,7 +2,7 @@
 
 # NanoKit-ESP32
 
-**Hệ sinh thái PlatformIO chính thức dành cho bo mạch phát triển NanoKit Integrated ESP32**
+**Hệ sinh thái PlatformIO & Circuit Studio chính thức dành cho bo mạch phát triển NanoKit Integrated ESP32**
 
 <p>
 <a href="../../README.md">English</a> ·
@@ -59,7 +59,7 @@
 
 ![Bảng dữ liệu sơ đồ chân ESP32 (NanoKit Integrated ESP32)](../../assets/images/nanokit-integrated-esp32-pinout-v2020-smd-tht.jpg)
 
-Bo mạch phát triển NanoKit Integrated ESP32 là một nền tảng phát triển nhúng dành cho IoT, AI, robot, giáo dục và tạo mẫu thử chuyên nghiệp. Kho mã này được tổ chức để chứa các ví dụ PlatformIO, ứng dụng hoàn chỉnh, dự án mã nguồn mở, đồ án tốt nghiệp, tài nguyên mô phỏng, tài liệu, bài viết, hướng dẫn và mẫu có thể tái sử dụng.
+Bo mạch phát triển NanoKit Integrated ESP32 là một nền tảng phát triển nhúng dành cho IoT, AI, robot, giáo dục và tạo mẫu thử chuyên nghiệp. Kho mã này được tổ chức để chứa các ví dụ PlatformIO & Circuit Studio, ứng dụng hoàn chỉnh, dự án mã nguồn mở, đồ án tốt nghiệp, tài nguyên mô phỏng, tài liệu, bài viết, hướng dẫn và mẫu có thể tái sử dụng.
 
 Bo mạch NanoKit là một phần trong tầm nhìn phần cứng UMT rộng lớn hơn, nhưng firmware trong kho mã này sử dụng PlatformIO Arduino C++ tiêu chuẩn và số hiệu GPIO của ESP32, nhờ đó mọi dự án đều có thể biên dịch và chạy trực tiếp trong PlatformIO.
 
@@ -88,10 +88,10 @@ README của mỗi dự án đều liệt kê linh kiện, bảng chân NanoKit,
 
 | Đường dẫn | Mục đích |
 |---|---|
-| [`examples_on_platformio/`](../../examples_on_platformio/README.md) | Các ví dụ PlatformIO tập trung, không có giao diện người dùng: mỗi ví dụ minh họa một tính năng của bo mạch, một cảm biến hoặc một mô-đun. |
-| [`applications_on_platformio/`](../../applications_on_platformio/README.md) | Ứng dụng hoàn chỉnh có giao diện người dùng, chẳng hạn ứng dụng web do NanoKit phục vụ với nút bấm, thanh trượt và bảng điều khiển. |
-| [`open_source_projects/`](../../open_source_projects/README.md) | Các dự án NanoKit nguyên bản quy mô lớn hơn như NanoKit Drone 4X, cùng các khu vực dành cho cộng đồng, người đóng góp, trưng bày và hackathon. |
-| [`graduation_projects/`](../../graduation_projects/README.md) | Không gian làm việc cho đồ án cử nhân, thạc sĩ, kỹ sư, cao đẳng, đồ án capstone và luận văn. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | Các ví dụ PlatformIO tập trung, không có giao diện người dùng: mỗi ví dụ minh họa một tính năng của bo mạch, một cảm biến hoặc một mô-đun. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | Ứng dụng hoàn chỉnh có giao diện người dùng, chẳng hạn ứng dụng web do NanoKit phục vụ với nút bấm, thanh trượt và bảng điều khiển. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | Các dự án NanoKit nguyên bản quy mô lớn hơn như NanoKit Drone 4X, cùng các khu vực dành cho cộng đồng, người đóng góp, trưng bày và hackathon. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | Không gian làm việc thống nhất cho các dự án kỹ thuật của trường đại học và học viện, tích hợp PlatformIO và Circuit Studio. |
 | `tutorials/` | Hướng dẫn từ cơ bản đến nâng cao, tài liệu hướng dẫn dự án và mục lục liên kết video. |
 | `articles/` | Bài viết kỹ thuật về hệ thống nhúng, IoT, AI, robot, PlatformIO, NanoKit và UMT. |
 | `docs/` | Bắt đầu sử dụng, cài đặt, phần cứng, phần mềm, API, khắc phục sự cố, lộ trình, kiến trúc và bản dịch. |

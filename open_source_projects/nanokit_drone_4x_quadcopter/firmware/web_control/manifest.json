@@ -1,9 +1,25 @@
 {
-  "description": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+  "id": "nanokit-drone-4x",
   "name": "NanoKit Drone 4X Flight Deck",
   "short_name": "NanoKit Deck",
+  "description": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#070b0e",
-  "theme_color": "#070b0e"
+  "theme_color": "#070b0e",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }

@@ -21,3 +21,15 @@ for manifest in $(find . -name nanokit.yaml -not -path './.git/*' -not -path '*/
   git add "$project/README.md" "$project/.genius" "$project/images/connection-diagram.md" "$project/images/system-diagram.md" "$project/images/circuit-view.svg" 2>/dev/null || true
   git add "$project"/docs/Wiring.md "$project"/*/docs/Wiring.md 2>/dev/null || true
 done
+
+# 4. Web interfaces: copy the shared Web Control App files and write every service-worker.js again.
+#    A web_control/ folder that does not follow the standard aborts the commit.
+python tools/web_control.py --sync
+for folder in $(find . -type d -name web_control -not -path './.git/*' -not -path '*/.pio/*'); do
+  git add "$folder/service-worker.js" "$folder/assets/web-control-app.js" "$folder/assets/web-control-app.css" \
+    "$folder/assets/icon-192.png" "$folder/assets/icon-512.png" 2>/dev/null || true
+done
+
+# 5. Academic packages of the graduation projects: say when one is older than its sources.
+#    Rebuilding needs python-docx, python-pptx and Pillow, so the hook only reports; GitHub Actions checks it too.
+python tools/academic_package.py --check || echo "Rebuild with: python tools/academic_package.py   then add the changed files in academic/ to the commit."

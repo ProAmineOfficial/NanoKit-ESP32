@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir and Abdel Azim Anwar
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Mock board: serves the web page from ../data and answers the same API as the firmware.
+"""Mock board: serves the web page from ../web_control and answers the same API as the firmware.
 
 Use it to work on the page without a NanoKit on the desk:
 
@@ -25,7 +25,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs
 
-DATA = Path(__file__).resolve().parents[1] / "data"
+DATA = Path(__file__).resolve().parents[1] / "web_control"
 START = time.monotonic()
 TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "application/javascript; charset=utf-8"}
 DEVICES = [

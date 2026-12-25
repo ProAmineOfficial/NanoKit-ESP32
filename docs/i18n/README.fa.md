@@ -2,7 +2,7 @@
 
 # NanoKit-ESP32
 
-**اکوسیستم رسمی PlatformIO برای برد توسعهٔ NanoKit Integrated ESP32**
+**اکوسیستم رسمی PlatformIO & Circuit Studio برای برد توسعهٔ NanoKit Integrated ESP32**
 
 <p>
 <a href="../../README.md">English</a> ·
@@ -61,7 +61,7 @@
 
 ![دیتاشیت نقشهٔ پایه‌های ESP32 (برد NanoKit Integrated ESP32)](../../assets/images/nanokit-integrated-esp32-pinout-v2020-smd-tht.jpg)
 
-برد توسعهٔ NanoKit Integrated ESP32 یک پلتفرم توسعهٔ سیستم‌های نهفته برای اینترنت اشیا (IoT)، هوش مصنوعی، رباتیک، آموزش و نمونه‌سازی حرفه‌ای است. این مخزن برای نمونه‌های PlatformIO، اپلیکیشن‌های کامل، پروژه‌های متن‌باز، پروژه‌های پایان‌تحصیلی، منابع شبیه‌سازی، مستندات، مقاله‌ها، آموزش‌ها و قالب‌های قابل استفادهٔ مجدد سازمان‌دهی شده است.
+برد توسعهٔ NanoKit Integrated ESP32 یک پلتفرم توسعهٔ سیستم‌های نهفته برای اینترنت اشیا (IoT)، هوش مصنوعی، رباتیک، آموزش و نمونه‌سازی حرفه‌ای است. این مخزن برای نمونه‌های PlatformIO & Circuit Studio، اپلیکیشن‌های کامل، پروژه‌های متن‌باز، پروژه‌های پایان‌تحصیلی، منابع شبیه‌سازی، مستندات، مقاله‌ها، آموزش‌ها و قالب‌های قابل استفادهٔ مجدد سازمان‌دهی شده است.
 
 برد NanoKit بخشی از چشم‌انداز گسترده‌تر سخت‌افزاری UMT است، اما فریم‌ور این مخزن از C++ استاندارد Arduino در PlatformIO و شماره‌های معمول GPIO در ESP32 استفاده می‌کند تا هر پروژه مستقیماً در PlatformIO کامپایل و اجرا شود.
 
@@ -90,10 +90,10 @@ pio device monitor -b 115200
 
 | مسیر | کاربرد |
 |---|---|
-| [`examples_on_platformio/`](../../examples_on_platformio/README.md) | نمونه‌های متمرکز PlatformIO بدون رابط کاربری: در هر نمونه یک قابلیت برد، یک حسگر یا یک ماژول. |
-| [`applications_on_platformio/`](../../applications_on_platformio/README.md) | اپلیکیشن‌های کامل با رابط کاربری، مانند وب‌اپ‌هایی با دکمه، اسلایدر و داشبورد که خود NanoKit آن‌ها را میزبانی می‌کند. |
-| [`open_source_projects/`](../../open_source_projects/README.md) | پروژه‌های اصیل و بزرگ‌تر NanoKit مانند NanoKit Drone 4X، به‌علاوهٔ بخش‌هایی برای جامعه، مشارکت‌کنندگان، نمایش پروژه‌ها و هکاتون‌ها. |
-| [`graduation_projects/`](../../graduation_projects/README.md) | فضاهای کاری برای پروژه‌های کارشناسی، کارشناسی ارشد، مهندسی، آموزشکده‌ها، پروژه‌های پایانی (capstone) و پایان‌نامه‌ها. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | نمونه‌های متمرکز PlatformIO بدون رابط کاربری: در هر نمونه یک قابلیت برد، یک حسگر یا یک ماژول. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | اپلیکیشن‌های کامل با رابط کاربری، مانند وب‌اپ‌هایی با دکمه، اسلایدر و داشبورد که خود NanoKit آن‌ها را میزبانی می‌کند. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | پروژه‌های اصیل و بزرگ‌تر NanoKit مانند NanoKit Drone 4X، به‌علاوهٔ بخش‌هایی برای جامعه، مشارکت‌کنندگان، نمایش پروژه‌ها و هکاتون‌ها. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | فضاهای کاری یکپارچه برای پروژه‌های مهندسی دانشگاه‌ها و مؤسسه‌ها، با یکپارچگی PlatformIO و Circuit Studio. |
 | `tutorials/` | آموزش‌های مقدماتی تا پیشرفته، راهنماهای پروژه و فهرست پیوندهای ویدئویی. |
 | `articles/` | مقاله‌های فنی دربارهٔ سیستم‌های نهفته، اینترنت اشیا، هوش مصنوعی، رباتیک، PlatformIO، NanoKit و UMT. |
 | `docs/` | شروع کار، نصب، سخت‌افزار، نرم‌افزار، API، عیب‌یابی، نقشهٔ راه، معماری و ترجمه‌ها. |

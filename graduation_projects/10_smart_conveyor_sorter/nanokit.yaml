@@ -1,31 +1,108 @@
-# © 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 genius: 1
 name: Smart Conveyor and Object Sorting System
 category: graduation
 status: bench-development
 board: nanokit-esp32
-summary: "Sort objects on a low-energy miniature conveyor using color or distance sensing."
+summary: Miniature conveyor that detects each object, classifies its colour against learned references and sets a servo gate so the object leaves the belt into its bin.
+
 firmware:
   - id: main
+    name: Sorting controller
+    role: detection · colour classification · gate timing · jam stop
     path: .
-    code_roots: [src]
-    wifi: true
+    code_roots: [src, include]
+    wifi: false
+
 docs:
   readme: README.md
   wiring: docs/Wiring.md
   images: images
+
+buses:
+  - id: i2c0
+    type: i2c
+    status: proposed
+    speed: 100 kHz
+    pins:
+      - { role: SDA, gpio: 21, symbol: I2C_SDA_PIN, note: "I2C0 data line; open-drain, needs a pull-up to 3.3 V" }
+      - { role: SCL, gpio: 22, symbol: I2C_SCL_PIN, note: "I2C0 clock line; open-drain, needs a pull-up to 3.3 V" }
+
 components:
-  - id: sensing
-    name: "presence and color sensors"
+  - id: colour_sensor
+    name: TCS34725 colour sensor
     kind: sensor
-    status: blocked
-    note: Exact module and electrical interface pending bench verification.
+    status: proposed
+    bus: i2c0
+    address: "0x29"
+    power: { rail: 3V3 }
+    note: "Mounted above the belt inside a shade, with its own white LED on. Proposed until the references are learned on the real belt."
     pins:
-      - {pin: SIGNAL, gpio: null, dir: in}
-  - id: external_load
-    name: "conveyor and diverter"
-    kind: other
-    status: blocked
-    note: Physical interface unassigned and disabled in the demonstration.
+      - { pin: VIN, rail: 3V3, note: Sensor supply }
+      - { pin: GND, rail: GND, note: Sensor ground }
+
+  - id: presence_sensor
+    name: Infrared break-beam sensor
+    kind: sensor
+    status: proposed
+    power: { rail: 3V3 }
+    note: "Beam across the belt under the colour sensor. Open-collector receiver: LOW while an object breaks the beam. Proposed until tested with the real objects."
     pins:
-      - {pin: INTERFACE, gpio: null, dir: out}
+      - { pin: Receiver OUT, gpio: 32, dir: in, symbol: PRESENCE_PIN, note: "Internal pull-up; LOW = object present" }
+      - { pin: VCC, rail: 3V3, note: Supply of emitter and receiver }
+      - { pin: GND, rail: GND, note: Sensor ground }
+
+  - id: belt_driver
+    name: TB6612FNG motor driver (belt)
+    kind: driver
+    status: proposed
+    power: { rail: 3V3 }
+    note: "Channel A drives the belt motor from the fused motor supply on VM. Proposed until belt speed against PWM is measured."
+    pins:
+      - { pin: PWMA, gpio: 25, dir: out, type: pwm, symbol: BELT_PWM_PIN, note: Belt speed }
+      - { pin: AIN1, gpio: 26, dir: out, symbol: BELT_IN1_PIN, note: Belt direction input 1 }
+      - { pin: AIN2, gpio: 27, dir: out, symbol: BELT_IN2_PIN, note: Belt direction input 2 }
+      - { pin: STBY, gpio: 13, dir: out, symbol: DRIVER_STANDBY_PIN, note: "LOW puts the driver to sleep; add a 10 kOhm pull-down so the belt stays still during reset" }
+      - { pin: VCC, rail: 3V3, note: Logic supply of the driver }
+      - { pin: GND, rail: GND, note: "Common ground of board, driver and motor supply" }
+
+  - id: gate_servo
+    name: Diverter gate servo
+    kind: actuator
+    status: proposed
+    power: { rail: external }
+    note: "Fed from a 5 V regulator, never from a GPIO. Proposed until its three gate angles are set on the machine."
+    pins:
+      - { pin: Signal, gpio: 33, dir: out, type: pwm, symbol: GATE_SERVO_PIN, note: "50 Hz pulse; the angle selects the bin" }
+      - { pin: GND, rail: GND, note: Servo ground joins the common ground }
+
+  - id: start_button
+    name: Start / stop push button
+    kind: sensor
+    status: confirmed
+    power: { rail: none }
+    pins:
+      - { pin: Leg 1, gpio: 4, dir: in, symbol: START_BUTTON_PIN, note: "Internal pull-up keeps the pin HIGH; pressing reads LOW" }
+      - { pin: Leg 2, rail: GND, note: Pressing connects the GPIO to ground }
+
+  - id: status_led
+    name: Onboard LED
+    kind: display
+    status: confirmed
+    power: { rail: none }
+    pins:
+      - { pin: LED, gpio: 2, dir: out, symbol: STATUS_LED_PIN, note: Shows the machine state without extra wiring }
+
+externals:
+  - { id: supply, name: Motor supply 6-12 V (fused) }
+  - { id: estop, name: Emergency stop }
+  - { id: belt, name: Belt gear motor }
+  - { id: servo_supply, name: 5 V regulator (1 A) }
+  - { id: pc, name: Computer (Serial Monitor) }
+
+links:
+  - { from: supply, to: estop, label: motor supply, kind: one }
+  - { from: estop, to: belt_driver, label: "cuts VM", kind: one }
+  - { from: belt_driver, to: belt, label: "AO1/AO2", kind: one }
+  - { from: servo_supply, to: gate_servo, label: "5 V servo supply", kind: one }
+  - { from: pc, to: main, label: "USB · learn and status commands", kind: both }

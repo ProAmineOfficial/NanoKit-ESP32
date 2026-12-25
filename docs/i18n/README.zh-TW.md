@@ -2,7 +2,7 @@
 
 # NanoKit-ESP32
 
-**NanoKit Integrated ESP32 開發板的官方 PlatformIO 生態系**
+**NanoKit Integrated ESP32 開發板的官方 PlatformIO & Circuit Studio 生態系**
 
 <p>
 <a href="../../README.md">English</a> ·
@@ -59,7 +59,7 @@
 
 ![ESP32 腳位圖（NanoKit Integrated ESP32）規格書](../../assets/images/nanokit-integrated-esp32-pinout-v2020-smd-tht.jpg)
 
-NanoKit Integrated ESP32 開發板是一個專為物聯網、AI、機器人、教育及專業原型開發打造的嵌入式開發平台。本儲存庫收錄 PlatformIO 範例、完整應用程式、開源專案、畢業專題、模擬資源、文件、技術文章、教學以及可重複使用的範本。
+NanoKit Integrated ESP32 開發板是一個專為物聯網、AI、機器人、教育及專業原型開發打造的嵌入式開發平台。本儲存庫收錄 PlatformIO & Circuit Studio 範例、完整應用程式、開源專案、畢業專題、模擬資源、文件、技術文章、教學以及可重複使用的範本。
 
 NanoKit 開發板是更宏觀的 UMT 硬體願景的一部分，但本儲存庫的韌體採用標準的 PlatformIO Arduino C++ 與 ESP32 GPIO 編號，因此每個專案都能直接在 PlatformIO 中編譯並執行。
 
@@ -88,10 +88,10 @@ pio device monitor -b 115200
 
 | 路徑 | 用途 |
 |---|---|
-| [`examples_on_platformio/`](../../examples_on_platformio/README.md) | 聚焦單一主題、不含使用者介面的 PlatformIO 範例：每個範例對應一項開發板功能、一個感測器或一個模組。 |
-| [`applications_on_platformio/`](../../applications_on_platformio/README.md) | 具備使用者介面的完整應用程式，例如由 NanoKit 提供、含有按鈕、滑桿與儀表板的網頁應用程式。 |
-| [`open_source_projects/`](../../open_source_projects/README.md) | 規模較大的 NanoKit 原創專案（例如 NanoKit Drone 4X），以及社群、貢獻者、作品展示與黑客松專區。 |
-| [`graduation_projects/`](../../graduation_projects/README.md) | 學士、碩士、工程、技術學院、總整專題（capstone）與學位論文專案的工作區。 |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | 聚焦單一主題、不含使用者介面的 PlatformIO 範例：每個範例對應一項開發板功能、一個感測器或一個模組。 |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | 具備使用者介面的完整應用程式，例如由 NanoKit 提供、含有按鈕、滑桿與儀表板的網頁應用程式。 |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | 規模較大的 NanoKit 原創專案（例如 NanoKit Drone 4X），以及社群、貢獻者、作品展示與黑客松專區。 |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | 適用於大學與學院的統一工程專案工作區，整合 PlatformIO 與 Circuit Studio。 |
 | `tutorials/` | 從入門到進階的教學、專案指南與影片連結索引。 |
 | `articles/` | 關於嵌入式系統、物聯網、AI、機器人、PlatformIO、NanoKit 與 UMT 的技術文章。 |
 | `docs/` | 入門指南、安裝、硬體、軟體、API、疑難排解、路線圖、架構與翻譯。 |

@@ -41,6 +41,13 @@ The dock under the picture talks to a NanoKit plugged into USB, in Chrome or Edg
 | `vendor/esptool-js/` | [esptool-js](https://github.com/espressif/esptool-js) 0.7.1 by Espressif (Apache-2.0), unmodified. It speaks the ESP32 bootloader protocol and is loaded only when a visitor chooses **Connect**. |
 | `../firmware/` on the published site | What PlatformIO built for every project, collected by `tools/firmware_bundle.py` in the **Deploy NanoKit Documentation** workflow. `index.json` lists the projects; each `flash.json` lists the files, their flash addresses and checksums. |
 
+A project with a web interface in `web_control/` has one more part in its bundle: the LittleFS image that
+`pio run -t buildfs` built. The **Upload** sheet lists it as *Web interface files*, with a box to leave it out.
+Its flash address and the size of its partition are read from the `partitions.bin` of the same build by
+`tools/firmware_bundle.py`, which refuses an image that does not fit; no address is written by hand.
+Circuit Studio is not the control interface of a project: the Web Control and the Web Control App are served
+by the board itself ([master specification, section 11](../../PROJECT_SPECIFICATION.md#11-platformio-embedded-web-control-and-web-control-app-pwa)).
+
 Nothing is compiled in the browser, and PlatformIO stays the build system: the site only carries the
 result of `pio run`. A project whose build failed on GitHub has no firmware on the site and the
 **Upload** sheet says so.

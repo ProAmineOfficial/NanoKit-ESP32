@@ -1,0 +1,186 @@
+{
+  "generator": {
+    "name": "NanoKit Genius Generator",
+    "version": "1.1.0"
+  },
+  "generated_at": "2026-12-24 23:46:09 UTC",
+  "project": "graduation_projects/09_smart_energy_monitor",
+  "manifest": {
+    "genius": 1,
+    "name": "Smart Low-Voltage Energy Monitoring",
+    "category": "graduation",
+    "status": "bench-development",
+    "board": "nanokit-esp32",
+    "summary": "Measures voltage, current and power of a low-voltage DC load, integrates the energy, trips on overcurrent and shows live data on a web page served by the board.",
+    "firmware": [
+      {
+        "id": "main",
+        "name": "Energy monitor",
+        "role": "sampling · energy integration · overcurrent trip · web dashboard",
+        "path": ".",
+        "code_roots": [
+          "src",
+          "include"
+        ],
+        "wifi": true
+      }
+    ],
+    "docs": {
+      "readme": "README.md",
+      "wiring": "docs/Wiring.md",
+      "images": "images"
+    },
+    "buses": [
+      {
+        "id": "i2c0",
+        "type": "i2c",
+        "status": "proposed",
+        "speed": "400 kHz",
+        "pins": [
+          {
+            "role": "SDA",
+            "gpio": 21,
+            "symbol": "I2C_SDA_PIN",
+            "note": "I2C0 data line; open-drain, needs a pull-up to 3.3 V"
+          },
+          {
+            "role": "SCL",
+            "gpio": 22,
+            "symbol": "I2C_SCL_PIN",
+            "note": "I2C0 clock line; open-drain, needs a pull-up to 3.3 V"
+          }
+        ]
+      }
+    ],
+    "components": [
+      {
+        "id": "ina219",
+        "name": "INA219 current and voltage sensor",
+        "kind": "sensor",
+        "status": "proposed",
+        "bus": "i2c0",
+        "address": "0x40",
+        "power": {
+          "rail": "3V3"
+        },
+        "note": "High-side sensor with a 0.1 ohm shunt: up to 26 V on the bus and 3.2 A. Proposed until compared with a reference meter.",
+        "pins": [
+          {
+            "pin": "VCC",
+            "rail": "3V3",
+            "note": "Logic supply of the sensor"
+          },
+          {
+            "pin": "GND",
+            "rail": "GND",
+            "note": "Ground, shared with the measured circuit"
+          }
+        ]
+      },
+      {
+        "id": "load_switch",
+        "name": "MOSFET switch module for the load",
+        "kind": "driver",
+        "status": "proposed",
+        "power": {
+          "rail": "external"
+        },
+        "note": "Low-side switch that the firmware opens on overcurrent. It is not a substitute for the fuse. Proposed until shown to switch fully at 3.3 V.",
+        "pins": [
+          {
+            "pin": "SIG",
+            "gpio": 26,
+            "dir": "out",
+            "symbol": "LOAD_SWITCH_PIN",
+            "note": "HIGH connects the load; a 10 kOhm pull-down keeps it off during reset"
+          },
+          {
+            "pin": "GND",
+            "rail": "GND",
+            "note": "Common ground of board and measured circuit"
+          }
+        ]
+      }
+    ],
+    "externals": [
+      {
+        "id": "browser",
+        "name": "Phone, tablet or PC browser"
+      },
+      {
+        "id": "source",
+        "name": "DC source (fused)"
+      },
+      {
+        "id": "load",
+        "name": "Resistive test load"
+      }
+    ],
+    "links": [
+      {
+        "from": "browser",
+        "to": "main",
+        "label": "Wi-Fi · HTTP port 80 · JSON API",
+        "kind": "both"
+      },
+      {
+        "from": "source",
+        "to": "ina219",
+        "label": "plus to VIN+",
+        "kind": "one"
+      },
+      {
+        "from": "ina219",
+        "to": "load",
+        "label": "VIN- to the load",
+        "kind": "one"
+      },
+      {
+        "from": "load",
+        "to": "load_switch",
+        "label": "load minus",
+        "kind": "one"
+      }
+    ]
+  },
+  "board": {
+    "id": "nanokit-esp32",
+    "name": "NanoKit Integrated ESP32",
+    "revision": "V2020 SMD/THT"
+  },
+  "classification": {
+    "confirmed": [],
+    "proposed": [
+      "bus i2c0 (I2C)",
+      "INA219 current and voltage sensor",
+      "MOSFET switch module for the load"
+    ],
+    "blocked": []
+  },
+  "findings": [],
+  "evidence": [
+    {
+      "symbol": "I2C_SDA_PIN",
+      "expected": 21,
+      "found": 21,
+      "location": "graduation_projects/09_smart_energy_monitor/src/main.cpp:17",
+      "status": "match"
+    },
+    {
+      "symbol": "I2C_SCL_PIN",
+      "expected": 22,
+      "found": 22,
+      "location": "graduation_projects/09_smart_energy_monitor/src/main.cpp:18",
+      "status": "match"
+    },
+    {
+      "symbol": "LOAD_SWITCH_PIN",
+      "expected": 26,
+      "found": 26,
+      "location": "graduation_projects/09_smart_energy_monitor/src/main.cpp:19",
+      "status": "match"
+    }
+  ],
+  "result": "PASSED",
+  "command": "python tools/genius/generate.py --project graduation_projects/09_smart_energy_monitor"
+}

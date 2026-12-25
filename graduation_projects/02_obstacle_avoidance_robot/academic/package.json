@@ -1,0 +1,17 @@
+{
+  "tool": "1.0.0",
+  "files": [
+    "obstacle_avoidance_robot-report.docx",
+    "obstacle_avoidance_robot-presentation.pptx"
+  ],
+  "circuit_view": "figures/circuit-view.jpg",
+  "student_details": false,
+  "sources": {
+    "tool": "1.0.0",
+    "academic/project.yaml": "e7bff26bcf48e5cc557918357f0b8aeab99dcb5ed264a568022e883b455b8691",
+    "nanokit.yaml": "440469189f4defb758f5a5a1438aa0f86647253f669838f82002de63b0050299",
+    "images/circuit-view.svg": "6c51236d4d8e4693782ea9bbd42dfb3185af0e122fcfa5aab5d784d0bc9cd18e",
+    "registry": "fd4b7a131db5ad7825334024255634fb68419dc576ad26066c392af15ed80b0f",
+    "source files": "ae02110f856e33e2f52b8d57b4528c581678fff661b24c04229a8e3fa98798a3"
+  }
+}

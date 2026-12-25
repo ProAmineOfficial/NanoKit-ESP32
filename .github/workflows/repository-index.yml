@@ -22,6 +22,10 @@ jobs:
         run: python -m pytest tools/genius/tests tools/tests -q
       - name: Validate every nanokit.yaml against the board registry and firmware sources
         run: python tools/genius/generate.py --check
+      - name: Check every embedded web interface (Web Control and Web Control App)
+        run: python tools/web_control.py
+      - name: Check that the academic packages of the graduation projects match their sources
+        run: python tools/academic_package.py --check
 
   refresh:
     name: Regenerate diagrams, tables, and indexes

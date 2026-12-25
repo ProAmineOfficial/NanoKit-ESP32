@@ -1,0 +1,25 @@
+{
+  "id": "nanokit-web-control",
+  "name": "NanoKit Web Control",
+  "short_name": "NanoKit",
+  "description": "Web Control of a NanoKit Integrated ESP32 project. © 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1017",
+  "theme_color": "#0b1017",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

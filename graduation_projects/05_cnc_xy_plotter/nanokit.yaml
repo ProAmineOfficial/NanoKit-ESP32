@@ -1,31 +1,83 @@
-# © 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 genius: 1
 name: Two-Axis CNC Pen Plotter
 category: graduation
 status: bench-development
 board: nanokit-esp32
-summary: "Draw vector paths with a low-energy XY plotter and pen lift."
+summary: XY plotter that reads a small G-code subset from the Serial Monitor, homes on two end switches and draws straight segments with a pen lifted by a servo.
+
 firmware:
   - id: main
+    name: Plotter controller
+    role: G-code parser · step generation · homing
     path: .
-    code_roots: [src]
-    wifi: true
+    code_roots: [src, include]
+    wifi: false
+
 docs:
   readme: README.md
   wiring: docs/Wiring.md
   images: images
+
 components:
-  - id: sensing
-    name: "endstops"
+  - id: x_driver
+    name: X stepper driver (STEP/DIR)
+    kind: driver
+    status: proposed
+    power: { rail: 3V3 }
+    note: "A4988-class driver: logic from 3.3 V, motor from the fused 12 V supply. Set its current limit before connecting the motor. Proposed until bench-verified."
+    pins:
+      - { pin: STEP, gpio: 26, dir: out, symbol: X_STEP_PIN, note: One pulse moves the X axis one microstep }
+      - { pin: DIR, gpio: 25, dir: out, symbol: X_DIR_PIN, note: Level selects the X direction }
+      - { pin: ENABLE, gpio: 13, dir: out, symbol: DRIVERS_ENABLE_PIN, note: "Shared by both drivers, LOW = motors powered; a 10 kOhm pull-up to 3.3 V keeps them off during reset" }
+      - { pin: VDD, rail: 3V3, note: Logic supply }
+      - { pin: GND, rail: GND, note: Logic ground joined with the motor supply ground }
+
+  - id: y_driver
+    name: Y stepper driver (STEP/DIR)
+    kind: driver
+    status: proposed
+    power: { rail: 3V3 }
+    note: "Same type and setting as the X driver; its ENABLE input is wired to Pin 8 / GPIO13 together with the X driver."
+    pins:
+      - { pin: STEP, gpio: 27, dir: out, symbol: Y_STEP_PIN, note: One pulse moves the Y axis one microstep }
+      - { pin: DIR, gpio: 14, dir: out, symbol: Y_DIR_PIN, note: Level selects the Y direction }
+      - { pin: VDD, rail: 3V3, note: Logic supply }
+      - { pin: GND, rail: GND, note: Logic ground joined with the motor supply ground }
+
+  - id: pen_servo
+    name: Pen-lift servo
+    kind: actuator
+    status: proposed
+    power: { rail: external }
+    note: "Fed from a 5 V regulator, never from a GPIO. Proposed until its two pen angles are set on the machine."
+    pins:
+      - { pin: Signal, gpio: 33, dir: out, type: pwm, symbol: PEN_SERVO_PIN, note: "50 Hz pulse; one angle lifts the pen, one lowers it" }
+      - { pin: GND, rail: GND, note: Servo ground joins the common ground }
+
+  - id: end_switches
+    name: X and Y end switches
     kind: sensor
-    status: blocked
-    note: Exact module and electrical interface pending bench verification.
+    status: proposed
+    power: { rail: none }
+    note: "Normally-closed contacts to ground: a broken wire reads like a pressed switch, which is the safe side."
     pins:
-      - {pin: SIGNAL, gpio: null, dir: in}
-  - id: external_load
-    name: "stepper drivers"
-    kind: other
-    status: blocked
-    note: Physical interface unassigned and disabled in the demonstration.
-    pins:
-      - {pin: INTERFACE, gpio: null, dir: out}
+      - { pin: X min, gpio: 32, dir: in, symbol: X_MIN_PIN, note: "Internal pull-up; LOW while the switch is closed, HIGH when pressed" }
+      - { pin: Y min, gpio: 4, dir: in, symbol: Y_MIN_PIN, note: "Internal pull-up; LOW while the switch is closed, HIGH when pressed" }
+      - { pin: Common, rail: GND, note: Both switches return to ground }
+
+externals:
+  - { id: supply, name: 12 V supply (fused) }
+  - { id: estop, name: Emergency stop }
+  - { id: motors, name: 2 stepper motors }
+  - { id: servo_supply, name: 5 V regulator (1 A) }
+  - { id: pc, name: Computer (Serial Monitor) }
+
+links:
+  - { from: supply, to: estop, label: "12 V", kind: one }
+  - { from: estop, to: x_driver, label: "cuts VMOT", kind: one }
+  - { from: estop, to: y_driver, label: "cuts VMOT", kind: one }
+  - { from: x_driver, to: motors, label: X motor coils, kind: one }
+  - { from: y_driver, to: motors, label: Y motor coils, kind: one }
+  - { from: servo_supply, to: pen_servo, label: "5 V servo supply", kind: one }
+  - { from: pc, to: main, label: "USB · G-code lines at 115200 baud", kind: both }

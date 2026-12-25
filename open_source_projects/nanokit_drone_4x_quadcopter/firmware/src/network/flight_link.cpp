@@ -39,7 +39,7 @@ void FlightLink::begin(QueueHandle_t commandQueue, QueueHandle_t telemetryQueue)
   commandQueue_ = commandQueue; // Save queue handles only after setup has successfully allocated them.
   telemetryQueue_ = telemetryQueue;
 
-  filesystemReady_ = LittleFS.begin(true); // Mount LittleFS and format only if its existing filesystem cannot be mounted.
+  filesystemReady_ = LittleFS.begin(false); // Mount LittleFS without ever formatting it here: a failed mount is reported and the interface files are uploaded again.
   WiFi.mode(WIFI_AP); // AP mode makes the NanoKit the local network host instead of requiring a router.
   const IPAddress localIp(192, 168, 4, 1); // A fixed 192.168.4.1/24 address gives the Flight Deck a predictable endpoint.
   const IPAddress gateway(192, 168, 4, 1);
@@ -232,6 +232,7 @@ const char *FlightLink::contentType(const String &path) const { // Map known fil
   if (path.endsWith(".html")) return "text/html"; // Evaluate this condition before continuing.
   if (path.endsWith(".css")) return "text/css"; // Evaluate this condition before continuing.
   if (path.endsWith(".js")) return "application/javascript"; // Evaluate this condition before continuing.
+  if (path.endsWith("manifest.json")) return "application/manifest+json"; // The web application manifest has its own registered type.
   if (path.endsWith(".json")) return "application/json"; // Evaluate this condition before continuing.
   if (path.endsWith(".png")) return "image/png"; // Evaluate this condition before continuing.
   if (path.endsWith(".jpg") || path.endsWith(".jpeg")) return "image/jpeg"; // Evaluate this condition before continuing.

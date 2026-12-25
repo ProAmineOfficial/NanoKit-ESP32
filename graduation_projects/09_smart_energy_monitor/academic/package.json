@@ -1,0 +1,17 @@
+{
+  "tool": "1.0.0",
+  "files": [
+    "smart_energy_monitor-report.docx",
+    "smart_energy_monitor-presentation.pptx"
+  ],
+  "circuit_view": "figures/circuit-view.jpg",
+  "student_details": false,
+  "sources": {
+    "tool": "1.0.0",
+    "academic/project.yaml": "a9f537c50cbb034316becbbb03e0106f3ab14624236b954c6ac182461491aec0",
+    "nanokit.yaml": "e267bc9b662986cbb9d9426dc79f386014f9436cd3cce7a31c149a218e159f54",
+    "images/circuit-view.svg": "00d927a1756cd9e7b2a348b09f0eaa3aac3473f00aaa36cc137ef27d4e36e65d",
+    "registry": "fd4b7a131db5ad7825334024255634fb68419dc576ad26066c392af15ed80b0f",
+    "source files": "699330a706ebc0751b1ae71ee999edf051bec79251ba609eaa42f369bdfd71b3"
+  }
+}

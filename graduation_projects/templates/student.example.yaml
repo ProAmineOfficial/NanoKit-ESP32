@@ -1,0 +1,23 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Your details for the report and the presentation of a graduation project.
+# Copy this file to <project>/academic/student.yaml, fill it in, then run from the repository root:
+#   python tools/academic_package.py graduation_projects/<project>
+# An empty value stays a highlighted [field] in the documents.
+
+institution: ""          # University or institute
+faculty: ""              # Faculty or college
+department: ""           # Department or programme
+qualification: ""        # The qualification this project is submitted for
+academic_year: ""        # For example 2026/2027
+
+students: []             # One entry per student, for example "Full Name (student number)"
+team_members: []         # One entry per member with the role, for example "Full Name - firmware and tests"
+supervisors: []          # One entry per supervisor, with title
+
+# What you did yourself, per part. It appears beside what the reference implementation provides.
+contribution:
+  hardware: ""
+  firmware: ""
+  web_interface: ""      # Only for a project with a web interface
+  experiments: ""
+  documentation: ""

@@ -1,0 +1,17 @@
+{
+  "tool": "1.0.0",
+  "files": [
+    "line_following_robot-report.docx",
+    "line_following_robot-presentation.pptx"
+  ],
+  "circuit_view": "figures/circuit-view.jpg",
+  "student_details": false,
+  "sources": {
+    "tool": "1.0.0",
+    "academic/project.yaml": "c58ae51523df9f9489aedc7fb668a430e4d273734d7ae982d0a44bbb3a8d2ab9",
+    "nanokit.yaml": "b2d0d35681bdf6f964f26f4a471c45f561ee9bfca0f73d1f4c1fff68512ae8f0",
+    "images/circuit-view.svg": "13a2ba5fd60f32635568cfaa4ddb37e3e1df8564e5c0ddf66b32820b49c3f072",
+    "registry": "fd4b7a131db5ad7825334024255634fb68419dc576ad26066c392af15ed80b0f",
+    "source files": "53a0a0cf9f5d9fe9c41ab4c4eba37a74a421d2c8452799754e19af86aff6eff4"
+  }
+}

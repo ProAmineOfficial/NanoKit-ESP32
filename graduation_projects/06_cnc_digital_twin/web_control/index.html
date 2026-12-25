@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NanoKit CNC Digital Twin</title>
+  <meta name="theme-color" content="#0b1017">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/web-control-app.css">
+</head>
+<body>
+  <header>
+    <h1>CNC Digital Twin</h1>
+    <span class="pill warn">Simulation only</span>
+    <span data-web-control-app></span>
+    <span id="link" class="pill bad">No connection</span>
+  </header>
+  <main>
+    <div id="banner" class="banner" hidden></div>
+    <section class="card wide">
+      <h2>Planned toolpath and tool position</h2>
+      <canvas id="view" style="height: 380px" aria-label="Three-dimensional view of the toolpath"></canvas>
+      <p class="note">Solid lines are feed moves, dashed lines are rapid moves, the dot is the planned tool point. Nothing here is a measured position.</p>
+    </section>
+    <section class="card">
+      <h2>Machine</h2>
+      <div class="row"><span>State</span><span id="state" class="pill">--</span></div>
+      <div class="row"><span>X</span><span id="x">--</span></div>
+      <div class="row"><span>Y</span><span id="y">--</span></div>
+      <div class="row"><span>Z</span><span id="z">--</span></div>
+      <div class="row"><span>Job line</span><span id="line">--</span></div>
+      <div class="row"><span>Time</span><span id="time">--</span></div>
+      <div class="actions">
+        <button id="runButton">Run</button>
+        <button id="holdButton" class="quiet">Hold</button>
+        <button id="stopButton" class="stop">Stop</button>
+      </div>
+    </section>
+    <section class="card grow">
+      <h2>Job</h2>
+      <label for="job">G-code (G0 G1 G21 G90 G91 M2 M30 with X Y Z F)</label>
+      <textarea id="job" spellcheck="false">G21 G90
+G0 X40 Y20 Z10
+G1 Z-2 F300
+G1 X160 F1200
+G1 Y110
+G1 X40
+G1 Y20
+G0 Z10
+G0 X0 Y0
+M30</textarea>
+      <div class="actions"><button id="checkButton">Check job</button></div>
+      <p id="result" class="note">Not checked yet.</p>
+    </section>
+  </main>
+  <footer>© 2026 <a href="https://proamine.tech/">Pro_Amine LLC</a> · Created &amp; Developed by Amine Saoud ibn al-Bashir</footer>
+  <script src="assets/web-control-app.js"></script>
+  <script src="assets/nanokit-ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

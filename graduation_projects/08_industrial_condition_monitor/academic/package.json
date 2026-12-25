@@ -1,0 +1,17 @@
+{
+  "tool": "1.0.0",
+  "files": [
+    "industrial_condition_monitor-report.docx",
+    "industrial_condition_monitor-presentation.pptx"
+  ],
+  "circuit_view": "figures/circuit-view.jpg",
+  "student_details": false,
+  "sources": {
+    "tool": "1.0.0",
+    "academic/project.yaml": "45f2c6df70d03774702b0454dacda977dc14115cab80f79968224ac2bf078f74",
+    "nanokit.yaml": "70f7cc6400b2f3aace9c5517091ff3b3ec2e6183194707f7b5f737b42a69c2ae",
+    "images/circuit-view.svg": "3d03e2a8bdf2c9d2d1bb31f68c746f4395fd7046f3d6f6870de5e50e96566bc0",
+    "registry": "fd4b7a131db5ad7825334024255634fb68419dc576ad26066c392af15ed80b0f",
+    "source files": "26d214f8ce321c97b88d99a941ef4252cdb6ecf5be37083ba0c8d474efadb51e"
+  }
+}

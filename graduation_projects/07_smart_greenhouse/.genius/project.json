@@ -1,0 +1,250 @@
+{
+  "generator": {
+    "name": "NanoKit Genius Generator",
+    "version": "1.1.0"
+  },
+  "generated_at": "2026-12-24 23:46:01 UTC",
+  "project": "graduation_projects/07_smart_greenhouse",
+  "manifest": {
+    "genius": 1,
+    "name": "Smart Greenhouse and Irrigation System",
+    "category": "graduation",
+    "status": "bench-development",
+    "board": "nanokit-esp32",
+    "summary": "Measures air temperature, humidity and soil moisture, waters with hysteresis and run-time limits, and shows everything on a web page served by the board.",
+    "firmware": [
+      {
+        "id": "main",
+        "name": "Greenhouse controller",
+        "role": "sensing · irrigation interlocks · web dashboard",
+        "path": ".",
+        "code_roots": [
+          "src",
+          "include"
+        ],
+        "wifi": true
+      }
+    ],
+    "docs": {
+      "readme": "README.md",
+      "wiring": "docs/Wiring.md",
+      "images": "images"
+    },
+    "buses": [
+      {
+        "id": "i2c0",
+        "type": "i2c",
+        "status": "proposed",
+        "speed": "100 kHz",
+        "pins": [
+          {
+            "role": "SDA",
+            "gpio": 21,
+            "symbol": "I2C_SDA_PIN",
+            "note": "I2C0 data line; open-drain, needs a pull-up to 3.3 V"
+          },
+          {
+            "role": "SCL",
+            "gpio": 22,
+            "symbol": "I2C_SCL_PIN",
+            "note": "I2C0 clock line; open-drain, needs a pull-up to 3.3 V"
+          }
+        ]
+      }
+    ],
+    "components": [
+      {
+        "id": "sht31",
+        "name": "SHT31 temperature-humidity sensor",
+        "kind": "sensor",
+        "status": "proposed",
+        "bus": "i2c0",
+        "address": "0x44",
+        "power": {
+          "rail": "3V3"
+        },
+        "note": "Address 0x44 with the ADDR pin low. Proposed until read on the bench.",
+        "pins": [
+          {
+            "pin": "VIN",
+            "rail": "3V3",
+            "note": "Sensor supply"
+          },
+          {
+            "pin": "GND",
+            "rail": "GND",
+            "note": "Sensor ground"
+          }
+        ]
+      },
+      {
+        "id": "soil_sensor",
+        "name": "Capacitive soil moisture sensor",
+        "kind": "sensor",
+        "status": "proposed",
+        "power": {
+          "rail": "3V3"
+        },
+        "note": "Powered from 3.3 V so its analog output stays inside the ADC range. Proposed until its dry and wet readings are measured.",
+        "pins": [
+          {
+            "pin": "AOUT",
+            "gpio": 34,
+            "dir": "in",
+            "type": "adc",
+            "symbol": "SOIL_PIN",
+            "note": "ADC1_CH6 on an input-only pin; works while Wi-Fi is on"
+          },
+          {
+            "pin": "VCC",
+            "rail": "3V3",
+            "note": "Sensor supply"
+          },
+          {
+            "pin": "GND",
+            "rail": "GND",
+            "note": "Sensor ground"
+          }
+        ]
+      },
+      {
+        "id": "tank_switch",
+        "name": "Tank float switch",
+        "kind": "sensor",
+        "status": "proposed",
+        "power": {
+          "rail": "none"
+        },
+        "note": "Closed while there is water. An empty tank, a broken wire and an unplugged switch all read the same and all block the pump.",
+        "pins": [
+          {
+            "pin": "Contact 1",
+            "gpio": 32,
+            "dir": "in",
+            "symbol": "TANK_SWITCH_PIN",
+            "note": "Internal pull-up; LOW = water present"
+          },
+          {
+            "pin": "Contact 2",
+            "rail": "GND",
+            "note": "Return of the switch"
+          }
+        ]
+      },
+      {
+        "id": "pump_driver",
+        "name": "MOSFET switch module for the pump",
+        "kind": "driver",
+        "status": "proposed",
+        "power": {
+          "rail": "external"
+        },
+        "note": "Logic-level MOSFET module with a flyback diode across the pump. Proposed until it is shown to switch fully at 3.3 V.",
+        "pins": [
+          {
+            "pin": "SIG",
+            "gpio": 26,
+            "dir": "out",
+            "symbol": "PUMP_PIN",
+            "note": "HIGH runs the pump; a 10 kOhm pull-down keeps it off during reset"
+          },
+          {
+            "pin": "GND",
+            "rail": "GND",
+            "note": "Common ground of board and pump supply"
+          }
+        ]
+      }
+    ],
+    "externals": [
+      {
+        "id": "browser",
+        "name": "Phone, tablet or PC browser"
+      },
+      {
+        "id": "pump_supply",
+        "name": "Fused 5-12 V supply"
+      },
+      {
+        "id": "pump",
+        "name": "Low-voltage pump"
+      }
+    ],
+    "links": [
+      {
+        "from": "browser",
+        "to": "main",
+        "label": "Wi-Fi · HTTP port 80 · JSON API",
+        "kind": "both"
+      },
+      {
+        "from": "pump_supply",
+        "to": "pump_driver",
+        "label": "V+ through a fuse",
+        "kind": "one"
+      },
+      {
+        "from": "pump_driver",
+        "to": "pump",
+        "label": "switched pump current",
+        "kind": "one"
+      }
+    ]
+  },
+  "board": {
+    "id": "nanokit-esp32",
+    "name": "NanoKit Integrated ESP32",
+    "revision": "V2020 SMD/THT"
+  },
+  "classification": {
+    "confirmed": [],
+    "proposed": [
+      "bus i2c0 (I2C)",
+      "SHT31 temperature-humidity sensor",
+      "Capacitive soil moisture sensor",
+      "Tank float switch",
+      "MOSFET switch module for the pump"
+    ],
+    "blocked": []
+  },
+  "findings": [],
+  "evidence": [
+    {
+      "symbol": "I2C_SDA_PIN",
+      "expected": 21,
+      "found": 21,
+      "location": "graduation_projects/07_smart_greenhouse/src/main.cpp:17",
+      "status": "match"
+    },
+    {
+      "symbol": "I2C_SCL_PIN",
+      "expected": 22,
+      "found": 22,
+      "location": "graduation_projects/07_smart_greenhouse/src/main.cpp:18",
+      "status": "match"
+    },
+    {
+      "symbol": "SOIL_PIN",
+      "expected": 34,
+      "found": 34,
+      "location": "graduation_projects/07_smart_greenhouse/src/main.cpp:19",
+      "status": "match"
+    },
+    {
+      "symbol": "TANK_SWITCH_PIN",
+      "expected": 32,
+      "found": 32,
+      "location": "graduation_projects/07_smart_greenhouse/src/main.cpp:20",
+      "status": "match"
+    },
+    {
+      "symbol": "PUMP_PIN",
+      "expected": 26,
+      "found": 26,
+      "location": "graduation_projects/07_smart_greenhouse/src/main.cpp:21",
+      "status": "match"
+    }
+  ],
+  "result": "PASSED",
+  "command": "python tools/genius/generate.py --project graduation_projects/07_smart_greenhouse"
+}

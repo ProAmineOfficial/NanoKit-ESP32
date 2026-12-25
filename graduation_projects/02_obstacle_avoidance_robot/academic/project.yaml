@@ -1,0 +1,209 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Design sheet of the project. tools/academic_package.py builds the Word report and the PowerPoint
+# presentation from this file and from nanokit.yaml. Edit the text, then regenerate.
+title: Ultrasonic Obstacle-Avoidance Robot with Servo Scanning
+keywords: [mobile robot, obstacle avoidance, ultrasonic ranging, servo scanning, state machine, NanoKit]
+web: false
+
+abstract: >-
+  A two-wheel robot drives through an indoor course without touching obstacles. One ultrasonic sensor on a
+  servo measures the distance ahead; when something is too close the robot stops, looks left and right, and
+  pivots towards the side with more free space. If both sides are closed, or the sensor falls silent, it
+  stays stopped and waits for a person. The controller is a NanoKit Integrated ESP32 programmed with PlatformIO.
+
+problem: >-
+  A single fixed distance sensor tells a robot that something is in the way, not where the free space is.
+  The project asks how far one scanning sensor and a small decision rule can take a robot through a cluttered
+  course, and how the robot must behave when its only sensor gives no usable answer.
+
+objectives:
+  - Measure distance reliably with an ultrasonic sensor and filter single wrong readings.
+  - Scan left and right with a servo and choose a direction from the two readings.
+  - Stop safely for a close obstacle, a closed corner and a silent sensor.
+  - Measure collisions, minimum clearance and completion time, and compare fixed with adaptive thresholds.
+
+scope: >-
+  Included: ultrasonic ranging with a median of three, sensor-alive check before the first start, stop and scan,
+  timed pivot, trapped detection, one start/stop button. Not included: wheel encoders, heading measurement,
+  mapping, speed control, cliff or bumper sensors.
+
+bom:
+  - [NanoKit Integrated ESP32, 1, Controller]
+  - [HC-SR04 ultrasonic sensor, 1, Distance ahead and to the sides]
+  - ["Resistors 1 kOhm and 2 kOhm", 1 each, Divider for the 5 V echo signal]
+  - [SG90 micro servo with sensor bracket, 1, Turns the sensor]
+  - [TB6612FNG dual motor driver, 1, Drives both motors]
+  - [Geared DC motor with wheel, 2, Traction]
+  - [Two-wheel chassis with caster, 1, Mechanics]
+  - ["Battery pack, 6 to 9 V, with fuse and switch", 1, Motor supply]
+  - [5 V step-down regulator (2 A or more), 1, "Board, sensor and servo supply"]
+  - [Push button and 10 kOhm resistor, 1 each, Start / stop and STBY pull-down]
+
+power: >-
+  The battery feeds the motor driver (VM) through a fuse and a switch, and a 5 V step-down regulator. The
+  regulator runs the board through Pin 11 or Pin 32, the ultrasonic sensor and the servo. A small servo can
+  draw several hundred milliamperes when it starts, so it is wired to the regulator directly, not to a board
+  pin. The driver logic takes 3.3 V from Pin 13 or Pin 14. All grounds meet at one point.
+
+features:
+  - [Echo time to distance and median of three, host-tested]
+  - [Sensor-alive watch and stop rule, host-tested]
+  - [Turn decision from the left and right readings, host-tested]
+  - [Servo angle to LEDC duty, host-tested]
+  - ["Ranging, servo scan and timed pivot on the robot", not hardware-tested]
+  - ["State machine with button, LED and trapped detection", not hardware-tested]
+  - [Heading or distance feedback from encoders, not implemented]
+
+interface: |
+  The Serial Monitor at 115200 baud prints the state, the front distance and each scan result. There are no commands: the settings are constants at the top of `src/main.cpp` (`STOP_DISTANCE_CM`, `CLEAR_DISTANCE_CM`, `TURN_TIME_MS`, `CRUISE_SPEED`, the servo pulse range).
+
+  The onboard LED shows the state: short flash IDLE, slow blink DRIVING, fast blink TURNING, long on BLOCKED.
+
+first_run:
+  - Lift the robot so the wheels are free and upload the firmware.
+  - Hold a flat object 20 to 100 cm in front of the sensor; the Serial Monitor must print that distance.
+  - Press the button. The robot refuses to start until the sensor has produced one real echo.
+  - Move the object closer than 25 cm and watch the servo look left and right, then one wheel turn each way.
+  - Only then put the robot on the floor. The same button always stops it.
+
+host_test: g++ -std=c++17 -Wall -Wextra -Iinclude test/test_avoid_logic.cpp -o test_avoid_logic && ./test_avoid_logic
+
+theory:
+  - name: Distance from echo time
+    text: >-
+      The sensor sends a short burst of ultrasound and raises its ECHO output until the reflection returns.
+      Sound travels to the obstacle and back, so the distance is half of the echo time multiplied by the speed
+      of sound, which itself depends on air temperature.
+    equations:
+      - "d [cm] = t_echo [us] * 0.0343 / 2"
+      - "c [m/s] = 331.3 + 0.606 * T [deg C]   (speed of sound, for the temperature correction exercise)"
+  - name: Median filter
+    text: >-
+      Soft or slanted surfaces sometimes return no echo or a late one. The firmware keeps the last three
+      readings and uses their middle value, which discards one wrong reading completely.
+  - name: Decision rule
+    text: >-
+      The robot stops when the filtered front distance is below the stop distance. It then compares the left
+      and right distances: both below the clear distance means blocked, otherwise it turns to the larger one.
+      A side without an echo counts as open. Eight silent pings in a row while driving stop the robot.
+    equations:
+      - "stop    if d_front < d_stop  or  missing >= 8"
+      - "blocked if d_left < d_clear and d_right < d_clear"
+      - "turn    left if d_left >= d_right, else right"
+  - name: Servo pulse
+    text: >-
+      A hobby servo reads the width of a pulse repeated every 20 ms. The firmware maps 0 to 180 degrees
+      linearly to the pulse range of the servo and converts the pulse to a 16-bit LEDC duty value.
+    equations:
+      - "pulse [us] = min + (max - min) * angle / 180"
+      - "duty = pulse / 20000 * 65535"
+
+flowchart: |
+    A([Power on]) --> B[Driver asleep, servo to front, state IDLE]
+    B --> C{Button and one valid echo seen?}
+    C -- No --> C
+    C -- Yes --> D[Drive forward]
+    D --> E[/Ping every 60 ms, median of three/]
+    E --> F{Sensor silent for 8 pings?}
+    F -- Yes --> K[Stop, state BLOCKED]
+    F -- No --> G{Front closer than 25 cm?}
+    G -- No --> D
+    G -- Yes --> H[/Stop, measure left, then right/]
+    H --> I{Both sides closer than 35 cm, or 5th turn in a row?}
+    I -- Yes --> K
+    I -- No --> J[Pivot to the clearer side for 450 ms]
+    J --> D
+    K --> L{Button pressed?}
+    L -- No --> L
+    L -- Yes --> B
+    class A start
+    class C,F,G,I,L decision
+    class B,D,J,K process
+    class E,H io
+
+# Short flow for the presentation: at most nine boxes, drawn left to right on one slide.
+overview: |
+    A([Power on]) --> B[/Ping ahead: median of three/]
+    B --> C{Closer than 25 cm?}
+    C -- No --> D[Drive forward]
+    D --> B
+    C -- Yes --> E[Stop, measure left and right]
+    E --> F{Is a side clear?}
+    F -- Yes --> G[Pivot to the clearer side]
+    G --> B
+    F -- No --> H[Stop: state BLOCKED]
+
+pseudocode: |
+  setup: driver asleep, servo to 90 degrees, state = IDLE
+
+  every loop:
+    button pressed and state != IDLE -> stop, servo front, state = IDLE
+    IDLE or DRIVING: every 60 ms ping, update the silent-ping counter, front = median of last three
+    IDLE:     button -> DRIVING if one valid echo was seen, else refuse
+    DRIVING:  silent >= 8 -> BLOCKED
+              front < 25 cm -> stop, servo left, LOOK_LEFT
+    LOOK_LEFT / LOOK_RIGHT: wait for the servo, take the median of three pings
+    LOOK_FRONT: both sides < 35 cm, or more than 4 turns without progress -> BLOCKED
+                else pivot towards the larger side, TURNING
+    TURNING:  after 450 ms -> DRIVING
+    BLOCKED:  motors off, wait for the button
+
+wiring_notes:
+  - The HC-SR04 runs from 5 V and its ECHO pulse is 5 V. Pass it through a 1 kOhm / 2 kOhm divider (ECHO - 1 kOhm - Pin 2 - 2 kOhm - GND) before Pin 2 / GPIO34, which is not 5 V tolerant.
+  - TRIG is driven directly from Pin 36 / GPIO5; a 3.3 V pulse is accepted by the common module, which is to be confirmed on the bench.
+  - The servo takes its supply from the regulator. Only its signal wire goes to Pin 20 / GPIO33.
+  - A 10 kOhm resistor from STBY to GND keeps the driver asleep while the board resets.
+  - Mount the sensor at least 5 cm above the floor so it does not range the floor itself.
+
+wiring_order:
+  - Connect all grounds - battery minus, regulator, driver, sensor, servo, Pin 12 or Pin 31.
+  - Adjust the regulator to 5.0 V before connecting it to Pin 11 or Pin 32, the sensor VCC and the servo supply.
+  - Build the echo divider and connect its middle point to Pin 2 / GPIO34; connect TRIG to Pin 36 / GPIO5.
+  - Connect the servo signal to Pin 20 / GPIO33.
+  - Connect the driver logic and its inputs as in the table, with the pull-down on STBY.
+  - Connect the button between Pin 10 / GPIO4 and ground, then the motors, then the battery through fuse and switch.
+
+safety:
+  - Ultrasound misses thin legs, glass edges, soft fabric and stairs going down. Run the robot only on a closed, level course.
+  - Test with the wheels off the ground first.
+  - The battery needs a fuse close to its positive terminal and a switch within reach.
+  - Keep fingers away from the servo bracket while it scans.
+
+calibration:
+  - Compare the printed distance with a ruler at 10, 20, 50 and 100 cm against a flat wall and note the error.
+  - Measure the pulse widths at which your servo reaches its two ends and set `SERVO_MINIMUM_US` and `SERVO_MAXIMUM_US`.
+  - Tune `TURN_TIME_MS` until one pivot is about 90 degrees on the floor of the course.
+  - Choose the stop distance from the measured stopping distance at cruise speed, with a margin.
+
+experiments:
+  - [E1, Ranging accuracy, "Measure a flat wall at 10 to 150 cm in steps, 20 pings each", Mean error and spread per distance, Defined with the supervisor]
+  - [E2, Surface and angle, "Repeat E1 at 50 cm with cardboard, fabric and a 45 degree plate", Rate of missing echoes, Report as measured]
+  - [E3, Stopping distance, "Drive at cruise speed towards a wall, 10 runs", Remaining clearance after the stop, No contact in any run]
+  - [E4, Course run, "Complete a fixed course with at least six obstacles, 10 runs", "Collisions, completion time, number of scans", Defined with the supervisor]
+  - [E5, Thresholds, "Repeat E4 with a fixed and with a speed-dependent stop distance", Change of collisions and time, Report the difference with its spread]
+  - [E6, Silent sensor, "Unplug ECHO while driving", Time until the robot stops, Stops within 1 s]
+
+troubleshooting:
+  - [Robot refuses to start, "No valid echo yet: check the divider, the 5 V supply of the sensor and TRIG"]
+  - [Distance always 0 or missing, "ECHO not reaching Pin 2, or the divider resistors are swapped"]
+  - [Servo jitters or the board resets when it moves, "Servo supply too weak or taken from a board pin; feed it from the regulator"]
+  - [Robot turns the wrong way, "Swap the two motors or the wires of one motor; check the servo is mounted with 90 degrees facing forward"]
+  - [Stops in open space, "Many missing echoes: the sensor points at the floor or the ceiling, or the course is larger than its range"]
+
+literature:
+  - Ultrasonic time-of-flight ranging - beam width, specular reflection, temperature dependence
+  - Reactive navigation and obstacle avoidance for mobile robots (bug algorithms, potential fields, vector field histogram)
+  - Filtering of range measurements - median, moving average, outlier rejection
+  - Finite state machines as controllers in embedded systems
+
+limitations:
+  - No bench or course results exist for this reference implementation.
+  - The pivot is timed, so the turning angle changes with battery voltage and floor friction.
+  - One narrow beam sees only what is directly ahead; low, thin or sound-absorbing objects are missed.
+  - Ranging blocks the loop for up to 25 ms per ping.
+
+future_work:
+  - Add wheel encoders or an IMU and turn by a measured angle.
+  - Make the stop distance depend on the speed.
+  - Sweep the servo continuously and build a polar distance map.
+  - Add bumper switches as a last line of defence.

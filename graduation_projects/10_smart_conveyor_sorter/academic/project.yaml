@@ -1,0 +1,223 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Design sheet of the project. tools/academic_package.py builds the Word report and the PowerPoint
+# presentation from this file and from nanokit.yaml. Edit the text, then regenerate.
+title: Smart Conveyor and Automatic Object Sorting System
+keywords: [conveyor, sorting, colour sensor, nearest-centroid classifier, servo gate, jam detection, NanoKit]
+web: false
+
+abstract: >-
+  A miniature conveyor sorts objects by colour. A break-beam sensor detects each object under a colour sensor,
+  the firmware compares the measured colour with three learned references, and a servo gate is set just before
+  the object reaches it so the object leaves the belt into its bin. Objects that match no reference, or follow
+  too closely, go to a reject bin, and a blocked beam stops the belt. The controller is a NanoKit Integrated
+  ESP32 programmed with PlatformIO.
+
+problem: >-
+  Sorting on a moving belt joins three questions - when is an object there, what is it, and when must the
+  actuator move so that it acts on that object and not on its neighbour. The project asks how reliable a simple
+  colour classifier is under real lighting, how spacing and belt speed limit the throughput, and how the
+  machine must react to a jam.
+
+objectives:
+  - Detect each object once and measure its colour while it moves.
+  - Classify against learned references and reject uncertain objects.
+  - Time the gate from the belt speed and the distance between sensor and gate.
+  - Detect objects that are too close together and a jammed belt.
+  - Measure sorting accuracy, throughput and jam detection, and compare classification rules.
+
+scope: >-
+  Included: break-beam edge detection, colour readout, brightness-independent colour shares, nearest-reference
+  classification with distance and margin limits, references stored in flash, a gate queue, spacing check,
+  jam stop, counters, commands over the Serial Monitor. Not included: belt speed measurement, more than three
+  classes, shape or size sorting, a camera, a web interface.
+
+bom:
+  - [NanoKit Integrated ESP32, 1, Controller]
+  - [TCS34725 colour sensor breakout with LED, 1, Colour of the object]
+  - [Infrared break-beam sensor pair, 1, Presence under the colour sensor]
+  - [TB6612FNG motor driver, 1, Belt motor]
+  - ["Geared DC motor, 6 to 12 V", 1, Drives the belt]
+  - [Micro servo with gate arm, 1, Diverts objects into bins]
+  - ["Motor supply, 6 to 12 V, with fuse", 1, Belt power]
+  - [Emergency stop switch (latching), 1, Cuts the motor supply]
+  - [5 V regulator (1 A), 1, Servo supply]
+  - [Push button and 10 kOhm resistor, 1 each, Start / stop and STBY pull-down]
+  - ["Miniature belt, frame, shade over the sensor, four bins", 1, Mechanics]
+  - ["Test objects in three colours and others", 1 set, Experiments]
+
+power: >-
+  The motor supply passes a fuse and the emergency stop switch and feeds VM of the driver; a 5 V regulator on
+  the same supply feeds the servo. The board is powered from USB while a computer sends the commands. The
+  sensors and the driver logic take 3.3 V from Pin 13 or Pin 14. All grounds meet at the driver.
+
+features:
+  - [Colour shares independent of brightness, host-tested]
+  - [Nearest-reference classification with distance and margin limits, host-tested]
+  - [Gate queue and travel-time calculation, host-tested]
+  - ["Presence edges, spacing check and jam detection", host-tested]
+  - [Colour sensor readout over I2C, not hardware-tested]
+  - [Belt drive and gate servo, not hardware-tested]
+  - [Learning and storing references on the machine, not hardware-tested]
+  - [Belt speed feedback, not implemented]
+
+interface: |
+  Serial Monitor at 115200 baud:
+
+  | Command | Effect |
+  |---|---|
+  | `learn 1`, `learn 2`, `learn 3` | With the belt stopped and an object under the sensor, store its colour as the reference of that bin |
+  | `start` | Start the belt; refused when the colour sensor does not answer or the beam is blocked |
+  | `stop` | Stop the belt and forget the objects on it |
+  | `status` | Counters per bin, rejects, too-close objects and the three references |
+
+  The button on Pin 10 / GPIO4 starts and stops the belt. The onboard LED shows the state: short flash IDLE, slow blink RUNNING, long on FAULT.
+
+first_run:
+  - With the motor supply off, upload the firmware; `status` must report the sensor as ok.
+  - Put an object of each colour under the sensor and send `learn 1`, `learn 2`, `learn 3`.
+  - Break the beam by hand and check that the Serial Monitor reports an object and a bin.
+  - Set the three gate angles in `GATE_ANGLES` with the belt stopped.
+  - Measure the belt speed, set `BELT_MM_PER_S` and `SENSOR_TO_GATE_MM`, then switch on the motor supply and send `start`.
+
+host_test: g++ -std=c++17 -Wall -Wextra -Iinclude test/test_sorter_logic.cpp -o test_sorter_logic && ./test_sorter_logic
+
+theory:
+  - name: Colour shares
+    text: >-
+      The sensor returns red, green, blue and clear counts that all rise with the amount of light. Dividing
+      each colour by their sum gives three shares that describe the colour and change little with brightness
+      or with the height of the object. A reading with too little light is not classified.
+    equations:
+      - "r = R / (R + G + B),   g = G / (R + G + B),   b = B / (R + G + B)"
+  - name: Nearest reference with rejection
+    text: >-
+      Each learned colour is one point in the space of the three shares. A new object belongs to the nearest
+      reference only if that distance is small and clearly smaller than the distance to the second nearest.
+      Otherwise it is rejected, because a wrong bin is worse than the reject bin.
+    equations:
+      - "d_k = sqrt( (r - r_k)^2 + (g - g_k)^2 + (b - b_k)^2 )"
+      - "class = argmin d_k   if  d_min <= d_max  and  d_second - d_min >= margin,   else reject"
+  - name: Gate timing
+    text: >-
+      The object is classified at the sensor and reaches the gate after the distance divided by the belt
+      speed. The gate must start moving earlier by its own travel time. Each object is put in a queue with its
+      due time, so several objects can be on the belt between sensor and gate.
+    equations:
+      - "t_due = t_detect + L / v - t_gate"
+      - "minimum spacing in time >= t_gate + t_object_pass"
+  - name: Jam and spacing
+    text: >-
+      The beam is normally blocked only while one object passes. A beam blocked for four seconds means a jam
+      and stops the belt. An object that arrives sooner after the previous one than the minimum gap cannot be
+      gated separately and is sent to the reject bin and counted.
+
+flowchart: |
+    A([Power on]) --> B[Belt off, gate straight, load references, state IDLE]
+    B --> C{Start, sensor ok and beam free?}
+    C -- No --> C
+    C -- Yes --> D[Belt on, state RUNNING]
+    D --> E[/Read the break-beam/]
+    E --> F{Beam blocked longer than 4 s?}
+    F -- Yes --> G[Belt off, state FAULT] --> C
+    F -- No --> H{New object?}
+    H -- Yes --> I[/Wait 60 ms, read the colour/]
+    I --> J[Classify; reject if uncertain or too close]
+    J --> L[Queue the bin with its due time; a full queue is a FAULT]
+    H -- No --> M{Oldest object due at the gate?}
+    L --> M
+    M -- Yes --> N[Set the gate, count the bin]
+    M -- No --> O{Stop requested?}
+    N --> O
+    O -- No --> E
+    O -- Yes --> B
+    class A start
+    class C,F,H,M,O decision
+    class B,D,G,J,L,N process
+    class E,I io
+
+# Short flow for the presentation: at most nine boxes, drawn left to right on one slide.
+overview: |
+    A([Belt running]) --> B[/Break-beam: object under the sensor/]
+    B --> C[/Read clear, red, green and blue/]
+    C --> D[Colour shares, nearest learned reference]
+    D --> E{Close enough and clearly nearest?}
+    E -- Yes --> F[Queue its bin with the due time]
+    E -- No --> G[Queue the reject bin]
+    F --> H[Set the gate when the object arrives]
+    G --> H
+
+pseudocode: |
+  setup: driver asleep, gate to the reject position, start the colour sensor, load references
+
+  RUNNING, every loop:
+    event = presence watch(beam)
+    jam: belt off, FAULT
+    new object: wait 60 ms; read clear, red, green, blue; shares = colour / sum
+                bin = nearest reference if close enough and clearly nearest, else reject
+                if it followed too closely: reject and count it
+                queue (bin, now + distance / speed - gate time); a full queue is a FAULT
+    if the oldest queued object is due: set the gate angle of its bin, count it
+  stop or FAULT: belt off, queue cleared, gate to the reject position
+
+wiring_notes:
+  - Mount the colour sensor 5 to 10 mm above the objects inside a shade so only its own LED lights them.
+  - Place the break-beam so that it is broken when the object is centred under the colour sensor.
+  - The break-beam receiver is an open-collector output; the internal pull-up on Pin 7 / GPIO32 gives it its HIGH level. Power emitter and receiver from 3.3 V.
+  - SDA and SCL need pull-ups to 3.3 V; most breakout boards carry them.
+  - A 10 kOhm resistor from STBY to GND keeps the belt still while the board resets.
+  - The emergency stop cuts the motor supply directly and does not depend on the firmware.
+
+wiring_order:
+  - Wire the motor supply path first - supply, fuse, emergency stop, VM - and leave it switched off.
+  - Join all grounds at the driver and connect them to Pin 12 or Pin 31.
+  - Connect the colour sensor - VIN to Pin 13 or Pin 14, SDA to Pin 23 / GPIO21, SCL to Pin 18 / GPIO22.
+  - Connect the break-beam - supply from Pin 13 or Pin 14, receiver output to Pin 7 / GPIO32.
+  - Connect the driver logic and its inputs as in the table, with the pull-down on STBY, and the button.
+  - Connect the servo signal to Pin 20 / GPIO33 and its supply to the 5 V regulator, then the motor.
+
+safety:
+  - The emergency stop must be reachable and must cut the motor supply itself.
+  - Guard the belt ends, the rollers and the gate; they pinch fingers.
+  - Use a low-voltage motor only (12 V or less).
+  - Stop the belt before reaching into the machine to clear a jam.
+
+calibration:
+  - Measure the belt speed with a mark and a stopwatch over at least one metre of travel and set `BELT_MM_PER_S`.
+  - Learn each reference with five different objects of that colour and compare the printed shares; their spread sets `MAXIMUM_DISTANCE`.
+  - Check that the smallest distance between two references is several times that spread.
+  - Tune `SETTLE_MS` so the colour is read with the object centred, and `GATE_MOVE_MS` from the measured servo time.
+
+experiments:
+  - [E1, Colour repeatability, "Read each of 20 objects ten times at rest", Spread of the three shares per colour, Report as measured]
+  - [E2, Lighting, "Repeat E1 with room light on, off and with a lamp", Shift of the shares, Report as measured]
+  - [E3, Sorting accuracy, "Run 100 objects in random order at one speed", "Correct, wrong and rejected per colour (confusion matrix)", Defined with the supervisor]
+  - [E4, Throughput, "Raise the belt speed and reduce the spacing", Objects per minute at the agreed accuracy, Report as measured]
+  - [E5, Classifier rule, "Repeat E3 with fixed thresholds per channel", Change of wrong and rejected objects, Report the difference]
+  - [E6, Jam and stop, "Hold an object in the beam; press the emergency stop", Time until the belt stops, Within 4.5 s for the jam and at once for the switch]
+
+troubleshooting:
+  - [Sensor does not answer, "Check SDA, SCL, the 3.3 V supply and the address 0x29"]
+  - [Everything is rejected, "References not learned, or the readings are too dark - lower the sensor or raise the gain"]
+  - [Two colours are confused, "References too close - improve the shade, or learn them again with clean objects"]
+  - [Gate moves too early or too late, "Belt speed or distance constant wrong; measure both again"]
+  - [FAULT too many objects, "Spacing too small for the distance between sensor and gate"]
+  - [One object counted twice, "Beam flickers at the object's edge - align the sensor pair"]
+
+literature:
+  - Colour measurement with RGB sensors - spectral response, illumination and normalisation
+  - Minimum-distance and nearest-centroid classifiers, reject options and confusion matrices
+  - Conveyor tracking and the timing of diverters in automated sorting
+  - Throughput, spacing and accuracy trade-offs in sorting machines
+  - Machine safety - emergency stop, guarding and jam handling
+
+limitations:
+  - No bench or machine results exist for this reference implementation.
+  - The gate timing assumes a constant belt speed that is set by hand, not measured.
+  - Colour shares still shift with the lamp and with glossy surfaces.
+  - The colour is read once per object, at one moment.
+
+future_work:
+  - Measure the belt speed with an encoder and time the gate from the real travel.
+  - Average several colour readings while the object passes.
+  - Add a web dashboard with the counters and the confusion matrix.
+  - Compare the reference rule with a small trained classifier.

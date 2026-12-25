@@ -52,6 +52,12 @@ Run `python tools/update_repository_index.py` only after explicitly creating, re
 
 Build every affected firmware target, run available application and documentation tests, inspect `git diff`, and verify scope with `git diff --name-only`. Report modified files and hardware status groups separately. Never commit or push unless explicitly requested.
 
-## PlatformIO & Circuit Studio — embedded web control
+## PlatformIO & Circuit Studio - Web Control and Web Control App
 
-Follow [sections 11 and 12 of the master specification](../PROJECT_SPECIFICATION.md#11-platformio-embedded-web-control). Apply the `web_control/` and filesystem convention only to projects requiring an ESP32-served web interface. Keep existing layouts unless migration is explicitly requested. Validate firmware and filesystem builds when supported, document separate uploads, retain the existing protocol, and regenerate Genius/Circuit Studio assets when appropriate. Keep the repository authoring skill synchronized when methodology changes.
+Follow [section 11 of the master specification](../PROJECT_SPECIFICATION.md#11-platformio-embedded-web-control-and-web-control-app-pwa) only for a project that serves a web page from the ESP32; do not add a web interface to a project that does not need one. The interface is one application, opened in a browser (Web Control) or installed (Web Control App):
+
+- `web_control/` beside `src/`: `index.html`, `style.css`, `app.js`, `manifest.json`, `service-worker.js`, `assets/icon-192.png`, `assets/icon-512.png`, and the shared `assets/web-control-app.js` and `assets/web-control-app.css`. Start from [`templates/application_template/web_control/`](../templates/application_template/README.md). No second copy in `data/` or elsewhere.
+- `platformio.ini`: `[platformio] data_dir = web_control` and `board_build.filesystem = littlefs`. The firmware mounts the filesystem without formatting it, serves the files with correct MIME types, keeps its API and WebSocket protocol, and keeps actuators safe when the connection is lost.
+- `python tools/web_control.py --sync` after every change in `web_control/`; `python tools/web_control.py` checks every interface. The service worker stores interface files only: never a command, an API answer or live data.
+- Build and upload are two steps each: `pio run` and `pio run -t buildfs`; `pio run -t upload` and `pio run -t uploadfs`. Circuit Studio uploads the web interface files only from a bundle whose addresses come from the build's own partition table.
+- Plain `http://192.168.4.1` is not a secure address for a browser: Web Control must be complete there, without a service worker and without installation. Do not state that the app installs on a device that was not tested.

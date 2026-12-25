@@ -1,31 +1,71 @@
-# © 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 genius: 1
 name: Industrial Motor Condition Monitoring
 category: graduation
 status: bench-development
 board: nanokit-esp32
-summary: "Measure vibration trends and flag anomalies on a low-voltage bench motor."
+summary: Samples the vibration of a low-voltage bench motor, computes RMS and a frequency spectrum, compares them with a learned baseline and shows an advisory status on a web page.
+
 firmware:
   - id: main
+    name: Condition monitor
+    role: vibration sampling · FFT · baseline comparison · web dashboard
     path: .
-    code_roots: [src]
+    code_roots: [src, include]
     wifi: true
+
 docs:
   readme: README.md
   wiring: docs/Wiring.md
   images: images
+
+buses:
+  - id: i2c0
+    type: i2c
+    status: proposed
+    speed: 400 kHz
+    pins:
+      - { role: SDA, gpio: 21, symbol: I2C_SDA_PIN, note: "I2C0 data line; open-drain, needs a pull-up to 3.3 V" }
+      - { role: SCL, gpio: 22, symbol: I2C_SCL_PIN, note: "I2C0 clock line; open-drain, needs a pull-up to 3.3 V" }
+
 components:
-  - id: sensing
-    name: "accelerometer"
+  - id: mpu6050
+    name: MPU6050 accelerometer
     kind: sensor
-    status: blocked
-    note: Exact module and electrical interface pending bench verification.
+    status: proposed
+    bus: i2c0
+    address: "0x68"
+    power: { rail: 3V3 }
+    note: "Fixed rigidly to the motor housing; only its accelerometer is used. Proposed until its noise and frequency range are measured."
     pins:
-      - {pin: SIGNAL, gpio: null, dir: in}
-  - id: external_load
-    name: "low-voltage test motor"
-    kind: other
-    status: blocked
-    note: Physical interface unassigned and disabled in the demonstration.
+      - { pin: VCC, rail: 3V3, note: Sensor supply }
+      - { pin: GND, rail: GND, note: Sensor ground }
+
+  - id: thermistor
+    name: NTC 10 kOhm temperature probe
+    kind: sensor
+    status: proposed
+    power: { rail: 3V3 }
+    note: "Lower leg of a divider with a 10 kOhm resistor to 3.3 V, taped to the motor housing. Proposed until compared with a thermometer."
     pins:
-      - {pin: INTERFACE, gpio: null, dir: out}
+      - { pin: Divider middle, gpio: 34, dir: in, type: adc, symbol: THERMISTOR_PIN, note: "ADC1_CH6 on an input-only pin; works while Wi-Fi is on" }
+      - { pin: Resistor top, rail: 3V3, note: 10 kOhm from 3.3 V to the middle point }
+      - { pin: Probe bottom, rail: GND, note: The probe connects the middle point to ground }
+
+  - id: advisory_led
+    name: Advisory LED + 220 ohm resistor
+    kind: display
+    status: confirmed
+    power: { rail: none }
+    pins:
+      - { pin: Anode via 220 ohm, gpio: 26, dir: out, symbol: ADVISORY_LED_PIN, note: Blinks on Watch and stays on for Alarm }
+      - { pin: Cathode, rail: GND, note: Return path for the LED current }
+
+externals:
+  - { id: browser, name: "Phone, tablet or PC browser" }
+  - { id: motor, name: Bench motor }
+
+links:
+  - { from: browser, to: main, label: "Wi-Fi · HTTP port 80 · JSON API", kind: both }
+  - { from: motor, to: mpu6050, label: housing vibration, kind: one }
+  - { from: motor, to: thermistor, label: housing temperature, kind: one }

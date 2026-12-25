@@ -2,7 +2,7 @@
 
 # NanoKit-ESP32
 
-**NanoKit Integrated ESP32 개발 보드를 위한 공식 PlatformIO 생태계**
+**NanoKit Integrated ESP32 개발 보드를 위한 공식 PlatformIO & Circuit Studio 생태계**
 
 <p>
 <a href="../../README.md">English</a> ·
@@ -59,7 +59,7 @@
 
 ![ESP32 핀아웃(NanoKit Integrated ESP32) 데이터시트](../../assets/images/nanokit-integrated-esp32-pinout-v2020-smd-tht.jpg)
 
-NanoKit Integrated ESP32 개발 보드는 IoT, AI, 로보틱스, 교육, 전문 프로토타이핑을 위한 임베디드 개발 플랫폼입니다. 이 저장소는 PlatformIO 예제, 완성된 애플리케이션, 오픈소스 프로젝트, 졸업 프로젝트, 시뮬레이션 자료, 문서, 기술 아티클, 튜토리얼, 재사용 가능한 템플릿을 담도록 구성되어 있습니다.
+NanoKit Integrated ESP32 개발 보드는 IoT, AI, 로보틱스, 교육, 전문 프로토타이핑을 위한 임베디드 개발 플랫폼입니다. 이 저장소는 PlatformIO & Circuit Studio 예제, 완성된 애플리케이션, 오픈소스 프로젝트, 졸업 프로젝트, 시뮬레이션 자료, 문서, 기술 아티클, 튜토리얼, 재사용 가능한 템플릿을 담도록 구성되어 있습니다.
 
 NanoKit 보드는 더 넓은 UMT 하드웨어 비전의 일부이지만, 이 저장소의 펌웨어는 표준 PlatformIO Arduino C++와 ESP32 GPIO 번호를 사용하므로 모든 프로젝트를 PlatformIO에서 바로 컴파일하고 실행할 수 있습니다.
 
@@ -88,10 +88,10 @@ pio device monitor -b 115200
 
 | 경로 | 용도 |
 |---|---|
-| [`examples_on_platformio/`](../../examples_on_platformio/README.md) | 사용자 인터페이스가 없는, 한 가지 주제에 집중한 PlatformIO 예제입니다. 예제마다 보드 기능, 센서, 모듈 중 하나를 다룹니다. |
-| [`applications_on_platformio/`](../../applications_on_platformio/README.md) | 사용자 인터페이스를 갖춘 완성형 애플리케이션입니다. 예를 들어 NanoKit이 제공하는, 버튼·슬라이더·대시보드가 있는 웹 앱이 있습니다. |
-| [`open_source_projects/`](../../open_source_projects/README.md) | NanoKit Drone 4X 같은 대규모 NanoKit 오리지널 프로젝트와 커뮤니티, 기여자, 쇼케이스, 해커톤 영역입니다. |
-| [`graduation_projects/`](../../graduation_projects/README.md) | 학사, 석사, 공학, 전문대학, 캡스톤, 학위 논문 프로젝트를 위한 작업 공간입니다. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | 사용자 인터페이스가 없는, 한 가지 주제에 집중한 PlatformIO 예제입니다. 예제마다 보드 기능, 센서, 모듈 중 하나를 다룹니다. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | 사용자 인터페이스를 갖춘 완성형 애플리케이션입니다. 예를 들어 NanoKit이 제공하는, 버튼·슬라이더·대시보드가 있는 웹 앱이 있습니다. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | NanoKit Drone 4X 같은 대규모 NanoKit 오리지널 프로젝트와 커뮤니티, 기여자, 쇼케이스, 해커톤 영역입니다. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | 대학교와 교육 기관을 위한 통합 엔지니어링 프로젝트 작업 공간으로, PlatformIO 및 Circuit Studio와 연동됩니다. |
 | `tutorials/` | 입문부터 고급까지의 튜토리얼, 프로젝트 가이드, 동영상 링크 색인입니다. |
 | `articles/` | 임베디드 시스템, IoT, AI, 로보틱스, PlatformIO, NanoKit, UMT에 관한 기술 아티클입니다. |
 | `docs/` | 시작하기, 설치, 하드웨어, 소프트웨어, API, 문제 해결, 로드맵, 아키텍처, 번역 문서입니다. |

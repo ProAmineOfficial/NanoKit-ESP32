@@ -2,11 +2,14 @@
 
 © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 
-Read [PROJECT_SPECIFICATION.md](PROJECT_SPECIFICATION.md), the relevant area PROJECT_STANDARD.md, and [NanoKit project authoring skill](.agents/skills/nanokit-project-authoring/SKILL.md) before authoring projects. The registry is the source of truth for GPIO and hardware evidence.
+Read [PROJECT_SPECIFICATION.md](PROJECT_SPECIFICATION.md), the `PROJECT_STANDARD.md` of the area you work in, and the [NanoKit project authoring skill](.agents/skills/nanokit-project-authoring/SKILL.md) before writing a project. The specification is the authoritative text; this file and the skill summarise it. `registry/nanokit-esp32.yaml` is the source of truth for pins and hardware facts.
 
-- Use PlatformIO & Circuit Studio together in the public-facing section titles; retain stable directory names.
-- Use one graduation catalog for universities and institutes, without degree-specific folders.
-- Only for ESP32-served embedded web interfaces, follow section 11: visible web_control/, verified filesystem, MIME types, protocol compatibility, buildfs and separate upload guidance. Do not migrate an existing interface without an explicit request.
-- Never invent hardware measurements or declare unverified projects complete.
-- Run appropriate Genius, index, PlatformIO, filesystem and test checks; report failures and blocked hardware.
-- Update this guidance, master specification, affected standards and skill together whenever authoring rules change.
+## Rules that apply to every task
+
+- **Titles.** Use the public section titles exactly: Examples on PlatformIO & Circuit Studio; Applications on PlatformIO & Circuit Studio; Open Source Projects on PlatformIO & Circuit Studio; Graduation Projects for Universities and Institutes. Always name PlatformIO together with Circuit Studio and write "PlatformIO" as one word. Keep the directory names (`examples_on_platformio/`, `applications_on_platformio/`, `open_source_projects/`, `graduation_projects/`).
+- **Graduation projects.** One catalog for universities and institutes, no folders per qualification. Each project carries `academic/project.yaml` (design sheet) and the generated Word report and PowerPoint presentation: `python tools/academic_package.py`. Institution, names and the student's own contribution are fields; the attribution of the reference implementation stays.
+- **Web Control and Web Control App.** Only for a project that serves a web page from the ESP32 (specification, section 11). One interface in `web_control/` beside `src/`: `index.html`, `style.css`, `app.js`, `manifest.json`, `service-worker.js`, `assets/icon-192.png`, `assets/icon-512.png` and the shared `assets/web-control-app.js` and `assets/web-control-app.css`. `[platformio] data_dir = web_control`, LittleFS, no automatic formatting, correct MIME types, existing API and WebSocket protocols unchanged, safe actuators on connection loss. The same files are Web Control in a browser and the installable Web Control App. Never cache a command, an API answer or live data, and never replay a command. After any change in `web_control/` run `python tools/web_control.py --sync`. Start a new interface from `templates/application_template/web_control/`.
+- **Honest status.** Never invent a pin, a component value, a measurement, a citation, a test result, a build result or a hardware compatibility. A project is `complete` only when its implementation and validation justify it. A browser check is not a hardware test; a compile outside PlatformIO is not a PlatformIO build. Do not state that the app installs on a device that was not tested.
+- **Checks before finishing.** `python tools/genius/generate.py`, `python tools/update_repository_index.py`, `python tools/web_control.py`, `python tools/academic_package.py --check`, `python -m pytest tools/genius/tests tools/tests -q`, then `pio run` and, for a web interface, `pio run -t buildfs` for every affected project. Report what failed and what could not be run.
+- **Keep the instructions together.** When an authoring rule changes, update the specification, the area standards, this file, `CLAUDE.md` and both copies of the skill in the same task.
+- **Do not push or merge into `main` without the owner's explicit authorization.**

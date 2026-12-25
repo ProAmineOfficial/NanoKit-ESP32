@@ -1,0 +1,17 @@
+{
+  "tool": "1.0.0",
+  "files": [
+    "smart_greenhouse-report.docx",
+    "smart_greenhouse-presentation.pptx"
+  ],
+  "circuit_view": "figures/circuit-view.jpg",
+  "student_details": false,
+  "sources": {
+    "tool": "1.0.0",
+    "academic/project.yaml": "08edd8f977eb1783249ff5ef70f48f7ac78293da39ea926801526208542d56a4",
+    "nanokit.yaml": "d10ebef8cf42ed57097727c5b51b93662de61ba754838144c65bce2529e176bd",
+    "images/circuit-view.svg": "22a5503f58ff22a6ee1d8a881d597c5150c6460031156f19ab5abf8f1708b1d2",
+    "registry": "fd4b7a131db5ad7825334024255634fb68419dc576ad26066c392af15ed80b0f",
+    "source files": "a4496f1e8e6287ccc6e83600ce9ec66002e82375e7e7334ddacd3a1386fd430c"
+  }
+}

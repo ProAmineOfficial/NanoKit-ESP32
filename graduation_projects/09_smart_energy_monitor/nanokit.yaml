@@ -1,31 +1,63 @@
-# © 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
 genius: 1
 name: Smart Low-Voltage Energy Monitoring
 category: graduation
 status: bench-development
 board: nanokit-esp32
-summary: "Estimate DC energy consumption and display time-series data."
+summary: Measures voltage, current and power of a low-voltage DC load, integrates the energy, trips on overcurrent and shows live data on a web page served by the board.
+
 firmware:
   - id: main
+    name: Energy monitor
+    role: sampling · energy integration · overcurrent trip · web dashboard
     path: .
-    code_roots: [src]
+    code_roots: [src, include]
     wifi: true
+
 docs:
   readme: README.md
   wiring: docs/Wiring.md
   images: images
+
+buses:
+  - id: i2c0
+    type: i2c
+    status: proposed
+    speed: 400 kHz
+    pins:
+      - { role: SDA, gpio: 21, symbol: I2C_SDA_PIN, note: "I2C0 data line; open-drain, needs a pull-up to 3.3 V" }
+      - { role: SCL, gpio: 22, symbol: I2C_SCL_PIN, note: "I2C0 clock line; open-drain, needs a pull-up to 3.3 V" }
+
 components:
-  - id: sensing
-    name: "DC voltage and current sensor"
+  - id: ina219
+    name: INA219 current and voltage sensor
     kind: sensor
-    status: blocked
-    note: Exact module and electrical interface pending bench verification.
+    status: proposed
+    bus: i2c0
+    address: "0x40"
+    power: { rail: 3V3 }
+    note: "High-side sensor with a 0.1 ohm shunt: up to 26 V on the bus and 3.2 A. Proposed until compared with a reference meter."
     pins:
-      - {pin: SIGNAL, gpio: null, dir: in}
-  - id: external_load
-    name: "low-voltage test load"
-    kind: other
-    status: blocked
-    note: Physical interface unassigned and disabled in the demonstration.
+      - { pin: VCC, rail: 3V3, note: Logic supply of the sensor }
+      - { pin: GND, rail: GND, note: "Ground, shared with the measured circuit" }
+
+  - id: load_switch
+    name: MOSFET switch module for the load
+    kind: driver
+    status: proposed
+    power: { rail: external }
+    note: "Low-side switch that the firmware opens on overcurrent. It is not a substitute for the fuse. Proposed until shown to switch fully at 3.3 V."
     pins:
-      - {pin: INTERFACE, gpio: null, dir: out}
+      - { pin: SIG, gpio: 26, dir: out, symbol: LOAD_SWITCH_PIN, note: "HIGH connects the load; a 10 kOhm pull-down keeps it off during reset" }
+      - { pin: GND, rail: GND, note: Common ground of board and measured circuit }
+
+externals:
+  - { id: browser, name: "Phone, tablet or PC browser" }
+  - { id: source, name: "DC source (fused)" }
+  - { id: load, name: Resistive test load }
+
+links:
+  - { from: browser, to: main, label: "Wi-Fi · HTTP port 80 · JSON API", kind: both }
+  - { from: source, to: ina219, label: "plus to VIN+", kind: one }
+  - { from: ina219, to: load, label: "VIN- to the load", kind: one }
+  - { from: load, to: load_switch, label: load minus, kind: one }

@@ -2,7 +2,7 @@
 
 # NanoKit-ESP32
 
-**NanoKit Integrated ESP32 開発ボードのための公式 PlatformIO エコシステム**
+**NanoKit Integrated ESP32 開発ボードのための公式 PlatformIO & Circuit Studio エコシステム**
 
 <p>
 <a href="../../README.md">English</a> ·
@@ -59,7 +59,7 @@
 
 ![ESP32 ピン配置（NanoKit Integrated ESP32）データシート](../../assets/images/nanokit-integrated-esp32-pinout-v2020-smd-tht.jpg)
 
-NanoKit Integrated ESP32 開発ボードは、IoT、AI、ロボティクス、教育、そしてプロフェッショナルなプロトタイピングのための組み込み開発プラットフォームです。このリポジトリには、PlatformIO のサンプル、完成したアプリケーション、オープンソースプロジェクト、卒業研究プロジェクト、シミュレーション用リソース、ドキュメント、技術記事、チュートリアル、再利用可能なテンプレートが体系的にまとめられています。
+NanoKit Integrated ESP32 開発ボードは、IoT、AI、ロボティクス、教育、そしてプロフェッショナルなプロトタイピングのための組み込み開発プラットフォームです。このリポジトリには、PlatformIO & Circuit Studio のサンプル、完成したアプリケーション、オープンソースプロジェクト、卒業研究プロジェクト、シミュレーション用リソース、ドキュメント、技術記事、チュートリアル、再利用可能なテンプレートが体系的にまとめられています。
 
 NanoKit ボードはより大きな UMT ハードウェア構想の一部ですが、このリポジトリのファームウェアは標準的な PlatformIO Arduino C++ と ESP32 の GPIO 番号を使用しているため、すべてのプロジェクトを PlatformIO でそのままビルドして実行できます。
 
@@ -88,10 +88,10 @@ pio device monitor -b 115200
 
 | パス | 用途 |
 |---|---|
-| [`examples_on_platformio/`](../../examples_on_platformio/README.md) | ユーザーインターフェースを持たない、テーマを絞った PlatformIO サンプル。1 つのサンプルでボードの機能、センサー、モジュールのいずれか 1 つを扱います。 |
-| [`applications_on_platformio/`](../../applications_on_platformio/README.md) | ユーザーインターフェースを備えた完成アプリケーション。たとえば、NanoKit が配信する、ボタン、スライダー、ダッシュボードを備えた Web アプリなど。 |
-| [`open_source_projects/`](../../open_source_projects/README.md) | NanoKit Drone 4X などの大規模なオリジナル NanoKit プロジェクトに加え、コミュニティ、コントリビューター、ショーケース、ハッカソンの各エリア。 |
-| [`graduation_projects/`](../../graduation_projects/README.md) | 学士、修士、工学系、専門学校、キャップストーン、学位論文の各プロジェクト用ワークスペース。 |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | ユーザーインターフェースを持たない、テーマを絞った PlatformIO サンプル。1 つのサンプルでボードの機能、センサー、モジュールのいずれか 1 つを扱います。 |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | ユーザーインターフェースを備えた完成アプリケーション。たとえば、NanoKit が配信する、ボタン、スライダー、ダッシュボードを備えた Web アプリなど。 |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | NanoKit Drone 4X などの大規模なオリジナル NanoKit プロジェクトに加え、コミュニティ、コントリビューター、ショーケース、ハッカソンの各エリア。 |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | 大学および各種教育機関向けの統一されたエンジニアリングプロジェクト用ワークスペース。PlatformIO と Circuit Studio に対応しています。 |
 | `tutorials/` | 初級から上級までのチュートリアル、プロジェクトガイド、動画リンクの索引。 |
 | `articles/` | 組み込みシステム、IoT、AI、ロボティクス、PlatformIO、NanoKit、UMT に関する技術記事。 |
 | `docs/` | 入門ガイド、インストール、ハードウェア、ソフトウェア、API、トラブルシューティング、ロードマップ、アーキテクチャ、翻訳。 |

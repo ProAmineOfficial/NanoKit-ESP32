@@ -1,0 +1,17 @@
+{
+  "tool": "1.0.0",
+  "files": [
+    "maze_mapping_robot-report.docx",
+    "maze_mapping_robot-presentation.pptx"
+  ],
+  "circuit_view": "figures/circuit-view.jpg",
+  "student_details": false,
+  "sources": {
+    "tool": "1.0.0",
+    "academic/project.yaml": "0d56023df54cdb3466b227ab82b0a4d23f1d214b9c1278835ff6388c262bf42b",
+    "nanokit.yaml": "1634bfca1a189def62fb55cde06d6b51c22c1938e81be920d4acec07b1167bba",
+    "images/circuit-view.svg": "8d5d63ee99cc6ba159f568c244df33975fb7e00daeb2f1b1f4e012ccf46fcc6b",
+    "registry": "fd4b7a131db5ad7825334024255634fb68419dc576ad26066c392af15ed80b0f",
+    "source files": "b5a19a94fb90e316d5e4d6175386cbb245a850cd8047fb543c45a129ccbf3faf"
+  }
+}

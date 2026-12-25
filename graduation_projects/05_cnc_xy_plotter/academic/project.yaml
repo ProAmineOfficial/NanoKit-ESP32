@@ -1,0 +1,226 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Design sheet of the project. tools/academic_package.py builds the Word report and the PowerPoint
+# presentation from this file and from nanokit.yaml. Edit the text, then regenerate.
+title: Two-Axis CNC Pen Plotter
+keywords: [CNC, pen plotter, G-code, stepper motor, Bresenham line, trapezoid speed profile, NanoKit]
+web: false
+
+abstract: >-
+  A two-axis machine draws vector paths with a pen. A NanoKit Integrated ESP32 reads a small subset of G-code
+  line by line from the Serial Monitor, checks every target against the travel limits, and turns each straight
+  segment into step pulses for two stepper drivers. The pen is lifted and lowered by a servo. The machine homes
+  on two end switches and releases its motors on any fault.
+
+problem: >-
+  Moving two motors so that a pen draws a straight line between two points, at a chosen speed and without
+  losing steps, needs interpolation and a speed profile. The project asks how to build that chain from a text
+  command to step pulses on a small controller, and how the machine must react to wrong commands, limits and
+  faults.
+
+objectives:
+  - Parse a defined G-code subset and refuse everything outside it.
+  - Convert millimetres to steps and interpolate straight segments so both axes arrive together.
+  - Apply a trapezoid speed ramp so the motors do not lose steps.
+  - Home on end switches, enforce travel limits and lift the pen on a fault.
+  - Measure position error, repeatability and line straightness, and compare speed profiles.
+
+scope: >-
+  Included: G0 G1 G21 G28 G90 G91 M3 M5 M17 M18 M114 with X Y F, comments, travel limits, Bresenham
+  interpolation, trapezoid ramp per segment, homing with back-off, stop character, alarm state. Not included:
+  arcs (G2 G3), look-ahead between segments, a Z axis, work offsets, a file sender, acceleration across corners.
+
+bom:
+  - [NanoKit Integrated ESP32, 1, Controller]
+  - [NEMA 17 stepper motor, 2, X and Y axes]
+  - [STEP/DIR stepper driver (A4988 class), 2, Motor current control]
+  - ["Capacitor 100 uF, 35 V or more", 2, Across VMOT and GND of each driver]
+  - [Micro servo, 1, Pen lift]
+  - [End switch (normally closed), 2, Home position of X and Y]
+  - ["12 V supply, 2 A or more, with fuse", 1, Motor supply]
+  - [Emergency stop switch (latching), 1, Cuts the 12 V motor supply]
+  - [5 V regulator (1 A), 1, Servo supply]
+  - [10 kOhm resistor, 1, Pull-up on ENABLE]
+  - [XY frame with belts or lead screws, 1, Mechanics]
+
+power: >-
+  The 12 V supply passes a fuse and the emergency stop switch and feeds VMOT of both drivers; a 5 V regulator
+  on the same supply feeds the servo. The board is powered from USB while a computer sends the G-code. Driver
+  logic takes 3.3 V from Pin 13 or Pin 14. Logic ground and motor supply ground are joined at the drivers.
+  Never connect or disconnect a motor while its driver is powered.
+
+features:
+  - [G-code subset parser with modal state and comments, host-tested]
+  - [Travel limits in absolute and relative mode, host-tested]
+  - [Bresenham interpolation in step space, host-tested]
+  - [Feed along the path and trapezoid ramp, host-tested]
+  - [Step pulse generation for two drivers, not hardware-tested]
+  - [Homing on two end switches with back-off, not hardware-tested]
+  - ["Pen servo, stop character and alarm state", not hardware-tested]
+  - [Arcs and look-ahead between segments, not implemented]
+
+interface: |
+  Serial Monitor at 115200 baud, one command per line. Every line is answered with `ok` or `error:<number> <reason>`.
+
+  | Command | Effect |
+  |---|---|
+  | `G28` | Lift the pen, home X then Y, set the position to zero |
+  | `G0 X.. Y..` | Lift the pen and travel fast |
+  | `G1 X.. Y.. F..` | Move in a straight line at the feed in mm/min |
+  | `G90` / `G91` | Absolute / relative coordinates |
+  | `M3` / `M5` | Pen down / pen up |
+  | `M17` / `M18` | Power / release the motors (releasing cancels the home position) |
+  | `M114` | Report position, pen and feed |
+  | `!` | Stop the running move and raise an alarm |
+
+  Errors: 1 unsupported word, 2 bad number, 3 outside the limits, 4 not homed, 5 line too long.
+
+first_run:
+  - Set the current limit of each driver for your motor before connecting the motor.
+  - With the 12 V supply off, upload the firmware and send `M114`; the answer must be a position line.
+  - Press each end switch by hand and check with a multimeter that Pin 7 and Pin 10 go HIGH.
+  - Switch on 12 V, keep a hand on the emergency stop, and send `G28`. If an axis runs away from its switch, change `X_DIR_POSITIVE` or `Y_DIR_POSITIVE`.
+  - Send `G1 X20 Y20 F600`, then `M3`, a square of four `G1` lines, and `M5`.
+
+host_test: g++ -std=c++17 -Wall -Wextra -Iinclude test/test_plotter_logic.cpp -o test_plotter_logic && ./test_plotter_logic
+
+theory:
+  - name: Steps per millimetre
+    text: >-
+      A stepper with 200 full steps per revolution and a driver set to 16 microsteps makes 3200 microsteps per
+      revolution. With a GT2 belt and a 20-tooth pulley one revolution moves 40 mm, which gives 80 steps per
+      millimetre. Measure the real value by drawing a long line and correcting the constant.
+    equations:
+      - "steps_per_mm = motor_steps * microsteps / (belt_pitch * pulley_teeth)"
+      - "             = 200 * 16 / (2 mm * 20) = 80"
+  - name: Straight-line interpolation
+    text: >-
+      In step space the segment has dx and dy steps. The longer axis steps on every tick; an integer error term
+      decides when the shorter axis steps too. Only additions and comparisons are needed, and both axes end
+      exactly on the target.
+    equations:
+      - "error = total / 2;  each tick:  error -= short;  if error < 0: step short axis, error += total"
+  - name: Feed along the path
+    text: >-
+      The feed is a speed along the real path. For a diagonal segment each axis moves slower than the path, so
+      the step rate of the longer axis is scaled by the ratio of its steps to the path length.
+    equations:
+      - "rate_long = F/60 * steps_per_mm * total / sqrt(dx^2 + dy^2)"
+  - name: Trapezoid ramp
+    text: >-
+      A stepper cannot jump to full speed. Each segment starts at a low step rate, accelerates with constant
+      acceleration until the cruise rate, and decelerates the same way before its end.
+    equations:
+      - "rate(n) = min( cruise, sqrt(start^2 + 2 * a * n) ),   n = steps from the nearer end"
+      - "interval = 1 / rate(n)"
+
+flowchart: |
+    A([Power on]) --> B[Motors released, pen up, not homed]
+    B --> C[/Read one line from the serial port/]
+    C --> D{Line valid and supported?}
+    D -- No --> E[/Answer error with its number/] --> C
+    D -- Yes --> F{Command}
+    F -- G28 --> G[Home X then Y, back off, position = 0]
+    F -- Move --> H{Homed and target inside the limits?}
+    F -- Pen or motors --> I[Set pen or motors]
+    H -- No --> E
+    H -- Yes --> J[Plan the line, run the steps with the ramp]
+    J --> K{Stop character or end switch?}
+    K -- Yes --> L[Alarm: pen up, motors released, not homed]
+    K -- No --> M[/Answer ok/]
+    G --> M
+    I --> M
+    L --> C
+    M --> C
+    class A start
+    class D,F,H,K decision
+    class B,G,I,J,L process
+    class C,E,M io
+
+# Short flow for the presentation: at most nine boxes, drawn left to right on one slide.
+overview: |
+    A([Power on, home both axes]) --> B[/Read one G-code line/]
+    B --> C[Parse the words, keep the modal state]
+    C --> D{Supported and inside the limits?}
+    D -- No --> E[/Answer error with a number/]
+    D -- Yes --> F[Plan the line: Bresenham steps, trapezoid ramp]
+    F --> G[Step pulses, pen up or down]
+    G --> H[/Answer ok/]
+    H --> B
+
+pseudocode: |
+  setup: ENABLE high (motors released), pen up, homed = false
+
+  on each complete line:
+    parse words; unknown word, missing number or feed outside limits -> error
+    G28:   pen up; for X then Y: step towards the switch until it opens, back off 2 mm; position = 0; homed
+    move:  refuse if not homed; target = absolute or current + relative; refuse outside 0..max
+           G0 lifts the pen first
+           plan = Bresenham(current steps, target steps)
+           for each step: wait interval(ramp), pulse the long axis, pulse the short axis when the error says so
+                          every 64 steps: '!' received or a switch open -> alarm
+    alarm: pen up, motors released, homed = false
+    answer ok or error:<n>
+
+wiring_notes:
+  - Put a 100 uF capacitor across VMOT and GND of each driver, close to the driver; without it the supply spikes can destroy the driver.
+  - Tie the driver's RESET and SLEEP pins together if your driver board requires it, and leave the microstep pins set for 16 microsteps to match the 80 steps per millimetre in the source.
+  - ENABLE of both drivers goes to Pin 8 / GPIO13 with a 10 kOhm pull-up to 3.3 V, so the motors stay released while the board resets.
+  - The end switches are wired normally closed between the pin and ground. A broken wire then reads as a pressed switch.
+  - The emergency stop cuts the 12 V motor supply directly. It does not depend on the firmware.
+  - Pin 15 / GPIO14 shows a short burst of pulses while the ESP32 boots; it is the Y direction line, and the motors are released at that moment.
+
+wiring_order:
+  - Wire the 12 V path first - supply, fuse, emergency stop, VMOT of both drivers with their capacitors - and leave it switched off.
+  - Join the driver logic grounds with Pin 12 or Pin 31 and connect the 3.3 V logic supply from Pin 13 or Pin 14.
+  - Connect STEP, DIR and ENABLE as in the table, with the pull-up on ENABLE.
+  - Connect the two end switches between Pin 7 / GPIO32, Pin 10 / GPIO4 and ground.
+  - Connect the servo - signal to Pin 20 / GPIO33, supply from the 5 V regulator, ground to the common ground.
+  - Set the driver current limits, switch everything off, then plug in the motors.
+
+safety:
+  - The emergency stop must be reachable and must cut the motor supply itself.
+  - Keep hands, hair and sleeves out of the frame while the motors are powered; belts and carriages pinch.
+  - Stepper drivers and motors get hot. Set the current limit and let the parts cool before touching them.
+  - Never unplug a motor from a powered driver.
+  - This is a pen plotter. Do not mount a laser, a spindle or a heated tool on it.
+
+calibration:
+  - Draw a 150 mm line, measure it, and correct `stepsPerMm` by the ratio of commanded to measured length.
+  - Draw a square and both diagonals; equal diagonals mean the axes are perpendicular.
+  - Find the highest feed and acceleration at which ten rectangles in a row end on their start point, then use about half of it.
+  - Set `PEN_UP_DEG` and `PEN_DOWN_DEG` so the pen clears the paper by 2 mm and presses lightly when down.
+
+experiments:
+  - [E1, Position accuracy, "Draw lines of 10 to 150 mm along X, Y and the diagonal", Length error per commanded length, Defined with the supervisor]
+  - [E2, Repeatability, "Home, mark a point, repeat 20 times", Spread of the marks in millimetres, Defined with the supervisor]
+  - [E3, Straightness, "Draw 150 mm lines at five angles", Largest deviation from a ruler line, Defined with the supervisor]
+  - [E4, Lost steps, "Draw 50 rectangles and return to the start at rising feed", Feed at which the end point drifts, Report as measured]
+  - [E5, Speed profile, "Repeat E4 with the ramp and with a constant step rate", Change of the highest usable feed, Report the difference]
+  - [E6, Fault reaction, "Send '!', press a switch and open a switch wire during a move", Reaction and stop distance, Motors released in every case]
+
+troubleshooting:
+  - [Motor hums but does not turn, "Coil pairs mixed up, or the current limit is too low"]
+  - [Axis runs away from its switch when homing, "Change the DIR polarity constant of that axis"]
+  - [Homing fails at once, "The switch reads pressed - it must be closed to ground when not pressed"]
+  - [Lines are stepped or too short, "Microstep setting does not match `stepsPerMm`"]
+  - [Position drifts after fast moves, "Lost steps - lower feed or acceleration, or raise the current limit"]
+  - [Board resets when the servo moves, "Servo supply taken from a board pin; feed it from the regulator"]
+
+literature:
+  - Stepper motors and chopper drivers - torque against speed, microstepping, resonance
+  - Digital differential analysers and Bresenham interpolation in machine tools
+  - Motion profiles - trapezoid, S-curve, jerk limitation and look-ahead
+  - G-code (ISO 6983 / RS-274) and the structure of open CNC controllers
+  - Kinematics of Cartesian and CoreXY machines
+
+limitations:
+  - No bench or machine results exist for this reference implementation.
+  - Every segment starts and ends at the start rate, so drawings with many short segments are slow.
+  - The step timing is a busy loop; it blocks the controller during a move.
+  - Steps per millimetre, travel and angles in the source are starting values for one common frame.
+
+future_work:
+  - Add look-ahead so the speed is kept through shallow corners.
+  - Generate the steps from a hardware timer interrupt.
+  - Add arcs (G2, G3) and a small file sender with flow control.
+  - Compare trapezoid and S-curve profiles on the same drawing.

@@ -1,0 +1,17 @@
+{
+  "tool": "1.0.0",
+  "files": [
+    "cnc_xy_plotter-report.docx",
+    "cnc_xy_plotter-presentation.pptx"
+  ],
+  "circuit_view": "figures/circuit-view.jpg",
+  "student_details": false,
+  "sources": {
+    "tool": "1.0.0",
+    "academic/project.yaml": "47858aa047ce581ef35316bc14a38cf7fe05fd71cc85969df2194d5e18f17cda",
+    "nanokit.yaml": "e49e0811cd12ce3f2b38f29e569759cc9760132a3573bb3c111996d97e97fa82",
+    "images/circuit-view.svg": "e6c034622e6a7bffaba9bcde3cc616008f89ff6d4abf24bb43d02b00e33dcbf1",
+    "registry": "fd4b7a131db5ad7825334024255634fb68419dc576ad26066c392af15ed80b0f",
+    "source files": "30c828447d014a2e0baf26fe7a27b6c9061a6e09ba6b777408980cb412b7663b"
+  }
+}
