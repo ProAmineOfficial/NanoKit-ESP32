@@ -36,6 +36,7 @@ const ICONS = {
   connect: '<path d="M9 3v4M15 3v4"/><path d="M6.5 7h11v4.5a5.5 5.5 0 0 1-11 0z"/><path d="M12 17v4"/>',
   upload: '<rect x="6" y="9" width="12" height="11" rx="2"/><path d="M9 9V7M15 9V7M9 22v-2M15 22v-2M4 13h2M4 17h2M18 13h2M18 17h2"/><path d="M12 1.5v9M9.2 8l2.8 2.8L14.8 8"/>',
   monitor: '<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 10l3 2.5L7 15M12.5 15.5H17"/>',
+  debug: '<path d="M5 5.5h9M5 10h6M5 14.5h9M5 19h6"/><path d="M15.5 9.2 20.5 12l-5 2.8z"/>',
   help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.5-1.2 1-1.2 2"/><path d="M12 16.9v.1"/>',
 };
 
@@ -79,6 +80,11 @@ function icon(name) {
   holder.innerHTML = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
   return holder;
 }
+
+// What the Code panel and Live Trace (code-debug.js) are told. They never touch the port themselves: the one
+// reader of the Serial monitor stays here, and they receive complete lines and the state of the monitor.
+const tell = (name, detail) => document.dispatchEvent(new CustomEvent(name, { detail }));
+const TRACE_LINE_LIMIT = 2000;              // a line longer than this is passed on in pieces, marked as partial
 
 const sleep = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
 const hex = (value, digits = 4) => value.toString(16).toUpperCase().padStart(digits, "0");
@@ -390,6 +396,8 @@ async function upload() {
     state.busy = null;
     progress.phase = "";
     const done = `${state.project.name} is on the board, and every file was read back and compared.`;
+    // From here until the cable is unplugged, the program on the board is known: it is this build.
+    tell("cs:uploaded", { project: state.project.path, target: target.target, commit: (state.index && state.index.commit) || null });
     await openMonitor();
     if (state.monitor.open) {
       await restartBoard();
@@ -408,6 +416,7 @@ async function upload() {
   }
   state.busy = null;
   refresh();
+  tell("cs:serial-state", { state: "closed" });      // the upload failed: the port is free again and nothing is known about the board
 }
 
 // -------------------------------------------------------------------------------------- serial monitor
@@ -416,6 +425,16 @@ function print(text) {
   const monitor = state.monitor;
   const clean = text.replace(/\x1b\[[0-9;?]*[A-Za-z]/g, "").replace(/\r/g, "");
   const pieces = clean.split("\n");
+  // Live Trace needs whole lines; the firmware prints one line in several pieces and USB delivers it in chunks.
+  monitor.partial = (monitor.partial || "") + pieces[0];
+  for (let i = 1; i < pieces.length; i += 1) {
+    tell("cs:serial-line", { line: monitor.partial, received: Date.now(), partial: false });
+    monitor.partial = pieces[i];
+  }
+  if (monitor.partial.length > TRACE_LINE_LIMIT) {
+    tell("cs:serial-line", { line: monitor.partial, received: Date.now(), partial: true });
+    monitor.partial = "";
+  }
   monitor.lines[monitor.lines.length - 1] += pieces[0];
   for (let i = 1; i < pieces.length; i += 1) monitor.lines.push(pieces[i]);
   if (monitor.lines.length > MONITOR_LINES) monitor.lines.splice(0, monitor.lines.length - MONITOR_LINES);
@@ -444,8 +463,10 @@ async function openMonitor() {
     return;
   }
   monitor.open = true;
+  monitor.partial = "";
   state.note = null;
   refresh();
+  tell("cs:serial-state", { state: "open" });
   const decoder = new TextDecoder();
   (async () => {
     while (monitor.open && port.readable) {
@@ -468,6 +489,7 @@ async function openMonitor() {
       monitor.open = false;
       await port.close().catch(() => {});
       refresh();
+      tell("cs:serial-state", { state: "lost" });
     }
   })();
 }
@@ -480,11 +502,13 @@ async function closeMonitor() {
   for (let wait = 0; wait < 40 && state.port.readable && state.port.readable.locked; wait += 1) await sleep(10);
   try { await state.port.close(); } catch (error) { /* already closed */ }
   refresh();
+  tell("cs:serial-state", { state: state.busy === "upload" ? "upload" : "closed" });
 }
 
 async function restartBoard() {
   if (!state.monitor.open) return;
   try {
+    tell("cs:serial-state", { state: "restart" });
     await pulseReset(state.port);
   } catch (error) {
     state.note = { kind: "error", sheet: "monitor", text: explain(error), detail: String((error && error.message) || error) };
@@ -525,6 +549,7 @@ function build(root) {
       tool("connect", "Connect", () => (state.port ? toggleSheet("connect") : connect())),
       tool("upload", "Upload", () => toggleSheet("upload")),
       tool("monitor", "Monitor", () => (state.sheet === "monitor" ? openSheet(null) : openMonitor())),
+      tool("debug", "Debug", () => tell("cs:debug-toggle", {})),
       tool("help", "Driver help", () => toggleSheet("help"))));
 
   // --- Connect sheet
@@ -801,6 +826,11 @@ function start() {
   if (!root) return;
   build(root);
   document.addEventListener("cs:project", (event) => followProject(event.detail));
+  // The Debug tool only opens and closes the Code panel; it needs no board and no Web Serial.
+  document.addEventListener("cs:debug-state", (event) => {
+    ui.debugTool.dataset.active = String(Boolean(event.detail && event.detail.open));
+    ui.debugTool.setAttribute("aria-expanded", String(Boolean(event.detail && event.detail.open)));
+  });
   if (window.circuitStudio && window.circuitStudio.current) followProject(window.circuitStudio.current());
   if ("serial" in navigator) {
     navigator.serial.addEventListener("disconnect", (event) => {
@@ -810,6 +840,7 @@ function start() {
       state.board = null;
       state.unplugged = true;
       refresh();
+      tell("cs:serial-state", { state: "lost" });
     });
   }
   refresh();

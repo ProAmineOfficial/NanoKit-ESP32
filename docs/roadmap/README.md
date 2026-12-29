@@ -14,4 +14,4 @@ The full topic list lives in [`project-backlog.md`](project-backlog.md); its Sta
 | wave G | 0 | 10 | 0 | 10 |
 | tutorials and articles | 0 | 0 | 16 | 16 |
 
-Waves: 1 board fundamentals, 2 sensors and modules, 3 web applications, 4 protocols and cloud, 5 external modules. Simple interface-free projects go to `examples_on_platformio/`; projects with a web interface go to `applications_on_platformio/`.
+Waves: 1 board fundamentals, 2 sensors and modules, 3 web applications, 4 protocols and cloud, 5 external modules. Simple interface-free projects go to `examples_on_platformio_and_circuit_studio/`; projects with a web interface go to `applications_on_platformio_and_circuit_studio/`.

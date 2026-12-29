@@ -1,0 +1,215 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Trace definition of this project for Circuit Studio (Code panel, Guided Debug, Live Trace).
+# Places in the firmware are named by their text; tools/source_index.py finds the lines. The sensor values in the
+# scenarios are illustrative: they are chosen to show the arithmetic of the code and were not measured on a robot.
+trace: 1
+
+anchors:
+  read-sensors:
+    file: src/main.cpp
+    find: "for (size_t i = 0; i < SENSOR_COUNT; ++i) raw[i] = static_cast<uint16_t>(analogRead(SENSOR_PINS[i]));"
+    title: Read the five reflectance sensors
+    parts: [line_sensors]
+  normalise:
+    file: src/main.cpp
+    find: "normalised[i] = normalise(raw[i], calibration.minimum[i], calibration.maximum[i]);"
+    title: Scale every reading to 0..1000 with the calibration
+  locate-call:
+    file: src/main.cpp
+    find: "const LineReading reading = locateLine(normalised, lastPosition, DETECT_THRESHOLD);"
+    title: Where is the line?
+    parts: [line_sensors]
+  seen:
+    file: include/line_logic.h
+    find: "if (value >= detectThreshold) seen = true;"
+    title: Does any sensor see the line?
+  weight:
+    file: include/line_logic.h
+    find: "weighted += static_cast<uint32_t>(value) * (i * 1000U);"
+    title: Weighted average of the sensor positions
+  lost:
+    file: include/line_logic.h
+    find: "return {false, static_cast<int16_t>(lastPosition < 0 ? -POSITION_LIMIT : POSITION_LIMIT)};"
+    title: No line - remember the side where it was
+  position:
+    file: include/line_logic.h
+    find: "return {true, static_cast<int16_t>(static_cast<int32_t>(weighted / sum) - POSITION_LIMIT)};"
+    title: Position from -2000 to +2000
+  on-line:
+    file: src/main.cpp
+    find: "if (reading.onLine) {"
+    title: Line under the sensors?
+  steer:
+    file: include/line_logic.h
+    find: "const float correction = kp * error + kd * derivative;"
+    title: PD correction
+  motors:
+    file: include/line_logic.h
+    find: "return {clampSpeed(baseSpeed + correction, maximumSpeed), clampSpeed(baseSpeed - correction, maximumSpeed)};"
+    title: Left and right speed, limited
+  drive-left:
+    file: src/main.cpp
+    find: "driveMotor(LEFT_PWM_PIN, LEFT_IN1_PIN, LEFT_IN2_PIN, command.left);"
+    title: Drive the left motor
+    parts: ["motor_driver.PWMA", "motor_driver.AIN1", "motor_driver.AIN2"]
+  drive-right:
+    file: src/main.cpp
+    find: "driveMotor(RIGHT_PWM_PIN, RIGHT_IN1_PIN, RIGHT_IN2_PIN, command.right);"
+    title: Drive the right motor
+    parts: ["motor_driver.PWMB", "motor_driver.BIN1", "motor_driver.BIN2"]
+  lost-timer:
+    file: src/main.cpp
+    find: "if (lineLostSinceMs == 0) lineLostSinceMs = now;"
+    title: Start the search time
+  lost-timeout:
+    file: src/main.cpp
+    find: "if (now - lineLostSinceMs > LINE_LOST_TIMEOUT_MS) {"
+    title: Searched for more than 800 ms?
+  search:
+    file: src/main.cpp
+    find: "const bool lineWasLeft = reading.position < 0;"
+    through: "driveMotor(RIGHT_PWM_PIN, RIGHT_IN1_PIN, RIGHT_IN2_PIN, lineWasLeft ? SEARCH_SPEED : 0);"
+    title: Pivot slowly towards the side where the line was
+    parts: [motor_driver]
+  fault:
+    file: src/main.cpp
+    find: 'Serial.println("[FAULT] line lost");'
+    title: Give up - stop and report
+    parts: [motor_driver]
+  run-report:
+    file: src/main.cpp
+    find: 'Serial.printf("[RUN] position=%d onLine=%d raw=%u,%u,%u,%u,%u\n", reading.position, reading.onLine ? 1 : 0,'
+    title: Report position and raw readings four times per second
+    parts: [line_sensors]
+  state-report:
+    file: src/main.cpp
+    find: 'Serial.printf("[STATE] %s\n", stateName(state));'
+    title: Report every change of state
+
+variables:
+  normalised: { unit: "0..1000", note: "The five readings after calibration, from far left to far right" }
+  seen: { note: "True when at least one reading is 300 or more (DETECT_THRESHOLD)" }
+  weighted: { note: "Sum of reading x sensor position (0, 1000, 2000, 3000, 4000) for readings above 50" }
+  sum: { note: "Sum of the readings above 50" }
+  position: { unit: "-2000..+2000", note: "weighted / sum - 2000; 0 means the line is under the centre sensor" }
+  onLine: { note: "False when no sensor sees the line" }
+  previousError: { note: "Position of the step before; the D part works on the difference" }
+  correction: { unit: PWM counts, note: "kp x error + kd x (error - previousError), with kp 0.08 and kd 0.60" }
+  left: { unit: "PWM 0..220", note: "Base speed 130 plus the correction, limited" }
+  right: { unit: "PWM 0..220", note: "Base speed 130 minus the correction, limited" }
+  lostFor: { unit: ms, note: "Time since the line was last seen" }
+  state: { note: "State of the robot" }
+
+scenarios:
+  - id: line-slightly-right
+    parts: [line_sensors]
+    title: The line drifts to the right
+    summary: Five readings become one position, the position becomes a correction, and the two wheels get different speeds.
+    start: The robot is running and has been following the line a little right of centre. Base speed 130, kp 0.08, kd 0.60.
+    outcome: The left wheel runs faster than the right one, so the robot turns right, towards the line.
+    start_values: { previousError: 120, state: RUNNING }
+    steps:
+      - at: read-sensors
+        say: Every 5 ms the five analogue inputs are read, from Pin 5 / GPIO36 on the far left to Pin 7 / GPIO32 on the far right.
+      - at: normalise
+        set: { normalised: "0, 120, 900, 300, 0" }
+        say: The calibration turns each raw reading into 0 for floor and 1000 for line. The centre sensor sees the line well (900), its right neighbour sees part of it (300), its left neighbour a little (120).
+      - at: seen
+        set: { seen: true }
+        say: 900 and 300 reach the detection threshold of 300, so the line is seen.
+      - at: weight
+        set: { weighted: 2820000, sum: 1320 }
+        say: Readings above 50 count. 120 x 1000 + 900 x 2000 + 300 x 3000 is 2 820 000, and 120 + 900 + 300 is 1320.
+        ask:
+          question: The centre sensor is at 2000. Where is the line?
+          options: ["Exactly under the centre sensor", "A little right of the centre"]
+          answer: 1
+          why: The right neighbour reads more than the left one, so the weighted average lies right of 2000.
+      - at: position
+        set: { position: 136, onLine: true }
+        say: 2 820 000 / 1320 is 2136 in whole numbers. Minus 2000 gives the position +136 - the line is slightly to the right.
+      - at: steer
+        set: { correction: 20.48, previousError: 136 }
+        say: The error is 136 and it was 120 one step ago. 0.08 x 136 + 0.60 x 16 is 20.48.
+      - at: motors
+        set: { left: 150, right: 109 }
+        say: Left is 130 + 20.48, right is 130 - 20.48. Both stay inside 0 to 220, so nothing is limited.
+      - at: drive-left
+        parts: ["motor_driver.PWMA", "motor_driver.AIN1"]
+        signal: { "motor_driver.PWMA": "PWM 150/255", "motor_driver.AIN1": HIGH }
+        say: The left motor gets direction forward and duty 150 on Pin 3 / GPIO25.
+      - at: drive-right
+        parts: ["motor_driver.PWMB", "motor_driver.BIN1"]
+        signal: { "motor_driver.PWMB": "PWM 109/255", "motor_driver.BIN1": HIGH }
+        say: The right motor gets duty 109 on Pin 15 / GPIO14. The faster left wheel turns the robot to the right.
+      - at: run-report
+        say: 'Four times per second the firmware prints the position and the raw readings, for example "[RUN] position=136 onLine=1 raw=310,640,3050,1210,290". Live Trace reads this line.'
+
+  - id: line-lost
+    parts: [line_sensors]
+    title: The line is lost
+    summary: No sensor sees the line. The robot pivots towards the side where the line was last, and stops with a fault after 800 ms.
+    start: The robot is running. The line was last seen at +136, on the right.
+    outcome: The driver is put to sleep and the state stays FAULT until the button starts a new calibration. The robot does not drive on blindly.
+    start_values: { position: 136, onLine: true, state: RUNNING }
+    steps:
+      - at: normalise
+        set: { normalised: "0, 0, 40, 0, 0" }
+        say: The robot has left the line. Only floor is under the sensors - one small reading of 40 is noise.
+      - at: seen
+        set: { seen: false }
+        say: No reading reaches 300. The line is not seen.
+      - at: lost
+        set: { onLine: false, position: 2000 }
+        say: The last position was positive, so the function answers "not on the line, it was on the right" - position +2000.
+        ask:
+          question: The line is gone. What should the robot do first?
+          options: ["Drive straight on at full speed", "Turn slowly towards the side where the line was"]
+          answer: 1
+          why: Driving on blindly leaves the track for good. Turning towards the last known side usually finds the line again within a short time.
+      - at: on-line
+        say: onLine is false, so the PD controller is not used in this step.
+      - at: lost-timer
+        set: { lostFor: 0 }
+        say: The time of the loss is stored once. From now on every step checks how long the search has lasted.
+      - at: search
+        set: { left: 90, right: 0 }
+        signal: { "motor_driver.PWMA": "PWM 90/255", "motor_driver.PWMB": "PWM 0" }
+        say: The line was on the right - the left wheel turns at the search speed of 90 and the right wheel stops, so the robot pivots to the right.
+      - at: lost-timeout
+        set: { lostFor: 805 }
+        say: After 800 ms without a line the search ends.
+      - at: fault
+        set: { left: 0, right: 0, state: FAULT }
+        signal: { "motor_driver.STBY": LOW }
+        say: 'The firmware prints "[FAULT] line lost" and enters the fault state - both motors stop and the driver is put to sleep with STBY LOW.'
+
+live:
+  - id: run
+    title: Running report
+    match: '^\[RUN\] position=(?<position>-?\d+) onLine=(?<online>[01]) raw=(?<raw>\d+,\d+,\d+,\d+,\d+)$'
+    text: "Position {position}, on the line: {online}, raw readings {raw}."
+    anchor: run-report
+    part: { component: line_sensors }
+    evidence: Reported by the firmware four times per second. Position is computed by the firmware; the raw values are its ADC readings.
+    examples: ["[RUN] position=136 onLine=1 raw=310,640,3050,1210,290", "[RUN] position=-2000 onLine=0 raw=300,310,295,305,290"]
+  - id: state
+    title: State change
+    match: '^\[STATE\] (?<state>[A-Z]+)$'
+    text: "State of the robot: {state}."
+    anchor: state-report
+    evidence: Reported by the firmware.
+    examples: ["[STATE] RUNNING", "[STATE] FAULT"]
+  - id: fault
+    title: Fault
+    match: '^\[FAULT\] (?<message>.+)$'
+    text: "Fault: {message}."
+    evidence: Reported by the firmware. The motors are stopped by the firmware when it reports a fault.
+    part: { component: motor_driver }
+    examples: ["[FAULT] line lost", "[FAULT] calibration: at least one sensor did not see both floor and line"]
+  - id: status
+    title: Settings
+    match: '^\[STATUS\] state=(?<state>\S+) kp=(?<kp>[\d.]+) kd=(?<kd>[\d.]+) speed=(?<speed>\d+)$'
+    text: "State {state}, kp {kp}, kd {kd}, base speed {speed}."
+    evidence: Reported by the firmware on the status command.
+    examples: ["[STATUS] state=READY kp=0.080 kd=0.600 speed=130"]

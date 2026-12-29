@@ -72,12 +72,12 @@ Xem [PROJECT_SPECIFICATION.md](../../PROJECT_SPECIFICATION.md) để biết các
 ## <img src="../../assets/icons/fluent/rocket.png" width="28" alt=""> Bắt đầu nhanh
 
 1. Cài đặt [VS Code](https://code.visualstudio.com/) cùng tiện ích mở rộng [PlatformIO IDE](https://platformio.org/install/ide?install=vscode), hoặc cài PlatformIO Core CLI.
-2. Clone kho mã và mở một ví dụ. [`digital_input_output`](../../examples_on_platformio/digital_input_output/) là ví dụ nên thử đầu tiên: một nút nhấn, một LED và LED tích hợp trên bo mạch.
+2. Clone kho mã và mở một ví dụ. [`digital_input_output`](../../examples_on_platformio_and_circuit_studio/digital_input_output/) là ví dụ nên thử đầu tiên: một nút nhấn, một LED và LED tích hợp trên bo mạch.
 3. Kết nối NanoKit qua USB, sau đó build, nạp chương trình và mở Serial Monitor:
 
 ```bash
 git clone https://github.com/ProAmineOfficial/NanoKit-ESP32.git
-cd NanoKit-ESP32/examples_on_platformio/digital_input_output
+cd NanoKit-ESP32/examples_on_platformio_and_circuit_studio/digital_input_output
 pio run --target upload
 pio device monitor -b 115200
 ```
@@ -88,10 +88,10 @@ README của mỗi dự án đều liệt kê linh kiện, bảng chân NanoKit,
 
 | Đường dẫn | Mục đích |
 |---|---|
-| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | Các ví dụ PlatformIO tập trung, không có giao diện người dùng: mỗi ví dụ minh họa một tính năng của bo mạch, một cảm biến hoặc một mô-đun. |
-| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | Ứng dụng hoàn chỉnh có giao diện người dùng, chẳng hạn ứng dụng web do NanoKit phục vụ với nút bấm, thanh trượt và bảng điều khiển. |
-| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | Các dự án NanoKit nguyên bản quy mô lớn hơn như NanoKit Drone 4X, cùng các khu vực dành cho cộng đồng, người đóng góp, trưng bày và hackathon. |
-| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | Không gian làm việc thống nhất cho các dự án kỹ thuật của trường đại học và học viện, tích hợp PlatformIO và Circuit Studio. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio_and_circuit_studio/README.md) | Các ví dụ PlatformIO tập trung, không có giao diện người dùng: mỗi ví dụ minh họa một tính năng của bo mạch, một cảm biến hoặc một mô-đun. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio_and_circuit_studio/README.md) | Ứng dụng hoàn chỉnh có giao diện người dùng, chẳng hạn ứng dụng web do NanoKit phục vụ với nút bấm, thanh trượt và bảng điều khiển. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects_on_platformio_and_circuit_studio/README.md) | Các dự án NanoKit nguyên bản quy mô lớn hơn như NanoKit Drone 4X, cùng các khu vực dành cho cộng đồng, người đóng góp, trưng bày và hackathon. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects_for_universities_and_institutes/README.md) | Không gian làm việc thống nhất cho các dự án kỹ thuật của trường đại học và học viện, tích hợp PlatformIO và Circuit Studio. |
 | `tutorials/` | Hướng dẫn từ cơ bản đến nâng cao, tài liệu hướng dẫn dự án và mục lục liên kết video. |
 | `articles/` | Bài viết kỹ thuật về hệ thống nhúng, IoT, AI, robot, PlatformIO, NanoKit và UMT. |
 | `docs/` | Bắt đầu sử dụng, cài đặt, phần cứng, phần mềm, API, khắc phục sự cố, lộ trình, kiến trúc và bản dịch. |
@@ -110,9 +110,9 @@ Mỗi ví dụ, ứng dụng, dự án mã nguồn mở và đồ án tốt nghi
 - bảng chân NanoKit trong README của từng dự án và bảng kết nối trong từng tệp `docs/Wiring.md`,
 - `.genius/VALIDATION_REPORT.md` với các quy tắc đã kiểm tra, các phát hiện và bằng chứng từ mã nguồn.
 
-![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
+![NanoKit Circuit View](../../applications_on_platformio_and_circuit_studio/smart_home_touch_control/images/circuit-view.svg)
 
-Một chân nằm trên flash nội, một đầu ra trên chân chỉ dành cho đầu vào, một tín hiệu 5 V không qua chuyển đổi mức logic, hoặc một tệp manifest không khớp với mã nguồn đều sẽ chặn commit và pull request. Dự án tham chiếu là [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/). Lược đồ (schema) và quy tắc: [`tools/genius/README.md`](../../tools/genius/README.md). Hồ sơ thiết kế: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
+Một chân nằm trên flash nội, một đầu ra trên chân chỉ dành cho đầu vào, một tín hiệu 5 V không qua chuyển đổi mức logic, hoặc một tệp manifest không khớp với mã nguồn đều sẽ chặn commit và pull request. Dự án tham chiếu là [`examples_on_platformio_and_circuit_studio/ultrasonic_distance/`](../../examples_on_platformio_and_circuit_studio/ultrasonic_distance/). Lược đồ (schema) và quy tắc: [`tools/genius/README.md`](../../tools/genius/README.md). Hồ sơ thiết kế: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
 
 ## <img src="../../assets/icons/fluent/bar-chart.png" width="28" alt=""> Các chỉ mục được tạo tự động
 
@@ -157,7 +157,7 @@ flowchart TD
 
 ## <img src="../../assets/icons/fluent/helicopter.png" width="28" alt=""> Dự án mã nguồn mở tiêu biểu
 
-[NanoKit Drone 4X (máy bay bốn cánh quạt)](../../open_source_projects/nanokit_drone_4x_quadcopter/README.md) là dự án tham chiếu về điều khiển bay Quad-X của kho mã, đặt an toàn lên hàng đầu. Một NanoKit đóng vai trò bộ điều khiển bay, chạy vòng điều khiển 250 Hz với bộ trộn động cơ Quad-X và các cổng an toàn; giao diện Flight Deck trên trình duyệt kết nối qua Wi-Fi và WebSocket; còn một NanoKit thứ hai vận hành khối tải camera và âm thanh độc lập, không có bất kỳ quyền điều khiển động cơ nào. Dự án đang ở giai đoạn phát triển trên bàn thử: cánh quạt luôn được tháo ra và đầu ra động cơ luôn giữ ở mức tối thiểu an toàn cho đến khi giao thức ESC được xác minh.
+[NanoKit Drone 4X (máy bay bốn cánh quạt)](../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/README.md) là dự án tham chiếu về điều khiển bay Quad-X của kho mã, đặt an toàn lên hàng đầu. Một NanoKit đóng vai trò bộ điều khiển bay, chạy vòng điều khiển 250 Hz với bộ trộn động cơ Quad-X và các cổng an toàn; giao diện Flight Deck trên trình duyệt kết nối qua Wi-Fi và WebSocket; còn một NanoKit thứ hai vận hành khối tải camera và âm thanh độc lập, không có bất kỳ quyền điều khiển động cơ nào. Dự án đang ở giai đoạn phát triển trên bàn thử: cánh quạt luôn được tháo ra và đầu ra động cơ luôn giữ ở mức tối thiểu an toàn cho đến khi giao thức ESC được xác minh.
 
 ## <img src="../../assets/icons/fluent/check-mark-button.png" width="28" alt=""> Cam kết chất lượng
 

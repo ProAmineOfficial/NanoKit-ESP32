@@ -109,7 +109,7 @@ def test_flow_parser_and_layout():
 
 
 def test_fingerprint_is_the_same_on_windows_line_endings(tmp_path):
-    folder = tmp_path / "graduation_projects" / "99_demo"
+    folder = tmp_path / "graduation_projects_for_universities_and_institutes" / "99_demo"
     (folder / "academic").mkdir(parents=True)
     (folder / "academic" / "project.yaml").write_bytes(b"title: Demo\nweb: false\n")
     (folder / "nanokit.yaml").write_bytes(b"name: Demo\n")

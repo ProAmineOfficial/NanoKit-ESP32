@@ -70,7 +70,7 @@ def make_build(project: Path, partitions: bytes = DEFAULT_TABLE, environment: st
 
 @pytest.fixture
 def repository(tmp_path: Path) -> Path:
-    (tmp_path / "examples_on_platformio").mkdir()
+    (tmp_path / "examples_on_platformio_and_circuit_studio").mkdir()
     return tmp_path
 
 
@@ -92,7 +92,7 @@ def test_partition_table_without_the_magic_is_refused():
 
 
 def test_addresses_come_from_the_partition_table(repository: Path, tmp_path: Path):
-    project = repository / "examples_on_platformio" / "blink"
+    project = repository / "examples_on_platformio_and_circuit_studio" / "blink"
     make_build(project, file_system="littlefs.bin")
     boot_app0 = tmp_path / "boot_app0.bin"
     boot_app0.write_bytes(b"\x03" * 0x2000)
@@ -100,7 +100,7 @@ def test_addresses_come_from_the_partition_table(repository: Path, tmp_path: Pat
 
     [description] = bundle.collect(project, out, repository, boot_app0)
 
-    assert description["path"] == "examples_on_platformio/blink/nanokit_esp32"
+    assert description["path"] == "examples_on_platformio_and_circuit_studio/blink/nanokit_esp32"
     assert description["chip"] == "ESP32"
     parts = roles(description)
     assert {name: part["offset"] for name, part in parts.items()} == {
@@ -115,7 +115,7 @@ def test_addresses_come_from_the_partition_table(repository: Path, tmp_path: Pat
 
 
 def test_factory_layout_and_a_missing_boot_app0(repository: Path, tmp_path: Path):
-    project = repository / "examples_on_platformio" / "factory_layout"
+    project = repository / "examples_on_platformio_and_circuit_studio" / "factory_layout"
     make_build(project, partitions=FACTORY_TABLE, file_system="littlefs.bin")
 
     [description] = bundle.collect(project, tmp_path / "out", repository, None)
@@ -127,7 +127,7 @@ def test_factory_layout_and_a_missing_boot_app0(repository: Path, tmp_path: Path
 
 
 def test_ota_layout_without_boot_app0_still_says_where_the_selection_data_is(repository: Path, tmp_path: Path):
-    project = repository / "examples_on_platformio" / "blink"
+    project = repository / "examples_on_platformio_and_circuit_studio" / "blink"
     make_build(project)
 
     [description] = bundle.collect(project, tmp_path / "out", repository, None)
@@ -138,7 +138,7 @@ def test_ota_layout_without_boot_app0_still_says_where_the_selection_data_is(rep
 
 
 def test_bootloader_address_follows_the_chip(repository: Path, tmp_path: Path):
-    project = repository / "examples_on_platformio" / "s3_board"
+    project = repository / "examples_on_platformio_and_circuit_studio" / "s3_board"
     make_build(project, chip_id=0x0009)
 
     [description] = bundle.collect(project, tmp_path / "out", repository, None)
@@ -148,7 +148,7 @@ def test_bootloader_address_follows_the_chip(repository: Path, tmp_path: Path):
 
 
 def test_every_environment_of_a_project_is_collected(repository: Path, tmp_path: Path):
-    project = repository / "examples_on_platformio" / "two_targets"
+    project = repository / "examples_on_platformio_and_circuit_studio" / "two_targets"
     make_build(project, environment="nanokit_esp32")
     second = project / ".pio" / "build" / "nanokit_camera_audio"
     second.mkdir()
@@ -161,7 +161,7 @@ def test_every_environment_of_a_project_is_collected(repository: Path, tmp_path:
 
 
 def test_problems_are_reported_in_words(repository: Path, tmp_path: Path):
-    project = repository / "examples_on_platformio" / "blink"
+    project = repository / "examples_on_platformio_and_circuit_studio" / "blink"
     with pytest.raises(bundle.BundleError, match="nothing was built yet"):
         project.mkdir()
         bundle.collect(project, tmp_path / "out", repository, None)
@@ -169,7 +169,7 @@ def test_problems_are_reported_in_words(repository: Path, tmp_path: Path):
     build = make_build(project)
     (build / "bootloader.bin").unlink()
     with pytest.raises(bundle.BundleError, match="missing bootloader.bin"):
-        bundle.collect_environment(build, "examples_on_platformio/blink", tmp_path / "out", None)
+        bundle.collect_environment(build, "examples_on_platformio_and_circuit_studio/blink", tmp_path / "out", None)
 
     (build / "bootloader.bin").write_bytes(b"\xe9" * 100)
     (build / "firmware.bin").write_bytes(b"\x00" * 100)
@@ -191,7 +191,7 @@ def test_problems_are_reported_in_words(repository: Path, tmp_path: Path):
 def test_index_lists_every_bundle(repository: Path, tmp_path: Path):
     out = tmp_path / "out"
     for name in ("blink", "button"):
-        project = repository / "examples_on_platformio" / name
+        project = repository / "examples_on_platformio_and_circuit_studio" / name
         make_build(project)
         bundle.collect(project, out, repository, None)
 
@@ -199,19 +199,19 @@ def test_index_lists_every_bundle(repository: Path, tmp_path: Path):
 
     assert index["schema"] == 1 and index["commit"] == "abc1234"
     assert [item["path"] for item in index["targets"]] == [
-        "examples_on_platformio/blink/nanokit_esp32", "examples_on_platformio/button/nanokit_esp32"]
+        "examples_on_platformio_and_circuit_studio/blink/nanokit_esp32", "examples_on_platformio_and_circuit_studio/button/nanokit_esp32"]
     assert json.loads((out / "index.json").read_text(encoding="utf-8")) == index
 
 
 def test_command_line(repository: Path, tmp_path: Path, monkeypatch, capsys):
-    project = repository / "examples_on_platformio" / "blink"
+    project = repository / "examples_on_platformio_and_circuit_studio" / "blink"
     make_build(project)
     monkeypatch.setattr(bundle, "REPOSITORY", repository)
     out = tmp_path / "out"
 
     assert bundle.main(["collect", "--all", "--out", str(out)]) == 0
-    assert "[OK] examples_on_platformio/blink/nanokit_esp32: ESP32, bootloader, partitions, application" in capsys.readouterr().out
+    assert "[OK] examples_on_platformio_and_circuit_studio/blink/nanokit_esp32: ESP32, bootloader, partitions, application" in capsys.readouterr().out
     assert (out / "index.json").is_file()
 
-    assert bundle.main(["collect", str(repository / "examples_on_platformio" / "missing"), "--out", str(out)]) == 1
+    assert bundle.main(["collect", str(repository / "examples_on_platformio_and_circuit_studio" / "missing"), "--out", str(out)]) == 1
     assert "[FAIL]" in capsys.readouterr().err

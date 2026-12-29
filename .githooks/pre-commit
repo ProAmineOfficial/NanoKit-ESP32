@@ -13,8 +13,8 @@ python tools/update_repository_index.py
 
 # 3. Stage what the generators changed.
 git add README.md REPOSITORY_TREE.md REPOSITORY_INDEX.md \
-  examples_on_platformio/README.md open_source_projects/README.md \
-  applications_on_platformio/README.md graduation_projects/README.md \
+  examples_on_platformio_and_circuit_studio/README.md open_source_projects_on_platformio_and_circuit_studio/README.md \
+  applications_on_platformio_and_circuit_studio/README.md graduation_projects_for_universities_and_institutes/README.md \
   docs/roadmap/README.md docs/roadmap/project-backlog.md docs/circuit-studio/studio-data.json
 for manifest in $(find . -name nanokit.yaml -not -path './.git/*' -not -path '*/.pio/*'); do
   project=$(dirname "$manifest")
@@ -30,6 +30,12 @@ for folder in $(find . -type d -name web_control -not -path './.git/*' -not -pat
     "$folder/assets/icon-192.png" "$folder/assets/icon-512.png" 2>/dev/null || true
 done
 
-# 5. Academic packages of the graduation projects: say when one is older than its sources.
+# 5. Code panel of Circuit Studio: check every nanokit.trace.yaml against the source it names and refresh the
+#    coverage table. A place that is no longer found once in the source aborts the commit. The data files go to
+#    docs/circuit-studio/code/, which Git ignores; they let you try the panel from a local copy of docs/.
+python tools/source_index.py
+git add docs/circuit-studio/coverage.md
+
+# 6. Academic packages of the graduation projects: say when one is older than its sources.
 #    Rebuilding needs python-docx, python-pptx and Pillow, so the hook only reports; GitHub Actions checks it too.
 python tools/academic_package.py --check || echo "Rebuild with: python tools/academic_package.py   then add the changed files in academic/ to the commit."

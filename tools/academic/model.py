@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -18,9 +19,12 @@ import yaml
 
 from . import TOOL_VERSION
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "genius"))
+import manifest_reference  # noqa: E402  (hardware shared between two projects)
+
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT / "registry" / "nanokit-esp32.yaml"
-AREA = ROOT / "graduation_projects"
+AREA = ROOT / "graduation_projects_for_universities_and_institutes"
 REPOSITORY_URL = "https://github.com/ProAmineOfficial/NanoKit-ESP32"
 BOARD_NAME = "NanoKit Integrated ESP32"
 CREDIT = "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir"
@@ -172,10 +176,18 @@ def _pin_rows(manifest: dict[str, Any], registry: dict[str, Any]) -> list[PinRow
     return rows
 
 
+def _manifest(folder: Path) -> dict[str, Any]:
+    """The project's nanokit.yaml, with the hardware of the project it builds on when it names one."""
+    manifest, _, errors = manifest_reference.resolve(folder, _read(folder / "nanokit.yaml") or {})
+    if errors:
+        raise SystemExit(f"{folder.name}/nanokit.yaml: " + " ".join(errors))
+    return manifest
+
+
 def load(folder: Path) -> Project:
     folder = folder.resolve()
     sheet = _read(folder / "academic" / "project.yaml")
-    manifest = _read(folder / "nanokit.yaml")
+    manifest = _manifest(folder)
     registry = _read(REGISTRY)
     student_file = folder / "academic" / "student.yaml"
     student = (_read(student_file) or {}) if student_file.exists() else {}
@@ -208,6 +220,9 @@ def fingerprint(folder: Path) -> dict[str, str]:
         path = folder / relative
         if path.exists():
             sources[relative] = _digest(path)
+    # A project that builds on the hardware of another one goes stale when that hardware changes.
+    for extra in manifest_reference.resolve(folder, _read(folder / "nanokit.yaml") or {})[1]:
+        sources["hardware_from"] = _digest(extra)
     sources["registry"] = _digest(REGISTRY)
     # The report lists the source files with their roles: a new, removed or renamed file makes the package stale too.
     listing = "\n".join(f"{name}\t{role}" for name, role in firmware_files(folder))
@@ -218,13 +233,34 @@ def fingerprint(folder: Path) -> dict[str, str]:
 def firmware_files(folder: Path) -> list[tuple[str, str]]:
     """Hand-written source files of the project with the role stated in their first comment line that says one."""
     rows: list[tuple[str, str]] = []
-    patterns = ("platformio.ini", "src/*", "include/*", "test/*", "web_control/*", "web_control/assets/*", "camera_node/platformio.ini",
-                "camera_node/src/*", "camera_node/include/*")
+    # A design sheet may state the role of a file or of a whole folder (`source_roles:`); that wins over the
+    # first comment of the file, which is what is used otherwise.
+    stated = (_read(folder / "academic" / "project.yaml") or {}).get("source_roles") or {}
+
+    def role_of(name: str, path: Path) -> str:
+        if name in stated:
+            return str(stated[name])
+        prefixes = [prefix for prefix in stated if prefix.endswith("/") and name.startswith(prefix)]
+        return str(stated[max(prefixes, key=len)]) if prefixes else _role(path)
+
+    patterns = ("platformio.ini", "firmware/platformio.ini", "src/*", "include/*", "test/*", "web_control/*", "web_control/assets/*",
+                "camera_node/platformio.ini", "camera_node/src/*", "camera_node/include/*")
     for pattern in patterns:
         for path in sorted(folder.glob(pattern)):
             if not path.is_file() or path.name == "README.md":
                 continue
-            rows.append((path.relative_to(folder).as_posix(), _role(path)))
+            name = path.relative_to(folder).as_posix()
+            rows.append((name, role_of(name, path)))
+    # A firmware target that compiles the sources of another project lists those sources under its own name.
+    for firmware in _manifest(folder).get("firmware") or []:
+        if not firmware.get("sources"):
+            continue
+        base = manifest_reference.sources_folder(folder, firmware)
+        for root in firmware.get("code_roots") or ["src", "include"]:
+            for path in sorted((base / root).rglob("*")):
+                if path.is_file() and path.name != "README.md":
+                    name = f"{firmware.get('path', '.')}/{path.relative_to(base).as_posix()}"
+                    rows.append((name, role_of(name, path)))
     return rows
 
 

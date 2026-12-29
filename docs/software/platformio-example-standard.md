@@ -39,7 +39,7 @@ example_name/
     └── project.json              # GENERATED: machine-readable copy
 ```
 
-`examples_on_platformio/ultrasonic_distance/` is the reference layout. `Implementation_Guide.md` holds the algorithm, flowchart, pseudocode, components, testing, troubleshooting, learning notes, and exercises as sections; splitting them into separate files is optional for long examples.
+`examples_on_platformio_and_circuit_studio/ultrasonic_distance/` is the reference layout. `Implementation_Guide.md` holds the algorithm, flowchart, pseudocode, components, testing, troubleshooting, learning notes, and exercises as sections; splitting them into separate files is optional for long examples.
 
 Folders should not be left empty. If a folder has no source code yet, include a README explaining what belongs there and why the folder exists.
 
@@ -85,7 +85,7 @@ Write new code against the core 3.x API:
 | Periodic alarm | `timerAlarm(timer, ticks, true, 0)` | `timerAlarmWrite(timer, ticks, true)` + `timerAlarmEnable(timer)` |
 | Built-in Hall sensor | not available | `hallRead()` |
 
-The only exception is `examples_on_platformio/hall_sensor/`, which pins `platform = espressif32 @ 6.13.0` (core 2.0.17) because the built-in Hall sensor was removed in core 3.x.
+The only exception is `examples_on_platformio_and_circuit_studio/hall_sensor/`, which pins `platform = espressif32 @ 6.13.0` (core 2.0.17) because the built-in Hall sensor was removed in core 3.x.
 
 ## Required README Sections
 
@@ -217,3 +217,13 @@ Follow [section 11 of the master specification](../../PROJECT_SPECIFICATION.md#1
 - `python tools/web_control.py --sync` after every change in `web_control/`; `python tools/web_control.py` checks every interface. The service worker stores interface files only: never a command, an API answer or live data.
 - Build and upload are two steps each: `pio run` and `pio run -t buildfs`; `pio run -t upload` and `pio run -t uploadfs`. Circuit Studio uploads the web interface files only from a bundle whose addresses come from the build's own partition table.
 - Plain `http://192.168.4.1` is not a secure address for a browser: Web Control must be complete there, without a service worker and without installation. Do not state that the app installs on a device that was not tested.
+
+## Code Panel of Circuit Studio
+
+Circuit Studio shows the source of every project beside its circuit
+([master specification, section 13](../../PROJECT_SPECIFICATION.md#13-code-guided-debug-and-live-trace-in-circuit-studio)).
+
+- One named constant per pin, named in the manifest's `symbol:`. `python tools/source_index.py` links its definition and its uses to the part and the wires.
+- When the firmware has a decision worth walking through, add `nanokit.trace.yaml` beside `nanokit.yaml`. A place is named by one line of its text, never by a line number; values are illustrative and must agree with the constants of the firmware; live rules read the Serial output the firmware already prints.
+- Run `python tools/source_index.py` after changing firmware or the trace file. A source line that changed under a trace file fails the check until the trace file follows.
+- Print state changes on Serial in one stable form per event, for example `[RELAY] Lamp ON (touch)`: a tag in brackets, the subject, the new state and the cause. Never print a password, a token or a key.

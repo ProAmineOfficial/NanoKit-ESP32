@@ -45,7 +45,7 @@ def test_public_titles_are_used(path):
 
 
 def test_area_catalogs_carry_their_title():
-    for folder, title in zip(("examples_on_platformio", "applications_on_platformio", "open_source_projects", "graduation_projects"), TITLES):
+    for folder, title in zip(("examples_on_platformio_and_circuit_studio", "applications_on_platformio_and_circuit_studio", "open_source_projects_on_platformio_and_circuit_studio", "graduation_projects_for_universities_and_institutes"), TITLES):
         assert read(ROOT / folder / "README.md").splitlines()[0] == f"# {title}"
 
 
@@ -57,7 +57,7 @@ def test_platformio_is_never_misspelled():
 
 
 def test_graduation_projects_are_one_catalog():
-    folders = [p.name.lower() for p in (ROOT / "graduation_projects").iterdir() if p.is_dir()]
+    folders = [p.name.lower() for p in (ROOT / "graduation_projects_for_universities_and_institutes").iterdir() if p.is_dir()]
     assert [name for name in folders if any(name.startswith(level) for level in QUALIFICATION_FOLDERS)] == []
     assert len([name for name in folders if re.match(r"\d\d_", name)]) >= 10
 
@@ -66,8 +66,10 @@ def test_graduation_projects_are_one_catalog():
 def test_instructions_name_the_current_standard(path):
     text = read(path)
     for needed in ("PROJECT_SPECIFICATION.md", "web_control", "style.css", "service-worker.js", "tools/web_control.py",
-                   "tools/academic_package.py", "Web Control App"):
+                   "tools/academic_package.py", "Web Control App", "tools/source_index.py", "nanokit.trace.yaml", "hardware_from",
+                   "directory-migration.md"):
         assert needed in text, f"{needed} is missing"
+    assert re.search(r"never (by )?(a )?line number", text, re.I), "places in the code are named by their text"
     assert "styles.css" not in text, "the style sheet of an interface is style.css"
     assert re.search(r"push or merge into `main`", text), "the rule about pushing and merging must stay"
 
@@ -82,15 +84,54 @@ def test_specification_has_the_two_numbered_rules():
         assert needed in section, needed
 
 
-@pytest.mark.parametrize("path", ["examples_on_platformio/PROJECT_STANDARD.md", "applications_on_platformio/PROJECT_STANDARD.md",
-                                  "open_source_projects/PROJECT_STANDARD.md", "graduation_projects/PROJECT_STANDARD.md",
+@pytest.mark.parametrize("path", ["examples_on_platformio_and_circuit_studio/PROJECT_STANDARD.md", "applications_on_platformio_and_circuit_studio/PROJECT_STANDARD.md",
+                                  "open_source_projects_on_platformio_and_circuit_studio/PROJECT_STANDARD.md", "graduation_projects_for_universities_and_institutes/PROJECT_STANDARD.md",
                                   "docs/software/platformio-example-standard.md"])
 def test_area_standards_point_to_the_web_control_rule(path):
     text = read(ROOT / path)
     assert "#11-platformio-embedded-web-control-and-web-control-app-pwa" in text and "styles.css" not in text
 
 
+@pytest.mark.parametrize("path", ["examples_on_platformio_and_circuit_studio/PROJECT_STANDARD.md", "applications_on_platformio_and_circuit_studio/PROJECT_STANDARD.md",
+                                  "open_source_projects_on_platformio_and_circuit_studio/PROJECT_STANDARD.md", "graduation_projects_for_universities_and_institutes/PROJECT_STANDARD.md",
+                                  "docs/software/platformio-example-standard.md"])
+def test_area_standards_point_to_the_code_panel_rule(path):
+    text = read(ROOT / path)
+    assert "#13-code-guided-debug-and-live-trace-in-circuit-studio" in text and "tools/source_index.py" in text and "nanokit.trace.yaml" in text
+
+
+def test_specification_has_the_code_panel_rule():
+    text = read(ROOT / "PROJECT_SPECIFICATION.md")
+    assert "## 13. CODE, GUIDED DEBUG AND LIVE TRACE IN CIRCUIT STUDIO" in text
+    section = text.split("## 13. ", 1)[1].split("## Existing Content Rule", 1)[0]
+    for needed in ("tools/source_index.py", "nanokit.trace.yaml", "never by a line number", "illustrative", "firmware report", "not verified",
+                   "opens no port", "JTAG", "hardware_from", "sources:", "Next wire", "Next event", "docs/software/hardware-debugging.md"):
+        assert needed in section, needed
+    for document in ("docs/software/hardware-debugging.md", "docs/roadmap/directory-migration.md", "docs/circuit-studio/coverage.md"):
+        assert (ROOT / document).is_file(), document
+    assert "Status: not tested" in read(ROOT / "docs" / "software" / "hardware-debugging.md"), "nobody connected a probe: the page must keep saying so"
+
+
+FORMER_DIRECTORIES = ("examples_on_" + "platformio", "applications_on_" + "platformio", "open_source_" + "projects", "graduation_" + "projects")
+
+
+def test_the_former_directory_names_are_gone():
+    """Renamed on 2026-12-29. Only the migration mapping may still spell a former name."""
+    allowed = {"docs/roadmap/directory-migration.md"}
+    pattern = re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(FORMER_DIRECTORIES) + r")(?![A-Za-z0-9_])")
+    hits = sorted({p.relative_to(ROOT).as_posix() for p in tracked_text_files() if p.relative_to(ROOT).as_posix() not in allowed and pattern.search(read(p))})
+    assert hits == [], "use the current directory names (docs/roadmap/directory-migration.md)"
+    assert not [name for name in FORMER_DIRECTORIES if (ROOT / name).exists()], "a former directory is back"
+    mapping = read(ROOT / "docs" / "roadmap" / "directory-migration.md")
+    assert all(f"`{name}/`" in mapping for name in FORMER_DIRECTORIES)
+
+
+def test_circuit_studio_still_opens_links_with_a_former_directory_name():
+    script = read(ROOT / "docs" / "circuit-studio" / "studio.js")
+    assert "FORMER_AREAS" in script and "history.replaceState" in script and all('"' + name.split("_on_")[0] + "_on_" in script or name.split("_")[0] in script for name in FORMER_DIRECTORIES)
+
+
 def test_graduation_standard_describes_the_academic_package():
-    text = read(ROOT / "graduation_projects" / "PROJECT_STANDARD.md")
+    text = read(ROOT / "graduation_projects_for_universities_and_institutes" / "PROJECT_STANDARD.md")
     assert "## Academic Documentation Standard" in text and "tools/academic_package.py" in text and "student.example.yaml" in text
-    assert (ROOT / "graduation_projects" / "templates" / "student.example.yaml").is_file()
+    assert (ROOT / "graduation_projects_for_universities_and_institutes" / "templates" / "student.example.yaml").is_file()

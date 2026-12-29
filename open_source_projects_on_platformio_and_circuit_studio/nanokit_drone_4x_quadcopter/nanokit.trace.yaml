@@ -1,0 +1,257 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Trace definition of NanoKit Drone 4X for Circuit Studio (Code panel, Guided Debug, Live Trace).
+# Places in the firmware are named by their text; tools/source_index.py finds the lines.
+#
+# Flight scenarios are offline explanations only. Their values are illustrative and were not measured. Circuit
+# Studio never sends a command to a flight controller, and this firmware revision cannot arm: its inertial sensor
+# driver is disabled and its motor outputs are locked at the stop pulse.
+trace: 1
+
+anchors:
+  command-fresh:
+    file: src/main.cpp
+    find: "safetyInputs.commandFresh = command.sequence > 0 &&"
+    title: Is the newest pilot command younger than 600 ms?
+  safety-update:
+    file: src/main.cpp
+    find: "safetyManager.update(safetyInputs);"
+    title: One decision per cycle - may the motors run?
+  estop:
+    file: src/core/safety_manager.cpp
+    find: "if (inputs.emergencyStop) {"
+    title: Emergency stop comes first
+  link-lost:
+    file: src/core/safety_manager.cpp
+    find: "if (state_ == SafetyState::Armed &&"
+    title: Armed, but the link is lost or the command is stale
+  failsafe:
+    file: src/core/safety_manager.cpp
+    find: 'setState(SafetyState::Failsafe, "Command link lost; motors forced to minimum");'
+    title: Failsafe
+    parts: [esc]
+  imu-gate:
+    file: src/core/safety_manager.cpp
+    find: "if (!inputs.imuHealthy || !inputs.attitudeValid) {"
+    title: No healthy inertial sensor, no flight control
+    parts: [icm20948]
+  esc-gate:
+    file: src/core/safety_manager.cpp
+    find: "if (!inputs.escProtocolConfirmed) {"
+    title: ESC protocol not confirmed
+    parts: [esc]
+  arm-inhibit:
+    file: src/core/safety_manager.cpp
+    find: "if (armInhibit_) {"
+    title: ARM must be released once before a new attempt
+  armed:
+    file: src/core/safety_manager.cpp
+    find: 'setState(SafetyState::Armed, "Armed: live command link and sensor gates valid");'
+    title: Every gate valid - armed
+  controller:
+    file: src/main.cpp
+    find: "flightController.update(command, sensors, dtSeconds, armed);"
+    title: PID controllers for roll, pitch and yaw rate
+  pid-sum:
+    file: include/control/pid_controller.h
+    find: "const float output = kp_ * error + ki_ * integral_ + kd_ * derivative;"
+    title: P, I and D added, then limited
+  mix-call:
+    file: src/main.cpp
+    find: "motors = motorMixer.mix(command.throttle, correction.roll,"
+    title: Armed - mix throttle and corrections
+    parts: [esc]
+  not-armed:
+    file: src/main.cpp
+    find: "motors = MotorOutput{};"
+    title: Not armed - every motor value is the stop pulse
+    parts: [esc]
+  mixer-base:
+    file: src/control/motor_mixer.cpp
+    find: "const float base = config::ESC_IDLE_US +"
+    title: Throttle 0..1000 becomes a pulse between idle and maximum
+  mixer-m1:
+    file: src/control/motor_mixer.cpp
+    find: "output.m1Us = clampPulse(base + pitchCorrection + rollCorrection - yawCorrection);"
+    title: M1, front left, counter-clockwise
+    parts: ["esc.M1"]
+  mixer-m2:
+    file: src/control/motor_mixer.cpp
+    find: "output.m2Us = clampPulse(base + pitchCorrection - rollCorrection + yawCorrection);"
+    title: M2, front right, clockwise
+    parts: ["esc.M2"]
+  mixer-m3:
+    file: src/control/motor_mixer.cpp
+    find: "output.m3Us = clampPulse(base - pitchCorrection - rollCorrection - yawCorrection);"
+    title: M3, rear right, counter-clockwise
+    parts: ["esc.M3"]
+  mixer-m4:
+    file: src/control/motor_mixer.cpp
+    find: "output.m4Us = clampPulse(base - pitchCorrection + rollCorrection + yawCorrection);"
+    title: M4, rear left, clockwise
+    parts: ["esc.M4"]
+  write-call:
+    file: src/main.cpp
+    find: "motorMixer.write(motors, armed);"
+    title: Write the four ESC pulses
+    parts: [esc]
+  esc-lock:
+    file: src/control/motor_mixer.cpp
+    find: "#if NANOKIT_ESC_ANALOG_PWM_CONFIRMED"
+    title: Compile-time lock of the motor outputs
+    parts: [esc]
+  stop-pulse:
+    file: src/control/motor_mixer.cpp
+    find: "writePulse(config::MOTOR_1_CHANNEL, config::ESC_MINIMUM_US);"
+    through: "writePulse(config::MOTOR_4_CHANNEL, config::ESC_MINIMUM_US);"
+    title: 1000 us on all four channels
+    parts: [esc]
+  safe-banner:
+    file: src/main.cpp
+    find: 'Serial.println("[SAFE] Propellers must remain removed during integration.");'
+    title: Reminder printed at every start
+
+variables:
+  commandAge: { unit: ms, note: "Time since the newest pilot command arrived" }
+  commandFresh: { note: "sequence > 0 and commandAge <= 600 ms" }
+  imuHealthy: { note: "A real inertial sensor driver delivered a current reading" }
+  escConfirmed: { note: "NANOKIT_ESC_ANALOG_PWM_CONFIRMED, set at compile time" }
+  armRequested: { note: "ARM is held in the Flight Deck" }
+  state: { note: "Safety state decided in this cycle" }
+  throttle: { unit: "0..1000", note: "Pilot throttle" }
+  roll: { unit: us, note: "Roll correction of the PID controller" }
+  base: { unit: us, note: "1060 + throttle / 1000 x (2000 - 1060)" }
+  M1: { unit: us, note: "Pulse for motor 1, front left" }
+  M2: { unit: us, note: "Pulse for motor 2, front right" }
+  M3: { unit: us, note: "Pulse for motor 3, rear right" }
+  M4: { unit: us, note: "Pulse for motor 4, rear left" }
+
+scenarios:
+  - id: arm-refused
+    parts: [esc]
+    title: Why this firmware does not arm
+    summary: The pilot holds ARM. The safety state machine stops at the inertial sensor gate, and all four outputs stay at the stop pulse.
+    start: The firmware of this repository as it is - inertial sensor driver disabled, ESC protocol not confirmed. A browser is connected and sends commands ten times per second.
+    outcome: The state is FAULT and every output is 1000 us. This is the correct behaviour of this revision, not an error.
+    start_values: { commandAge: 40, armRequested: true, throttle: 0, imuHealthy: false, escConfirmed: false, M1: 1000, M2: 1000, M3: 1000, M4: 1000 }
+    steps:
+      - at: command-fresh
+        set: { commandFresh: true }
+        say: Every 4 ms the flight task collects the facts for one decision. The newest command is 40 ms old - fresh, the limit is 600 ms.
+      - at: safety-update
+        say: All facts go into one function. It checks them in a fixed order, and the first check that fails decides the state.
+      - at: estop
+        say: No emergency stop is requested, so the first check passes.
+      - at: imu-gate
+        set: { state: FAULT }
+        say: The inertial sensor is not healthy - its driver is disabled in this revision. The state becomes FAULT and the function returns. The ARM request is never even looked at.
+        ask:
+          question: The pilot is holding ARM with a good link. Do the motors start?
+          options: ["Yes, the link is good", "No, a gate before the ARM check failed"]
+          answer: 1
+          why: Arming is the last check, not the first. Without a measured attitude the controller would be blind, so the state machine never reaches the ARM request.
+      - at: controller
+        say: The flight controller is told "not armed". It resets its three PID controllers and returns zero corrections.
+      - at: not-armed
+        parts: [esc]
+        say: Not armed - the motor values are set to their default, 1000 us each.
+      - at: esc-lock
+        parts: [esc]
+        say: Even an armed request could not pass here. While the ESC flag is 0 the lines that write mixed pulses are not compiled into the firmware at all.
+      - at: stop-pulse
+        parts: [esc]
+        signal: { "esc.M1": "1000 us", "esc.M2": "1000 us", "esc.M3": "1000 us", "esc.M4": "1000 us" }
+        say: The stop pulse is written to all four channels - Pin 3 / GPIO25, Pin 37 / GPIO26, Pin 19 / GPIO27 and Pin 7 / GPIO32.
+
+  - id: mixer-roll
+    parts: [esc]
+    title: One roll correction, four motors
+    summary: How the Quad-X mixer turns half throttle and a roll correction of 40 us into four pulses. An explanation of the arithmetic, not a state this firmware can reach.
+    start: Assume a later revision with a verified inertial sensor and a verified ESC, armed on a restrained rig. Throttle 500, roll correction +40 us, no pitch or yaw correction.
+    outcome: The two left motors receive 40 us more and the two right motors 40 us less. The sum of the four pulses, and with it the total thrust command, is unchanged.
+    start_values: { state: ARMED, throttle: 500, roll: 40 }
+    steps:
+      - at: pid-sum
+        say: Each axis has one PID controller. For this explanation the roll controller has produced +40 and the other two produced 0.
+      - at: mixer-base
+        set: { base: 1530 }
+        say: Throttle 500 is half of the armed range. 1060 + 0.5 x 940 is 1530 us.
+      - at: mixer-m1
+        set: { M1: 1570 }
+        parts: ["esc.M1"]
+        signal: { "esc.M1": "1570 us" }
+        say: M1 is front left. Roll is added - 1530 + 40 is 1570 us.
+        ask:
+          question: M2 is front right. Which pulse does it get?
+          options: ["1570 us, like M1", "1490 us, 40 less than the base"]
+          answer: 1
+          why: A roll correction must lift one side and lower the other. The right motors get the correction with the opposite sign.
+      - at: mixer-m2
+        set: { M2: 1490 }
+        parts: ["esc.M2"]
+        signal: { "esc.M2": "1490 us" }
+        say: M2 is front right. Roll is subtracted - 1530 - 40 is 1490 us.
+      - at: mixer-m3
+        set: { M3: 1490 }
+        parts: ["esc.M3"]
+        signal: { "esc.M3": "1490 us" }
+        say: M3 is rear right, the same side as M2 - 1490 us.
+      - at: mixer-m4
+        set: { M4: 1570 }
+        parts: ["esc.M4"]
+        signal: { "esc.M4": "1570 us" }
+        say: M4 is rear left, the same side as M1 - 1570 us. Every value is inside 1060 to 2000 us, so nothing is limited.
+
+  - id: stale-command
+    parts: [esc]
+    title: The browser goes silent
+    summary: An armed controller loses its command link. 600 ms after the last command the outputs are back at the stop pulse.
+    start: Assume a later revision that can arm, on a restrained rig. The browser has stopped sending - a closed tab, a phone out of range.
+    outcome: Failsafe. A returning link does not arm again by itself - the pilot has to release ARM and start over.
+    start_values: { state: ARMED, commandAge: 580, commandFresh: true }
+    steps:
+      - at: command-fresh
+        set: { commandAge: 604, commandFresh: false }
+        say: The newest command is now 604 ms old. That is past the limit of 600 ms, so it no longer counts as fresh.
+        ask:
+          question: The last command said "half throttle". Should the controller keep flying it?
+          options: ["Yes, until a new command arrives", "No, an old command is no command"]
+          answer: 1
+          why: Nobody is at the controls any more. Holding the last command would fly an aircraft that no pilot is steering.
+      - at: link-lost
+        say: The state is armed and the command is stale. This check comes before every sensor check.
+      - at: failsafe
+        set: { state: FAILSAFE }
+        parts: [esc]
+        say: The state becomes FAILSAFE and a new arming attempt is inhibited.
+      - at: stop-pulse
+        parts: [esc]
+        signal: { "esc.M1": "1000 us", "esc.M2": "1000 us", "esc.M3": "1000 us", "esc.M4": "1000 us" }
+        say: In the same 4 ms cycle the stop pulse goes to all four motors.
+
+live:
+  - id: safe
+    title: Safety reminder
+    match: '^\[SAFE\] (?<message>.+)$'
+    text: "{message}"
+    anchor: safe-banner
+    evidence: Printed by the firmware at start-up. It is a reminder, not a measurement.
+    examples: ["[SAFE] Propellers must remain removed during integration."]
+  - id: fault
+    title: Fault
+    match: '^\[FAULT\] (?<message>.+)$'
+    text: "{message}"
+    part: { component: esc }
+    evidence: Reported by the firmware. In both fault messages of this revision the motors stay at the stop pulse.
+    examples: ["[FAULT] Task creation failed. Motors remain at minimum.", "[FAULT] Queue allocation failed. Motors remain at minimum."]
+  - id: network
+    title: Network
+    match: '^\[NET\] (?<message>.+)$'
+    text: "{message}"
+    evidence: Reported by the firmware.
+    examples: ["[NET] NanoKit Flight Deck SoftAP ready.", "[NET] WebSocket port: 81"]
+  - id: storage
+    title: Stored configuration
+    match: '^\[STORE\] (?<message>.+)$'
+    text: "{message}"
+    evidence: Reported by the firmware.
+    examples: ["[STORE] AT24C256 disabled pending verified wiring"]

@@ -6,7 +6,7 @@ PlatformIO stays the build system: this tool compiles nothing. After `pio run` (
 for a project with a web interface) it copies the flashable files of a project, works out where each
 one belongs in the flash memory, and writes a small description next to them:
 
-    python tools/firmware_bundle.py collect examples_on_platformio/blink --out docs/firmware
+    python tools/firmware_bundle.py collect examples_on_platformio_and_circuit_studio/blink --out docs/firmware
     python tools/firmware_bundle.py collect --all --out docs/firmware      # every project that was built
     python tools/firmware_bundle.py index docs/firmware                    # one list for the Studio
 
@@ -30,7 +30,7 @@ import sys
 from pathlib import Path
 
 REPOSITORY = Path(__file__).resolve().parents[1]
-AREAS = ("examples_on_platformio", "applications_on_platformio", "open_source_projects", "graduation_projects")
+AREAS = ("examples_on_platformio_and_circuit_studio", "applications_on_platformio_and_circuit_studio", "open_source_projects_on_platformio_and_circuit_studio", "graduation_projects_for_universities_and_institutes")
 SCHEMA = 1
 
 PARTITION_TABLE_OFFSET = 0x8000          # fixed by the Arduino-ESP32 build

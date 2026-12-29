@@ -8,6 +8,7 @@ manifest: components, their pins and buses, `externals` and `links`.
 """
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Any
 
 from .model import BOARD_NAME, Project
@@ -31,6 +32,62 @@ def _signal_summary(component: dict[str, Any]) -> tuple[str, bool, bool]:
     if not pins:
         return "", False, False
     return f"{len(pins)} signals", into, out
+
+
+def summarised(project: Project, limit: int = 9) -> Project:
+    """The same project for a drawing that must stay readable when it has many parts.
+
+    Up to `limit` components nothing changes. Above it, parts that are still `blocked` are drawn as one box per
+    kind, and the parts of every further firmware node as one box for that node. Nothing is hidden: each box
+    says how many parts it stands for, and the component table of the report lists every part by name.
+    """
+    components = project.components
+    if len(components) <= limit:
+        return project
+    firmwares = [f for f in project.manifest.get("firmware") or [] if f.get("id")]
+    main = str(firmwares[0]["id"]) if firmwares else ""
+    kept: list[dict[str, Any]] = []
+    renamed: dict[str, str] = {}
+    blocked: dict[str, list[dict[str, Any]]] = {}
+    nodes: dict[str, list[dict[str, Any]]] = {}
+    for component in components:
+        owner = str(component.get("firmware") or main)
+        if owner != main:
+            nodes.setdefault(owner, []).append(component)
+        elif str(component.get("status", "confirmed")) == "blocked":
+            blocked.setdefault(str(component.get("kind", "other")), []).append(component)
+        else:
+            kept.append(component)
+    for kind, members in blocked.items():
+        if len(members) == 1:
+            kept.append(members[0])
+            continue
+        box = f"planned_{kind}"
+        kept.append({"id": box, "name": f"{len(members)} planned {kind} parts", "kind": kind, "status": "blocked", "pins": [],
+                     "summary": "Blocked · listed in the component table"})
+        renamed.update({str(m["id"]): box for m in members})
+    for firmware in firmwares[1:]:
+        members = nodes.get(str(firmware["id"])) or []
+        if not members:
+            continue
+        box = f"node_{firmware['id']}"
+        states = {str(m.get("status", "confirmed")) for m in members}
+        status = "blocked" if states == {"blocked"} else "proposed" if states - {"confirmed"} else "confirmed"
+        kept.append({"id": box, "name": str(firmware.get("name") or firmware["id"]), "kind": "node", "status": status, "pins": [],
+                     "summary": f"Second board · {len(members)} parts, {status}"})
+        renamed.update({str(m["id"]): box for m in members})
+        renamed[str(firmware["id"])] = box
+    links: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+    for link in project.manifest.get("links") or []:
+        source, target = renamed.get(str(link["from"]), str(link["from"])), renamed.get(str(link["to"]), str(link["to"]))
+        if source == target or (source, target) in seen:
+            continue
+        seen.add((source, target))
+        links.append({**link, "from": source, "to": target})
+    manifest = dict(project.manifest)
+    manifest["components"], manifest["links"] = kept, links
+    return replace(project, manifest=manifest)
 
 
 def system(project: Project, orientation: str = "LR", box_main: float = 2.0, box_cross: float = 0.9, outer_main: float = 1.65,
@@ -70,7 +127,7 @@ def system(project: Project, orientation: str = "LR", box_main: float = 2.0, box
     text: dict[str, tuple[str, str]] = {}
     for component in components:
         kind = str(component.get("kind", "other")).title()
-        text[component["id"]] = (names[component["id"]], f"{kind} · {component.get('status', 'confirmed')}")
+        text[component["id"]] = (names[component["id"]], str(component.get("summary") or f"{kind} · {component.get('status', 'confirmed')}"))
     for external in external_ids:
         text[external] = (names[external], note.get(external, ""))
     cross_size: dict[str, float] = {}

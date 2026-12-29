@@ -533,7 +533,7 @@
  },
  "projects": [
   {
-   "path": "examples_on_platformio/analog_input_potentiometer",
+   "path": "examples_on_platformio_and_circuit_studio/analog_input_potentiometer",
    "name": "Analog Input Potentiometer",
    "category": "example",
    "status": "complete",
@@ -542,7 +542,7 @@
    "components": 2
   },
   {
-   "path": "examples_on_platformio/camera_tracking",
+   "path": "examples_on_platformio_and_circuit_studio/camera_tracking",
    "name": "Camera Tracking",
    "category": "example",
    "status": "complete",
@@ -551,7 +551,7 @@
    "components": 2
   },
   {
-   "path": "examples_on_platformio/deep_sleep_wakeup",
+   "path": "examples_on_platformio_and_circuit_studio/deep_sleep_wakeup",
    "name": "Deep Sleep Wakeup",
    "category": "example",
    "status": "complete",
@@ -560,7 +560,7 @@
    "components": 2
   },
   {
-   "path": "examples_on_platformio/digital_input_output",
+   "path": "examples_on_platformio_and_circuit_studio/digital_input_output",
    "name": "Digital Input Output",
    "category": "example",
    "status": "complete",
@@ -569,7 +569,7 @@
    "components": 3
   },
   {
-   "path": "examples_on_platformio/dual_core_tasks",
+   "path": "examples_on_platformio_and_circuit_studio/dual_core_tasks",
    "name": "Dual Core Tasks",
    "category": "example",
    "status": "complete",
@@ -578,7 +578,7 @@
    "components": 2
   },
   {
-   "path": "examples_on_platformio/hall_sensor",
+   "path": "examples_on_platformio_and_circuit_studio/hall_sensor",
    "name": "Hall Sensor",
    "category": "example",
    "status": "complete",
@@ -587,7 +587,7 @@
    "components": 2
   },
   {
-   "path": "examples_on_platformio/i2c_scanner",
+   "path": "examples_on_platformio_and_circuit_studio/i2c_scanner",
    "name": "I2C Scanner",
    "category": "example",
    "status": "complete",
@@ -596,7 +596,7 @@
    "components": 1
   },
   {
-   "path": "examples_on_platformio/interrupts_and_timers",
+   "path": "examples_on_platformio_and_circuit_studio/interrupts_and_timers",
    "name": "Interrupts and Timers",
    "category": "example",
    "status": "complete",
@@ -605,7 +605,7 @@
    "components": 2
   },
   {
-   "path": "examples_on_platformio/preferences_flash_storage",
+   "path": "examples_on_platformio_and_circuit_studio/preferences_flash_storage",
    "name": "Preferences Flash Storage",
    "category": "example",
    "status": "complete",
@@ -614,7 +614,7 @@
    "components": 2
   },
   {
-   "path": "examples_on_platformio/pwm_led_fade",
+   "path": "examples_on_platformio_and_circuit_studio/pwm_led_fade",
    "name": "PWM LED Fade",
    "category": "example",
    "status": "complete",
@@ -623,7 +623,7 @@
    "components": 2
   },
   {
-   "path": "examples_on_platformio/stepper_motor_control",
+   "path": "examples_on_platformio_and_circuit_studio/stepper_motor_control",
    "name": "Stepper Motor Control",
    "category": "example",
    "status": "complete",
@@ -632,7 +632,7 @@
    "components": 2
   },
   {
-   "path": "examples_on_platformio/touch_sensor",
+   "path": "examples_on_platformio_and_circuit_studio/touch_sensor",
    "name": "Touch Sensor",
    "category": "example",
    "status": "complete",
@@ -641,7 +641,7 @@
    "components": 2
   },
   {
-   "path": "examples_on_platformio/ultrasonic_distance",
+   "path": "examples_on_platformio_and_circuit_studio/ultrasonic_distance",
    "name": "Ultrasonic Distance",
    "category": "example",
    "status": "complete",
@@ -650,7 +650,7 @@
    "components": 1
   },
   {
-   "path": "applications_on_platformio/face_rotation_tracking_camera",
+   "path": "applications_on_platformio_and_circuit_studio/face_rotation_tracking_camera",
    "name": "Face Rotation Tracking Camera",
    "category": "application",
    "status": "complete",
@@ -659,7 +659,7 @@
    "components": 3
   },
   {
-   "path": "applications_on_platformio/smart_home_touch_control",
+   "path": "applications_on_platformio_and_circuit_studio/smart_home_touch_control",
    "name": "Smart Home Touch and Web Control",
    "category": "application",
    "status": "bench-development",
@@ -668,7 +668,7 @@
    "components": 3
   },
   {
-   "path": "open_source_projects/nanokit_drone_4x_quadcopter",
+   "path": "open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter",
    "name": "NanoKit Drone 4X",
    "category": "open_source",
    "status": "bench-development",
@@ -677,7 +677,7 @@
    "components": 21
   },
   {
-   "path": "graduation_projects/01_line_following_robot",
+   "path": "graduation_projects_for_universities_and_institutes/01_line_following_robot",
    "name": "Line-Following Mobile Robot",
    "category": "graduation",
    "status": "bench-development",
@@ -686,7 +686,7 @@
    "components": 5
   },
   {
-   "path": "graduation_projects/02_obstacle_avoidance_robot",
+   "path": "graduation_projects_for_universities_and_institutes/02_obstacle_avoidance_robot",
    "name": "Ultrasonic Obstacle-Avoidance Robot",
    "category": "graduation",
    "status": "bench-development",
@@ -695,7 +695,7 @@
    "components": 6
   },
   {
-   "path": "graduation_projects/03_vision_lane_following_robot",
+   "path": "graduation_projects_for_universities_and_institutes/03_vision_lane_following_robot",
    "name": "Camera-Based Lane-Following Robot",
    "category": "graduation",
    "status": "bench-development",
@@ -704,7 +704,7 @@
    "components": 5
   },
   {
-   "path": "graduation_projects/04_maze_mapping_robot",
+   "path": "graduation_projects_for_universities_and_institutes/04_maze_mapping_robot",
    "name": "Maze-Mapping and Navigation Robot",
    "category": "graduation",
    "status": "bench-development",
@@ -713,7 +713,7 @@
    "components": 6
   },
   {
-   "path": "graduation_projects/05_cnc_xy_plotter",
+   "path": "graduation_projects_for_universities_and_institutes/05_cnc_xy_plotter",
    "name": "Two-Axis CNC Pen Plotter",
    "category": "graduation",
    "status": "bench-development",
@@ -722,7 +722,7 @@
    "components": 4
   },
   {
-   "path": "graduation_projects/06_cnc_digital_twin",
+   "path": "graduation_projects_for_universities_and_institutes/06_cnc_digital_twin",
    "name": "Three-Axis CNC Digital Twin",
    "category": "graduation",
    "status": "bench-development",
@@ -731,7 +731,7 @@
    "components": 3
   },
   {
-   "path": "graduation_projects/07_smart_greenhouse",
+   "path": "graduation_projects_for_universities_and_institutes/07_smart_greenhouse",
    "name": "Smart Greenhouse and Irrigation System",
    "category": "graduation",
    "status": "bench-development",
@@ -740,7 +740,7 @@
    "components": 4
   },
   {
-   "path": "graduation_projects/08_industrial_condition_monitor",
+   "path": "graduation_projects_for_universities_and_institutes/08_industrial_condition_monitor",
    "name": "Industrial Motor Condition Monitoring",
    "category": "graduation",
    "status": "bench-development",
@@ -749,7 +749,7 @@
    "components": 3
   },
   {
-   "path": "graduation_projects/09_smart_energy_monitor",
+   "path": "graduation_projects_for_universities_and_institutes/09_smart_energy_monitor",
    "name": "Smart Low-Voltage Energy Monitoring",
    "category": "graduation",
    "status": "bench-development",
@@ -758,13 +758,22 @@
    "components": 2
   },
   {
-   "path": "graduation_projects/10_smart_conveyor_sorter",
+   "path": "graduation_projects_for_universities_and_institutes/10_smart_conveyor_sorter",
    "name": "Smart Conveyor and Object Sorting System",
    "category": "graduation",
    "status": "bench-development",
    "summary": "Miniature conveyor that detects each object, classifies its colour against learned references and sets a servo gate so the object leaves the belt into its bin.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
    "components": 6
+  },
+  {
+   "path": "graduation_projects_for_universities_and_institutes/nanokit_drone_4x",
+   "name": "NanoKit Drone 4X - Academic Edition",
+   "category": "graduation",
+   "status": "bench-development",
+   "summary": "Graduation project on the open-source NanoKit Drone 4X - flight controller, Flight Deck and camera node - with an editable thesis and presentation.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 21
   }
  ]
 }

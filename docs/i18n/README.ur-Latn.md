@@ -72,12 +72,12 @@ Repository ke bunyadi qawaid, taraqqi ke model, examples ke mayaar, documentatio
 ## <img src="../../assets/icons/fluent/rocket.png" width="28" alt=""> Jaldi Shuru Karein
 
 1. [VS Code](https://code.visualstudio.com/) ke saath [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) extension install karein, ya phir PlatformIO Core CLI install kar lein.
-2. Repository clone karein aur koi example kholein. Sab se pehle [`digital_input_output`](../../examples_on_platformio/digital_input_output/) azmaayein: is mein ek button, ek LED aur board par laga hua onboard LED istemal hota hai.
+2. Repository clone karein aur koi example kholein. Sab se pehle [`digital_input_output`](../../examples_on_platformio_and_circuit_studio/digital_input_output/) azmaayein: is mein ek button, ek LED aur board par laga hua onboard LED istemal hota hai.
 3. NanoKit ko USB se connect karein, phir build aur upload karein aur Serial Monitor kholein:
 
 ```bash
 git clone https://github.com/ProAmineOfficial/NanoKit-ESP32.git
-cd NanoKit-ESP32/examples_on_platformio/digital_input_output
+cd NanoKit-ESP32/examples_on_platformio_and_circuit_studio/digital_input_output
 pio run --target upload
 pio device monitor -b 115200
 ```
@@ -88,10 +88,10 @@ Har project ki README mein parts ki fehrist, NanoKit pin table, wiring ki tartee
 
 | Path | Maqsad |
 |---|---|
-| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | User interface ke baghair markooz PlatformIO examples: har example mein board ka ek feature, ek sensor ya ek module. |
-| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | User interface wali mukammal applications, maslan aisi web apps jo khud NanoKit serve karta hai aur jin mein buttons, sliders aur dashboards hote hain. |
-| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | NanoKit Drone 4X jaise baray aur original NanoKit projects, saath hi community, contributors, showcase aur hackathon ke hisse. |
-| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | Universities aur institutes ke liye yaksan engineering project workspaces, PlatformIO aur Circuit Studio integration ke sath. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio_and_circuit_studio/README.md) | User interface ke baghair markooz PlatformIO examples: har example mein board ka ek feature, ek sensor ya ek module. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio_and_circuit_studio/README.md) | User interface wali mukammal applications, maslan aisi web apps jo khud NanoKit serve karta hai aur jin mein buttons, sliders aur dashboards hote hain. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects_on_platformio_and_circuit_studio/README.md) | NanoKit Drone 4X jaise baray aur original NanoKit projects, saath hi community, contributors, showcase aur hackathon ke hisse. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects_for_universities_and_institutes/README.md) | Universities aur institutes ke liye yaksan engineering project workspaces, PlatformIO aur Circuit Studio integration ke sath. |
 | `tutorials/` | Beginner se advanced level tak tutorials, project guides aur video links ki fehristen. |
 | `articles/` | Embedded systems, IoT, AI, robotics, PlatformIO, NanoKit aur UMT par technical articles. |
 | `docs/` | Shuruaat, installation, hardware, software, API, troubleshooting, roadmap, architecture aur tarjume. |
@@ -110,9 +110,9 @@ Har example, application, open-source project aur graduation project apna hardwa
 - har project ki README mein NanoKit pin table aur har `docs/Wiring.md` mein connection table,
 - `.genius/VALIDATION_REPORT.md`, jis mein check kiye gaye qawaid, nataij aur code se liye gaye saboot shamil hote hain.
 
-![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
+![NanoKit Circuit View](../../applications_on_platformio_and_circuit_studio/smart_home_touch_control/images/circuit-view.svg)
 
-Internal flash wala pin, sirf input wale pin par output, level shifting ke baghair 5 V signal, ya aisa manifest jo code se mel na khata ho: in mein se koi bhi cheez commit aur pull request dono ko rok deti hai. Reference project [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/) hai. Schema aur qawaid: [`tools/genius/README.md`](../../tools/genius/README.md). Design ka record: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
+Internal flash wala pin, sirf input wale pin par output, level shifting ke baghair 5 V signal, ya aisa manifest jo code se mel na khata ho: in mein se koi bhi cheez commit aur pull request dono ko rok deti hai. Reference project [`examples_on_platformio_and_circuit_studio/ultrasonic_distance/`](../../examples_on_platformio_and_circuit_studio/ultrasonic_distance/) hai. Schema aur qawaid: [`tools/genius/README.md`](../../tools/genius/README.md). Design ka record: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
 
 ## <img src="../../assets/icons/fluent/bar-chart.png" width="28" alt=""> Khud-kaar Tayyar Hone Wale Indexes
 
@@ -157,7 +157,7 @@ flowchart TD
 
 ## <img src="../../assets/icons/fluent/helicopter.png" width="28" alt=""> Numayan Open-Source Project
 
-[NanoKit Drone 4X (Quadcopter)](../../open_source_projects/nanokit_drone_4x_quadcopter/README.md) is repository mein Quad-X flight control ka reference project hai, jis mein hifazat ko sab se pehle rakha gaya hai. Ek NanoKit flight controller 250 Hz ka control loop chalata hai jis mein Quad-X motor mixing aur safety gates shamil hain, browser mein chalne wala Flight Deck Wi-Fi aur WebSocket ke zariye connect hota hai, aur doosra NanoKit ek alag-thalag camera aur audio payload chalata hai jis ka motors par koi ikhtiyar nahi hota. Project abhi bench development ke marhale mein hai: jab tak ESC protocol ki tasdeeq nahi ho jati, propellers utaray hue rehte hain aur motor output mehfooz kam-az-kam satah par rehta hai.
+[NanoKit Drone 4X (Quadcopter)](../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/README.md) is repository mein Quad-X flight control ka reference project hai, jis mein hifazat ko sab se pehle rakha gaya hai. Ek NanoKit flight controller 250 Hz ka control loop chalata hai jis mein Quad-X motor mixing aur safety gates shamil hain, browser mein chalne wala Flight Deck Wi-Fi aur WebSocket ke zariye connect hota hai, aur doosra NanoKit ek alag-thalag camera aur audio payload chalata hai jis ka motors par koi ikhtiyar nahi hota. Project abhi bench development ke marhale mein hai: jab tak ESC protocol ki tasdeeq nahi ho jati, propellers utaray hue rehte hain aur motor output mehfooz kam-az-kam satah par rehta hai.
 
 ## <img src="../../assets/icons/fluent/check-mark-button.png" width="28" alt=""> Mayaar ka Muahida
 

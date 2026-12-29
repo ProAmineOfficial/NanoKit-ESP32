@@ -9,6 +9,7 @@ Software architecture and tooling documentation for NanoKit-ESP32.
 | Document | Purpose |
 |---|---|
 | [PlatformIO Example Standard](platformio-example-standard.md) | Required structure, documentation, GPIO mapping, code quality, and Definition of Done for every official PlatformIO example. |
+| [Hardware Debugging with PlatformIO](hardware-debugging.md) | What breakpoints and single steps need on the NanoKit (a JTAG probe, four pins, PlatformIO), which projects occupy those pins, and why Circuit Studio offers Guided Debug and Live Trace instead. Not tested on hardware. |
 
 ## Firmware Baseline
 

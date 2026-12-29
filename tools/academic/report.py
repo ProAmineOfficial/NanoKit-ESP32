@@ -124,7 +124,7 @@ def build(project: Project, target: Path, circuit_view: Path | None) -> Path:
     doc.para(f"Figure {doc.figures + 1} shows the system as blocks: inputs above the controller, outputs below it, and the parts outside "
              "the board next to the component they connect to. A dashed outline marks a part that is proposed and still has to be "
              "verified on the bench.", mark_fields=False)
-    diagram = blocks.system(project, "TB", box_cross=1.45, gap_main=0.42, gap_cross=0.14, size=8.5)
+    diagram = blocks.system(blocks.summarised(project), "TB", box_cross=1.45, gap_main=0.42, gap_cross=0.14, size=8.5)
     factor = min(1.0, TEXT_WIDTH / diagram.width)
     doc.figure(scene.to_png(diagram, work / "system.png"), diagram.width * factor, f"System block diagram of {project.title}")
     rows = []
@@ -168,7 +168,8 @@ def build(project: Project, target: Path, circuit_view: Path | None) -> Path:
     doc.numbers([str(item) for item in sheet.get("wiring_order") or []])
 
     doc.heading("8 Software architecture", 1)
-    doc.para("The firmware separates decisions from hardware access. The decision logic lives in a header under `include/` that does not "
+    doc.para(str(sheet["software"]).strip() if sheet.get("software") else
+             "The firmware separates decisions from hardware access. The decision logic lives in a header under `include/` that does not "
              "touch any pin, so the same code runs on the board and in a test program on a computer. `src/main.cpp` owns the pins, the "
              "timing and the states." + (" The web interface is a set of separate files in `web_control/`, stored on the board in a LittleFS "
                                          "partition and served by the firmware; no file is loaded from the internet." if project.web else ""))

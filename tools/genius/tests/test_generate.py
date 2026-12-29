@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "tools" / "genius"))
 
 import generate  # noqa: E402  (imported after sys.path tweak)
 
-TMP = ROOT / "examples_on_platformio" / "zz_genius_selftest"
+TMP = ROOT / "examples_on_platformio_and_circuit_studio" / "zz_genius_selftest"
 
 
 def _write_project(manifest: str, source: str = "") -> generate.Project:

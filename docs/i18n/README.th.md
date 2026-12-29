@@ -72,12 +72,12 @@
 ## <img src="../../assets/icons/fluent/rocket.png" width="28" alt=""> เริ่มต้นอย่างรวดเร็ว
 
 1. ติดตั้ง [VS Code](https://code.visualstudio.com/) พร้อมส่วนขยาย [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) หรือติดตั้ง PlatformIO Core CLI
-2. โคลนรีโพสิทอรีแล้วเปิดตัวอย่าง ตัวอย่างแรกที่แนะนำให้ลองคือ [`digital_input_output`](../../examples_on_platformio/digital_input_output/) ซึ่งใช้ปุ่มกดหนึ่งปุ่ม LED หนึ่งดวง และ LED บนบอร์ด
+2. โคลนรีโพสิทอรีแล้วเปิดตัวอย่าง ตัวอย่างแรกที่แนะนำให้ลองคือ [`digital_input_output`](../../examples_on_platformio_and_circuit_studio/digital_input_output/) ซึ่งใช้ปุ่มกดหนึ่งปุ่ม LED หนึ่งดวง และ LED บนบอร์ด
 3. เชื่อมต่อ NanoKit ผ่าน USB จากนั้นบิลด์ อัปโหลด และเปิด Serial Monitor:
 
 ```bash
 git clone https://github.com/ProAmineOfficial/NanoKit-ESP32.git
-cd NanoKit-ESP32/examples_on_platformio/digital_input_output
+cd NanoKit-ESP32/examples_on_platformio_and_circuit_studio/digital_input_output
 pio run --target upload
 pio device monitor -b 115200
 ```
@@ -88,10 +88,10 @@ README ของทุกโปรเจกต์จะระบุรายก�
 
 | พาธ | วัตถุประสงค์ |
 |---|---|
-| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | ตัวอย่าง PlatformIO ที่เน้นเฉพาะเรื่องและไม่มีส่วนติดต่อผู้ใช้ โดยแต่ละตัวอย่างครอบคลุมฟีเจอร์ของบอร์ด เซนเซอร์ หรือโมดูลเพียงอย่างเดียว |
-| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | แอปพลิเคชันที่สมบูรณ์พร้อมส่วนติดต่อผู้ใช้ เช่น เว็บแอปที่ให้บริการจาก NanoKit พร้อมปุ่ม สไลเดอร์ และแดชบอร์ด |
-| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | โปรเจกต์ต้นฉบับขนาดใหญ่ของ NanoKit เช่น NanoKit Drone 4X รวมถึงพื้นที่สำหรับชุมชน ผู้ร่วมพัฒนา ผลงานเด่น และแฮกกาธอน |
-| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | พื้นที่ทำงานโครงงานวิศวกรรมแบบรวมศูนย์สำหรับมหาวิทยาลัยและสถาบันการศึกษา พร้อมการผสานรวมกับ PlatformIO และ Circuit Studio |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio_and_circuit_studio/README.md) | ตัวอย่าง PlatformIO ที่เน้นเฉพาะเรื่องและไม่มีส่วนติดต่อผู้ใช้ โดยแต่ละตัวอย่างครอบคลุมฟีเจอร์ของบอร์ด เซนเซอร์ หรือโมดูลเพียงอย่างเดียว |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio_and_circuit_studio/README.md) | แอปพลิเคชันที่สมบูรณ์พร้อมส่วนติดต่อผู้ใช้ เช่น เว็บแอปที่ให้บริการจาก NanoKit พร้อมปุ่ม สไลเดอร์ และแดชบอร์ด |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects_on_platformio_and_circuit_studio/README.md) | โปรเจกต์ต้นฉบับขนาดใหญ่ของ NanoKit เช่น NanoKit Drone 4X รวมถึงพื้นที่สำหรับชุมชน ผู้ร่วมพัฒนา ผลงานเด่น และแฮกกาธอน |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects_for_universities_and_institutes/README.md) | พื้นที่ทำงานโครงงานวิศวกรรมแบบรวมศูนย์สำหรับมหาวิทยาลัยและสถาบันการศึกษา พร้อมการผสานรวมกับ PlatformIO และ Circuit Studio |
 | `tutorials/` | บทเรียนตั้งแต่ระดับเริ่มต้นจนถึงขั้นสูง คู่มือโปรเจกต์ และดัชนีลิงก์วิดีโอ |
 | `articles/` | บทความเชิงเทคนิคเกี่ยวกับระบบสมองกลฝังตัว IoT, AI, หุ่นยนต์, PlatformIO, NanoKit และ UMT |
 | `docs/` | การเริ่มต้นใช้งาน การติดตั้ง ฮาร์ดแวร์ ซอฟต์แวร์ API การแก้ไขปัญหา แผนงาน สถาปัตยกรรม และงานแปล |
@@ -110,9 +110,9 @@ README ของทุกโปรเจกต์จะระบุรายก�
 - ตารางขาของ NanoKit ใน README ของแต่ละโปรเจกต์ และตารางการเชื่อมต่อในไฟล์ `docs/Wiring.md` แต่ละไฟล์
 - `.genius/VALIDATION_REPORT.md` ซึ่งระบุกฎที่ตรวจสอบ สิ่งที่ตรวจพบ และหลักฐานจากโค้ด
 
-![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
+![NanoKit Circuit View](../../applications_on_platformio_and_circuit_studio/smart_home_touch_control/images/circuit-view.svg)
 
-หากมีขาที่ไปใช้แฟลชภายใน มีการกำหนดเอาต์พุตบนขาที่เป็นอินพุตอย่างเดียว มีสัญญาณ 5 V ที่ไม่ผ่านการแปลงระดับแรงดัน หรือแมนิเฟสต์ไม่ตรงกับโค้ด คอมมิตและพูลรีเควสต์จะถูกหยุดไว้ โปรเจกต์อ้างอิงคือ [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/) สคีมาและกฎ: [`tools/genius/README.md`](../../tools/genius/README.md) บันทึกการออกแบบ: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md)
+หากมีขาที่ไปใช้แฟลชภายใน มีการกำหนดเอาต์พุตบนขาที่เป็นอินพุตอย่างเดียว มีสัญญาณ 5 V ที่ไม่ผ่านการแปลงระดับแรงดัน หรือแมนิเฟสต์ไม่ตรงกับโค้ด คอมมิตและพูลรีเควสต์จะถูกหยุดไว้ โปรเจกต์อ้างอิงคือ [`examples_on_platformio_and_circuit_studio/ultrasonic_distance/`](../../examples_on_platformio_and_circuit_studio/ultrasonic_distance/) สคีมาและกฎ: [`tools/genius/README.md`](../../tools/genius/README.md) บันทึกการออกแบบ: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md)
 
 ## <img src="../../assets/icons/fluent/bar-chart.png" width="28" alt=""> ดัชนีที่สร้างขึ้นอัตโนมัติ
 
@@ -157,7 +157,7 @@ flowchart TD
 
 ## <img src="../../assets/icons/fluent/helicopter.png" width="28" alt=""> โปรเจกต์โอเพนซอร์สเด่น
 
-[NanoKit Drone 4X (ควอดคอปเตอร์)](../../open_source_projects/nanokit_drone_4x_quadcopter/README.md) คือโปรเจกต์อ้างอิงด้านการควบคุมการบินแบบ Quad-X ของรีโพสิทอรีนี้ ซึ่งยึดความปลอดภัยเป็นอันดับแรก NanoKit ที่ทำหน้าที่เป็นตัวควบคุมการบินจะรันลูปควบคุมที่ 250 Hz พร้อมการผสมสัญญาณมอเตอร์แบบ Quad-X และเกตความปลอดภัย Flight Deck บนเบราว์เซอร์เชื่อมต่อผ่าน Wi-Fi และ WebSocket และ NanoKit ตัวที่สองทำหน้าที่ควบคุมเพย์โหลดกล้องและเสียงที่แยกเป็นอิสระโดยไม่มีสิทธิ์ควบคุมมอเตอร์ใด ๆ ขณะนี้โปรเจกต์อยู่ในขั้นพัฒนาบนโต๊ะทดสอบ ใบพัดจะถูกถอดออกไว้ และเอาต์พุตมอเตอร์จะคงอยู่ที่ค่าต่ำสุดที่ปลอดภัยจนกว่าจะตรวจสอบโปรโตคอล ESC เรียบร้อยแล้ว
+[NanoKit Drone 4X (ควอดคอปเตอร์)](../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/README.md) คือโปรเจกต์อ้างอิงด้านการควบคุมการบินแบบ Quad-X ของรีโพสิทอรีนี้ ซึ่งยึดความปลอดภัยเป็นอันดับแรก NanoKit ที่ทำหน้าที่เป็นตัวควบคุมการบินจะรันลูปควบคุมที่ 250 Hz พร้อมการผสมสัญญาณมอเตอร์แบบ Quad-X และเกตความปลอดภัย Flight Deck บนเบราว์เซอร์เชื่อมต่อผ่าน Wi-Fi และ WebSocket และ NanoKit ตัวที่สองทำหน้าที่ควบคุมเพย์โหลดกล้องและเสียงที่แยกเป็นอิสระโดยไม่มีสิทธิ์ควบคุมมอเตอร์ใด ๆ ขณะนี้โปรเจกต์อยู่ในขั้นพัฒนาบนโต๊ะทดสอบ ใบพัดจะถูกถอดออกไว้ และเอาต์พุตมอเตอร์จะคงอยู่ที่ค่าต่ำสุดที่ปลอดภัยจนกว่าจะตรวจสอบโปรโตคอล ESC เรียบร้อยแล้ว
 
 ## <img src="../../assets/icons/fluent/check-mark-button.png" width="28" alt=""> ข้อตกลงด้านคุณภาพ
 

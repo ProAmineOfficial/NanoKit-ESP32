@@ -26,6 +26,10 @@ jobs:
         run: python tools/web_control.py
       - name: Check that the academic packages of the graduation projects match their sources
         run: python tools/academic_package.py --check
+      - name: Check the links between source and circuit (Code panel, Guided Debug, Live Trace)
+        # Fails on a place in a nanokit.trace.yaml that is no longer found once in the source, on a live trace
+        # rule that does not match its own example, and on a coverage table that is out of date.
+        run: python tools/source_index.py --check
 
   refresh:
     name: Regenerate diagrams, tables, and indexes
@@ -45,14 +49,16 @@ jobs:
         run: python tools/genius/generate.py
       - name: Regenerate repository index and catalogs
         run: python tools/update_repository_index.py
+      - name: Regenerate the coverage table of the Code panel
+        run: python tools/source_index.py --out "$RUNNER_TEMP/code-index"
       - name: Commit generated repository updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md REPOSITORY_TREE.md REPOSITORY_INDEX.md \
-            examples_on_platformio/README.md open_source_projects/README.md \
-            applications_on_platformio/README.md graduation_projects/README.md \
-            docs/roadmap/README.md docs/roadmap/project-backlog.md docs/circuit-studio/studio-data.json
+            examples_on_platformio_and_circuit_studio/README.md open_source_projects_on_platformio_and_circuit_studio/README.md \
+            applications_on_platformio_and_circuit_studio/README.md graduation_projects_for_universities_and_institutes/README.md \
+            docs/roadmap/README.md docs/roadmap/project-backlog.md docs/circuit-studio/studio-data.json docs/circuit-studio/coverage.md
           for manifest in $(find . -name nanokit.yaml -not -path './.git/*' -not -path '*/.pio/*'); do
             project=$(dirname "$manifest")
             git add "$project/README.md" "$project/.genius" "$project/images/connection-diagram.md" "$project/images/system-diagram.md" "$project/images/circuit-view.svg" 2>/dev/null || true

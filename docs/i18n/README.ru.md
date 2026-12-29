@@ -72,12 +72,12 @@
 ## <img src="../../assets/icons/fluent/rocket.png" width="28" alt=""> Быстрый старт
 
 1. Установите [VS Code](https://code.visualstudio.com/) с расширением [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) или PlatformIO Core CLI.
-2. Клонируйте репозиторий и откройте пример. Начните с [`digital_input_output`](../../examples_on_platformio/digital_input_output/): кнопка, LED и встроенный LED платы.
+2. Клонируйте репозиторий и откройте пример. Начните с [`digital_input_output`](../../examples_on_platformio_and_circuit_studio/digital_input_output/): кнопка, LED и встроенный LED платы.
 3. Подключите NanoKit по USB, затем соберите проект, загрузите прошивку и откройте Serial Monitor:
 
 ```bash
 git clone https://github.com/ProAmineOfficial/NanoKit-ESP32.git
-cd NanoKit-ESP32/examples_on_platformio/digital_input_output
+cd NanoKit-ESP32/examples_on_platformio_and_circuit_studio/digital_input_output
 pio run --target upload
 pio device monitor -b 115200
 ```
@@ -88,10 +88,10 @@ pio device monitor -b 115200
 
 | Путь | Назначение |
 |---|---|
-| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | Узконаправленные примеры для PlatformIO без пользовательского интерфейса: одна функция платы, один датчик или модуль на пример. |
-| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | Законченные приложения с пользовательским интерфейсом, например веб-приложения, которые раздаёт сама плата NanoKit, с кнопками, ползунками и панелями мониторинга. |
-| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | Более крупные оригинальные проекты NanoKit, такие как NanoKit Drone 4X, а также разделы для сообщества, участников, демонстраций и хакатонов. |
-| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | Единые рабочие пространства инженерных проектов для университетов и институтов с интеграцией PlatformIO и Circuit Studio. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio_and_circuit_studio/README.md) | Узконаправленные примеры для PlatformIO без пользовательского интерфейса: одна функция платы, один датчик или модуль на пример. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio_and_circuit_studio/README.md) | Законченные приложения с пользовательским интерфейсом, например веб-приложения, которые раздаёт сама плата NanoKit, с кнопками, ползунками и панелями мониторинга. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects_on_platformio_and_circuit_studio/README.md) | Более крупные оригинальные проекты NanoKit, такие как NanoKit Drone 4X, а также разделы для сообщества, участников, демонстраций и хакатонов. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects_for_universities_and_institutes/README.md) | Единые рабочие пространства инженерных проектов для университетов и институтов с интеграцией PlatformIO и Circuit Studio. |
 | `tutorials/` | Учебные материалы от начального до продвинутого уровня, руководства по проектам и указатели ссылок на видео. |
 | `articles/` | Технические статьи о встраиваемых системах, IoT, ИИ, робототехнике, PlatformIO, NanoKit и UMT. |
 | `docs/` | Начало работы, установка, аппаратная часть, программное обеспечение, API, устранение неполадок, дорожная карта, архитектура и переводы. |
@@ -110,9 +110,9 @@ pio device monitor -b 115200
 - таблицу выводов NanoKit в README каждого проекта и таблицу подключений в каждом `docs/Wiring.md`,
 - `.genius/VALIDATION_REPORT.md` с перечнем проверенных правил, найденных проблем и подтверждений из кода.
 
-![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
+![NanoKit Circuit View](../../applications_on_platformio_and_circuit_studio/smart_home_touch_control/images/circuit-view.svg)
 
-Вывод, занятый внутренней флеш-памятью, выход на выводе, работающем только на вход, сигнал 5 В без преобразования уровней или манифест, расходящийся с кодом, блокируют коммит и pull request. Эталонный проект — [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/). Схема манифеста и правила: [`tools/genius/README.md`](../../tools/genius/README.md). Проектное описание: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
+Вывод, занятый внутренней флеш-памятью, выход на выводе, работающем только на вход, сигнал 5 В без преобразования уровней или манифест, расходящийся с кодом, блокируют коммит и pull request. Эталонный проект — [`examples_on_platformio_and_circuit_studio/ultrasonic_distance/`](../../examples_on_platformio_and_circuit_studio/ultrasonic_distance/). Схема манифеста и правила: [`tools/genius/README.md`](../../tools/genius/README.md). Проектное описание: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
 
 ## <img src="../../assets/icons/fluent/bar-chart.png" width="28" alt=""> Генерируемые индексы
 
@@ -157,7 +157,7 @@ flowchart TD
 
 ## <img src="../../assets/icons/fluent/helicopter.png" width="28" alt=""> Избранный проект с открытым исходным кодом
 
-[NanoKit Drone 4X (квадрокоптер)](../../open_source_projects/nanokit_drone_4x_quadcopter/README.md) — эталонный проект системы управления полётом Quad-X в этом репозитории, где безопасность стоит на первом месте. Полётный контроллер на NanoKit выполняет контур управления с частотой 250 Гц, микширование моторов Quad-X и защитные блокировки, браузерный Flight Deck подключается по Wi-Fi и WebSocket, а вторая плата NanoKit управляет изолированной полезной нагрузкой — камерой и звуком — без какого-либо доступа к моторам. Проект находится на стадии стендовой разработки: пропеллеры сняты, а выход на моторы удерживается на безопасном минимуме, пока протокол ESC не будет проверен.
+[NanoKit Drone 4X (квадрокоптер)](../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/README.md) — эталонный проект системы управления полётом Quad-X в этом репозитории, где безопасность стоит на первом месте. Полётный контроллер на NanoKit выполняет контур управления с частотой 250 Гц, микширование моторов Quad-X и защитные блокировки, браузерный Flight Deck подключается по Wi-Fi и WebSocket, а вторая плата NanoKit управляет изолированной полезной нагрузкой — камерой и звуком — без какого-либо доступа к моторам. Проект находится на стадии стендовой разработки: пропеллеры сняты, а выход на моторы удерживается на безопасном минимуме, пока протокол ESC не будет проверен.
 
 ## <img src="../../assets/icons/fluent/check-mark-button.png" width="28" alt=""> Контракт качества
 

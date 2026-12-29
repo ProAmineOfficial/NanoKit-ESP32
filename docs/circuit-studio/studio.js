@@ -6,19 +6,29 @@
 // select a wire, a part or a pad, or step through the wiring one wire at a time.
 // The picture itself is produced by tools/genius/circuit_view.py; this page only reads the data-*
 // attributes that the generator writes on every wire, card and pad. It draws nothing of its own.
+// The Code panel, Guided Debug and Live Trace (code-debug.js) use the small interface at the end of this
+// file: they ask for a set of wires and parts to be shown, and they are told what the visitor selected.
 
 (() => {
   "use strict";
 
   const REPOSITORY = "https://github.com/ProAmineOfficial/NanoKit-ESP32";
   const RAW_FILES = "https://raw.githubusercontent.com/ProAmineOfficial/NanoKit-ESP32/main/";
-  const DEFAULT_PROJECT = "applications_on_platformio/smart_home_touch_control";
+  const DEFAULT_PROJECT = "applications_on_platformio_and_circuit_studio/smart_home_touch_control";
   const AREAS = [
-    ["examples_on_platformio", "Examples on PlatformIO & Circuit Studio"],
-    ["applications_on_platformio", "Applications on PlatformIO & Circuit Studio"],
-    ["open_source_projects", "Open Source Projects on PlatformIO & Circuit Studio"],
-    ["graduation_projects", "Graduation Projects for Universities and Institutes"],
+    ["examples_on_platformio_and_circuit_studio", "Examples on PlatformIO & Circuit Studio"],
+    ["applications_on_platformio_and_circuit_studio", "Applications on PlatformIO & Circuit Studio"],
+    ["open_source_projects_on_platformio_and_circuit_studio", "Open Source Projects on PlatformIO & Circuit Studio"],
+    ["graduation_projects_for_universities_and_institutes", "Graduation Projects for Universities and Institutes"],
   ];
+  // Directory names used until 2026-12-29. A link that still carries one of them keeps working:
+  // the address is rewritten to the current name (docs/roadmap/directory-migration.md).
+  const FORMER_AREAS = {
+    ["examples_on_" + "platformio"]: AREAS[0][0],
+    ["applications_on_" + "platformio"]: AREAS[1][0],
+    ["open_source_" + "projects"]: AREAS[2][0],
+    ["graduation_" + "projects"]: AREAS[3][0],
+  };
   const SIGNALS = {
     out: "signal from the board",
     in: "signal to the board",
@@ -81,6 +91,7 @@
     wires: [],           // one record per wire, in wiring order
     sections: 1,         // boards in the picture (a project can have several firmware targets)
     selection: null,     // {kind: "wire", index} | {kind: "pin", pin} | {kind: "part", id, section}
+                         // | {kind: "set", wires: [index], parts: [{id, section}], title, origin} from the Code panel
     hover: null,         // wire record under the pointer
     step: -1,            // last wire shown by the stepper
     zoom: 0,             // index into ZOOM_LEVELS
@@ -216,6 +227,7 @@
         board: (section && section.dataset.node) || "",
         order: Number(element.dataset.order) || 0,
         pin: Number(element.dataset.pin),
+        gpio: element.dataset.gpio === undefined ? null : Number(element.dataset.gpio),
         label: element.dataset.label || "pin",
         partId: element.dataset.component || "",
         part: (card && card.dataset.name) || element.dataset.component || "part",
@@ -275,6 +287,7 @@
     if (!selection) return [];
     if (selection.kind === "wire") return [state.wires[selection.index]].filter(Boolean);
     if (selection.kind === "pin") return state.wires.filter((wire) => wire.pin === selection.pin);
+    if (selection.kind === "set") return selection.wires.map((index) => state.wires[index]).filter(Boolean);
     return state.wires.filter((wire) => wire.partId === selection.id && wire.section === selection.section);
   }
 
@@ -288,6 +301,23 @@
       const current = ui.steps.querySelector('[aria-current="step"]');
       if (current) current.scrollIntoView({ block: "nearest" });
     }
+    document.dispatchEvent(new CustomEvent("cs:select", { detail: describeSelection() }));
+  }
+
+  // The selection in the words of the manifest (component id, pin name, GPIO, firmware node), for the Code panel.
+  const plain = (wire) => ({ part: wire.partId, partName: wire.part, label: wire.label, pin: wire.pin, gpio: wire.gpio, board: wire.board, status: wire.status });
+  function describeSelection() {
+    const selection = state.selection;
+    if (!selection) return null;
+    const sections = state.svg ? [...state.svg.querySelectorAll(".section")] : [];
+    const board = (index) => (sections[index] && sections[index].dataset.node) || "";
+    return {
+      kind: selection.kind,
+      origin: selection.origin || "circuit",
+      wires: focusedWires().map(plain),
+      part: selection.kind === "part" ? { id: selection.id, board: board(selection.section) } : null,
+      pin: selection.kind === "pin" ? selection.pin : null,
+    };
   }
 
   function wireSentence(wire) {
@@ -309,6 +339,12 @@
       if (selection && selection.kind === "part" && !state.hover) {
         const section = svg.querySelectorAll(".section")[selection.section] || svg;
         section.querySelectorAll(".card").forEach((card) => card.classList.toggle("on", card.dataset.component === selection.id));
+      }
+      if (selection && selection.kind === "set" && !state.hover) {
+        for (const part of selection.parts) {
+          const section = svg.querySelectorAll(".section")[part.section] || svg;
+          section.querySelectorAll(".card").forEach((card) => { if (card.dataset.component === part.id) card.classList.add("on"); });
+        }
       }
       const pins = new Set(selection && selection.kind === "pin" ? [selection.pin] : focused.map((wire) => wire.pin));
       svg.querySelectorAll(".hit").forEach((hit) => hit.classList.toggle("on", pins.has(Number(hit.dataset.pin))));
@@ -360,6 +396,19 @@
       ui.detail.append(node("p", { class: "cs-quiet", text: "Select a wire, a part, or a pad on the board to see what it is and what it is connected to." }));
       return;
     }
+    if (selection.kind === "set") {
+      const wires = focusedWires();
+      ui.detail.append(node("h3", { text: selection.title || "Shown from the code" }));
+      if (!wires.length) {
+        ui.detail.append(node("p", { class: "cs-quiet", text: "This place in the code has no wire of its own in the picture." }));
+      } else {
+        const list = node("ul");
+        for (const wire of wires) list.append(node("li", { text: `${wire.label} on ${wire.part}: ${pinName(wire.pin)}, ${SIGNALS[wire.signal] || SIGNALS.none}.` }));
+        ui.detail.append(list);
+      }
+      document.dispatchEvent(new CustomEvent("cs:detail", { detail: describeSelection() }));
+      return;
+    }
     if (selection.kind === "part") {
       const wires = focusedWires();
       const title = wires.length ? wires[0].part : selection.id;
@@ -372,6 +421,7 @@
       const list = node("ul");
       for (const wire of wires) list.append(node("li", { text: `${wire.label} to ${pinName(wire.pin)}, ${SIGNALS[wire.signal] || SIGNALS.none}.` }));
       ui.detail.append(list);
+      document.dispatchEvent(new CustomEvent("cs:detail", { detail: describeSelection() }));
       return;
     }
     const pin = pinRecord(chosenPin);
@@ -395,6 +445,8 @@
     } else {
       ui.detail.append(node("p", { class: "cs-quiet", text: "This project leaves the Pin free." }));
     }
+    // The panel shows this Pin, which under the pointer can be another one than the selected: describe what is shown.
+    document.dispatchEvent(new CustomEvent("cs:detail", { detail: { kind: "pin", origin: "circuit", wires: uses.map(plain), part: null, pin: chosenPin } }));
   }
 
   function renderSteps() {
@@ -521,17 +573,52 @@
   ui.select.addEventListener("change", () => { window.location.hash = ui.select.value; });
 
   document.addEventListener("keydown", (event) => {
-    if (event.target instanceof Element && event.target.closest("input, select, textarea")) return;
+    // Keys pressed in a field or in the Code panel belong there, also when the panel redrew the control meanwhile.
+    if (event.target instanceof Element && (!event.target.isConnected || event.target.closest("input, select, textarea, .cd-root"))) return;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === "ArrowRight") { stopPlaying(); goToStep(state.step + 1); event.preventDefault(); }
     else if (event.key === "ArrowLeft") { stopPlaying(); goToStep(state.step - 1); event.preventDefault(); }
     else if (event.key === "Escape") { stopPlaying(); select(null); }
   });
 
-  const projectFromAddress = () => decodeURIComponent(window.location.hash.replace(/^#\/?/, ""));
+  function projectFromAddress() {
+    const wanted = decodeURIComponent(window.location.hash.replace(/^#\/?/, ""));
+    const [area, ...rest] = wanted.split("/");
+    if (!FORMER_AREAS[area]) return wanted;
+    const current = [FORMER_AREAS[area], ...rest].join("/");
+    window.history.replaceState(null, "", "#" + current);   // show the current address without a second load
+    return current;
+  }
   // What is open right now, for tools that load after the first project did.
+  // Shows the wires and parts that a place in the code belongs to. `references` come from the source index:
+  // {component, pin, gpio, target}. A reference with a GPIO selects every wire on that GPIO of that board (a bus
+  // pin is shared by several parts); one with only a component selects the whole part.
+  function highlight(references, title) {
+    stopPlaying();
+    state.hover = null;
+    const sections = state.svg ? [...state.svg.querySelectorAll(".section")] : [];
+    const wires = new Set();
+    const parts = [];
+    for (const reference of references || []) {
+      const onBoard = (wire) => !reference.target || state.sections < 2 || !wire.board || wire.board === reference.target;
+      state.wires.forEach((wire, index) => {
+        if (!onBoard(wire)) return;
+        const byGpio = reference.gpio !== null && reference.gpio !== undefined && wire.gpio === reference.gpio;
+        const byName = wire.partId === reference.component && (!reference.pin || wire.label === reference.pin);
+        if (byGpio || ((reference.gpio === null || reference.gpio === undefined) && byName)) wires.add(index);
+      });
+      const section = Math.max(0, sections.findIndex((element) => element.dataset.node === reference.target));
+      if (reference.component && !parts.some((part) => part.id === reference.component && part.section === section)) parts.push({ id: reference.component, section });
+    }
+    select(parts.length || wires.size ? { kind: "set", wires: [...wires], parts, title: title || "", origin: "code" } : null);
+  }
+
   window.circuitStudio = {
     current: () => (state.project ? { path: state.project.path, name: state.project.name, view: state.svg } : null),
+    wires: () => state.wires.map((wire, index) => ({ index, part: wire.partId, partName: wire.part, label: wire.label, pin: wire.pin, gpio: wire.gpio, board: wire.board })),
+    pinName,
+    highlight,
+    clear: () => { stopPlaying(); select(null); },
   };
   window.addEventListener("hashchange", () => { if (state.data) openProject(projectFromAddress()); });
 

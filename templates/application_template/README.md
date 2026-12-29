@@ -2,7 +2,7 @@
 
 **© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
-Starting point of an application: a project in `applications_on_platformio/` that serves its own web interface from the NanoKit Integrated ESP32.
+Starting point of an application: a project in `applications_on_platformio_and_circuit_studio/` that serves its own web interface from the NanoKit Integrated ESP32.
 
 ## Web Control and Web Control App
 
@@ -28,3 +28,7 @@ board_build.filesystem = littlefs
 ```
 
 Then, from the repository root: `python tools/web_control.py --sync`, and in the project: `pio run`, `pio run -t buildfs`, `pio run -t upload`, `pio run -t uploadfs`.
+
+## Code panel of Circuit Studio
+
+An application has two ways into the same function: a control on the board and a request from the page. Show both in `nanokit.trace.yaml`, as [`smart_home_touch_control`](../../applications_on_platformio_and_circuit_studio/smart_home_touch_control/nanokit.trace.yaml) does for its lamp: one guided scenario per path, meeting at the same write to the pin, and live rules for the Serial lines the firmware prints. Run `python tools/source_index.py` after changing the firmware or the trace file. Circuit Studio explains the application; it is not its control interface, and its Code panel sends nothing to the board ([master specification, section 13](../../PROJECT_SPECIFICATION.md#13-code-guided-debug-and-live-trace-in-circuit-studio)).

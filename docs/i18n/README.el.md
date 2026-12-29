@@ -72,12 +72,12 @@
 ## <img src="../../assets/icons/fluent/rocket.png" width="28" alt=""> Γρήγορη εκκίνηση
 
 1. Εγκαταστήστε το [VS Code](https://code.visualstudio.com/) με την επέκταση [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) ή το PlatformIO Core CLI.
-2. Κλωνοποιήστε το αποθετήριο και ανοίξτε ένα παράδειγμα. Το [`digital_input_output`](../../examples_on_platformio/digital_input_output/) είναι το πρώτο που αξίζει να δοκιμάσετε: ένα κουμπί, ένα LED και το ενσωματωμένο LED της πλακέτας.
+2. Κλωνοποιήστε το αποθετήριο και ανοίξτε ένα παράδειγμα. Το [`digital_input_output`](../../examples_on_platformio_and_circuit_studio/digital_input_output/) είναι το πρώτο που αξίζει να δοκιμάσετε: ένα κουμπί, ένα LED και το ενσωματωμένο LED της πλακέτας.
 3. Συνδέστε το NanoKit μέσω USB, έπειτα μεταγλωττίστε, φορτώστε το υλικολογισμικό και ανοίξτε το Serial Monitor:
 
 ```bash
 git clone https://github.com/ProAmineOfficial/NanoKit-ESP32.git
-cd NanoKit-ESP32/examples_on_platformio/digital_input_output
+cd NanoKit-ESP32/examples_on_platformio_and_circuit_studio/digital_input_output
 pio run --target upload
 pio device monitor -b 115200
 ```
@@ -88,10 +88,10 @@ pio device monitor -b 115200
 
 | Διαδρομή | Σκοπός |
 |---|---|
-| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | Στοχευμένα παραδείγματα PlatformIO χωρίς διεπαφή χρήστη: μία λειτουργία της πλακέτας, ένας αισθητήρας ή μία μονάδα ανά παράδειγμα. |
-| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | Ολοκληρωμένες εφαρμογές με διεπαφή χρήστη, όπως διαδικτυακές εφαρμογές που εξυπηρετεί το ίδιο το NanoKit, με κουμπιά, ολισθητές και πίνακες ελέγχου. |
-| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | Μεγαλύτερα πρωτότυπα έργα NanoKit, όπως το NanoKit Drone 4X, καθώς και ενότητες για την κοινότητα, τους συνεισφέροντες, την προβολή έργων και τα hackathon. |
-| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | Ενιαίοι χώροι εργασίας για έργα μηχανικής πανεπιστημίων και ινστιτούτων, με ενσωμάτωση των PlatformIO και Circuit Studio. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio_and_circuit_studio/README.md) | Στοχευμένα παραδείγματα PlatformIO χωρίς διεπαφή χρήστη: μία λειτουργία της πλακέτας, ένας αισθητήρας ή μία μονάδα ανά παράδειγμα. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio_and_circuit_studio/README.md) | Ολοκληρωμένες εφαρμογές με διεπαφή χρήστη, όπως διαδικτυακές εφαρμογές που εξυπηρετεί το ίδιο το NanoKit, με κουμπιά, ολισθητές και πίνακες ελέγχου. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects_on_platformio_and_circuit_studio/README.md) | Μεγαλύτερα πρωτότυπα έργα NanoKit, όπως το NanoKit Drone 4X, καθώς και ενότητες για την κοινότητα, τους συνεισφέροντες, την προβολή έργων και τα hackathon. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects_for_universities_and_institutes/README.md) | Ενιαίοι χώροι εργασίας για έργα μηχανικής πανεπιστημίων και ινστιτούτων, με ενσωμάτωση των PlatformIO και Circuit Studio. |
 | `tutorials/` | Οδηγοί εκμάθησης από αρχάριο έως προχωρημένο επίπεδο, οδηγοί έργων και ευρετήρια συνδέσμων βίντεο. |
 | `articles/` | Τεχνικά άρθρα για ενσωματωμένα συστήματα, IoT, τεχνητή νοημοσύνη, ρομποτική, PlatformIO, NanoKit και UMT. |
 | `docs/` | Πρώτα βήματα, εγκατάσταση, υλικό, λογισμικό, API, αντιμετώπιση προβλημάτων, οδικός χάρτης, αρχιτεκτονική και μεταφράσεις. |
@@ -110,9 +110,9 @@ pio device monitor -b 115200
 - τον πίνακα ακροδεκτών του NanoKit στο README κάθε έργου και τον πίνακα συνδέσεων σε κάθε `docs/Wiring.md`,
 - το `.genius/VALIDATION_REPORT.md` με τους κανόνες που ελέγχθηκαν, τα ευρήματα και τα τεκμήρια από τον κώδικα.
 
-![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
+![NanoKit Circuit View](../../applications_on_platformio_and_circuit_studio/smart_home_touch_control/images/circuit-view.svg)
 
-Ένας ακροδέκτης που δεσμεύεται από την εσωτερική μνήμη flash, μια έξοδος σε ακροδέκτη μόνο εισόδου, ένα σήμα 5 V χωρίς μετατροπή στάθμης ή ένα μανιφέστο που δεν συμφωνεί με τον κώδικα σταματούν το commit και το pull request. Το έργο αναφοράς είναι το [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/). Σχήμα και κανόνες: [`tools/genius/README.md`](../../tools/genius/README.md). Τεκμηρίωση σχεδιασμού: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
+Ένας ακροδέκτης που δεσμεύεται από την εσωτερική μνήμη flash, μια έξοδος σε ακροδέκτη μόνο εισόδου, ένα σήμα 5 V χωρίς μετατροπή στάθμης ή ένα μανιφέστο που δεν συμφωνεί με τον κώδικα σταματούν το commit και το pull request. Το έργο αναφοράς είναι το [`examples_on_platformio_and_circuit_studio/ultrasonic_distance/`](../../examples_on_platformio_and_circuit_studio/ultrasonic_distance/). Σχήμα και κανόνες: [`tools/genius/README.md`](../../tools/genius/README.md). Τεκμηρίωση σχεδιασμού: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
 
 ## <img src="../../assets/icons/fluent/bar-chart.png" width="28" alt=""> Παραγόμενα ευρετήρια
 
@@ -157,7 +157,7 @@ flowchart TD
 
 ## <img src="../../assets/icons/fluent/helicopter.png" width="28" alt=""> Προτεινόμενο έργο ανοιχτού κώδικα
 
-Το [NanoKit Drone 4X (τετρακόπτερο)](../../open_source_projects/nanokit_drone_4x_quadcopter/README.md) είναι το έργο αναφοράς του αποθετηρίου για έλεγχο πτήσης Quad-X με προτεραιότητα στην ασφάλεια. Ένας ελεγκτής πτήσης NanoKit εκτελεί βρόχο ελέγχου 250 Hz με μίξη κινητήρων Quad-X και φραγμούς ασφαλείας, ένα Flight Deck στο πρόγραμμα περιήγησης συνδέεται μέσω Wi-Fi και WebSocket, και ένα δεύτερο NanoKit εκτελεί ένα απομονωμένο ωφέλιμο φορτίο κάμερας και ήχου χωρίς καμία εξουσία στους κινητήρες. Το έργο βρίσκεται σε φάση ανάπτυξης στον πάγκο: οι έλικες παραμένουν αφαιρεμένες και η έξοδος των κινητήρων μένει στο ασφαλές ελάχιστο μέχρι να επαληθευτεί το πρωτόκολλο ESC.
+Το [NanoKit Drone 4X (τετρακόπτερο)](../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/README.md) είναι το έργο αναφοράς του αποθετηρίου για έλεγχο πτήσης Quad-X με προτεραιότητα στην ασφάλεια. Ένας ελεγκτής πτήσης NanoKit εκτελεί βρόχο ελέγχου 250 Hz με μίξη κινητήρων Quad-X και φραγμούς ασφαλείας, ένα Flight Deck στο πρόγραμμα περιήγησης συνδέεται μέσω Wi-Fi και WebSocket, και ένα δεύτερο NanoKit εκτελεί ένα απομονωμένο ωφέλιμο φορτίο κάμερας και ήχου χωρίς καμία εξουσία στους κινητήρες. Το έργο βρίσκεται σε φάση ανάπτυξης στον πάγκο: οι έλικες παραμένουν αφαιρεμένες και η έξοδος των κινητήρων μένει στο ασφαλές ελάχιστο μέχρι να επαληθευτεί το πρωτόκολλο ESC.
 
 ## <img src="../../assets/icons/fluent/check-mark-button.png" width="28" alt=""> Συμβόλαιο ποιότητας
 

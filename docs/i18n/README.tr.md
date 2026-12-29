@@ -72,12 +72,12 @@ Ana depo kuralları, büyüme modeli, örnek standartları, dokümantasyon gerek
 ## <img src="../../assets/icons/fluent/rocket.png" width="28" alt=""> Hızlı Başlangıç
 
 1. [VS Code](https://code.visualstudio.com/) ile birlikte [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) eklentisini ya da PlatformIO Core CLI aracını kurun.
-2. Depoyu klonlayın ve bir örnek açın. İlk denenecek örnek [`digital_input_output`](../../examples_on_platformio/digital_input_output/): bir düğme, bir LED ve kart üzerindeki LED.
+2. Depoyu klonlayın ve bir örnek açın. İlk denenecek örnek [`digital_input_output`](../../examples_on_platformio_and_circuit_studio/digital_input_output/): bir düğme, bir LED ve kart üzerindeki LED.
 3. NanoKit'i USB ile bağlayın, ardından projeyi derleyin, karta yükleyin ve Serial Monitor'ü açın:
 
 ```bash
 git clone https://github.com/ProAmineOfficial/NanoKit-ESP32.git
-cd NanoKit-ESP32/examples_on_platformio/digital_input_output
+cd NanoKit-ESP32/examples_on_platformio_and_circuit_studio/digital_input_output
 pio run --target upload
 pio device monitor -b 115200
 ```
@@ -88,10 +88,10 @@ Her projenin README dosyası gerekli parçaları, NanoKit pin tablosunu, bağlan
 
 | Yol | Amaç |
 |---|---|
-| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | Kullanıcı arayüzü olmayan, tek konuya odaklanan PlatformIO örnekleri: her örnekte bir kart özelliği, sensör veya modül. |
-| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | Kullanıcı arayüzüne sahip eksiksiz uygulamalar; örneğin NanoKit'in kendisinin sunduğu, düğmeler, kaydırıcılar ve panolar içeren web uygulamaları. |
-| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | NanoKit Drone 4X gibi daha büyük özgün NanoKit projeleri ile topluluk, katkıda bulunanlar, vitrin ve hackathon alanları. |
-| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | Üniversiteler ve enstitüler için, PlatformIO ve Circuit Studio entegrasyonuna sahip birleşik mühendislik projesi çalışma alanları. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio_and_circuit_studio/README.md) | Kullanıcı arayüzü olmayan, tek konuya odaklanan PlatformIO örnekleri: her örnekte bir kart özelliği, sensör veya modül. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio_and_circuit_studio/README.md) | Kullanıcı arayüzüne sahip eksiksiz uygulamalar; örneğin NanoKit'in kendisinin sunduğu, düğmeler, kaydırıcılar ve panolar içeren web uygulamaları. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects_on_platformio_and_circuit_studio/README.md) | NanoKit Drone 4X gibi daha büyük özgün NanoKit projeleri ile topluluk, katkıda bulunanlar, vitrin ve hackathon alanları. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects_for_universities_and_institutes/README.md) | Üniversiteler ve enstitüler için, PlatformIO ve Circuit Studio entegrasyonuna sahip birleşik mühendislik projesi çalışma alanları. |
 | `tutorials/` | Başlangıçtan ileri seviyeye eğitimler, proje kılavuzları ve video bağlantı dizinleri. |
 | `articles/` | Gömülü sistemler, IoT, yapay zekâ, robotik, PlatformIO, NanoKit ve UMT üzerine teknik makaleler. |
 | `docs/` | Başlangıç, kurulum, donanım, yazılım, API, sorun giderme, yol haritası, mimari ve çeviriler. |
@@ -110,9 +110,9 @@ Her örnek, uygulama, açık kaynak proje ve bitirme projesi donanımını yaln�
 - her proje README dosyasındaki NanoKit pin tablosu ve her `docs/Wiring.md` dosyasındaki bağlantı tablosu,
 - kontrol edilen kuralları, bulguları ve koddan alınan kanıtları içeren `.genius/VALIDATION_REPORT.md`.
 
-![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
+![NanoKit Circuit View](../../applications_on_platformio_and_circuit_studio/smart_home_touch_control/images/circuit-view.svg)
 
-Dahili flash belleğe ayrılmış bir pin, yalnızca giriş olarak çalışabilen bir pine atanmış bir çıkış, seviye dönüştürme yapılmadan verilen 5 V sinyal veya kodla uyuşmayan bir manifest, commit'i ve pull request'i durdurur. Referans proje: [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/). Şema ve kurallar: [`tools/genius/README.md`](../../tools/genius/README.md). Tasarım kaydı: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
+Dahili flash belleğe ayrılmış bir pin, yalnızca giriş olarak çalışabilen bir pine atanmış bir çıkış, seviye dönüştürme yapılmadan verilen 5 V sinyal veya kodla uyuşmayan bir manifest, commit'i ve pull request'i durdurur. Referans proje: [`examples_on_platformio_and_circuit_studio/ultrasonic_distance/`](../../examples_on_platformio_and_circuit_studio/ultrasonic_distance/). Şema ve kurallar: [`tools/genius/README.md`](../../tools/genius/README.md). Tasarım kaydı: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
 
 ## <img src="../../assets/icons/fluent/bar-chart.png" width="28" alt=""> Üretilen Dizinler
 
@@ -157,7 +157,7 @@ flowchart TD
 
 ## <img src="../../assets/icons/fluent/helicopter.png" width="28" alt=""> Öne Çıkan Açık Kaynak Proje
 
-[NanoKit Drone 4X (Kuadkopter)](../../open_source_projects/nanokit_drone_4x_quadcopter/README.md), deponun güvenliği ön planda tutan Quad-X uçuş kontrolü referans projesidir. Bir NanoKit uçuş kontrolcüsü, Quad-X motor karıştırma ve güvenlik kilitleriyle 250 Hz'lik bir kontrol döngüsü çalıştırır; tarayıcı tabanlı Flight Deck, Wi-Fi ve WebSocket üzerinden bağlanır; ikinci bir NanoKit ise motorlar üzerinde hiçbir yetkisi olmayan, yalıtılmış bir kamera ve ses yükünü çalıştırır. Proje tezgâh geliştirme aşamasındadır: ESC protokolü doğrulanana kadar pervaneler sökülü kalır ve motor çıkışı güvenli minimum seviyede tutulur.
+[NanoKit Drone 4X (Kuadkopter)](../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/README.md), deponun güvenliği ön planda tutan Quad-X uçuş kontrolü referans projesidir. Bir NanoKit uçuş kontrolcüsü, Quad-X motor karıştırma ve güvenlik kilitleriyle 250 Hz'lik bir kontrol döngüsü çalıştırır; tarayıcı tabanlı Flight Deck, Wi-Fi ve WebSocket üzerinden bağlanır; ikinci bir NanoKit ise motorlar üzerinde hiçbir yetkisi olmayan, yalıtılmış bir kamera ve ses yükünü çalıştırır. Proje tezgâh geliştirme aşamasındadır: ESC protokolü doğrulanana kadar pervaneler sökülü kalır ve motor çıkışı güvenli minimum seviyede tutulur.
 
 ## <img src="../../assets/icons/fluent/check-mark-button.png" width="28" alt=""> Kalite Sözleşmesi
 
