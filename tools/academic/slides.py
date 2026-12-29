@@ -126,10 +126,18 @@ def build(project: Project, target: Path, circuit_view: Path | None, animations:
     slide = deck.slide("System architecture", "Walk through the blocks as they appear: controller, inputs, outputs, then the parts outside the board. "
                        "A dashed outline is a part that still has to be verified on the bench.")
     for scale in (1.3, 1.2, 1.1, 1.0, 0.93):               # The largest drawing that fits the slide.
-        diagram = blocks.system(project, "LR", box_main=2.0 * scale, box_cross=0.9 * scale, outer_main=1.65 * scale, centre_main=1.8 * scale,
+        diagram = blocks.system(blocks.summarised(project), "LR", box_main=2.0 * scale, box_cross=0.9 * scale, outer_main=1.65 * scale, centre_main=1.8 * scale,
                                 gap_main=0.75 * scale, gap_cross=0.2 * scale, size=round(12 * scale, 1))
         if diagram.width <= CONTENT_WIDTH and diagram.height <= 4.7:
             break
+    else:
+        # A project with many parts is too tall when its parts stand beside the controller: draw them above and
+        # below it instead, at the largest size that fits the slide.
+        for scale in (1.5, 1.4, 1.3, 1.2, 1.1, 1.0, 0.9):
+            diagram = blocks.system(blocks.summarised(project), "TB", box_cross=1.45 * scale, gap_main=0.42 * scale, gap_cross=0.14 * scale,
+                                    size=round(8.5 * scale, 1))
+            if diagram.width <= CONTENT_WIDTH and diagram.height <= 4.7:
+                break
     left = LEFT + max(0.0, (CONTENT_WIDTH - diagram.width) / 2)
     groups = scene.to_slide(diagram, slide.shapes, left, TOP + max(0.0, (4.75 - diagram.height) / 2), clicks=4)
     deck.text(slide.shapes, LEFT, 6.42, CONTENT_WIDTH, 0.3, [("Solid outline: confirmed by documentation · Dashed outline: proposed, to be verified on the bench", 12, False, MUTED)], name="Legend", margin=0)
@@ -189,13 +197,15 @@ def build(project: Project, target: Path, circuit_view: Path | None, animations:
     layers = ([("Web page", "web_control/ · separate HTML, CSS and JavaScript on LittleFS")] if project.web else []) + [
         ("src/main.cpp", "Pins, timing, states and the interface"), (f"include/{logic}", "Calculations and decisions, no pin access"),
         ("test/", "The same logic checked on a computer")]
+    if sheet.get("software_layers"):          # A project with its own structure names its layers in the design sheet.
+        layers = [(str(name), str(role)) for name, role in sheet["software_layers"]][:5]
     layer_width, layer_height, y = 4.9, (BOTTOM - TOP - 0.2 * (len(layers) - 1)) / len(layers), TOP
     layer_height = min(layer_height, 1.2)
     groups = []
     for index, (name, role) in enumerate(layers):
         group = slide.shapes.add_group_shape()
         group.name = f"Layer {name}"
-        dark = index == (1 if project.web else 0)
+        dark = index == (int(sheet.get("software_layer_main", 1)) if sheet.get("software_layers") else 1 if project.web else 0)
         deck.panel(group.shapes, LEFT, y, layer_width, layer_height, NAVY if dark else TINT)
         deck.text(group.shapes, LEFT + 0.2, y + 0.06, layer_width - 0.4, layer_height - 0.12,
                   [(name, 16, True, WHITE if dark else INK), (role, 14, False, "C9D6E8" if dark else MUTED)], name="Layer text", margin=0, anchor=MSO_ANCHOR.MIDDLE, spacing=2)
@@ -312,7 +322,7 @@ def build(project: Project, target: Path, circuit_view: Path | None, animations:
     slide = deck.slide("Results", "No result comes with the reference implementation. Show only values you measured yourself, with their conditions.")
     deck.panel(slide.shapes, LEFT, TOP, 6.0, BOTTOM - TOP, None, "7A8699", dashed=True, name="Chart frame")
     deck.text(slide.shapes, LEFT + 0.4, TOP + 2.0, 5.2, 1.2, [("[Insert the chart of your own measurements]", 18, False, MUTED)], name="Chart field", align=PP_ALIGN.CENTER)
-    rows = [[str(e[0]), "[Measured value and unit]", "[Yes / No]"] for e in (sheet.get("experiments") or [])[:7]]
+    rows = [[str(e[0]), "[Measured value and unit]", "[Yes / No]"] for e in (sheet.get("experiments") or [])[:8]]
     deck.table(slide, LEFT + 6.4, TOP, ["ID", "Your result", "Criterion met?"], rows, [0.8, 3.03, 1.9], 14)
 
     # --------------------------------------------------------------------------------- 15 safety and limitations

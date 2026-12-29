@@ -72,12 +72,12 @@ NanoKit ബോർഡ് വിശാലമായ UMT ഹാർഡ്‌വെയ
 ## <img src="../../assets/icons/fluent/rocket.png" width="28" alt=""> വേഗത്തിൽ തുടങ്ങാം
 
 1. [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) എക്സ്റ്റൻഷനോടുകൂടി [VS Code](https://code.visualstudio.com/) ഇൻസ്റ്റാൾ ചെയ്യുക, അല്ലെങ്കിൽ PlatformIO Core CLI ഇൻസ്റ്റാൾ ചെയ്യുക.
-2. റിപ്പോസിറ്ററി ക്ലോൺ ചെയ്ത് ഒരു ഉദാഹരണം തുറക്കുക. ആദ്യം പരീക്ഷിക്കേണ്ടത് [`digital_input_output`](../../examples_on_platformio/digital_input_output/) ആണ്: ഒരു ബട്ടൺ, ഒരു LED, ബോർഡിൽത്തന്നെയുള്ള ഓൺബോർഡ് LED.
+2. റിപ്പോസിറ്ററി ക്ലോൺ ചെയ്ത് ഒരു ഉദാഹരണം തുറക്കുക. ആദ്യം പരീക്ഷിക്കേണ്ടത് [`digital_input_output`](../../examples_on_platformio_and_circuit_studio/digital_input_output/) ആണ്: ഒരു ബട്ടൺ, ഒരു LED, ബോർഡിൽത്തന്നെയുള്ള ഓൺബോർഡ് LED.
 3. NanoKit USB വഴി കണക്റ്റ് ചെയ്യുക, തുടർന്ന് ബിൽഡ് ചെയ്യുക, അപ്‌ലോഡ് ചെയ്യുക, Serial Monitor തുറക്കുക:
 
 ```bash
 git clone https://github.com/ProAmineOfficial/NanoKit-ESP32.git
-cd NanoKit-ESP32/examples_on_platformio/digital_input_output
+cd NanoKit-ESP32/examples_on_platformio_and_circuit_studio/digital_input_output
 pio run --target upload
 pio device monitor -b 115200
 ```
@@ -88,10 +88,10 @@ pio device monitor -b 115200
 
 | പാത്ത് | ഉദ്ദേശ്യം |
 |---|---|
-| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | യൂസർ ഇന്റർഫേസ് ഇല്ലാത്ത, ഒരു വിഷയത്തിൽ കേന്ദ്രീകരിച്ച PlatformIO ഉദാഹരണങ്ങൾ: ഓരോ ഉദാഹരണത്തിലും ഒരു ബോർഡ് ഫീച്ചർ, സെൻസർ അല്ലെങ്കിൽ മൊഡ്യൂൾ. |
-| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | യൂസർ ഇന്റർഫേസുള്ള സമ്പൂർണ്ണ ആപ്ലിക്കേഷനുകൾ; ഉദാഹരണത്തിന് ബട്ടണുകൾ, സ്ലൈഡറുകൾ, ഡാഷ്‌ബോർഡുകൾ എന്നിവയോടുകൂടി NanoKit തന്നെ സെർവ് ചെയ്യുന്ന വെബ് ആപ്പുകൾ. |
-| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | NanoKit Drone 4X പോലുള്ള വലിയ മൗലിക NanoKit പ്രോജക്റ്റുകൾ, ഒപ്പം കമ്മ്യൂണിറ്റി, കോൺട്രിബ്യൂട്ടർ, ഷോകേസ്, ഹാക്കത്തോൺ വിഭാഗങ്ങൾ. |
-| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | സർവകലാശാലകൾക്കും ഇൻസ്റ്റിറ്റ്യൂട്ടുകൾക്കുമായുള്ള ഏകീകൃത എഞ്ചിനീയറിംഗ് പ്രോജക്റ്റ് വർക്ക്‌സ്പേസുകൾ, PlatformIO, Circuit Studio സംയോജനത്തോടെ. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio_and_circuit_studio/README.md) | യൂസർ ഇന്റർഫേസ് ഇല്ലാത്ത, ഒരു വിഷയത്തിൽ കേന്ദ്രീകരിച്ച PlatformIO ഉദാഹരണങ്ങൾ: ഓരോ ഉദാഹരണത്തിലും ഒരു ബോർഡ് ഫീച്ചർ, സെൻസർ അല്ലെങ്കിൽ മൊഡ്യൂൾ. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio_and_circuit_studio/README.md) | യൂസർ ഇന്റർഫേസുള്ള സമ്പൂർണ്ണ ആപ്ലിക്കേഷനുകൾ; ഉദാഹരണത്തിന് ബട്ടണുകൾ, സ്ലൈഡറുകൾ, ഡാഷ്‌ബോർഡുകൾ എന്നിവയോടുകൂടി NanoKit തന്നെ സെർവ് ചെയ്യുന്ന വെബ് ആപ്പുകൾ. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects_on_platformio_and_circuit_studio/README.md) | NanoKit Drone 4X പോലുള്ള വലിയ മൗലിക NanoKit പ്രോജക്റ്റുകൾ, ഒപ്പം കമ്മ്യൂണിറ്റി, കോൺട്രിബ്യൂട്ടർ, ഷോകേസ്, ഹാക്കത്തോൺ വിഭാഗങ്ങൾ. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects_for_universities_and_institutes/README.md) | സർവകലാശാലകൾക്കും ഇൻസ്റ്റിറ്റ്യൂട്ടുകൾക്കുമായുള്ള ഏകീകൃത എഞ്ചിനീയറിംഗ് പ്രോജക്റ്റ് വർക്ക്‌സ്പേസുകൾ, PlatformIO, Circuit Studio സംയോജനത്തോടെ. |
 | `tutorials/` | തുടക്കക്കാർക്കുള്ളതു മുതൽ അഡ്വാൻസ്ഡ് തലം വരെയുള്ള ട്യൂട്ടോറിയലുകൾ, പ്രോജക്റ്റ് ഗൈഡുകൾ, വീഡിയോ ലിങ്ക് സൂചികകൾ. |
 | `articles/` | എംബെഡഡ് സിസ്റ്റങ്ങൾ, IoT, AI, റോബോട്ടിക്സ്, PlatformIO, NanoKit, UMT എന്നിവയെക്കുറിച്ചുള്ള സാങ്കേതിക ലേഖനങ്ങൾ. |
 | `docs/` | തുടക്കം, ഇൻസ്റ്റലേഷൻ, ഹാർഡ്‌വെയർ, സോഫ്റ്റ്‌വെയർ, API, ട്രബിൾഷൂട്ടിംഗ്, റോഡ്‌മാപ്പ്, ആർക്കിടെക്ചർ, വിവർത്തനങ്ങൾ. |
@@ -110,9 +110,9 @@ pio device monitor -b 115200
 - ഓരോ പ്രോജക്റ്റ് README-യിലെയും NanoKit പിൻ ടേബിളും ഓരോ `docs/Wiring.md`-യിലെയും കണക്ഷൻ ടേബിളും,
 - പരിശോധിച്ച നിയമങ്ങൾ, കണ്ടെത്തലുകൾ, കോഡിൽ നിന്നുള്ള തെളിവുകൾ എന്നിവ ഉൾക്കൊള്ളുന്ന `.genius/VALIDATION_REPORT.md`.
 
-![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
+![NanoKit Circuit View](../../applications_on_platformio_and_circuit_studio/smart_home_touch_control/images/circuit-view.svg)
 
-ഇന്റേണൽ ഫ്ലാഷിലുള്ള ഒരു പിൻ, ഇൻപുട്ട് മാത്രം സ്വീകരിക്കുന്ന പിന്നിലെ ഒരു ഔട്ട്‌പുട്ട്, ലെവൽ ഷിഫ്റ്റിംഗ് ഇല്ലാത്ത 5 V സിഗ്നൽ, അല്ലെങ്കിൽ കോഡുമായി പൊരുത്തപ്പെടാത്ത മാനിഫെസ്റ്റ് എന്നിവയിൽ ഏതെങ്കിലും ഉണ്ടെങ്കിൽ കമ്മിറ്റും പുൾ റിക്വസ്റ്റും തടയപ്പെടും. റഫറൻസ് പ്രോജക്റ്റ് [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/) ആണ്. സ്കീമയും നിയമങ്ങളും: [`tools/genius/README.md`](../../tools/genius/README.md). ഡിസൈൻ രേഖ: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
+ഇന്റേണൽ ഫ്ലാഷിലുള്ള ഒരു പിൻ, ഇൻപുട്ട് മാത്രം സ്വീകരിക്കുന്ന പിന്നിലെ ഒരു ഔട്ട്‌പുട്ട്, ലെവൽ ഷിഫ്റ്റിംഗ് ഇല്ലാത്ത 5 V സിഗ്നൽ, അല്ലെങ്കിൽ കോഡുമായി പൊരുത്തപ്പെടാത്ത മാനിഫെസ്റ്റ് എന്നിവയിൽ ഏതെങ്കിലും ഉണ്ടെങ്കിൽ കമ്മിറ്റും പുൾ റിക്വസ്റ്റും തടയപ്പെടും. റഫറൻസ് പ്രോജക്റ്റ് [`examples_on_platformio_and_circuit_studio/ultrasonic_distance/`](../../examples_on_platformio_and_circuit_studio/ultrasonic_distance/) ആണ്. സ്കീമയും നിയമങ്ങളും: [`tools/genius/README.md`](../../tools/genius/README.md). ഡിസൈൻ രേഖ: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
 
 ## <img src="../../assets/icons/fluent/bar-chart.png" width="28" alt=""> ജനറേറ്റ് ചെയ്ത സൂചികകൾ
 
@@ -157,7 +157,7 @@ flowchart TD
 
 ## <img src="../../assets/icons/fluent/helicopter.png" width="28" alt=""> ശ്രദ്ധേയമായ ഓപ്പൺ സോഴ്‌സ് പ്രോജക്റ്റ്
 
-[NanoKit Drone 4X (ക്വാഡ്‌കോപ്റ്റർ)](../../open_source_projects/nanokit_drone_4x_quadcopter/README.md) സുരക്ഷയ്ക്ക് പ്രഥമ പരിഗണന നൽകുന്ന, ഈ റിപ്പോസിറ്ററിയിലെ Quad-X ഫ്ലൈറ്റ് കൺട്രോൾ റഫറൻസാണ്. ഒരു NanoKit ഫ്ലൈറ്റ് കൺട്രോളർ Quad-X മോട്ടോർ മിക്സിംഗും സുരക്ഷാ ഗേറ്റുകളുമുള്ള 250 Hz കൺട്രോൾ ലൂപ്പ് പ്രവർത്തിപ്പിക്കുന്നു, ബ്രൗസറിൽ പ്രവർത്തിക്കുന്ന Flight Deck ഇന്റർഫേസ് Wi-Fi, WebSocket എന്നിവ വഴി കണക്റ്റ് ചെയ്യുന്നു, രണ്ടാമതൊരു NanoKit മോട്ടോറുകളിൽ യാതൊരു നിയന്ത്രണാധികാരവുമില്ലാത്ത, വേർതിരിച്ച ക്യാമറ-ഓഡിയോ പേലോഡ് പ്രവർത്തിപ്പിക്കുന്നു. പ്രോജക്റ്റ് ഇപ്പോൾ ബെഞ്ച് ഡെവലപ്‌മെന്റ് ഘട്ടത്തിലാണ്: ESC പ്രോട്ടോക്കോൾ സ്ഥിരീകരിക്കുന്നതുവരെ പ്രൊപ്പല്ലറുകൾ ഘടിപ്പിക്കാതെയും മോട്ടോർ ഔട്ട്‌പുട്ട് സുരക്ഷിതമായ ഏറ്റവും കുറഞ്ഞ നിലയിലും തുടരും.
+[NanoKit Drone 4X (ക്വാഡ്‌കോപ്റ്റർ)](../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/README.md) സുരക്ഷയ്ക്ക് പ്രഥമ പരിഗണന നൽകുന്ന, ഈ റിപ്പോസിറ്ററിയിലെ Quad-X ഫ്ലൈറ്റ് കൺട്രോൾ റഫറൻസാണ്. ഒരു NanoKit ഫ്ലൈറ്റ് കൺട്രോളർ Quad-X മോട്ടോർ മിക്സിംഗും സുരക്ഷാ ഗേറ്റുകളുമുള്ള 250 Hz കൺട്രോൾ ലൂപ്പ് പ്രവർത്തിപ്പിക്കുന്നു, ബ്രൗസറിൽ പ്രവർത്തിക്കുന്ന Flight Deck ഇന്റർഫേസ് Wi-Fi, WebSocket എന്നിവ വഴി കണക്റ്റ് ചെയ്യുന്നു, രണ്ടാമതൊരു NanoKit മോട്ടോറുകളിൽ യാതൊരു നിയന്ത്രണാധികാരവുമില്ലാത്ത, വേർതിരിച്ച ക്യാമറ-ഓഡിയോ പേലോഡ് പ്രവർത്തിപ്പിക്കുന്നു. പ്രോജക്റ്റ് ഇപ്പോൾ ബെഞ്ച് ഡെവലപ്‌മെന്റ് ഘട്ടത്തിലാണ്: ESC പ്രോട്ടോക്കോൾ സ്ഥിരീകരിക്കുന്നതുവരെ പ്രൊപ്പല്ലറുകൾ ഘടിപ്പിക്കാതെയും മോട്ടോർ ഔട്ട്‌പുട്ട് സുരക്ഷിതമായ ഏറ്റവും കുറഞ്ഞ നിലയിലും തുടരും.
 
 ## <img src="../../assets/icons/fluent/check-mark-button.png" width="28" alt=""> ഗുണനിലവാര ഉടമ്പടി
 

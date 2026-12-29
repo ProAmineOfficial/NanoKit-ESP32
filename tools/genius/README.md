@@ -26,7 +26,7 @@ docs/circuit-studio/studio-data.json        project list and the 40 board pins f
 pip install pyyaml
 python tools/genius/generate.py              # validate + generate every project
 python tools/genius/generate.py --check      # validate only (what CI runs on pull requests)
-python tools/genius/generate.py --project examples_on_platformio/ultrasonic_distance
+python tools/genius/generate.py --project examples_on_platformio_and_circuit_studio/ultrasonic_distance
 python tools/genius/generate.py --render     # also write SVG next to each diagram when mmdc exists
 python -m pytest tools/genius/tests -q       # rule self-tests
 ```
@@ -50,7 +50,11 @@ firmware:                       # one entry per PlatformIO target; default is a 
     role: sole motor authority           # optional, appended to the label
     path: .                              # folder that holds platformio.ini
     code_roots: [src, include]           # scanned for pin constants (relative to path)
+    sources: ../other_project/firmware   # optional: folder that holds the sources when `path` only holds a platformio.ini pointing at them
     wifi: false                          # true enables the ADC2-with-Wi-Fi rule
+
+hardware_from: ../other_project # optional: read buses, components, externals and links from that project's manifest;
+                                # this manifest must then not declare them (tools/genius/manifest_reference.py)
 
 docs:                           # optional; these are the defaults
   readme: README.md             # must contain the GENIUS:PIN_MAP markers
@@ -167,6 +171,10 @@ in `README.md`, and
 ```
 
 in `docs/Wiring.md`. Everything between the markers is replaced; everything outside is left alone, so prose, wiring order, and electrical notes stay hand-written. The block starts with the circuit view image, followed by the table.
+
+## Code panel of Circuit Studio
+
+The `symbol:` fields of this manifest are also what links code and circuit in Circuit Studio. `python tools/source_index.py` reads every manifest (through `manifest_reference.py`, so a `hardware_from:` project is resolved the same way as here), finds the definition and the uses of each constant in the firmware targets, and adds the places, scenarios and live rules of the project's `nanokit.trace.yaml`. It is a separate tool with its own check (`--check`); the format and the rules are in [`docs/circuit-studio/README.md`](../../docs/circuit-studio/README.md#code-guided-debug-and-live-trace).
 
 ## What stays hand-authored
 

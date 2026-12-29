@@ -23,7 +23,7 @@ Everything generated for this repository must be production-ready, educational, 
 - Do not overwrite existing work unnecessarily.
 - Analyze existing files before creating new ones.
 - Build upon what already exists.
-- Add the copyright and credit notice to every new file. In Markdown, under the title: `**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**`. In source, style, script and configuration files, as the first comment: `© 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir`. In a web interface, as a visible footer. A project with a co-developer lists the name in `co_developers:` of its `nanokit.yaml` and writes `... Created & Developed by Amine Saoud ibn al-Bashir and <co-developer>` in its own files; `applications_on_platformio/smart_home_touch_control/` (with Abdel Azim Anwar) is the only such project today.
+- Add the copyright and credit notice to every new file. In Markdown, under the title: `**© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**`. In source, style, script and configuration files, as the first comment: `© 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir`. In a web interface, as a visible footer. A project with a co-developer lists the name in `co_developers:` of its `nanokit.yaml` and writes `... Created & Developed by Amine Saoud ibn al-Bashir and <co-developer>` in its own files; `applications_on_platformio_and_circuit_studio/smart_home_touch_control/` (with Abdel Azim Anwar) is the only such project today.
 - Add `SPDX-License-Identifier: AGPL-3.0-only` on the line after the notice in every new source file (C/C++, Python, JavaScript, CSS, HTML). The repository is licensed under the GNU AGPL v3 only with the additional terms in `NOTICE`.
 
 ## Target Platform
@@ -63,10 +63,10 @@ It should serve:
 
 Continuously improve these top-level areas:
 
-- `examples_on_platformio/`
-- `applications_on_platformio/`
-- `open_source_projects/`
-- `graduation_projects/`
+- `examples_on_platformio_and_circuit_studio/`
+- `applications_on_platformio_and_circuit_studio/`
+- `open_source_projects_on_platformio_and_circuit_studio/`
+- `graduation_projects_for_universities_and_institutes/`
 - `tutorials/`
 - `articles/`
 - `docs/`
@@ -370,6 +370,7 @@ A project is complete only when:
 - Code works.
 - PlatformIO builds successfully.
 - `nanokit.yaml` exists and `python tools/genius/generate.py --check` reports no error.
+- Every pin has a named constant in the firmware and its `symbol:` in the manifest, and `python tools/source_index.py --check` reports no error (section 13).
 - Documentation exists.
 - Wiring exists where hardware is used.
 - Pin mapping exists where hardware is used.
@@ -495,16 +496,56 @@ Professional, responsive and calm: clear hierarchy, system fonts, translucent su
 
 Use the following public-facing section names consistently in catalogs, documentation, website navigation and Circuit Studio:
 
-- Examples on PlatformIO & Circuit Studio (`examples_on_platformio/`)
-- Applications on PlatformIO & Circuit Studio (`applications_on_platformio/`)
-- Open Source Projects on PlatformIO & Circuit Studio (`open_source_projects/`)
-- Graduation Projects for Universities and Institutes (`graduation_projects/`), with PlatformIO & Circuit Studio integration.
+- Examples on PlatformIO & Circuit Studio (`examples_on_platformio_and_circuit_studio/`)
+- Applications on PlatformIO & Circuit Studio (`applications_on_platformio_and_circuit_studio/`)
+- Open Source Projects on PlatformIO & Circuit Studio (`open_source_projects_on_platformio_and_circuit_studio/`)
+- Graduation Projects for Universities and Institutes (`graduation_projects_for_universities_and_institutes/`), with PlatformIO & Circuit Studio integration.
 
-Always name PlatformIO together with Circuit Studio in these titles, and write "PlatformIO" as one word. These are display titles; preserve stable physical paths, generated category IDs, anchors and URLs unless an explicit migration is requested. Graduation projects form one catalog under one engineering standard for all universities and institutes, without folders per qualification. Academic originality and research depth depend on institutional requirements.
+Always name PlatformIO together with Circuit Studio in these titles, and write "PlatformIO" as one word. Since 2026-12-29 each directory carries the name of its title (the owner requested that migration; `docs/roadmap/directory-migration.md` maps the former names and says which existing links are affected). From here on the directory names, generated category IDs, anchors and URLs are stable: change one only on an explicit request, and then with a mapping and, where possible, an alias for links that already exist. Graduation projects form one catalog under one engineering standard for all universities and institutes, without folders per qualification. Academic originality and research depth depend on institutional requirements.
 
 One standard, many readers. This specification is the authoritative text. `AGENTS.md`, `CLAUDE.md`, the area `PROJECT_STANDARD.md` files and the repository skill (`.agents/skills/nanokit-project-authoring/SKILL.md`, with an identical copy in `.claude/skills/nanokit-project-authoring/SKILL.md`) summarise it for people and for AI agents. When the method changes, change all of them in the same task, and change the generators rather than only their output. Do not claim background updates or edits to external or local skills that were not actually made.
 
-Automated checks keep them together: `python -m pytest tools/tests` compares the two skill copies, the section titles in the catalogs and tools, and the references of the instruction files; `python tools/web_control.py` checks every embedded web interface against section 11; `python tools/academic_package.py --check` reports a graduation package that is older than its sources. GitHub Actions runs all three.
+Automated checks keep them together: `python -m pytest tools/tests` compares the two skill copies, the section titles in the catalogs and tools, and the references of the instruction files; `python tools/web_control.py` checks every embedded web interface against section 11; `python tools/academic_package.py --check` reports a graduation package that is older than its sources; `python tools/source_index.py --check` fails when a `nanokit.trace.yaml` no longer matches its source (section 13). GitHub Actions runs all three.
+
+## 13. CODE, GUIDED DEBUG AND LIVE TRACE IN CIRCUIT STUDIO
+
+Circuit Studio shows the firmware of a project beside its circuit and explains how the program behaves. It never operates a board from this panel. The working description is `docs/circuit-studio/README.md`; hardware debugging is described in `docs/software/hardware-debugging.md`.
+
+### 13.1 One definition, three views
+
+- The circuit view stays the default stage. **Code** opens the source beside it; **Debug** in the dock opens the same panel on a trace. No second definition of the circuit is written for the panel: parts, pins and wires come from `nanokit.yaml` through the generated circuit view.
+- **Next wire** steps through the assembly. **Next event**, **Previous event**, **Play**, **Pause**, **Restart** and *Stop at this event* step through the behaviour of the program. Keep the two apart, in the page and in documents.
+- The source is read-only and is the source the published firmware is built from. Never suggest that a change typed in a browser changes a board.
+
+### 13.2 Where the data comes from
+
+- `python tools/source_index.py` writes the data of the panel (`docs/circuit-studio/code/`, not in Git; the deploy workflow publishes it for the same commit as the firmware) and the coverage table `docs/circuit-studio/coverage.md`.
+- Pin links are found automatically from the `symbol:` of every pin in `nanokit.yaml`: the line that defines the constant and the lines that use it. Give every pin its constant and name it in the manifest; nothing else is needed for a project to appear in the panel.
+- A project whose behaviour is worth walking through (a threshold, a state machine, a control loop, a safety gate) carries `nanokit.trace.yaml` beside `nanokit.yaml`, with at least one guided scenario. Each section of the repository keeps at least one worked example.
+- A place in the code is named by its text (`find:`, with `occurrence:`, `through:` or `lines:` when needed), never by a line number. When the source changes and the text is no longer found exactly once, the tool fails for that project; a mark is never moved by guessing. `python tools/source_index.py --check` runs in the pre-commit hook and on GitHub.
+- Only source files that belong to the repository are published (tracked by Git, or new and not ignored), and none whose name looks like a secret (`secrets.h`, credentials, `.local.`). A file that `.gitignore` keeps out never reaches the site.
+
+### 13.3 Honest evidence
+
+- **Guided Debug** replays a written scenario on the real source. Its values are illustrative, are labelled so on every screen and in every export, and must agree with the constants of the firmware. Never turn an example value into an experimental result. **Previous event** shows the earlier step again; nothing is undone and no command is replayed.
+- **Live Trace** shows what the firmware reported on Serial and when the computer received it. A report is a firmware report, not physical feedback: `[RELAY] Lamp ON (touch)` does not prove that a relay or a lamp switched. A part that an event lights in the circuit is inferred from the words of the report.
+- A line of source is attributed to an event only when the program on the board is known to be this build: the page uploaded it in the same session, from the same commit as the source it shows. In every other case the event is shown as a report and its place in the source appears only on request, marked as not verified.
+- Live rules read output the firmware already prints. Add a new Serial message to firmware only when the project needs it, document it, and never print a credential.
+- Take electrical facts from the project: the active level of a relay input comes from its firmware and manifest, never from a picture of another module.
+
+### 13.4 No command, no connection, no debugger
+
+- The debug module opens no port, reads through the one reader of the Serial monitor, and sends nothing: no byte to the port, no change of a control line, no request to a board's web interface. Opening the panel does not connect, upload or reset. Navigation, hover, replay, learning questions and export send no actuator command.
+- Breakpoints, single steps and variable watch need a JTAG probe and PlatformIO on a computer (GPIO12 to GPIO15 on the ESP32). The page offers no control with those names unless a real backend supports it for that board and project; until then it shows the prerequisites and the pins the project occupies. Never halt flight, motion, heating or another safety-critical loop from an educational interface.
+- Flight scenarios of NanoKit Drone 4X are offline explanations. Circuit Studio never sends a command to a flight controller.
+
+### 13.5 One hardware description for an edition of an existing project
+
+An edition of an existing project (for example the academic edition of NanoKit Drone 4X) does not copy hardware or firmware:
+
+- `hardware_from: <relative folder>` in its `nanokit.yaml` reads buses, components, externals and links from the manifest of the project it builds on. It must not repeat them.
+- A firmware target names the folder that holds its sources with `sources:`; its own folder holds only a `platformio.ini` whose `[platformio]` directory options point at those sources and whose environment repeats the original one. A repository test fails when the two differ or when a source file is copied.
+- The edition keeps its own name, category, status, documents and academic package, and reuses the trace file of the project it builds on.
 
 ## Existing Content Rule
 

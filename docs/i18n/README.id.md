@@ -72,12 +72,12 @@ Lihat [PROJECT_SPECIFICATION.md](../../PROJECT_SPECIFICATION.md) untuk aturan ut
 ## <img src="../../assets/icons/fluent/rocket.png" width="28" alt=""> Mulai Cepat
 
 1. Instal [VS Code](https://code.visualstudio.com/) beserta ekstensi [PlatformIO IDE](https://platformio.org/install/ide?install=vscode), atau PlatformIO Core CLI.
-2. Kloning repositori, lalu buka sebuah contoh. [`digital_input_output`](../../examples_on_platformio/digital_input_output/) adalah contoh pertama yang sebaiknya dicoba: sebuah tombol, sebuah LED, dan LED bawaan papan.
+2. Kloning repositori, lalu buka sebuah contoh. [`digital_input_output`](../../examples_on_platformio_and_circuit_studio/digital_input_output/) adalah contoh pertama yang sebaiknya dicoba: sebuah tombol, sebuah LED, dan LED bawaan papan.
 3. Hubungkan NanoKit melalui USB, lalu lakukan build, unggah firmware, dan buka Serial Monitor:
 
 ```bash
 git clone https://github.com/ProAmineOfficial/NanoKit-ESP32.git
-cd NanoKit-ESP32/examples_on_platformio/digital_input_output
+cd NanoKit-ESP32/examples_on_platformio_and_circuit_studio/digital_input_output
 pio run --target upload
 pio device monitor -b 115200
 ```
@@ -88,10 +88,10 @@ README setiap proyek mencantumkan komponen, tabel pin NanoKit, urutan pengkabela
 
 | Jalur | Fungsi |
 |---|---|
-| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | Contoh PlatformIO yang terfokus tanpa antarmuka pengguna: satu fitur papan, sensor, atau modul per contoh. |
-| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | Aplikasi lengkap dengan antarmuka pengguna, misalnya aplikasi web yang disajikan oleh NanoKit dengan tombol, slider, dan dasbor. |
-| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | Proyek NanoKit orisinal berskala lebih besar seperti NanoKit Drone 4X, serta area untuk komunitas, kontributor, etalase proyek, dan hackathon. |
-| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | Ruang kerja proyek rekayasa terpadu untuk universitas dan institut, dengan integrasi PlatformIO dan Circuit Studio. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio_and_circuit_studio/README.md) | Contoh PlatformIO yang terfokus tanpa antarmuka pengguna: satu fitur papan, sensor, atau modul per contoh. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio_and_circuit_studio/README.md) | Aplikasi lengkap dengan antarmuka pengguna, misalnya aplikasi web yang disajikan oleh NanoKit dengan tombol, slider, dan dasbor. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects_on_platformio_and_circuit_studio/README.md) | Proyek NanoKit orisinal berskala lebih besar seperti NanoKit Drone 4X, serta area untuk komunitas, kontributor, etalase proyek, dan hackathon. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects_for_universities_and_institutes/README.md) | Ruang kerja proyek rekayasa terpadu untuk universitas dan institut, dengan integrasi PlatformIO dan Circuit Studio. |
 | `tutorials/` | Tutorial dari tingkat pemula hingga mahir, panduan proyek, dan indeks tautan video. |
 | `articles/` | Artikel teknis tentang sistem tertanam, IoT, AI, robotika, PlatformIO, NanoKit, dan UMT. |
 | `docs/` | Panduan memulai, instalasi, perangkat keras, perangkat lunak, API, pemecahan masalah, peta jalan, arsitektur, dan terjemahan. |
@@ -110,9 +110,9 @@ Setiap contoh, aplikasi, proyek open source, dan proyek tugas akhir menjelaskan 
 - tabel pin NanoKit di README setiap proyek dan tabel koneksi di setiap `docs/Wiring.md`,
 - `.genius/VALIDATION_REPORT.md` yang berisi aturan yang diperiksa, temuan, dan bukti dari kode.
 
-![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
+![NanoKit Circuit View](../../applications_on_platformio_and_circuit_studio/smart_home_touch_control/images/circuit-view.svg)
 
-Pin yang terhubung ke flash internal, output pada pin khusus input, sinyal 5 V tanpa penyesuaian level tegangan, atau manifes yang tidak sesuai dengan kode akan menghentikan commit dan pull request. Proyek acuannya adalah [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/). Skema dan aturan: [`tools/genius/README.md`](../../tools/genius/README.md). Catatan desain: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
+Pin yang terhubung ke flash internal, output pada pin khusus input, sinyal 5 V tanpa penyesuaian level tegangan, atau manifes yang tidak sesuai dengan kode akan menghentikan commit dan pull request. Proyek acuannya adalah [`examples_on_platformio_and_circuit_studio/ultrasonic_distance/`](../../examples_on_platformio_and_circuit_studio/ultrasonic_distance/). Skema dan aturan: [`tools/genius/README.md`](../../tools/genius/README.md). Catatan desain: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
 
 ## <img src="../../assets/icons/fluent/bar-chart.png" width="28" alt=""> Indeks yang Dihasilkan
 
@@ -157,7 +157,7 @@ flowchart TD
 
 ## <img src="../../assets/icons/fluent/helicopter.png" width="28" alt=""> Proyek Open Source Unggulan
 
-[NanoKit Drone 4X (Quadcopter)](../../open_source_projects/nanokit_drone_4x_quadcopter/README.md) adalah referensi kendali terbang Quad-X di repositori ini yang mengutamakan keselamatan. Sebuah pengendali terbang NanoKit menjalankan loop kendali 250 Hz dengan pencampuran motor Quad-X dan gerbang keselamatan, Flight Deck berbasis browser terhubung melalui Wi-Fi dan WebSocket, dan NanoKit kedua menjalankan muatan kamera dan audio yang terisolasi tanpa wewenang apa pun atas motor. Proyek ini masih dalam tahap pengembangan di meja uji: baling-baling tetap dilepas dan keluaran motor tetap pada batas minimum yang aman hingga protokol ESC terverifikasi.
+[NanoKit Drone 4X (Quadcopter)](../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/README.md) adalah referensi kendali terbang Quad-X di repositori ini yang mengutamakan keselamatan. Sebuah pengendali terbang NanoKit menjalankan loop kendali 250 Hz dengan pencampuran motor Quad-X dan gerbang keselamatan, Flight Deck berbasis browser terhubung melalui Wi-Fi dan WebSocket, dan NanoKit kedua menjalankan muatan kamera dan audio yang terisolasi tanpa wewenang apa pun atas motor. Proyek ini masih dalam tahap pengembangan di meja uji: baling-baling tetap dilepas dan keluaran motor tetap pada batas minimum yang aman hingga protokol ESC terverifikasi.
 
 ## <img src="../../assets/icons/fluent/check-mark-button.png" width="28" alt=""> Kontrak Kualitas
 

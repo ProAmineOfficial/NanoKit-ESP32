@@ -1,0 +1,34 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Genius hardware manifest of the academic edition of NanoKit Drone 4X.
+#
+# The hardware is the one of the open-source project. `hardware_from` reads its buses, components, externals and
+# links, so the two projects share one electrical definition and cannot drift apart. The firmware targets below are
+# build entries: each platformio.ini compiles the sources named in `sources` without copying them.
+genius: 1
+name: NanoKit Drone 4X - Academic Edition
+category: graduation
+status: bench-development
+board: nanokit-esp32
+summary: Graduation project on the open-source NanoKit Drone 4X - flight controller, Flight Deck and camera node - with an editable thesis and presentation.
+hardware_from: ../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter
+
+firmware:
+  - id: flight
+    name: NanoKit flight controller
+    role: sole motor authority · 250 Hz loop
+    path: firmware
+    sources: ../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/firmware
+    code_roots: [src, include]
+    wifi: true
+  - id: camera
+    name: NanoKit 2 camera/audio node
+    role: payload only · no motor authority
+    path: camera_node
+    sources: ../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/camera_node
+    code_roots: [src, include]
+    wifi: true
+
+docs:
+  readme: README.md
+  wiring: docs/Wiring.md
+  images: images

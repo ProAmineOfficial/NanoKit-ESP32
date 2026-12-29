@@ -1,0 +1,380 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Design sheet of the academic edition of NanoKit Drone 4X.
+# tools/academic_package.py builds the thesis (Word) and the presentation (PowerPoint) from this file, the
+# manifest and the board registry. Every statement here describes the reference implementation in
+# open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter; nothing is a measured result.
+title: NanoKit Drone 4X Quadcopter Flight Controller
+keywords: [quadcopter, flight controller, PID control, Quad-X mixer, FreeRTOS, WebSocket, failsafe]
+web: true
+
+abstract: >
+  A flight controller for a four-rotor aircraft in Quad-X layout is built on the NanoKit Integrated ESP32. A 250 Hz
+  control task on one processor core owns the four motor outputs, while Wi-Fi, the web server and the WebSocket link
+  run on the other core and can only hand over validated pilot commands through a queue. A safety state machine
+  decides in every cycle whether the motors may leave the stop pulse, and a browser Flight Deck, served by the board
+  itself, shows only telemetry that a real driver marked valid. A second NanoKit carries the camera and audio payload
+  and has no path to the motors. The reference implementation is a bench platform: the inertial sensor driver and the
+  motor outputs are locked until their hardware has been verified.
+
+problem: >
+  A multirotor is unstable without closed-loop control and dangerous when that control fails. A student design has to
+  show three things at once: a control loop that keeps its timing while a network stack runs beside it, a clear rule
+  for when the motors may run at all, and an operator interface that never shows a value the aircraft did not measure.
+  Many hobby flight controllers hide these decisions; this project makes each of them explicit and testable.
+
+objectives:
+  - Separate the deterministic flight loop from networking with two tasks on two cores and a command queue between them.
+  - Implement a PID controller with output limit and anti-windup for roll, pitch and yaw rate, and a Quad-X mixer for four ESC outputs.
+  - Define a safety state machine with explicit arming gates, failsafe on a lost or stale command link, and a latched emergency stop.
+  - Serve a Flight Deck from the board as Web Control and Web Control App, with truthful telemetry over a WebSocket protocol.
+  - Keep the camera and audio payload on a separate board that cannot command the motors.
+  - Verify every stage on the bench with the propellers removed before any motor is allowed to turn.
+
+scope: >
+  Included in the reference implementation: flight task and network task, pilot command parser with limits, PID
+  controllers, Quad-X mixer with ESC pulse generation, safety state machine, compile-time locks for unverified
+  hardware, Flight Deck, camera node status service, and a computer test of the control and safety logic. Not included:
+  a working inertial sensor driver and attitude estimation (the ICM-20948 driver is disabled), motor output on a real
+  ESC (locked until the ESC protocol is confirmed), tuned gains, altitude hold, position hold, navigation, obstacle
+  avoidance, and any flight. These are the work of the graduation project that builds on this edition.
+
+bom:
+  - ["NanoKit Integrated ESP32", 1, "Flight controller"]
+  - ["NanoKit Integrated ESP32 (second board)", 1, "Camera and audio payload node; optional for the control work"]
+  - ["USB data cable", 2, "Power, upload and Serial Monitor"]
+  - ["Logic analyser or oscilloscope", 1, "Verify the four ESC pulses and the loop timing before any ESC is connected"]
+  - ["Current-limited bench supply", 1, "Controlled power for every motor test"]
+  - ["ICM-20948 inertial sensor breakout (3.3 V)", 1, "Attitude sensing on I2C; proposed, driver to be written and verified"]
+  - ["Quad-X frame", 1, "Selection pending: mechanical analysis and measured mass"]
+  - ["Brushless motors", 4, "Selection pending: chosen with propeller, voltage and thrust target"]
+  - ["4-in-1 ESC", 1, "Must explicitly accept analogue 1000 to 2000 us PWM; unconfirmed"]
+  - ["Propellers, 2 clockwise and 2 counter-clockwise", 1, "Removed during every test of this edition"]
+  - ["LiPo battery and regulated 5 V supply (BEC)", 1, "Selection pending: sized from measured current"]
+
+power: >
+  On the bench each NanoKit is powered from USB. The four motor signal pins carry 3.3 V logic only; motor power never
+  passes through the board. In an aircraft the board is fed with regulated 5 V on Pin 11 or Pin 32 from a BEC that is
+  rated for the controller and the verified payload, and the ESC ground is common with the board ground (Pin 12 or
+  Pin 31). The battery, the ESC and the power distribution are selected from measured current and are not part of the
+  verified design.
+
+features:
+  - ["PID controller: output limit, anti-windup, first-sample derivative", "host-tested"]
+  - ["Quad-X mixer, pulse clamp and ESC lock", "host-tested"]
+  - ["Safety state machine: arming gates, failsafe, emergency stop", "host-tested"]
+  - ["250 Hz flight task and network task on separate cores", "not hardware-tested"]
+  - ["Pilot command parser and WebSocket protocol version 3", "not hardware-tested"]
+  - ["Flight Deck as Web Control and Web Control App", "not hardware-tested"]
+  - ["Camera and audio node status service", "not hardware-tested"]
+  - ["Inertial sensor driver and attitude estimation", "not implemented"]
+  - ["Motor output on a verified ESC, gain tuning", "not implemented"]
+  - ["Altitude hold, position hold, navigation, obstacle avoidance", "not implemented"]
+
+interface: |
+  The flight controller creates the Wi-Fi network `NanoKit-Drone-4X` (bench password `NanoKit4X`, set in `firmware/include/config/board_config.h`; change it before any use outside the bench). Join it and open `http://192.168.4.1/`.
+
+  | Service | Address | Purpose |
+  |---|---|---|
+  | Flight Deck | `http://192.168.4.1/` | Web Control and Web Control App, files from `web_control/` on LittleFS |
+  | Status | `http://192.168.4.1/api/status` | Read-only state as JSON |
+  | Commands and telemetry | `ws://192.168.4.1:81` | Text packets, protocol version 3 |
+
+  A command is one line of `KEY=VALUE` fields: `PROTO=3;TYPE=CMD;SEQ=42;T=0;R=0;P=0;Y=0;A=0;CAL=0;STOP=0;MODE=MANUAL;`. The parser clamps throttle to 0 to 1000, roll and pitch targets to -25 to +25 degrees and the yaw rate to -120 to +120 degrees per second, and rejects a wrong version, type or sequence. The browser sends commands ten times per second; a command older than 600 ms counts as lost. Telemetry is sent ten times per second, and each optional measurement carries its own validity field.
+
+first_run:
+  - Remove every propeller. Do not connect an ESC to the board for the first run.
+  - Upload the firmware and the Flight Deck files of the flight controller; they are two uploads.
+  - Open the Serial Monitor at 115200 baud and read the start messages, then join `NanoKit-Drone-4X` and open `http://192.168.4.1/`.
+  - Check that the Flight Deck reports the safety lock and marks the inertial sensor and attitude as unavailable. That is the correct state of this edition.
+  - With a logic analyser on Pin 3 / GPIO25, Pin 37 / GPIO26, Pin 19 / GPIO27 and Pin 7 / GPIO32, confirm 50 Hz pulses of 1000 us on all four outputs, also while ARM is held.
+
+host_test: |
+  R=../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/firmware
+  g++ -std=c++17 -Wall -Wextra -Werror -Itest/host -I$R/include test/test_flight_logic.cpp $R/src/core/safety_manager.cpp $R/src/control/motor_mixer.cpp -o test_flight_logic && ./test_flight_logic
+
+theory:
+  - name: Two tasks and one queue
+    text: >
+      The flight task runs every 4 ms on core 1 with priority 4. The network task runs on core 0 with priority 1,
+      beside the Wi-Fi stack. The only connection between them is a FreeRTOS queue that carries complete, validated
+      pilot commands; the network task cannot call the mixer or write a motor output. The measured time step is
+      limited to between 1 ms and 20 ms before it enters the controllers, so a late cycle cannot produce an
+      extreme derivative.
+    equations:
+      - "T_loop = 4 ms   (250 Hz)"
+      - "dt = min(20 ms, max(1 ms, t_now - t_previous))"
+      - "command fresh  if  sequence > 0  and  age <= 600 ms"
+  - name: PID controller with limits
+    text: >
+      One controller per axis computes a correction from the error between target and measurement. The integral is
+      limited to the output limit, which bounds wind-up during a sustained error; the derivative is skipped on the
+      first sample because no previous error exists; the sum is limited again. All three controllers are reset when
+      the aircraft is not armed. Roll and pitch are angle controllers, yaw is a rate controller. The gains in the
+      code (4.2, 0.04, 0.45 with limit 180 for roll and pitch; 1.8, 0.02, 0.04 with limit 120 for yaw rate) are
+      starting values for bench work and have not been tuned on an aircraft.
+    equations:
+      - "e[k] = target[k] - measurement[k]"
+      - "I[k] = clamp(I[k-1] + e[k] * dt, -L, +L)"
+      - "D[k] = (e[k] - e[k-1]) / dt,   D = 0 on the first sample"
+      - "u[k] = clamp(Kp * e[k] + Ki * I[k] + Kd * D[k], -L, +L)"
+  - name: Quad-X mixer
+    text: >
+      Throttle 0 to 1000 is mapped to the armed pulse range from the idle pulse to the maximum pulse. The three
+      corrections are added or subtracted according to the position and rotation of each motor: M1 front left and
+      M3 rear right turn counter-clockwise, M2 front right and M4 rear left turn clockwise. Every result is limited
+      to the armed range, so an armed motor never stops and never exceeds the maximum.
+    equations:
+      - "base = 1060 + (throttle / 1000) * (2000 - 1060)   [us]"
+      - "M1 = base + pitch + roll - yaw      (front left,  counter-clockwise)"
+      - "M2 = base + pitch - roll + yaw      (front right, clockwise)"
+      - "M3 = base - pitch - roll - yaw      (rear right,  counter-clockwise)"
+      - "M4 = base - pitch + roll + yaw      (rear left,   clockwise)"
+      - "Mi = clamp(Mi, 1060, 2000)"
+  - name: ESC pulse from the LEDC timer
+    text: >
+      Each motor signal is a 50 Hz pulse train from its own LEDC channel with 16-bit resolution. One step is about
+      0.3 us, finer than an ESC resolves. The stop pulse of 1000 us is written at start, whenever the aircraft is
+      not armed, and in every case while the compile-time flag for the ESC protocol is 0.
+    equations:
+      - "duty = pulse_us * 50 * (2^16 - 1) / 1 000 000"
+      - "1000 us -> duty 3276,   2000 us -> duty 6553"
+      - "step = 20 000 us / 65 535 = 0.305 us"
+  - name: Safety state machine
+    text: >
+      The states are initialising, calibration required, disarmed, armed, failsafe and fault. In every cycle the
+      checks run in a fixed order and the first one that fails decides the state: emergency stop, lost or stale link
+      while armed, inertial sensor health and attitude validity, calibration, ESC protocol confirmation, a fresh
+      command link, and finally the arming request. Arming needs ARM held at zero throttle after ARM has been
+      released once; a returning link never restores the armed state.
+    equations:
+      - "armed  only if  not stop  and  link fresh  and  IMU healthy, valid and calibrated  and  ESC confirmed"
+      - "              and  ARM requested  and  throttle = 0  and  ARM was released since the last refusal"
+
+flowchart: |
+    A([Every 4 ms on core 1]) --> B[/Newest pilot command, link state, sensor health/]
+    B --> C{Emergency stop?}
+    C -- Yes --> F[Failsafe: controllers reset, 1000 us on M1 to M4]
+    C -- No --> D{Armed with a lost or stale link?}
+    D -- Yes --> F
+    D -- No --> E{IMU healthy and calibrated, ESC confirmed?}
+    E -- No --> G[Fault or calibration required: 1000 us on M1 to M4]
+    E -- Yes --> H{ARM at zero throttle after a release?}
+    H -- No --> I[Disarmed: 1000 us on M1 to M4]
+    H -- Yes --> J[Armed: PID for roll, pitch and yaw rate]
+    J --> K[Quad-X mixer, limit to 1060 to 2000 us]
+    K --> L[/Write the four ESC pulses/]
+    F --> B
+    G --> B
+    I --> B
+    L --> B
+    class A start
+    class C,D,E,H decision
+    class F,G,I,J,K process
+    class B,L io
+
+# Short flow for the presentation: at most nine boxes, drawn left to right on one slide.
+overview: |
+    A([Flight Deck in a browser]) --> B[/Pilot command over WebSocket/]
+    B --> C[Network task, core 0: validate and queue]
+    C --> D{Flight task, core 1: every safety gate valid?}
+    D -- No --> E[Stop pulse 1000 us on all motors]
+    D -- Yes --> F[PID for roll, pitch, yaw rate]
+    F --> G[Quad-X mixer]
+    G --> H[/Four ESC pulses/]
+
+pseudocode: |
+  setup: stop pulse on M1 to M4, start Wi-Fi access point, web server and WebSocket server,
+         create the command queue, start the flight task on core 1 and the network task on core 0
+
+  network task (core 0):
+      serve the Flight Deck files; for every WebSocket packet:
+          reject a wrong protocol version, type or sequence; limit every numeric field
+          put the complete command, with its receive time, into the queue
+
+  flight task (core 1), every 4 ms:
+      dt = limited time since the last cycle
+      take the newest command from the queue, if there is one
+      update the sensor state; refuse a flight mode whose sensors are not valid
+      state = safety.update(link, command age, sensor health, calibration, ESC flag, ARM, STOP, throttle)
+      if state is armed: corrections = PID(roll), PID(pitch), PID(yaw rate); pulses = mixer(throttle, corrections)
+      otherwise:         reset the controllers; pulses = 1000 us
+      write the pulses (the ESC lock forces 1000 us while the ESC protocol is unconfirmed)
+      every 100 ms: send telemetry with one validity field per measurement
+
+wiring_notes:
+  - The four motor signals are 3.3 V logic outputs on Pin 3 / GPIO25 (M1), Pin 37 / GPIO26 (M2), Pin 19 / GPIO27 (M3) and Pin 7 / GPIO32 (M4). Check with the ESC manual that its signal input accepts 3.3 V.
+  - The I2C bus is on Pin 23 / GPIO21 (SDA) and Pin 18 / GPIO22 (SCL) at 400 kHz and 3.3 V. Keep the sensor wires short and away from motor wires.
+  - The ESC ground and the board ground must be common (Pin 12 or Pin 31). Motor current never flows through the NanoKit.
+  - Parts marked proposed or blocked in the pin table have no verified wiring. Wire them only after their pin, voltage and driver are confirmed, and change the manifest in the same step.
+  - The camera and audio node is a second NanoKit with its own supply decision. It shares no signal with the motor outputs.
+
+wiring_order:
+  - With every supply disconnected and the propellers removed, connect the logic analyser ground to Pin 12 or Pin 31 and its four channels to Pin 3 / GPIO25, Pin 37 / GPIO26, Pin 19 / GPIO27 and Pin 7 / GPIO32.
+  - Power the board from USB and verify the four stop pulses before anything else is connected.
+  - For sensor work, connect the inertial sensor to 3.3 V on Pin 13 or Pin 14, ground on Pin 12 or Pin 31, SDA to Pin 23 / GPIO21 and SCL to Pin 18 / GPIO22.
+  - Connect an ESC signal input only after the pulse train has been measured and the ESC manual confirms analogue 1000 to 2000 us PWM, one ESC channel at a time, on a current-limited supply.
+
+safety:
+  - Keep the propellers removed during wiring, upload, calibration, network, sensor, mixer and ESC signal tests.
+  - Do not attempt tethered or free flight with this reference revision. Passing builds and bench checks do not authorise flight.
+  - Never set a feature flag to 1 to make the interface look complete, and never set the ESC flag to 1 before the exact ESC has been verified on the bench.
+  - Use a current-limited bench supply for motor tests and keep a physical battery disconnect within reach.
+  - The firmware cannot detect a reversed propeller, a wrong motor order, a loose motor, an undersized ESC or a damaged battery. These need physical inspection.
+  - Follow the rules of your institution and the aviation rules of your country before any flight test.
+
+calibration:
+  - Inertial sensor, after its driver exists - mount it rigidly, document its axes, keep the frame level and motionless, request calibration while disarmed, and reject it when samples move, saturate or time out.
+  - Rotate the frame by known angles and compare the reported axes before any mixer test.
+  - Magnetometer - separate hard-iron and soft-iron procedure after final assembly, away from high-current wires, motors and steel tools.
+  - ESC end points are manufacturer-specific and can start a motor. Follow the ESC manual with the propellers removed.
+
+experiments:
+  - ["E1", "Stop pulse at start", "Measure the four outputs from power-on with a logic analyser", "Pulse width and frequency", "1000 us at 50 Hz on all four from the first pulse"]
+  - ["E2", "Loop timing", "Toggle a spare pin in the flight task or log the cycle time while a browser is connected", "Cycle time and jitter", "State the mean, the worst case and the number of cycles above 4 ms"]
+  - ["E3", "Stale command", "Arm in a propeller-free setup, then stop the browser commands", "Time from the last command to the stop pulse", "Failsafe within the 600 ms limit plus one cycle"]
+  - ["E4", "Emergency stop", "Send STOP in every state", "State and output pulses", "Failsafe latched; a new arm needs a released ARM"]
+  - ["E5", "Arming gates", "Request ARM with each gate invalid in turn", "Reported state and status text", "No armed state while any gate is invalid"]
+  - ["E6", "Mixer signs", "With the ESC verified and propellers removed, apply a small roll, pitch and yaw command in turn", "Pulse change on M1 to M4", "Signs as in the mixer equations"]
+  - ["E7", "Inertial sensor", "After the driver exists - rotate the frame by known angles", "Reported angle against a reference", "State the error and the noise"]
+  - ["E8", "Rate loop on a restrained rig", "Only after E1 to E7 - step response of one axis on a purpose-built rig", "Rise time, overshoot, settling", "State the tuned gains with mass and hardware"]
+
+troubleshooting:
+  - ["Flight Deck says the web files are missing", "Run the uploadfs step; the program and the files are two uploads"]
+  - ["State stays at fault", "Correct for this edition - the inertial sensor driver is disabled and the ESC protocol is unconfirmed"]
+  - ["ARM is refused", "Release ARM once and keep the throttle at zero; read the status text of the safety state"]
+  - ["No Wi-Fi network", "Read the Serial Monitor at 115200 baud; check the 5 V supply while Wi-Fi transmits"]
+  - ["Pulses jitter on the analyser", "Measure the loop time (E2) and check that no long task runs on core 1"]
+  - ["Build fails after moving the folder", "The build entries reach the sources by a relative path - keep the repository layout"]
+
+literature:
+  - Rigid-body dynamics of a quadrotor and the Quad-X motor mixing matrix
+  - PID control of attitude and angular rate - cascaded loops, anti-windup and derivative filtering
+  - Attitude estimation from inertial sensors - complementary filter, Mahony and Madgwick filters, Kalman filtering
+  - Real-time scheduling on dual-core microcontrollers with FreeRTOS - priorities, queues and timing analysis
+  - Electronic speed controllers - analogue PWM, OneShot and DShot protocols and their timing
+  - Functional safety of unmanned aircraft - failsafe design, arming logic and command link loss
+  - Web technologies for operator interfaces - WebSocket, progressive web applications and their limits on a local network
+
+limitations:
+  - No bench or flight results exist for this reference implementation.
+  - The inertial sensor driver is disabled, so no attitude is measured and the firmware cannot arm.
+  - The ESC protocol is unconfirmed, so the motor outputs stay at the stop pulse in every build of this edition.
+  - The controller gains are starting values, not tuned values. They must not be copied to an aircraft.
+  - The Flight Deck uses plain HTTP and an unencrypted WebSocket on a local network. It is a bench link, not a secure or long-range control link.
+  - Propulsion, frame, battery and power distribution are not selected.
+
+future_work:
+  - Write and verify the inertial sensor driver and an attitude estimator, then tune the rate loop and the angle loop on a restrained rig.
+  - Verify one ESC and enable the motor outputs behind the existing lock.
+  - Add battery monitoring and a low-voltage failsafe.
+  - Add altitude hold with a barometer and a range sensor, each behind its feature flag.
+  - Log flight data on the board for analysis after each test.
+  - Replace the bench link with an authenticated, encrypted link before any field use.
+
+# ---- Entries read by the document helper and the report (this edition has its own layout) ----------------------
+status_note: >
+  **Status: bench development.** The firmware compiles, and its control and safety logic is tested on a computer.
+  Nothing in this project has been run on real hardware as part of this edition, the inertial sensor driver is
+  disabled and the motor outputs are locked, so the aircraft cannot arm. No flight is authorised.
+
+layout: |
+  nanokit_drone_4x/
+  ├── firmware/platformio.ini      build entry of the flight controller; the sources are not copied
+  ├── camera_node/platformio.ini   build entry of the camera and audio node (second NanoKit)
+  ├── test/                        computer test of the PID controller, the mixer with its ESC lock, the safety states
+  ├── docs/                        wiring, implementation, Web Control and Web Control App
+  ├── academic/                    design sheet, editable thesis (Word) and presentation (PowerPoint)
+  ├── images/                      circuit view and diagrams, generated by Genius
+  └── nanokit.yaml                 manifest; hardware_from the open-source NanoKit Drone 4X
+
+  Source code, built by the two entries above and kept in one place:
+  ../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/
+  ├── firmware/src, firmware/include     flight controller: config, core, control, sensors, network, navigation, storage
+  ├── firmware/web_control/              Flight Deck: Web Control and Web Control App
+  └── camera_node/src, camera_node/include
+
+build: |
+  ```bash
+  # Flight controller (first NanoKit). Run from this project folder.
+  pio run -d firmware
+  pio run -d firmware --target upload      # the program
+  pio run -d firmware --target buildfs
+  pio run -d firmware --target uploadfs    # the Flight Deck files; again after every change in web_control/
+  pio device monitor -b 115200
+
+  # Camera and audio node (second NanoKit).
+  pio run -d camera_node
+  pio run -d camera_node --target upload
+  ```
+
+  The two `platformio.ini` files of this edition contain no code. They tell PlatformIO to compile the sources of the open-source project, so there is one firmware to maintain and the thesis always describes the code that is built. Keep the repository layout: the paths are relative.
+
+tests_intro: >
+  The PID controller, the Quad-X mixer with its ESC lock and the safety state machine are compiled on a computer,
+  unchanged, with a small stand-in for the Arduino header (`test/host/Arduino.h`), and checked against the
+  equations of this document:
+
+web_control_dir: ../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/firmware/web_control
+
+web_control_note: >
+  The folder belongs to the open-source project
+  ([`firmware/web_control/`](../../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/firmware/web_control/));
+  the build entry of this edition names it as `data_dir`. The Flight Deck talks to the board over
+  `ws://192.168.4.1:81`. A page that was loaded over HTTPS may not open an unencrypted WebSocket, so the Flight Deck
+  cannot become a fully installed application until the board offers `wss://`, which it does not.
+
+source_roles:
+  "firmware/platformio.ini": Build entry of the flight controller. It compiles the sources of the open-source project.
+  "camera_node/platformio.ini": Build entry of the camera and audio node. It compiles the sources of the open-source project.
+  "test/test_flight_logic.cpp": Computer test of the PID controller, the Quad-X mixer with its ESC lock and the safety state machine.
+  "firmware/src/main.cpp": Start-up, command queue, flight task on core 1 and network task on core 0.
+  "firmware/include/config/": Confirmed pins, timing and limits, and the feature flags that lock unverified hardware.
+  "firmware/src/control/": PID controllers, flight controller and Quad-X motor mixer.
+  "firmware/include/control/": PID controllers, flight controller and Quad-X motor mixer (interfaces).
+  "firmware/src/core/": Shared flight types, telemetry structures and the safety state machine.
+  "firmware/include/core/": Shared flight types, telemetry structures and the safety state machine (interfaces).
+  "firmware/src/sensors/": Sensor health and state. Real drivers stay disabled until their hardware is verified.
+  "firmware/include/sensors/": Sensor health and state (interfaces).
+  "firmware/src/network/": Wi-Fi access point, web server for the Flight Deck files, WebSocket command parser and telemetry.
+  "firmware/include/network/": Network link (interface).
+  "firmware/src/navigation/": Mode gates. Advanced modes stay unavailable without verified sensors.
+  "firmware/include/navigation/": Mode gates (interface).
+  "firmware/src/storage/": Persistent configuration behind a feature flag.
+  "firmware/include/storage/": Persistent configuration (interface).
+  "camera_node/src/": Camera and audio payload node. Status service only; it has no path to the motors.
+  "camera_node/include/": Camera and audio payload node (configuration and interfaces).
+
+attribution: >
+  This edition is an academic presentation of **NanoKit Drone 4X**, an open-source project of this repository
+  ([`open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter`](../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/README.md)),
+  created and developed by Amine Saoud ibn al-Bashir (Pro_Amine LLC) and licensed under GNU AGPL-3.0-only with the
+  additional terms of the repository `NOTICE`. The firmware, the Flight Deck and the hardware definition are used
+  from that project unchanged; this folder adds the thesis material, the experiments and a computer test. In your
+  own report keep this attribution, and describe separately what you designed, built, measured and changed yourself.
+
+more_docs:
+  - ["Architecture of the reference implementation", "../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/docs/Architecture.md"]
+  - ["Safety rules and firmware protections", "../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/docs/Safety.md"]
+  - ["Bench test stages", "../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/docs/Testing.md"]
+  - ["PID tuning order", "../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/docs/PID_Tuning.md"]
+  - ["Wi-Fi and WebSocket protocol", "../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/docs/WiFi_WebSocket_Protocol.md"]
+  - ["Camera and audio node", "../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/docs/Camera_Audio_Node.md"]
+  - ["Bill of materials and selection gates", "../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/docs/Bill_of_Materials.md"]
+
+software: >
+  The firmware is divided into modules with one responsibility each: configuration (confirmed pins, timing, limits
+  and the feature flags that lock unverified hardware), core (shared types and the safety state machine), control
+  (PID controllers, flight controller and Quad-X mixer), sensors, network (access point, web server, WebSocket
+  parser and telemetry), navigation (mode gates) and storage. The control and safety modules do not depend on the
+  network, so they are compiled unchanged in a test program on a computer. The Flight Deck is a set of separate
+  files in `web_control/`, stored on the board in a LittleFS partition and served by the firmware; no file is loaded
+  from the internet. The source files are kept once, in the open-source project, and are built by the two
+  PlatformIO entries of this edition.
+
+software_layers:
+  - ["Flight Deck", "web_control/ · separate HTML, CSS and JavaScript on LittleFS, WebSocket protocol 3"]
+  - ["Network task · core 0", "Access point, web server, command parser with limits, telemetry"]
+  - ["Flight task · core 1, 250 Hz", "Safety state machine, PID controllers, Quad-X mixer, ESC pulses"]
+  - ["config/", "Confirmed pins, timing, limits and feature flags that lock unverified hardware"]
+  - ["test/", "PID, mixer with ESC lock and safety states checked on a computer"]
+software_layer_main: 2

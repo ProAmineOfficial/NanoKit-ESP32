@@ -20,7 +20,7 @@ source as evidence, and generates:
 Usage:
   python tools/genius/generate.py            # validate + generate every project
   python tools/genius/generate.py --check    # validate only, change nothing
-  python tools/genius/generate.py --project examples_on_platformio/ultrasonic_distance
+  python tools/genius/generate.py --project examples_on_platformio_and_circuit_studio/ultrasonic_distance
   python tools/genius/generate.py --render   # also render SVG with mmdc when available
 
 Exit status is 1 when any project has a validation error, so CI fails.
@@ -45,6 +45,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import circuit_view  # noqa: E402  (animated wiring picture, same folder)
+import manifest_reference  # noqa: E402  (hardware shared between two projects, same folder)
 
 try:
     import yaml
@@ -61,10 +62,10 @@ ROOT = Path(__file__).resolve().parents[2]
 REGISTRY_PATH = ROOT / "registry" / "nanokit-esp32.yaml"
 
 PROJECT_AREAS = {
-    "examples_on_platformio": "example",
-    "applications_on_platformio": "application",
-    "open_source_projects": "open_source",
-    "graduation_projects": "graduation",
+    "examples_on_platformio_and_circuit_studio": "example",
+    "applications_on_platformio_and_circuit_studio": "application",
+    "open_source_projects_on_platformio_and_circuit_studio": "open_source",
+    "graduation_projects_for_universities_and_institutes": "graduation",
 }
 
 VALID_STATUS = {"confirmed", "proposed", "blocked"}
@@ -230,8 +231,12 @@ def discover_projects(explicit: list[str] | None) -> list[Project]:
             continue
         with manifest_path.open(encoding="utf-8") as handle:
             data = yaml.safe_load(handle) or {}
+        data, shared_inputs, reference_errors = manifest_reference.resolve(folder, data)
         project = Project(path=folder, manifest=data)
         project.inputs.append(manifest_path)
+        project.inputs.extend(shared_inputs)
+        for message in reference_errors:
+            project.error("schema", message, "hardware_from")
         projects.append(project)
     return projects
 
@@ -488,7 +493,7 @@ def check_evidence(project: Project) -> None:
     for fw in _firmwares(project):
         table: dict[str, tuple[int, str]] = {}
         for root in fw.get("code_roots") or ["src", "include"]:
-            folder = project.path / fw.get("path", ".") / root
+            folder = manifest_reference.sources_folder(project.path, fw) / root
             table.update(_scan_symbols(folder))
             if folder.exists():
                 project.inputs.extend(sorted(p for p in folder.rglob("*") if p.suffix.lower() in {".h", ".hpp", ".cpp", ".c", ".ino"}))

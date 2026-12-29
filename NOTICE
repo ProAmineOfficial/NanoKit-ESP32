@@ -60,7 +60,7 @@ apply to all material in this repository authored by the copyright holder.
 CO-DEVELOPED PROJECTS
 ---------------------
 
-applications_on_platformio/smart_home_touch_control/
+applications_on_platformio_and_circuit_studio/smart_home_touch_control/
     Created and developed by Amine Saoud ibn al-Bashir and Abdel Azim Anwar.
     It extends the 220 V four-load touch control project built by
     Abdel Azim Anwar on NanoKit Integrated ESP32. The notice in its files

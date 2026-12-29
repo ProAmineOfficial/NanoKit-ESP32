@@ -72,12 +72,12 @@ Consultați [PROJECT_SPECIFICATION.md](../../PROJECT_SPECIFICATION.md) pentru re
 ## <img src="../../assets/icons/fluent/rocket.png" width="28" alt=""> Pornire rapidă
 
 1. Instalați [VS Code](https://code.visualstudio.com/) cu extensia [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) sau PlatformIO Core CLI.
-2. Clonați depozitul și deschideți un exemplu. [`digital_input_output`](../../examples_on_platformio/digital_input_output/) este primul pe care merită să-l încercați: un buton, un LED și LED-ul integrat pe placă.
+2. Clonați depozitul și deschideți un exemplu. [`digital_input_output`](../../examples_on_platformio_and_circuit_studio/digital_input_output/) este primul pe care merită să-l încercați: un buton, un LED și LED-ul integrat pe placă.
 3. Conectați NanoKit prin USB, apoi compilați, încărcați firmware-ul și deschideți Serial Monitor:
 
 ```bash
 git clone https://github.com/ProAmineOfficial/NanoKit-ESP32.git
-cd NanoKit-ESP32/examples_on_platformio/digital_input_output
+cd NanoKit-ESP32/examples_on_platformio_and_circuit_studio/digital_input_output
 pio run --target upload
 pio device monitor -b 115200
 ```
@@ -88,10 +88,10 @@ README-ul fiecărui proiect enumeră componentele, tabelul pinilor NanoKit, ordi
 
 | Cale | Scop |
 |---|---|
-| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | Exemple PlatformIO concentrate, fără interfață cu utilizatorul: o singură funcție a plăcii, un senzor sau un modul per exemplu. |
-| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | Aplicații complete cu interfață cu utilizatorul, de exemplu aplicații web servite chiar de NanoKit, cu butoane, glisoare și panouri de control. |
-| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | Proiecte NanoKit originale mai ample, precum NanoKit Drone 4X, plus secțiuni pentru comunitate, contributori, prezentări și hackathoane. |
-| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | Spații de lucru unificate pentru proiecte de inginerie ale universităților și institutelor, cu integrare PlatformIO și Circuit Studio. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio_and_circuit_studio/README.md) | Exemple PlatformIO concentrate, fără interfață cu utilizatorul: o singură funcție a plăcii, un senzor sau un modul per exemplu. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio_and_circuit_studio/README.md) | Aplicații complete cu interfață cu utilizatorul, de exemplu aplicații web servite chiar de NanoKit, cu butoane, glisoare și panouri de control. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects_on_platformio_and_circuit_studio/README.md) | Proiecte NanoKit originale mai ample, precum NanoKit Drone 4X, plus secțiuni pentru comunitate, contributori, prezentări și hackathoane. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects_for_universities_and_institutes/README.md) | Spații de lucru unificate pentru proiecte de inginerie ale universităților și institutelor, cu integrare PlatformIO și Circuit Studio. |
 | `tutorials/` | Tutoriale de la nivel începător la avansat, ghiduri de proiect și indexuri de linkuri video. |
 | `articles/` | Articole tehnice despre sisteme embedded, IoT, inteligență artificială, robotică, PlatformIO, NanoKit și UMT. |
 | `docs/` | Primii pași, instalare, hardware, software, API, depanare, foaie de parcurs, arhitectură și traduceri. |
@@ -110,9 +110,9 @@ Fiecare exemplu, aplicație, proiect open-source și proiect de absolvire își 
 - tabelul pinilor NanoKit din README-ul fiecărui proiect și tabelul conexiunilor din fiecare `docs/Wiring.md`,
 - `.genius/VALIDATION_REPORT.md` cu regulile verificate, constatările și dovezile din cod.
 
-![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
+![NanoKit Circuit View](../../applications_on_platformio_and_circuit_studio/smart_home_touch_control/images/circuit-view.svg)
 
-Un pin ocupat de memoria flash internă, o ieșire pe un pin doar de intrare, un semnal de 5 V fără conversie de nivel sau un manifest care nu concordă cu codul opresc commit-ul și pull request-ul. Proiectul de referință este [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/). Schema și regulile: [`tools/genius/README.md`](../../tools/genius/README.md). Documentul de proiectare: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
+Un pin ocupat de memoria flash internă, o ieșire pe un pin doar de intrare, un semnal de 5 V fără conversie de nivel sau un manifest care nu concordă cu codul opresc commit-ul și pull request-ul. Proiectul de referință este [`examples_on_platformio_and_circuit_studio/ultrasonic_distance/`](../../examples_on_platformio_and_circuit_studio/ultrasonic_distance/). Schema și regulile: [`tools/genius/README.md`](../../tools/genius/README.md). Documentul de proiectare: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
 
 ## <img src="../../assets/icons/fluent/bar-chart.png" width="28" alt=""> Indexuri generate
 
@@ -157,7 +157,7 @@ flowchart TD
 
 ## <img src="../../assets/icons/fluent/helicopter.png" width="28" alt=""> Proiect open-source recomandat
 
-[NanoKit Drone 4X (dronă quadcopter)](../../open_source_projects/nanokit_drone_4x_quadcopter/README.md) este proiectul de referință al depozitului pentru controlul zborului Quad-X, cu siguranța pe primul loc. Un controler de zbor NanoKit rulează o buclă de control de 250 Hz cu mixarea motoarelor Quad-X și bariere de siguranță, un Flight Deck în browser se conectează prin Wi-Fi și WebSocket, iar un al doilea NanoKit rulează o sarcină utilă izolată, cu cameră și audio, fără nicio autoritate asupra motoarelor. Proiectul este în faza de dezvoltare pe banc: elicele rămân demontate, iar ieșirea către motoare rămâne la minimul sigur până când protocolul ESC este verificat.
+[NanoKit Drone 4X (dronă quadcopter)](../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/README.md) este proiectul de referință al depozitului pentru controlul zborului Quad-X, cu siguranța pe primul loc. Un controler de zbor NanoKit rulează o buclă de control de 250 Hz cu mixarea motoarelor Quad-X și bariere de siguranță, un Flight Deck în browser se conectează prin Wi-Fi și WebSocket, iar un al doilea NanoKit rulează o sarcină utilă izolată, cu cameră și audio, fără nicio autoritate asupra motoarelor. Proiectul este în faza de dezvoltare pe banc: elicele rămân demontate, iar ieșirea către motoare rămâne la minimul sigur până când protocolul ESC este verificat.
 
 ## <img src="../../assets/icons/fluent/check-mark-button.png" width="28" alt=""> Contractul de calitate
 

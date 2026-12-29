@@ -1,0 +1,116 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Trace definition of this example for Circuit Studio (Code panel, Guided Debug, Live Trace).
+# Places in the firmware are named by their text; tools/source_index.py finds the lines. The values in the
+# scenario follow from the formula in the code. They are not measurements of light.
+trace: 1
+
+anchors:
+  step-time:
+    file: src/main.cpp
+    find: "if (nowMs - lastStepMs >= FADE_STEP_MS) {"
+    title: One fade step every 8 ms
+  count:
+    file: src/main.cpp
+    find: "fadeLevel += fadeDirection;"
+    title: Count the linear level up or down
+  turn-top:
+    file: src/main.cpp
+    find: "if (fadeLevel >= DUTY_MAX) {"
+    title: Turn around at full brightness
+  perceived:
+    file: src/main.cpp
+    find: "return static_cast<uint16_t>(normalised * normalised * DUTY_MAX + 0.5f);"
+    title: Square the level - the eye is not linear
+  correct:
+    file: src/main.cpp
+    find: "currentDuty = perceivedDuty(fadeLevel);"
+    title: Turn the level into the duty to write
+  write-led:
+    file: src/main.cpp
+    find: "ledcWrite(LED_PIN, duty);"
+    title: Write the duty to the external LED
+    parts: [led]
+  write-builtin:
+    file: src/main.cpp
+    find: "ledcWrite(BUILTIN_LED_PIN, duty);"
+    title: Write the same duty to the onboard LED
+    parts: [builtin_led]
+  attach:
+    file: src/main.cpp
+    find: "if (!ledcAttach(LED_PIN, PWM_FREQUENCY_HZ, PWM_RESOLUTION_BITS) ||"
+    title: Give each LED pin a 5 kHz, 8-bit PWM channel
+    parts: [led, builtin_led]
+  report:
+    file: src/main.cpp
+    find: 'Serial.print("Level ");'
+    through: 'Serial.println(fadeDirection > 0 ? "up" : "down");'
+    title: Report level and duty twice per second
+
+variables:
+  fadeLevel: { unit: "of 255", note: "Linear position in the fade; this is what the program counts" }
+  fadeDirection: { note: "+1 while brightening, -1 while dimming" }
+  normalised: { note: "fadeLevel / 255, between 0 and 1" }
+  currentDuty: { unit: "of 255", note: "Corrected duty written to both LED pins: round(normalised x normalised x 255)" }
+  on-time: { unit: "%", note: "Share of each 0.2 ms PWM period in which the pin is HIGH: duty / 255" }
+
+scenarios:
+  - id: linear-against-corrected
+    parts: [led]
+    title: Why the duty is not the level
+    summary: The program counts a linear level but writes its square. Half of the level is only a quarter of the duty, which the eye sees as about half brightness.
+    start: The fade is on its way up. The level has reached 63 of 255.
+    outcome: Level and duty agree only at the two ends, 0 and 255. In between, the duty is always the smaller number.
+    start_values: { fadeLevel: 63, fadeDirection: "+1", currentDuty: 16 }
+    steps:
+      - at: step-time
+        say: loop() runs all the time. Every 8 ms it takes one fade step - 255 steps up and 255 steps down give a cycle of about 4 seconds, without a single delay().
+      - at: count
+        set: { fadeLevel: 64 }
+        say: The level goes from 63 to 64. That is a quarter of the way to 255.
+        ask:
+          question: The level is a quarter of full scale. Which duty is written to the LED?
+          options: ["64, the same as the level", "16, the square of a quarter"]
+          answer: 1
+          why: Eyes react strongly to small amounts of light. A linear duty would look bright almost at once and then hardly change, so the code squares the level first.
+      - at: perceived
+        set: { normalised: 0.251 }
+        say: 64 / 255 is 0.251. Squared it is 0.063, and 0.063 x 255 is 16 after rounding.
+      - at: correct
+        set: { currentDuty: 16, on-time: 6.3 }
+        say: The duty to write is 16 of 255. The pin will be HIGH for 6.3 % of every PWM period.
+      - at: write-led
+        parts: ["led.Anode via 220 ohm"]
+        signal: { "led.Anode via 220 ohm": "PWM 16/255" }
+        say: ledcWrite() hands the duty to the LEDC hardware for Pin 37 / GPIO26. The hardware repeats that pulse 5000 times per second by itself; the program is free until the next step.
+      - at: write-builtin
+        parts: ["builtin_led.LED"]
+        signal: { "builtin_led.LED": "PWM 16/255" }
+        say: The onboard LED on Pin 17 / GPIO2 gets the same duty, so the fade is visible without any wiring.
+      - at: count
+        set: { fadeLevel: 128 }
+        say: 64 steps later (about half a second) the level is 128 - half of full scale.
+      - at: correct
+        set: { normalised: 0.502, currentDuty: 64, on-time: 25.1 }
+        say: Half squared is a quarter. The duty is 64, so the LED is on for a quarter of the time when the level says half.
+      - at: turn-top
+        set: { fadeLevel: 255, fadeDirection: "-1", normalised: 1, currentDuty: 255, on-time: 100 }
+        say: At 255 the level is held, the direction turns to -1 and the fade runs down again. Only here, and at 0, are level and duty the same number.
+      - at: report
+        say: 'Twice per second the program prints both numbers, for example "Level 128/255 | duty written: 64 | direction: up". Live Trace reads this line.'
+
+live:
+  - id: level
+    title: Fade report
+    match: '^Level (?<level>\d+)/(?<max>\d+) \| duty written: (?<duty>\d+) \| direction: (?<direction>up|down)$'
+    text: "Level {level} of {max}, duty written {duty}, going {direction}."
+    anchor: report
+    part: { component: led }
+    evidence: Reported by the firmware twice per second. It is the duty the program wrote, not a measurement of the light.
+    examples: ["Level 128/255 | duty written: 64 | direction: up", "Level 3/255 | duty written: 0 | direction: down"]
+  - id: setup-failed
+    title: PWM setup failed
+    match: '^LEDC setup failed: no free channel or timer\.$'
+    text: The firmware could not get a PWM channel. No duty is written.
+    anchor: attach
+    evidence: Reported by the firmware at start-up.
+    examples: ["LEDC setup failed: no free channel or timer."]

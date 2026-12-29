@@ -4,7 +4,7 @@
 """Academic package of the graduation projects: an editable Word report and PowerPoint presentation per project.
 
     python tools/academic_package.py                       build what is out of date, for every graduation project
-    python tools/academic_package.py graduation_projects/07_smart_greenhouse     one project
+    python tools/academic_package.py graduation_projects_for_universities_and_institutes/07_smart_greenhouse     one project
     python tools/academic_package.py --check               exit 1 when a package is missing or older than its sources
     python tools/academic_package.py --force               rebuild even when nothing changed
     python tools/academic_package.py --figures             render the circuit view picture again (needs Chrome or Edge)

@@ -74,12 +74,12 @@
 ## <img src="../../assets/icons/fluent/rocket.png" width="28" alt=""> شروع سریع
 
 1. [VS Code](https://code.visualstudio.com/) را همراه با افزونهٔ [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) نصب کنید، یا ابزار خط فرمان PlatformIO Core CLI را نصب کنید.
-2. مخزن را کلون کنید و یک نمونه را باز کنید. [`digital_input_output`](../../examples_on_platformio/digital_input_output/) نخستین نمونه برای امتحان است: یک دکمه، یک LED و LED روی برد.
+2. مخزن را کلون کنید و یک نمونه را باز کنید. [`digital_input_output`](../../examples_on_platformio_and_circuit_studio/digital_input_output/) نخستین نمونه برای امتحان است: یک دکمه، یک LED و LED روی برد.
 3. برد NanoKit را از طریق USB وصل کنید، سپس پروژه را بیلد و آپلود کنید و Serial Monitor را باز کنید:
 
 ```bash
 git clone https://github.com/ProAmineOfficial/NanoKit-ESP32.git
-cd NanoKit-ESP32/examples_on_platformio/digital_input_output
+cd NanoKit-ESP32/examples_on_platformio_and_circuit_studio/digital_input_output
 pio run --target upload
 pio device monitor -b 115200
 ```
@@ -90,10 +90,10 @@ pio device monitor -b 115200
 
 | مسیر | کاربرد |
 |---|---|
-| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | نمونه‌های متمرکز PlatformIO بدون رابط کاربری: در هر نمونه یک قابلیت برد، یک حسگر یا یک ماژول. |
-| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | اپلیکیشن‌های کامل با رابط کاربری، مانند وب‌اپ‌هایی با دکمه، اسلایدر و داشبورد که خود NanoKit آن‌ها را میزبانی می‌کند. |
-| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | پروژه‌های اصیل و بزرگ‌تر NanoKit مانند NanoKit Drone 4X، به‌علاوهٔ بخش‌هایی برای جامعه، مشارکت‌کنندگان، نمایش پروژه‌ها و هکاتون‌ها. |
-| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | فضاهای کاری یکپارچه برای پروژه‌های مهندسی دانشگاه‌ها و مؤسسه‌ها، با یکپارچگی PlatformIO و Circuit Studio. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio_and_circuit_studio/README.md) | نمونه‌های متمرکز PlatformIO بدون رابط کاربری: در هر نمونه یک قابلیت برد، یک حسگر یا یک ماژول. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio_and_circuit_studio/README.md) | اپلیکیشن‌های کامل با رابط کاربری، مانند وب‌اپ‌هایی با دکمه، اسلایدر و داشبورد که خود NanoKit آن‌ها را میزبانی می‌کند. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects_on_platformio_and_circuit_studio/README.md) | پروژه‌های اصیل و بزرگ‌تر NanoKit مانند NanoKit Drone 4X، به‌علاوهٔ بخش‌هایی برای جامعه، مشارکت‌کنندگان، نمایش پروژه‌ها و هکاتون‌ها. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects_for_universities_and_institutes/README.md) | فضاهای کاری یکپارچه برای پروژه‌های مهندسی دانشگاه‌ها و مؤسسه‌ها، با یکپارچگی PlatformIO و Circuit Studio. |
 | `tutorials/` | آموزش‌های مقدماتی تا پیشرفته، راهنماهای پروژه و فهرست پیوندهای ویدئویی. |
 | `articles/` | مقاله‌های فنی دربارهٔ سیستم‌های نهفته، اینترنت اشیا، هوش مصنوعی، رباتیک، PlatformIO، NanoKit و UMT. |
 | `docs/` | شروع کار، نصب، سخت‌افزار، نرم‌افزار، API، عیب‌یابی، نقشهٔ راه، معماری و ترجمه‌ها. |
@@ -112,9 +112,9 @@ pio device monitor -b 115200
 - جدول پایه‌های NanoKit در README هر پروژه و جدول اتصالات در هر فایل `docs/Wiring.md`،
 - فایل `.genius/VALIDATION_REPORT.md` شامل قواعد بررسی‌شده، یافته‌ها و شواهد برگرفته از کد.
 
-![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
+![NanoKit Circuit View](../../applications_on_platformio_and_circuit_studio/smart_home_touch_control/images/circuit-view.svg)
 
-پایه‌ای که روی حافظهٔ فلش داخلی است، خروجی روی پایه‌ای که فقط ورودی است، سیگنال ۵ ولتی بدون مبدل سطح ولتاژ، یا مانیفستی که با کد همخوانی ندارد، جلوی کامیت و درخواست ادغام (pull request) را می‌گیرد. پروژهٔ مرجع [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/) است. طرح‌واره (Schema) و قواعد: [`tools/genius/README.md`](../../tools/genius/README.md). سند طراحی: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
+پایه‌ای که روی حافظهٔ فلش داخلی است، خروجی روی پایه‌ای که فقط ورودی است، سیگنال ۵ ولتی بدون مبدل سطح ولتاژ، یا مانیفستی که با کد همخوانی ندارد، جلوی کامیت و درخواست ادغام (pull request) را می‌گیرد. پروژهٔ مرجع [`examples_on_platformio_and_circuit_studio/ultrasonic_distance/`](../../examples_on_platformio_and_circuit_studio/ultrasonic_distance/) است. طرح‌واره (Schema) و قواعد: [`tools/genius/README.md`](../../tools/genius/README.md). سند طراحی: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
 
 ## <img src="../../assets/icons/fluent/bar-chart.png" width="28" alt=""> فهرست‌های تولیدشده
 
@@ -159,7 +159,7 @@ flowchart TD
 
 ## <img src="../../assets/icons/fluent/helicopter.png" width="28" alt=""> پروژهٔ متن‌باز برگزیده
 
-[NanoKit Drone 4X (کوادکوپتر)](../../open_source_projects/nanokit_drone_4x_quadcopter/README.md) مرجع کنترل پرواز Quad-X در این مخزن است که با رویکرد «ایمنی در اولویت» طراحی شده است. یک کنترل‌کنندهٔ پرواز NanoKit حلقهٔ کنترلی ۲۵۰ هرتزی را با میکس موتورهای Quad-X و دروازه‌های ایمنی اجرا می‌کند، یک Flight Deck تحت مرورگر از طریق Wi-Fi و WebSocket متصل می‌شود، و یک NanoKit دوم محمولهٔ ایزولهٔ دوربین و صدا را بدون هیچ اختیاری بر موتورها اجرا می‌کند. این پروژه در مرحلهٔ توسعه روی میز آزمایش است: تا زمانی که پروتکل ESC تأیید نشده، ملخ‌ها جدا می‌مانند و خروجی موتورها در حداقل ایمن نگه داشته می‌شود.
+[NanoKit Drone 4X (کوادکوپتر)](../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/README.md) مرجع کنترل پرواز Quad-X در این مخزن است که با رویکرد «ایمنی در اولویت» طراحی شده است. یک کنترل‌کنندهٔ پرواز NanoKit حلقهٔ کنترلی ۲۵۰ هرتزی را با میکس موتورهای Quad-X و دروازه‌های ایمنی اجرا می‌کند، یک Flight Deck تحت مرورگر از طریق Wi-Fi و WebSocket متصل می‌شود، و یک NanoKit دوم محمولهٔ ایزولهٔ دوربین و صدا را بدون هیچ اختیاری بر موتورها اجرا می‌کند. این پروژه در مرحلهٔ توسعه روی میز آزمایش است: تا زمانی که پروتکل ESC تأیید نشده، ملخ‌ها جدا می‌مانند و خروجی موتورها در حداقل ایمن نگه داشته می‌شود.
 
 ## <img src="../../assets/icons/fluent/check-mark-button.png" width="28" alt=""> قرارداد کیفیت
 

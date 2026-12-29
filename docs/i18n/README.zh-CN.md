@@ -72,12 +72,12 @@ NanoKit 开发板是更宏大的 UMT 硬件愿景的一部分，但本仓库的�
 ## <img src="../../assets/icons/fluent/rocket.png" width="28" alt=""> 快速入门
 
 1. 安装 [VS Code](https://code.visualstudio.com/) 及 [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) 扩展，或者安装 PlatformIO Core CLI。
-2. 克隆本仓库并打开一个示例。建议首先尝试 [`digital_input_output`](../../examples_on_platformio/digital_input_output/)：它使用一个按键、一个 LED 以及板载 LED。
+2. 克隆本仓库并打开一个示例。建议首先尝试 [`digital_input_output`](../../examples_on_platformio_and_circuit_studio/digital_input_output/)：它使用一个按键、一个 LED 以及板载 LED。
 3. 通过 USB 连接 NanoKit，然后编译、上传并打开 Serial Monitor：
 
 ```bash
 git clone https://github.com/ProAmineOfficial/NanoKit-ESP32.git
-cd NanoKit-ESP32/examples_on_platformio/digital_input_output
+cd NanoKit-ESP32/examples_on_platformio_and_circuit_studio/digital_input_output
 pio run --target upload
 pio device monitor -b 115200
 ```
@@ -88,10 +88,10 @@ pio device monitor -b 115200
 
 | 路径 | 用途 |
 |---|---|
-| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | 聚焦单一主题、不含用户界面的 PlatformIO 示例：每个示例对应一项开发板功能、一个传感器或一个模块。 |
-| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | 带用户界面的完整应用，例如由 NanoKit 托管、包含按钮、滑块和仪表盘的 Web 应用。 |
-| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | 规模更大的 NanoKit 原创项目（如 NanoKit Drone 4X），以及社区、贡献者、作品展示和黑客松专区。 |
-| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | 面向高校与院所的统一工程项目工作区，集成 PlatformIO 与 Circuit Studio。 |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio_and_circuit_studio/README.md) | 聚焦单一主题、不含用户界面的 PlatformIO 示例：每个示例对应一项开发板功能、一个传感器或一个模块。 |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio_and_circuit_studio/README.md) | 带用户界面的完整应用，例如由 NanoKit 托管、包含按钮、滑块和仪表盘的 Web 应用。 |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects_on_platformio_and_circuit_studio/README.md) | 规模更大的 NanoKit 原创项目（如 NanoKit Drone 4X），以及社区、贡献者、作品展示和黑客松专区。 |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects_for_universities_and_institutes/README.md) | 面向高校与院所的统一工程项目工作区，集成 PlatformIO 与 Circuit Studio。 |
 | `tutorials/` | 从入门到进阶的教程、项目指南以及视频链接索引。 |
 | `articles/` | 关于嵌入式系统、物联网、AI、机器人、PlatformIO、NanoKit 和 UMT 的技术文章。 |
 | `docs/` | 入门指南、安装、硬件、软件、API、故障排查、路线图、架构以及翻译。 |
@@ -110,9 +110,9 @@ pio device monitor -b 115200
 - 每个项目 README 中的 NanoKit 引脚表，以及每个 `docs/Wiring.md` 中的连接表；
 - `.genius/VALIDATION_REPORT.md`，其中包含已检查的规则、发现的问题以及代码证据。
 
-![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
+![NanoKit Circuit View](../../applications_on_platformio_and_circuit_studio/smart_home_touch_control/images/circuit-view.svg)
 
-只要出现以下任一情况，提交（commit）和拉取请求（pull request）都会被阻止：引脚位于内部闪存上、在仅输入引脚上配置输出、5 V 信号未经电平转换，或清单与代码不一致。参考项目是 [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/)。清单结构（schema）与规则：[`tools/genius/README.md`](../../tools/genius/README.md)。设计记录：[`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md)。
+只要出现以下任一情况，提交（commit）和拉取请求（pull request）都会被阻止：引脚位于内部闪存上、在仅输入引脚上配置输出、5 V 信号未经电平转换，或清单与代码不一致。参考项目是 [`examples_on_platformio_and_circuit_studio/ultrasonic_distance/`](../../examples_on_platformio_and_circuit_studio/ultrasonic_distance/)。清单结构（schema）与规则：[`tools/genius/README.md`](../../tools/genius/README.md)。设计记录：[`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md)。
 
 ## <img src="../../assets/icons/fluent/bar-chart.png" width="28" alt=""> 自动生成的索引
 
@@ -157,7 +157,7 @@ flowchart TD
 
 ## <img src="../../assets/icons/fluent/helicopter.png" width="28" alt=""> 精选开源项目
 
-[NanoKit Drone 4X（四旋翼飞行器）](../../open_source_projects/nanokit_drone_4x_quadcopter/README.md)是本仓库以安全为先的 Quad-X 飞控参考项目。一块 NanoKit 作为飞控，运行 250 Hz 的控制回路，具备 Quad-X 电机混控和安全门控；基于浏览器的 Flight Deck 通过 Wi-Fi 和 WebSocket 连接；另一块 NanoKit 运行相互隔离的摄像头与音频载荷，不具备任何电机控制权限。该项目目前处于台架开发阶段：在 ESC 协议验证完成之前，螺旋桨始终保持拆除状态，电机输出始终保持在安全最小值。
+[NanoKit Drone 4X（四旋翼飞行器）](../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/README.md)是本仓库以安全为先的 Quad-X 飞控参考项目。一块 NanoKit 作为飞控，运行 250 Hz 的控制回路，具备 Quad-X 电机混控和安全门控；基于浏览器的 Flight Deck 通过 Wi-Fi 和 WebSocket 连接；另一块 NanoKit 运行相互隔离的摄像头与音频载荷，不具备任何电机控制权限。该项目目前处于台架开发阶段：在 ESC 协议验证完成之前，螺旋桨始终保持拆除状态，电机输出始终保持在安全最小值。
 
 ## <img src="../../assets/icons/fluent/check-mark-button.png" width="28" alt=""> 质量约定
 

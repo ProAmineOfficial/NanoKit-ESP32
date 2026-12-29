@@ -70,12 +70,12 @@ See [PROJECT_SPECIFICATION.md](PROJECT_SPECIFICATION.md) for the master reposito
 ## <img src="assets/icons/fluent/rocket.png" width="28" alt=""> Quick Start
 
 1. Install [VS Code](https://code.visualstudio.com/) with the [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) extension, or the PlatformIO Core CLI.
-2. Clone the repository and open an example. [`digital_input_output`](examples_on_platformio/digital_input_output/) is the first one to try: a button, an LED, and the onboard LED.
+2. Clone the repository and open an example. [`digital_input_output`](examples_on_platformio_and_circuit_studio/digital_input_output/) is the first one to try: a button, an LED, and the onboard LED.
 3. Connect NanoKit over USB, then build, upload, and open the Serial Monitor:
 
 ```bash
 git clone https://github.com/ProAmineOfficial/NanoKit-ESP32.git
-cd NanoKit-ESP32/examples_on_platformio/digital_input_output
+cd NanoKit-ESP32/examples_on_platformio_and_circuit_studio/digital_input_output
 pio run --target upload
 pio device monitor -b 115200
 ```
@@ -86,10 +86,10 @@ Every project README lists the parts, the NanoKit pin table, the wiring order, a
 
 | Path | Purpose |
 |---|---|
-| [Examples on PlatformIO & Circuit Studio](examples_on_platformio/README.md) | Focused PlatformIO examples without a user interface: one board feature, sensor, or module per example. |
-| [Applications on PlatformIO & Circuit Studio](applications_on_platformio/README.md) | Complete applications with a user interface, such as web apps served by NanoKit with buttons, sliders, and dashboards. |
-| [Open Source Projects on PlatformIO & Circuit Studio](open_source_projects/README.md) | Larger original NanoKit projects such as NanoKit Drone 4X, plus community, contributor, showcase, and hackathon areas. |
-| [Graduation Projects for Universities and Institutes](graduation_projects/README.md) | Unified engineering project workspaces for universities and institutes, with PlatformIO and Circuit Studio integration. |
+| [Examples on PlatformIO & Circuit Studio](examples_on_platformio_and_circuit_studio/README.md) | Focused PlatformIO examples without a user interface: one board feature, sensor, or module per example. |
+| [Applications on PlatformIO & Circuit Studio](applications_on_platformio_and_circuit_studio/README.md) | Complete applications with a user interface, such as web apps served by NanoKit with buttons, sliders, and dashboards. |
+| [Open Source Projects on PlatformIO & Circuit Studio](open_source_projects_on_platformio_and_circuit_studio/README.md) | Larger original NanoKit projects such as NanoKit Drone 4X, plus community, contributor, showcase, and hackathon areas. |
+| [Graduation Projects for Universities and Institutes](graduation_projects_for_universities_and_institutes/README.md) | Unified engineering project workspaces for universities and institutes, with PlatformIO and Circuit Studio integration. |
 | `tutorials/` | Beginner to advanced tutorials, project guides, and video link indexes. |
 | `articles/` | Technical articles on embedded systems, IoT, AI, robotics, PlatformIO, NanoKit, and UMT. |
 | `docs/` | Getting started, installation, hardware, software, API, troubleshooting, roadmap, architecture, and translations. |
@@ -108,9 +108,9 @@ Every example, application, open-source project, and graduation project describe
 - the NanoKit pin table in each project README and the connection table in each `docs/Wiring.md`,
 - `.genius/VALIDATION_REPORT.md` with the rules checked, the findings, and the code evidence.
 
-![NanoKit Circuit View](applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
+![NanoKit Circuit View](applications_on_platformio_and_circuit_studio/smart_home_touch_control/images/circuit-view.svg)
 
-A pin on the internal flash, an output on an input-only pin, a 5 V signal without level shifting, or a manifest that disagrees with the code stops the commit and the pull request. The reference project is [`examples_on_platformio/ultrasonic_distance/`](examples_on_platformio/ultrasonic_distance/). Schema and rules: [`tools/genius/README.md`](tools/genius/README.md). Design record: [`docs/software/genius-generator-spec.md`](docs/software/genius-generator-spec.md).
+A pin on the internal flash, an output on an input-only pin, a 5 V signal without level shifting, or a manifest that disagrees with the code stops the commit and the pull request. The reference project is [`examples_on_platformio_and_circuit_studio/ultrasonic_distance/`](examples_on_platformio_and_circuit_studio/ultrasonic_distance/). Schema and rules: [`tools/genius/README.md`](tools/genius/README.md). Design record: [`docs/software/genius-generator-spec.md`](docs/software/genius-generator-spec.md).
 
 ## <img src="assets/icons/fluent/bar-chart.png" width="28" alt=""> Generated Indexes
 
@@ -146,7 +146,7 @@ NanoKit-ESP32/
 |       |-- deploy-documentation.yml
 |       |-- platformio-build.yml
 |       `-- repository-index.yml
-|-- applications_on_platformio/
+|-- applications_on_platformio_and_circuit_studio/
 |   |-- face_rotation_tracking_camera/
 |   |   |-- .genius/
 |   |   |   |-- project.json
@@ -222,6 +222,7 @@ NanoKit-ESP32/
 |   |   |   |-- service-worker.js
 |   |   |   `-- style.css
 |   |   |-- .gitignore
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
@@ -314,6 +315,9 @@ NanoKit-ESP32/
 |   |   |       `-- README.md
 |   |   |-- board-tools.css
 |   |   |-- board-tools.js
+|   |   |-- code-debug.css
+|   |   |-- code-debug.js
+|   |   |-- coverage.md
 |   |   |-- index.html
 |   |   |-- README.md
 |   |   |-- studio-data.json
@@ -352,10 +356,12 @@ NanoKit-ESP32/
 |   |-- installation/
 |   |   `-- README.md
 |   |-- roadmap/
+|   |   |-- directory-migration.md
 |   |   |-- project-backlog.md
 |   |   `-- README.md
 |   |-- software/
 |   |   |-- genius-generator-spec.md
+|   |   |-- hardware-debugging.md
 |   |   |-- platformio-example-standard.md
 |   |   `-- README.md
 |   |-- troubleshooting/
@@ -364,7 +370,7 @@ NanoKit-ESP32/
 |   |-- docs-workstation.js
 |   |-- index.html
 |   `-- README.md
-|-- examples_on_platformio/
+|-- examples_on_platformio_and_circuit_studio/
 |   |-- analog_input_potentiometer/
 |   |   |-- .genius/
 |   |   |   |-- project.json
@@ -639,6 +645,7 @@ NanoKit-ESP32/
 |   |   |-- test/
 |   |   |   `-- README.md
 |   |   |-- .gitignore
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
@@ -725,7 +732,7 @@ NanoKit-ESP32/
 |   |   `-- README.md
 |   |-- PROJECT_STANDARD.md
 |   `-- README.md
-|-- graduation_projects/
+|-- graduation_projects_for_universities_and_institutes/
 |   |-- 01_line_following_robot/
 |   |   |-- .genius/
 |   |   |   |-- project.json
@@ -751,6 +758,7 @@ NanoKit-ESP32/
 |   |   |   `-- main.cpp
 |   |   |-- test/
 |   |   |   `-- test_line_logic.cpp
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
@@ -1072,12 +1080,42 @@ NanoKit-ESP32/
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
+|   |-- nanokit_drone_4x/
+|   |   |-- .genius/
+|   |   |   |-- project.json
+|   |   |   |-- README.md
+|   |   |   `-- VALIDATION_REPORT.md
+|   |   |-- academic/
+|   |   |   |-- figures/
+|   |   |   |   `-- circuit-view.jpg
+|   |   |   |-- nanokit_drone_4x-presentation.pptx
+|   |   |   |-- nanokit_drone_4x-report.docx
+|   |   |   |-- package.json
+|   |   |   `-- project.yaml
+|   |   |-- camera_node/
+|   |   |   `-- platformio.ini
+|   |   |-- docs/
+|   |   |   |-- Implementation_Guide.md
+|   |   |   |-- Web_Control.md
+|   |   |   `-- Wiring.md
+|   |   |-- firmware/
+|   |   |   `-- platformio.ini
+|   |   |-- images/
+|   |   |   |-- circuit-view.svg
+|   |   |   |-- connection-diagram.md
+|   |   |   `-- system-diagram.md
+|   |   |-- test/
+|   |   |   |-- host/
+|   |   |   |   `-- Arduino.h
+|   |   |   `-- test_flight_logic.cpp
+|   |   |-- nanokit.yaml
+|   |   `-- README.md
 |   |-- templates/
 |   |   |-- README.md
 |   |   `-- student.example.yaml
 |   |-- PROJECT_STANDARD.md
 |   `-- README.md
-|-- open_source_projects/
+|-- open_source_projects_on_platformio_and_circuit_studio/
 |   |-- community_projects/
 |   |   `-- README.md
 |   |-- contributor_projects/
@@ -1183,6 +1221,7 @@ NanoKit-ESP32/
 |   |   |   |-- control-loop.md
 |   |   |   |-- motor-layout.md
 |   |   |   `-- system-diagram.md
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- project.yml
 |   |   `-- README.md
@@ -1245,15 +1284,21 @@ NanoKit-ESP32/
 |   |   |   `-- test_generate.py
 |   |   |-- circuit_view.py
 |   |   |-- generate.py
+|   |   |-- manifest_reference.py
 |   |   `-- README.md
 |   |-- tests/
 |   |   |-- test_academic_package.py
+|   |   |-- test_circuit_studio_code_panel.py
 |   |   |-- test_firmware_bundle.py
+|   |   |-- test_repository_index.py
 |   |   |-- test_repository_standards.py
+|   |   |-- test_shared_hardware.py
+|   |   |-- test_source_index.py
 |   |   `-- test_web_control.py
 |   |-- academic_package.py
 |   |-- firmware_bundle.py
 |   |-- README.md
+|   |-- source_index.py
 |   |-- sync_with_github.ps1
 |   |-- update_repository_index.py
 |   `-- web_control.py
@@ -1315,7 +1360,7 @@ flowchart TD
 
 ## <img src="assets/icons/fluent/helicopter.png" width="28" alt=""> Featured Open-Source Project
 
-[NanoKit Drone 4X (Quadcopter)](open_source_projects/nanokit_drone_4x_quadcopter/README.md) is the repository's safety-first Quad-X flight-control reference. A NanoKit flight controller runs a 250 Hz control loop with Quad-X motor mixing and safety gates, a browser Flight Deck connects over Wi-Fi and WebSocket, and a second NanoKit runs an isolated camera and audio payload with no motor authority. The project is in bench development: propellers stay removed and motor output stays at the safe minimum until the ESC protocol is verified.
+[NanoKit Drone 4X (Quadcopter)](open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/README.md) is the repository's safety-first Quad-X flight-control reference. A NanoKit flight controller runs a 250 Hz control loop with Quad-X motor mixing and safety gates, a browser Flight Deck connects over Wi-Fi and WebSocket, and a second NanoKit runs an isolated camera and audio payload with no motor authority. The project is in bench development: propellers stay removed and motor output stays at the safe minimum until the ESC protocol is verified.
 
 ## <img src="assets/icons/fluent/check-mark-button.png" width="28" alt=""> Quality Contract
 

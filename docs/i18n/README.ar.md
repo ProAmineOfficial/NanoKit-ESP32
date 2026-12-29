@@ -74,12 +74,12 @@
 ## <img src="../../assets/icons/fluent/rocket.png" width="28" alt=""> البدء السريع
 
 1. ثبّت [VS Code](https://code.visualstudio.com/) مع إضافة [PlatformIO IDE](https://platformio.org/install/ide?install=vscode)، أو ثبّت أداة سطر الأوامر PlatformIO Core CLI.
-2. استنسخ المستودع وافتح أحد الأمثلة. والمثال [`digital_input_output`](../../examples_on_platformio/digital_input_output/) هو أول ما ينبغي تجربته: زرّ ومصباح LED، إضافةً إلى مصباح LED المدمج في اللوحة.
+2. استنسخ المستودع وافتح أحد الأمثلة. والمثال [`digital_input_output`](../../examples_on_platformio_and_circuit_studio/digital_input_output/) هو أول ما ينبغي تجربته: زرّ ومصباح LED، إضافةً إلى مصباح LED المدمج في اللوحة.
 3. وصِّل لوحة NanoKit عبر USB، ثم ابنِ المشروع وارفعه إلى اللوحة وافتح Serial Monitor:
 
 ```bash
 git clone https://github.com/ProAmineOfficial/NanoKit-ESP32.git
-cd NanoKit-ESP32/examples_on_platformio/digital_input_output
+cd NanoKit-ESP32/examples_on_platformio_and_circuit_studio/digital_input_output
 pio run --target upload
 pio device monitor -b 115200
 ```
@@ -90,10 +90,10 @@ pio device monitor -b 115200
 
 | المسار | الغرض |
 |---|---|
-| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | أمثلة PlatformIO مركّزة دون واجهة مستخدم: ميزة واحدة من ميزات اللوحة، أو مستشعر واحد، أو وحدة (module) واحدة في كل مثال. |
-| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | تطبيقات متكاملة بواجهة مستخدم، مثل تطبيقات الويب التي تستضيفها لوحة NanoKit نفسها وتتضمن أزرارًا ومنزلقات ولوحات معلومات. |
-| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | مشاريع NanoKit أصلية أكبر حجمًا مثل NanoKit Drone 4X، إضافةً إلى أقسام للمجتمع والمساهمين وعرض المشاريع والهاكاثونات. |
-| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | مساحات عمل موحّدة للمشاريع الهندسية في الجامعات والمعاهد، مع تكامل PlatformIO و Circuit Studio. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio_and_circuit_studio/README.md) | أمثلة PlatformIO مركّزة دون واجهة مستخدم: ميزة واحدة من ميزات اللوحة، أو مستشعر واحد، أو وحدة (module) واحدة في كل مثال. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio_and_circuit_studio/README.md) | تطبيقات متكاملة بواجهة مستخدم، مثل تطبيقات الويب التي تستضيفها لوحة NanoKit نفسها وتتضمن أزرارًا ومنزلقات ولوحات معلومات. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects_on_platformio_and_circuit_studio/README.md) | مشاريع NanoKit أصلية أكبر حجمًا مثل NanoKit Drone 4X، إضافةً إلى أقسام للمجتمع والمساهمين وعرض المشاريع والهاكاثونات. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects_for_universities_and_institutes/README.md) | مساحات عمل موحّدة للمشاريع الهندسية في الجامعات والمعاهد، مع تكامل PlatformIO و Circuit Studio. |
 | `tutorials/` | دروس تعليمية من مستوى المبتدئين إلى المستوى المتقدم، وأدلّة للمشاريع، وفهارس لروابط الفيديو. |
 | `articles/` | مقالات تقنية حول الأنظمة المدمجة وإنترنت الأشياء والذكاء الاصطناعي والروبوتات وPlatformIO وNanoKit وUMT. |
 | `docs/` | البدء، والتثبيت، والعتاد، والبرمجيات، وواجهة API، وتشخيص الأعطال، وخارطة الطريق، والبنية المعمارية، والترجمات. |
@@ -112,9 +112,9 @@ pio device monitor -b 115200
 - جدول أطراف NanoKit في ملف README لكل مشروع، وجدول التوصيلات في كل ملف `docs/Wiring.md`،
 - الملف `.genius/VALIDATION_REPORT.md` متضمّنًا القواعد التي جرى فحصها، والنتائج، والأدلة المستخرجة من الشيفرة.
 
-![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
+![NanoKit Circuit View](../../applications_on_platformio_and_circuit_studio/smart_home_touch_control/images/circuit-view.svg)
 
-يُوقَف الإيداع (commit) وطلب الدمج (pull request) في أيٍّ من الحالات الآتية: طرفٌ موصول بذاكرة الفلاش الداخلية، أو خرجٌ على طرفٍ مخصّص للإدخال فقط، أو إشارة بجهد 5 V دون محوِّل لمستوى الجهد، أو ملف بيان لا يتطابق مع الشيفرة. والمشروع المرجعي هو [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/). المخطط (Schema) والقواعد: [`tools/genius/README.md`](../../tools/genius/README.md). سجلّ التصميم: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
+يُوقَف الإيداع (commit) وطلب الدمج (pull request) في أيٍّ من الحالات الآتية: طرفٌ موصول بذاكرة الفلاش الداخلية، أو خرجٌ على طرفٍ مخصّص للإدخال فقط، أو إشارة بجهد 5 V دون محوِّل لمستوى الجهد، أو ملف بيان لا يتطابق مع الشيفرة. والمشروع المرجعي هو [`examples_on_platformio_and_circuit_studio/ultrasonic_distance/`](../../examples_on_platformio_and_circuit_studio/ultrasonic_distance/). المخطط (Schema) والقواعد: [`tools/genius/README.md`](../../tools/genius/README.md). سجلّ التصميم: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
 
 ## <img src="../../assets/icons/fluent/bar-chart.png" width="28" alt=""> الفهارس المولَّدة آليًا
 
@@ -159,7 +159,7 @@ flowchart TD
 
 ## <img src="../../assets/icons/fluent/helicopter.png" width="28" alt=""> مشروع مفتوح المصدر مميَّز
 
-يُعدّ [NanoKit Drone 4X (طائرة رباعية المراوح)](../../open_source_projects/nanokit_drone_4x_quadcopter/README.md) المرجعَ الخاص بالتحكم في الطيران بتشكيل Quad-X في هذا المستودع، وهو مبنيّ على مبدأ «السلامة أولًا». إذ تشغّل وحدة تحكم في الطيران قائمة على NanoKit حلقةَ تحكم بتردد 250 Hz مع خلط محركات Quad-X وبوابات أمان، وتتصل واجهة Flight Deck في المتصفح عبر Wi-Fi وWebSocket، بينما تشغّل لوحة NanoKit ثانية حمولةً معزولة للكاميرا والصوت لا تملك أي صلاحية على المحركات. والمشروع حاليًا في مرحلة التطوير على منصّة الاختبار: تبقى المراوح منزوعة، ويبقى خرج المحركات عند الحد الأدنى الآمن إلى أن يتم التحقق من بروتوكول ESC.
+يُعدّ [NanoKit Drone 4X (طائرة رباعية المراوح)](../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/README.md) المرجعَ الخاص بالتحكم في الطيران بتشكيل Quad-X في هذا المستودع، وهو مبنيّ على مبدأ «السلامة أولًا». إذ تشغّل وحدة تحكم في الطيران قائمة على NanoKit حلقةَ تحكم بتردد 250 Hz مع خلط محركات Quad-X وبوابات أمان، وتتصل واجهة Flight Deck في المتصفح عبر Wi-Fi وWebSocket، بينما تشغّل لوحة NanoKit ثانية حمولةً معزولة للكاميرا والصوت لا تملك أي صلاحية على المحركات. والمشروع حاليًا في مرحلة التطوير على منصّة الاختبار: تبقى المراوح منزوعة، ويبقى خرج المحركات عند الحد الأدنى الآمن إلى أن يتم التحقق من بروتوكول ESC.
 
 ## <img src="../../assets/icons/fluent/check-mark-button.png" width="28" alt=""> ميثاق الجودة
 

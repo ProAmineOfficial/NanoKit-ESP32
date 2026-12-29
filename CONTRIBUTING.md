@@ -8,10 +8,10 @@ This repository is the official educational and professional PlatformIO ecosyste
 
 ## Contribution Areas
 
-- Add focused examples under `examples_on_platformio/`.
-- Add complete applications under `applications_on_platformio/`.
-- Share original NanoKit-oriented work under `open_source_projects/`.
-- Add academic workspaces under `graduation_projects/`.
+- Add focused examples under `examples_on_platformio_and_circuit_studio/`.
+- Add complete applications under `applications_on_platformio_and_circuit_studio/`.
+- Share original NanoKit-oriented work under `open_source_projects_on_platformio_and_circuit_studio/`.
+- Add academic workspaces under `graduation_projects_for_universities_and_institutes/`.
 - Improve docs, tutorials, articles, templates, simulator assets, and shared media.
 
 ## Project Standards

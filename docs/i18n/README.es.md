@@ -72,12 +72,12 @@ Consulta [PROJECT_SPECIFICATION.md](../../PROJECT_SPECIFICATION.md) para conocer
 ## <img src="../../assets/icons/fluent/rocket.png" width="28" alt=""> Inicio rápido
 
 1. Instala [VS Code](https://code.visualstudio.com/) con la extensión [PlatformIO IDE](https://platformio.org/install/ide?install=vscode), o bien la CLI de PlatformIO Core.
-2. Clona el repositorio y abre un ejemplo. [`digital_input_output`](../../examples_on_platformio/digital_input_output/) es el primero que conviene probar: un pulsador, un LED y el LED integrado en la placa.
+2. Clona el repositorio y abre un ejemplo. [`digital_input_output`](../../examples_on_platformio_and_circuit_studio/digital_input_output/) es el primero que conviene probar: un pulsador, un LED y el LED integrado en la placa.
 3. Conecta la placa NanoKit por USB y, a continuación, compila, carga el firmware y abre el Serial Monitor:
 
 ```bash
 git clone https://github.com/ProAmineOfficial/NanoKit-ESP32.git
-cd NanoKit-ESP32/examples_on_platformio/digital_input_output
+cd NanoKit-ESP32/examples_on_platformio_and_circuit_studio/digital_input_output
 pio run --target upload
 pio device monitor -b 115200
 ```
@@ -88,10 +88,10 @@ El README de cada proyecto enumera los componentes, la tabla de pines de NanoKit
 
 | Ruta | Propósito |
 |---|---|
-| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | Ejemplos de PlatformIO centrados en un solo tema y sin interfaz de usuario: una función de la placa, un sensor o un módulo por ejemplo. |
-| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | Aplicaciones completas con interfaz de usuario, como aplicaciones web servidas por la NanoKit con botones, controles deslizantes y paneles. |
-| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | Proyectos originales de NanoKit de mayor envergadura, como NanoKit Drone 4X, además de espacios para la comunidad, los colaboradores, los proyectos destacados y los hackatones. |
-| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | Espacios de trabajo unificados para proyectos de ingeniería de universidades e institutos, con integración de PlatformIO y Circuit Studio. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio_and_circuit_studio/README.md) | Ejemplos de PlatformIO centrados en un solo tema y sin interfaz de usuario: una función de la placa, un sensor o un módulo por ejemplo. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio_and_circuit_studio/README.md) | Aplicaciones completas con interfaz de usuario, como aplicaciones web servidas por la NanoKit con botones, controles deslizantes y paneles. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects_on_platformio_and_circuit_studio/README.md) | Proyectos originales de NanoKit de mayor envergadura, como NanoKit Drone 4X, además de espacios para la comunidad, los colaboradores, los proyectos destacados y los hackatones. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects_for_universities_and_institutes/README.md) | Espacios de trabajo unificados para proyectos de ingeniería de universidades e institutos, con integración de PlatformIO y Circuit Studio. |
 | `tutorials/` | Tutoriales de nivel principiante a avanzado, guías de proyectos e índices de enlaces a videos. |
 | `articles/` | Artículos técnicos sobre sistemas embebidos, IoT, IA, robótica, PlatformIO, NanoKit y UMT. |
 | `docs/` | Primeros pasos, instalación, hardware, software, API, solución de problemas, hoja de ruta, arquitectura y traducciones. |
@@ -110,9 +110,9 @@ Cada ejemplo, aplicación, proyecto de código abierto y proyecto de fin de carr
 - la tabla de pines de NanoKit en el README de cada proyecto y la tabla de conexiones en cada `docs/Wiring.md`,
 - `.genius/VALIDATION_REPORT.md` con las reglas comprobadas, los hallazgos y la evidencia en el código.
 
-![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
+![NanoKit Circuit View](../../applications_on_platformio_and_circuit_studio/smart_home_touch_control/images/circuit-view.svg)
 
-Un pin en la flash interna, una salida en un pin que solo admite entrada, una señal de 5 V sin adaptación de nivel o un manifiesto que no coincide con el código detienen el commit y el pull request. El proyecto de referencia es [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/). Esquema y reglas: [`tools/genius/README.md`](../../tools/genius/README.md). Registro de diseño: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
+Un pin en la flash interna, una salida en un pin que solo admite entrada, una señal de 5 V sin adaptación de nivel o un manifiesto que no coincide con el código detienen el commit y el pull request. El proyecto de referencia es [`examples_on_platformio_and_circuit_studio/ultrasonic_distance/`](../../examples_on_platformio_and_circuit_studio/ultrasonic_distance/). Esquema y reglas: [`tools/genius/README.md`](../../tools/genius/README.md). Registro de diseño: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
 
 ## <img src="../../assets/icons/fluent/bar-chart.png" width="28" alt=""> Índices generados
 
@@ -157,7 +157,7 @@ flowchart TD
 
 ## <img src="../../assets/icons/fluent/helicopter.png" width="28" alt=""> Proyecto de código abierto destacado
 
-[NanoKit Drone 4X (cuadricóptero)](../../open_source_projects/nanokit_drone_4x_quadcopter/README.md) es la referencia de control de vuelo Quad-X del repositorio, diseñada con la seguridad como prioridad. Un controlador de vuelo NanoKit ejecuta un lazo de control a 250 Hz con mezcla de motores Quad-X y salvaguardas de seguridad, un Flight Deck en el navegador se conecta por Wi-Fi y WebSocket, y una segunda NanoKit gestiona una carga útil aislada de cámara y audio sin ningún control sobre los motores. El proyecto está en fase de desarrollo en banco de pruebas: las hélices permanecen desmontadas y la salida de los motores se mantiene en el mínimo seguro hasta que se verifique el protocolo del ESC.
+[NanoKit Drone 4X (cuadricóptero)](../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/README.md) es la referencia de control de vuelo Quad-X del repositorio, diseñada con la seguridad como prioridad. Un controlador de vuelo NanoKit ejecuta un lazo de control a 250 Hz con mezcla de motores Quad-X y salvaguardas de seguridad, un Flight Deck en el navegador se conecta por Wi-Fi y WebSocket, y una segunda NanoKit gestiona una carga útil aislada de cámara y audio sin ningún control sobre los motores. El proyecto está en fase de desarrollo en banco de pruebas: las hélices permanecen desmontadas y la salida de los motores se mantiene en el mínimo seguro hasta que se verifique el protocolo del ESC.
 
 ## <img src="../../assets/icons/fluent/check-mark-button.png" width="28" alt=""> Contrato de calidad
 

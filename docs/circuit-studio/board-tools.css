@@ -199,7 +199,12 @@
   .bt-dock { flex-wrap: wrap; justify-content: center; padding: 12px 12px 8px; border-radius: 22px; }
   .bt-board { width: 100%; padding: 0 4px 10px; border-right: 0; border-bottom: 1px solid var(--cs-line); }
   .bt-names { flex: 1; }
-  .bt-tool { width: 72px; }
+  .bt-tools { width: 100%; justify-content: space-between; gap: 2px; }   /* five tools share the width of a phone */
+  .bt-tool { flex: 1 1 0; width: auto; min-width: 0; max-width: 78px; }
+}
+@media (max-width: 400px) {
+  .bt-icon { width: 46px; height: 46px; border-radius: 14px; }
+  .bt-label { font-size: 10.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bt-tool, .bt-sheet, .bt-dock[data-mode="busy"] .bt-led { transition: none; animation: none; }

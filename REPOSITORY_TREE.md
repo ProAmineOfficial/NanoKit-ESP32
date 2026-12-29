@@ -23,7 +23,7 @@ NanoKit-ESP32/
 |       |-- deploy-documentation.yml
 |       |-- platformio-build.yml
 |       `-- repository-index.yml
-|-- applications_on_platformio/
+|-- applications_on_platformio_and_circuit_studio/
 |   |-- face_rotation_tracking_camera/
 |   |   |-- .genius/
 |   |   |   |-- project.json
@@ -99,6 +99,7 @@ NanoKit-ESP32/
 |   |   |   |-- service-worker.js
 |   |   |   `-- style.css
 |   |   |-- .gitignore
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
@@ -191,6 +192,9 @@ NanoKit-ESP32/
 |   |   |       `-- README.md
 |   |   |-- board-tools.css
 |   |   |-- board-tools.js
+|   |   |-- code-debug.css
+|   |   |-- code-debug.js
+|   |   |-- coverage.md
 |   |   |-- index.html
 |   |   |-- README.md
 |   |   |-- studio-data.json
@@ -229,10 +233,12 @@ NanoKit-ESP32/
 |   |-- installation/
 |   |   `-- README.md
 |   |-- roadmap/
+|   |   |-- directory-migration.md
 |   |   |-- project-backlog.md
 |   |   `-- README.md
 |   |-- software/
 |   |   |-- genius-generator-spec.md
+|   |   |-- hardware-debugging.md
 |   |   |-- platformio-example-standard.md
 |   |   `-- README.md
 |   |-- troubleshooting/
@@ -241,7 +247,7 @@ NanoKit-ESP32/
 |   |-- docs-workstation.js
 |   |-- index.html
 |   `-- README.md
-|-- examples_on_platformio/
+|-- examples_on_platformio_and_circuit_studio/
 |   |-- analog_input_potentiometer/
 |   |   |-- .genius/
 |   |   |   |-- project.json
@@ -516,6 +522,7 @@ NanoKit-ESP32/
 |   |   |-- test/
 |   |   |   `-- README.md
 |   |   |-- .gitignore
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
@@ -602,7 +609,7 @@ NanoKit-ESP32/
 |   |   `-- README.md
 |   |-- PROJECT_STANDARD.md
 |   `-- README.md
-|-- graduation_projects/
+|-- graduation_projects_for_universities_and_institutes/
 |   |-- 01_line_following_robot/
 |   |   |-- .genius/
 |   |   |   |-- project.json
@@ -628,6 +635,7 @@ NanoKit-ESP32/
 |   |   |   `-- main.cpp
 |   |   |-- test/
 |   |   |   `-- test_line_logic.cpp
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
@@ -949,12 +957,42 @@ NanoKit-ESP32/
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
+|   |-- nanokit_drone_4x/
+|   |   |-- .genius/
+|   |   |   |-- project.json
+|   |   |   |-- README.md
+|   |   |   `-- VALIDATION_REPORT.md
+|   |   |-- academic/
+|   |   |   |-- figures/
+|   |   |   |   `-- circuit-view.jpg
+|   |   |   |-- nanokit_drone_4x-presentation.pptx
+|   |   |   |-- nanokit_drone_4x-report.docx
+|   |   |   |-- package.json
+|   |   |   `-- project.yaml
+|   |   |-- camera_node/
+|   |   |   `-- platformio.ini
+|   |   |-- docs/
+|   |   |   |-- Implementation_Guide.md
+|   |   |   |-- Web_Control.md
+|   |   |   `-- Wiring.md
+|   |   |-- firmware/
+|   |   |   `-- platformio.ini
+|   |   |-- images/
+|   |   |   |-- circuit-view.svg
+|   |   |   |-- connection-diagram.md
+|   |   |   `-- system-diagram.md
+|   |   |-- test/
+|   |   |   |-- host/
+|   |   |   |   `-- Arduino.h
+|   |   |   `-- test_flight_logic.cpp
+|   |   |-- nanokit.yaml
+|   |   `-- README.md
 |   |-- templates/
 |   |   |-- README.md
 |   |   `-- student.example.yaml
 |   |-- PROJECT_STANDARD.md
 |   `-- README.md
-|-- open_source_projects/
+|-- open_source_projects_on_platformio_and_circuit_studio/
 |   |-- community_projects/
 |   |   `-- README.md
 |   |-- contributor_projects/
@@ -1060,6 +1098,7 @@ NanoKit-ESP32/
 |   |   |   |-- control-loop.md
 |   |   |   |-- motor-layout.md
 |   |   |   `-- system-diagram.md
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- project.yml
 |   |   `-- README.md
@@ -1122,15 +1161,21 @@ NanoKit-ESP32/
 |   |   |   `-- test_generate.py
 |   |   |-- circuit_view.py
 |   |   |-- generate.py
+|   |   |-- manifest_reference.py
 |   |   `-- README.md
 |   |-- tests/
 |   |   |-- test_academic_package.py
+|   |   |-- test_circuit_studio_code_panel.py
 |   |   |-- test_firmware_bundle.py
+|   |   |-- test_repository_index.py
 |   |   |-- test_repository_standards.py
+|   |   |-- test_shared_hardware.py
+|   |   |-- test_source_index.py
 |   |   `-- test_web_control.py
 |   |-- academic_package.py
 |   |-- firmware_bundle.py
 |   |-- README.md
+|   |-- source_index.py
 |   |-- sync_with_github.ps1
 |   |-- update_repository_index.py
 |   `-- web_control.py

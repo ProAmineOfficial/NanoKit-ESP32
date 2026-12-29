@@ -72,12 +72,12 @@ NanoKit ボードはより大きな UMT ハードウェア構想の一部です�
 ## <img src="../../assets/icons/fluent/rocket.png" width="28" alt=""> クイックスタート
 
 1. [VS Code](https://code.visualstudio.com/) と [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) 拡張機能、または PlatformIO Core CLI をインストールします。
-2. リポジトリをクローンし、サンプルを開きます。最初に試すなら [`digital_input_output`](../../examples_on_platformio/digital_input_output/) がおすすめです。ボタン 1 個、LED 1 個、そしてボード上の LED を使います。
+2. リポジトリをクローンし、サンプルを開きます。最初に試すなら [`digital_input_output`](../../examples_on_platformio_and_circuit_studio/digital_input_output/) がおすすめです。ボタン 1 個、LED 1 個、そしてボード上の LED を使います。
 3. NanoKit を USB で接続し、ビルドと書き込み（アップロード）を行ってから、Serial Monitor を開きます。
 
 ```bash
 git clone https://github.com/ProAmineOfficial/NanoKit-ESP32.git
-cd NanoKit-ESP32/examples_on_platformio/digital_input_output
+cd NanoKit-ESP32/examples_on_platformio_and_circuit_studio/digital_input_output
 pio run --target upload
 pio device monitor -b 115200
 ```
@@ -88,10 +88,10 @@ pio device monitor -b 115200
 
 | パス | 用途 |
 |---|---|
-| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | ユーザーインターフェースを持たない、テーマを絞った PlatformIO サンプル。1 つのサンプルでボードの機能、センサー、モジュールのいずれか 1 つを扱います。 |
-| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | ユーザーインターフェースを備えた完成アプリケーション。たとえば、NanoKit が配信する、ボタン、スライダー、ダッシュボードを備えた Web アプリなど。 |
-| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | NanoKit Drone 4X などの大規模なオリジナル NanoKit プロジェクトに加え、コミュニティ、コントリビューター、ショーケース、ハッカソンの各エリア。 |
-| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | 大学および各種教育機関向けの統一されたエンジニアリングプロジェクト用ワークスペース。PlatformIO と Circuit Studio に対応しています。 |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio_and_circuit_studio/README.md) | ユーザーインターフェースを持たない、テーマを絞った PlatformIO サンプル。1 つのサンプルでボードの機能、センサー、モジュールのいずれか 1 つを扱います。 |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio_and_circuit_studio/README.md) | ユーザーインターフェースを備えた完成アプリケーション。たとえば、NanoKit が配信する、ボタン、スライダー、ダッシュボードを備えた Web アプリなど。 |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects_on_platformio_and_circuit_studio/README.md) | NanoKit Drone 4X などの大規模なオリジナル NanoKit プロジェクトに加え、コミュニティ、コントリビューター、ショーケース、ハッカソンの各エリア。 |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects_for_universities_and_institutes/README.md) | 大学および各種教育機関向けの統一されたエンジニアリングプロジェクト用ワークスペース。PlatformIO と Circuit Studio に対応しています。 |
 | `tutorials/` | 初級から上級までのチュートリアル、プロジェクトガイド、動画リンクの索引。 |
 | `articles/` | 組み込みシステム、IoT、AI、ロボティクス、PlatformIO、NanoKit、UMT に関する技術記事。 |
 | `docs/` | 入門ガイド、インストール、ハードウェア、ソフトウェア、API、トラブルシューティング、ロードマップ、アーキテクチャ、翻訳。 |
@@ -110,9 +110,9 @@ pio device monitor -b 115200
 - 各プロジェクト README の NanoKit ピン表と、各 `docs/Wiring.md` の接続表
 - チェックしたルール、検出事項、コード上の根拠を記載した `.genius/VALIDATION_REPORT.md`
 
-![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
+![NanoKit Circuit View](../../applications_on_platformio_and_circuit_studio/smart_home_touch_control/images/circuit-view.svg)
 
-内部フラッシュに使われているピン、入力専用ピンへの出力割り当て、レベル変換なしの 5 V 信号、あるいはコードと食い違うマニフェストがあると、コミットとプルリクエストは停止されます。リファレンスプロジェクトは [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/) です。スキーマとルール：[`tools/genius/README.md`](../../tools/genius/README.md)。設計記録：[`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md)。
+内部フラッシュに使われているピン、入力専用ピンへの出力割り当て、レベル変換なしの 5 V 信号、あるいはコードと食い違うマニフェストがあると、コミットとプルリクエストは停止されます。リファレンスプロジェクトは [`examples_on_platformio_and_circuit_studio/ultrasonic_distance/`](../../examples_on_platformio_and_circuit_studio/ultrasonic_distance/) です。スキーマとルール：[`tools/genius/README.md`](../../tools/genius/README.md)。設計記録：[`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md)。
 
 ## <img src="../../assets/icons/fluent/bar-chart.png" width="28" alt=""> 自動生成されるインデックス
 
@@ -157,7 +157,7 @@ flowchart TD
 
 ## <img src="../../assets/icons/fluent/helicopter.png" width="28" alt=""> 注目のオープンソースプロジェクト
 
-[NanoKit Drone 4X（クアッドコプター）](../../open_source_projects/nanokit_drone_4x_quadcopter/README.md)は、安全を最優先にした、このリポジトリの Quad-X フライトコントロールのリファレンスです。フライトコントローラーとなる NanoKit が Quad-X モーターミキシングと安全ゲートを備えた 250 Hz の制御ループを実行し、ブラウザー上の Flight Deck が Wi-Fi と WebSocket で接続します。さらに 2 台目の NanoKit が、モーターへの操作権限を一切持たない、独立したカメラ・オーディオのペイロードを動かします。本プロジェクトは現在ベンチ開発の段階にあり、ESC プロトコルの検証が完了するまで、プロペラは取り外したまま、モーター出力は安全な最小値のままに保たれます。
+[NanoKit Drone 4X（クアッドコプター）](../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/README.md)は、安全を最優先にした、このリポジトリの Quad-X フライトコントロールのリファレンスです。フライトコントローラーとなる NanoKit が Quad-X モーターミキシングと安全ゲートを備えた 250 Hz の制御ループを実行し、ブラウザー上の Flight Deck が Wi-Fi と WebSocket で接続します。さらに 2 台目の NanoKit が、モーターへの操作権限を一切持たない、独立したカメラ・オーディオのペイロードを動かします。本プロジェクトは現在ベンチ開発の段階にあり、ESC プロトコルの検証が完了するまで、プロペラは取り外したまま、モーター出力は安全な最小値のままに保たれます。
 
 ## <img src="../../assets/icons/fluent/check-mark-button.png" width="28" alt=""> 品質に関する約束
 

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 from pathlib import Path
 
 
@@ -39,10 +40,10 @@ SKIP_FILES = {
 }
 
 TOP_LEVEL_AREAS = [
-    ("examples_on_platformio", "Focused PlatformIO examples"),
-    ("applications_on_platformio", "Complete multi-part applications"),
-    ("open_source_projects", "Original open-source-inspired NanoKit projects"),
-    ("graduation_projects", "Academic and thesis projects"),
+    ("examples_on_platformio_and_circuit_studio", "Focused PlatformIO examples"),
+    ("applications_on_platformio_and_circuit_studio", "Complete multi-part applications"),
+    ("open_source_projects_on_platformio_and_circuit_studio", "Original open-source-inspired NanoKit projects"),
+    ("graduation_projects_for_universities_and_institutes", "Academic and thesis projects"),
     ("tutorials", "Learning paths and tutorials"),
     ("articles", "Technical articles"),
     ("docs", "Core documentation"),
@@ -69,7 +70,7 @@ def has_file(path: Path, relative: str) -> str:
 
 def list_project_dirs(area: str) -> list[Path]:
     """Projects are folders that carry `nanokit.yaml`; category folders such as
-    `open_source_projects/templates/` are listed separately by `list_category_dirs`."""
+    `open_source_projects_on_platformio_and_circuit_studio/templates/` are listed separately by `list_category_dirs`."""
     root = ROOT / area
     if not root.exists():
         return []
@@ -84,9 +85,20 @@ def list_category_dirs(area: str) -> list[Path]:
         return []
     projects = {p.resolve() for p in list_project_dirs(area)}
     return sorted(
-        [item for item in root.iterdir() if item.is_dir() and item.name not in SKIP_DIRS and item.resolve() not in projects],
+        [root / name for name in direct_folders(area) if (root / name).resolve() not in projects],
         key=lambda item: item.name.lower(),
     )
+
+
+def direct_folders(area: str) -> list[str]:
+    """Names of the folders directly inside an area that belong to the repository (see repository_files)."""
+    root = ROOT / area
+    if not root.exists():
+        return []
+    files = repository_files(ROOT)
+    if files is None:
+        return sorted(item.name for item in root.iterdir() if item.is_dir() and item.name not in SKIP_DIRS)
+    return sorted({name.split("/")[1] for name in files if name.startswith(area + "/") and name.count("/") >= 2} - SKIP_DIRS)
 
 
 def read_manifest(project: Path) -> dict:
@@ -132,23 +144,57 @@ def firmware_cell(project: Path, info: dict) -> str:
 REPOSITORY_NAME = "NanoKit-ESP32"  # fixed title: the clone folder may be named differently on each machine
 
 
-def build_tree(root: Path) -> str:
+def repository_files(root: Path) -> list[str] | None:
+    """The files Git tracks or would add, as paths relative to `root`; None when `root` is not a Git checkout.
+
+    The tree must describe the repository, not one computer: a build folder, a local `secrets.h`, the generated
+    `docs/circuit-studio/code/` or a folder left behind by a rename are on a disk but not in the repository.
+    """
+    try:
+        listed = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                                capture_output=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    names = [name for name in listed.decode("utf-8", "replace").split("\0") if name]
+    return [name for name in names if (root / name).is_file()]          # a file deleted on disk is not part of the tree
+
+
+def build_tree(root: Path, files: list[str] | None = None) -> str:
     lines = [REPOSITORY_NAME + "/"]
+    if files is None:
+        files = repository_files(root)
 
-    def walk(directory: Path, prefix: str = "") -> None:
-        entries = [
-            item
-            for item in sorted(directory.iterdir(), key=lambda path: (path.is_file(), path.name.lower()))
-            if item.name not in SKIP_FILES and not (item.is_dir() and item.name in SKIP_DIRS)
-        ]
-        for index, item in enumerate(entries):
+    if files is None:                       # not a Git checkout (a downloaded archive): describe what is on the disk
+        def children(directory: Path) -> list[tuple[str, bool, Path]]:
+            return [(item.name, item.is_dir(), item) for item in directory.iterdir()]
+        start: object = root
+    else:
+        nested: dict = {}
+        for name in files:
+            parts = name.split("/")
+            if set(parts[:-1]) & SKIP_DIRS:
+                continue
+            node = nested
+            for part in parts[:-1]:
+                node = node.setdefault(part, {})
+            node[parts[-1]] = None
+
+        def children(directory: dict) -> list[tuple[str, bool, object]]:
+            return [(name, child is not None, child) for name, child in directory.items()]
+        start = nested
+
+    def walk(directory, prefix: str = "") -> None:
+        entries = sorted((entry for entry in children(directory)
+                          if entry[0] not in SKIP_FILES and not (entry[1] and entry[0] in SKIP_DIRS)),
+                         key=lambda entry: (not entry[1], entry[0].lower()))
+        for index, (name, is_dir, child) in enumerate(entries):
             connector = "`-- " if index == len(entries) - 1 else "|-- "
-            lines.append(f"{prefix}{connector}{item.name}{'/' if item.is_dir() else ''}")
-            if item.is_dir():
+            lines.append(f"{prefix}{connector}{name}{'/' if is_dir else ''}")
+            if is_dir:
                 extension = "    " if index == len(entries) - 1 else "|   "
-                walk(item, prefix + extension)
+                walk(child, prefix + extension)
 
-    walk(root)
+    walk(start)
     return "\n".join(lines)
 
 
@@ -196,14 +242,14 @@ def rel_link(project: Path, area: str) -> str:
 
 def write_examples_catalog() -> None:
     rows = []
-    for project in list_project_dirs("examples_on_platformio"):
+    for project in list_project_dirs("examples_on_platformio_and_circuit_studio"):
         title = read_title(project / "README.md", project.name)
         info = read_manifest(project)
         rows.append(
             "| "
             + " | ".join(
                 [
-                    f"[{title}]({rel_link(project, 'examples_on_platformio')}/README.md)",
+                    f"[{title}]({rel_link(project, 'examples_on_platformio_and_circuit_studio')}/README.md)",
                     info["status"],
                     "yes" if (project / "platformio.ini").exists() else "no",
                     has_file(project, "src/main.cpp"),
@@ -238,7 +284,7 @@ python tools/genius/generate.py
 python tools/update_repository_index.py
 ```
 """
-    (ROOT / "examples_on_platformio" / "README.md").write_text(body, encoding="utf-8", newline="\n")
+    (ROOT / "examples_on_platformio_and_circuit_studio" / "README.md").write_text(body, encoding="utf-8", newline="\n")
 
 
 def write_area_catalog(area: str, title: str, description: str) -> None:
@@ -287,20 +333,20 @@ Folders without a manifest are categories, templates, or reserved workspaces, no
     (ROOT / area / "README.md").write_text(body, encoding="utf-8", newline="\n")
 
 
-PROJECT_AREAS = {"examples_on_platformio", "applications_on_platformio", "open_source_projects", "graduation_projects"}
+PROJECT_AREAS = {"examples_on_platformio_and_circuit_studio", "applications_on_platformio_and_circuit_studio", "open_source_projects_on_platformio_and_circuit_studio", "graduation_projects_for_universities_and_institutes"}
 
 
 def write_root_index() -> None:
     rows = []
     display_titles = {
-        "examples_on_platformio": "Examples on PlatformIO & Circuit Studio",
-        "applications_on_platformio": "Applications on PlatformIO & Circuit Studio",
-        "open_source_projects": "Open Source Projects on PlatformIO & Circuit Studio",
-        "graduation_projects": "Graduation Projects for Universities and Institutes"
+        "examples_on_platformio_and_circuit_studio": "Examples on PlatformIO & Circuit Studio",
+        "applications_on_platformio_and_circuit_studio": "Applications on PlatformIO & Circuit Studio",
+        "open_source_projects_on_platformio_and_circuit_studio": "Open Source Projects on PlatformIO & Circuit Studio",
+        "graduation_projects_for_universities_and_institutes": "Graduation Projects for Universities and Institutes"
     }
     for area, purpose in TOP_LEVEL_AREAS:
         path = ROOT / area
-        folders = len([item for item in path.iterdir() if item.is_dir() and item.name not in SKIP_DIRS]) if path.exists() else 0
+        folders = len(direct_folders(area))
         projects = len(list_project_dirs(area)) if area in PROJECT_AREAS else "-"
         rows.append(f"| [{display_titles.get(area, area)}]({area}/README.md) | {purpose} | {projects} | {folders} |")
     table = "\n".join(rows)
@@ -391,7 +437,7 @@ The full topic list lives in [`project-backlog.md`](project-backlog.md); its Sta
 |---|---:|---:|---:|---:|
 {table}
 
-Waves: 1 board fundamentals, 2 sensors and modules, 3 web applications, 4 protocols and cloud, 5 external modules. Simple interface-free projects go to `examples_on_platformio/`; projects with a web interface go to `applications_on_platformio/`.
+Waves: 1 board fundamentals, 2 sensors and modules, 3 web applications, 4 protocols and cloud, 5 external modules. Simple interface-free projects go to `examples_on_platformio_and_circuit_studio/`; projects with a web interface go to `applications_on_platformio_and_circuit_studio/`.
 """
     (ROOT / "docs" / "roadmap" / "README.md").write_text(body, encoding="utf-8", newline="\n")
 
@@ -403,17 +449,17 @@ def main() -> None:
     write_root_index()
     write_examples_catalog()
     write_area_catalog(
-        "open_source_projects",
+        "open_source_projects_on_platformio_and_circuit_studio",
         "Open Source Projects on PlatformIO & Circuit Studio",
         "Original NanoKit-oriented projects on PlatformIO and Circuit Studio, inspired by open-source engineering practices. Do not copy external project code.",
     )
     write_area_catalog(
-        "applications_on_platformio",
+        "applications_on_platformio_and_circuit_studio",
         "Applications on PlatformIO & Circuit Studio",
         "Complete NanoKit Integrated ESP32 applications on PlatformIO and Circuit Studio with firmware, documentation, media, and reusable assets.",
     )
     write_area_catalog(
-        "graduation_projects",
+        "graduation_projects_for_universities_and_institutes",
         "Graduation Projects for Universities and Institutes",
         "Unified engineering project workspaces for students at universities and technical institutes, with PlatformIO and Circuit Studio integration and one common standard for all academic qualifications.",
     )

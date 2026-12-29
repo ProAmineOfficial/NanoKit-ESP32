@@ -72,12 +72,12 @@ NanoKit 보드는 더 넓은 UMT 하드웨어 비전의 일부이지만, 이 저
 ## <img src="../../assets/icons/fluent/rocket.png" width="28" alt=""> 빠른 시작
 
 1. [VS Code](https://code.visualstudio.com/)와 [PlatformIO IDE](https://platformio.org/install/ide?install=vscode) 확장 프로그램, 또는 PlatformIO Core CLI를 설치합니다.
-2. 저장소를 클론하고 예제를 엽니다. 처음에는 [`digital_input_output`](../../examples_on_platformio/digital_input_output/) 예제를 추천합니다. 버튼 하나, LED 하나, 그리고 보드 내장 LED를 사용합니다.
+2. 저장소를 클론하고 예제를 엽니다. 처음에는 [`digital_input_output`](../../examples_on_platformio_and_circuit_studio/digital_input_output/) 예제를 추천합니다. 버튼 하나, LED 하나, 그리고 보드 내장 LED를 사용합니다.
 3. USB로 NanoKit을 연결한 다음, 빌드와 업로드를 하고 Serial Monitor를 엽니다.
 
 ```bash
 git clone https://github.com/ProAmineOfficial/NanoKit-ESP32.git
-cd NanoKit-ESP32/examples_on_platformio/digital_input_output
+cd NanoKit-ESP32/examples_on_platformio_and_circuit_studio/digital_input_output
 pio run --target upload
 pio device monitor -b 115200
 ```
@@ -88,10 +88,10 @@ pio device monitor -b 115200
 
 | 경로 | 용도 |
 |---|---|
-| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio/README.md) | 사용자 인터페이스가 없는, 한 가지 주제에 집중한 PlatformIO 예제입니다. 예제마다 보드 기능, 센서, 모듈 중 하나를 다룹니다. |
-| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio/README.md) | 사용자 인터페이스를 갖춘 완성형 애플리케이션입니다. 예를 들어 NanoKit이 제공하는, 버튼·슬라이더·대시보드가 있는 웹 앱이 있습니다. |
-| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects/README.md) | NanoKit Drone 4X 같은 대규모 NanoKit 오리지널 프로젝트와 커뮤니티, 기여자, 쇼케이스, 해커톤 영역입니다. |
-| [Graduation Projects for Universities and Institutes](../../graduation_projects/README.md) | 대학교와 교육 기관을 위한 통합 엔지니어링 프로젝트 작업 공간으로, PlatformIO 및 Circuit Studio와 연동됩니다. |
+| [Examples on PlatformIO & Circuit Studio](../../examples_on_platformio_and_circuit_studio/README.md) | 사용자 인터페이스가 없는, 한 가지 주제에 집중한 PlatformIO 예제입니다. 예제마다 보드 기능, 센서, 모듈 중 하나를 다룹니다. |
+| [Applications on PlatformIO & Circuit Studio](../../applications_on_platformio_and_circuit_studio/README.md) | 사용자 인터페이스를 갖춘 완성형 애플리케이션입니다. 예를 들어 NanoKit이 제공하는, 버튼·슬라이더·대시보드가 있는 웹 앱이 있습니다. |
+| [Open Source Projects on PlatformIO & Circuit Studio](../../open_source_projects_on_platformio_and_circuit_studio/README.md) | NanoKit Drone 4X 같은 대규모 NanoKit 오리지널 프로젝트와 커뮤니티, 기여자, 쇼케이스, 해커톤 영역입니다. |
+| [Graduation Projects for Universities and Institutes](../../graduation_projects_for_universities_and_institutes/README.md) | 대학교와 교육 기관을 위한 통합 엔지니어링 프로젝트 작업 공간으로, PlatformIO 및 Circuit Studio와 연동됩니다. |
 | `tutorials/` | 입문부터 고급까지의 튜토리얼, 프로젝트 가이드, 동영상 링크 색인입니다. |
 | `articles/` | 임베디드 시스템, IoT, AI, 로보틱스, PlatformIO, NanoKit, UMT에 관한 기술 아티클입니다. |
 | `docs/` | 시작하기, 설치, 하드웨어, 소프트웨어, API, 문제 해결, 로드맵, 아키텍처, 번역 문서입니다. |
@@ -110,9 +110,9 @@ pio device monitor -b 115200
 - 각 프로젝트 README의 NanoKit 핀 표와 각 `docs/Wiring.md`의 연결 표
 - 검사한 규칙, 발견 사항, 코드 근거를 담은 `.genius/VALIDATION_REPORT.md`
 
-![NanoKit Circuit View](../../applications_on_platformio/smart_home_touch_control/images/circuit-view.svg)
+![NanoKit Circuit View](../../applications_on_platformio_and_circuit_studio/smart_home_touch_control/images/circuit-view.svg)
 
-내부 플래시에 할당된 핀, 입력 전용 핀에 지정된 출력, 레벨 시프팅 없는 5 V 신호, 코드와 일치하지 않는 매니페스트 중 하나라도 있으면 커밋과 풀 리퀘스트가 중단됩니다. 기준 프로젝트는 [`examples_on_platformio/ultrasonic_distance/`](../../examples_on_platformio/ultrasonic_distance/)입니다. 스키마와 규칙: [`tools/genius/README.md`](../../tools/genius/README.md). 설계 기록: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
+내부 플래시에 할당된 핀, 입력 전용 핀에 지정된 출력, 레벨 시프팅 없는 5 V 신호, 코드와 일치하지 않는 매니페스트 중 하나라도 있으면 커밋과 풀 리퀘스트가 중단됩니다. 기준 프로젝트는 [`examples_on_platformio_and_circuit_studio/ultrasonic_distance/`](../../examples_on_platformio_and_circuit_studio/ultrasonic_distance/)입니다. 스키마와 규칙: [`tools/genius/README.md`](../../tools/genius/README.md). 설계 기록: [`docs/software/genius-generator-spec.md`](../../docs/software/genius-generator-spec.md).
 
 ## <img src="../../assets/icons/fluent/bar-chart.png" width="28" alt=""> 자동 생성 인덱스
 
@@ -157,7 +157,7 @@ flowchart TD
 
 ## <img src="../../assets/icons/fluent/helicopter.png" width="28" alt=""> 주요 오픈소스 프로젝트
 
-[NanoKit Drone 4X(쿼드콥터)](../../open_source_projects/nanokit_drone_4x_quadcopter/README.md)는 안전을 최우선으로 하는 이 저장소의 Quad-X 비행 제어 레퍼런스입니다. 비행 컨트롤러 역할의 NanoKit이 Quad-X 모터 믹싱과 안전 게이트를 갖춘 250 Hz 제어 루프를 실행하고, 브라우저 기반 Flight Deck이 Wi-Fi와 WebSocket으로 연결되며, 두 번째 NanoKit이 모터 제어 권한이 전혀 없는 독립된 카메라·오디오 페이로드를 구동합니다. 이 프로젝트는 현재 벤치 개발 단계에 있으며, ESC 프로토콜이 검증될 때까지 프로펠러는 분리된 상태로 두고 모터 출력은 안전 최솟값으로 유지합니다.
+[NanoKit Drone 4X(쿼드콥터)](../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/README.md)는 안전을 최우선으로 하는 이 저장소의 Quad-X 비행 제어 레퍼런스입니다. 비행 컨트롤러 역할의 NanoKit이 Quad-X 모터 믹싱과 안전 게이트를 갖춘 250 Hz 제어 루프를 실행하고, 브라우저 기반 Flight Deck이 Wi-Fi와 WebSocket으로 연결되며, 두 번째 NanoKit이 모터 제어 권한이 전혀 없는 독립된 카메라·오디오 페이로드를 구동합니다. 이 프로젝트는 현재 벤치 개발 단계에 있으며, ESC 프로토콜이 검증될 때까지 프로펠러는 분리된 상태로 두고 모터 출력은 안전 최솟값으로 유지합니다.
 
 ## <img src="../../assets/icons/fluent/check-mark-button.png" width="28" alt=""> 품질 약속
 

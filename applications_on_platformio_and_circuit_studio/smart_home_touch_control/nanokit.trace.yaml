@@ -1,0 +1,319 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir and Abdel Azim Anwar
+# Trace definition of this project for Circuit Studio (Code panel, Guided Debug, Live Trace).
+# Places in the firmware are named by their text, never by a line number: tools/source_index.py finds the lines
+# and fails when a text is missing or no longer unique. The values in the scenarios are illustrative. They are
+# chosen to make each decision of the firmware visible; they were not measured on a board.
+trace: 1
+
+anchors:
+  loop-touch:
+    file: src/main.cpp
+    find: "updateTouchPads();                                     // Read the coins."
+    title: loop() reads the pads on every pass
+    parts: [touch_pads]
+  sample-gate:
+    file: src/main.cpp
+    find: "if (nowMs - lastTouchSampleMs < TOUCH_SAMPLE_MS) {"
+    title: Only one sample every 20 ms
+  read-pad:
+    file: src/main.cpp
+    find: "const uint16_t reading = touchRead(device.touchPin);"
+    title: Read the capacitance of one pad
+    parts: [touch_pads]
+  lockout-check:
+    file: src/main.cpp
+    find: "if (lockedOut) {"
+    title: Ignore the pads while a relay settles
+  press-level:
+    file: src/main.cpp
+    find: "const uint16_t pressLevel ="
+    title: Press level, 60 % of the resting value
+  looks-touched:
+    file: src/main.cpp
+    find: "const bool looksTouched = reading < pressLevel"
+    title: Does this sample look like a touch?
+    parts: [touch_pads]
+  count-sample:
+    file: src/main.cpp
+    find: "if (++device.streak >= TOUCH_CONFIRM_SAMPLES) {"
+    occurrence: 1
+    title: Count consecutive touched samples
+  touch-confirmed:
+    file: src/main.cpp
+    find: "setDevice(device, !device.on, Source::Touch);"
+    title: Third sample in a row - act on the touch
+    parts: [touch_pads, relay_module]
+  streak-reset:
+    file: src/main.cpp
+    find: "device.streak = 0;"
+    occurrence: 3
+    title: A released sample cancels the count
+  drift:
+    file: src/main.cpp
+    find: "if (followDrift && looksReleased) {"
+    title: Follow slow drift of the resting value
+  set-device:
+    file: src/main.cpp
+    find: "void setDevice(Device &device, bool on, Source source) {"
+    title: setDevice() - the only place that moves a relay
+    parts: [relay_module]
+  same-state:
+    file: src/main.cpp
+    find: "if (device.on == on) {"
+    title: Nothing to do when the state is already the wanted one
+  relay-level:
+    file: src/main.cpp
+    find: "constexpr uint8_t RELAY_ON_LEVEL = HIGH;"
+    title: A relay is on at HIGH (trigger jumper on H)
+    parts: [relay_module]
+  relay-write:
+    file: src/main.cpp
+    find: "digitalWrite(device.relayPin, on ? RELAY_ON_LEVEL : RELAY_OFF_LEVEL);"
+    title: Write the relay input
+    parts: [relay_module]
+  lockout-start:
+    file: src/main.cpp
+    find: "touchLockoutUntilMs = millis() + TOUCH_LOCKOUT_MS;"
+    title: Pause the pads for 250 ms
+    parts: [touch_pads]
+  relay-report:
+    file: src/main.cpp
+    find: 'Serial.print("[RELAY] ");'
+    through: 'Serial.println(")");'
+    title: Report the change on the Serial Monitor
+  web-request:
+    file: src/main.cpp
+    find: "void handleDevice() {"
+    title: POST /api/device arrives from the browser
+  web-check:
+    file: src/main.cpp
+    find: 'if (device == nullptr || !(state == "on" || state == "off" || state == "toggle")) {'
+    title: Reject an unknown load or state
+  web-set:
+    file: src/main.cpp
+    find: 'setDevice(*device, state == "toggle" ? !device->on : (state == "on"), Source::Web);'
+    title: Same function as the touch path, source Web
+    parts: [relay_module]
+  web-state:
+    file: src/main.cpp
+    find: 'server.send(200, "application/json", stateJson());'
+    title: Answer with the state the firmware really has
+  calibration-report:
+    file: src/main.cpp
+    find: 'Serial.print("[TOUCH] ");'
+    through: 'Serial.println(device.padUsable ? ""'
+    title: Resting value of each pad at start-up
+    parts: [touch_pads]
+  safety-report:
+    file: src/main.cpp
+    find: 'Serial.print("[SAFETY] ");'
+    title: Maximum on-time of a heating load
+  hold-report:
+    file: src/main.cpp
+    find: 'Serial.println("[TOUCH] Long hold: all loads off.");'
+    title: A pad held for 3 s switches everything off
+    parts: [touch_pads, relay_module]
+
+variables:
+  baseline: { unit: counts, note: "Resting reading of the pad, learnt at start-up (device.baseline)" }
+  pressLevel: { unit: counts, note: "baseline x 60 / 100: a reading below it looks touched" }
+  releaseLevel: { unit: counts, note: "baseline x 80 / 100: a reading above it looks released" }
+  reading: { unit: counts, note: "touchRead() of this sample; it falls when a finger comes near" }
+  looksTouched: { note: "reading < pressLevel and baseline - reading >= 6" }
+  streak: { unit: samples, note: "Consecutive samples that disagree with the present state (device.streak)" }
+  touched: { note: "Debounced state of the pad (device.touched)" }
+  lamp: { note: "State the firmware holds for the lamp (device.on)" }
+  IN2: { note: "Level written to Pin 39 / GPIO17, the relay input IN2" }
+  source: { note: "Who caused the last change (device.lastSource)" }
+  lockout: { unit: ms, note: "Time for which pad readings are ignored after a relay moved" }
+  request: { note: "Form fields of the HTTP request" }
+
+scenarios:
+  - id: lamp-touch-confirmed
+    parts: ["touch_pads.Pad 2 (lamp)"]
+    title: A real touch switches the lamp on
+    summary: Three samples in a row below the press level confirm a touch on Pad 2, and the lamp relay input goes HIGH.
+    start: Lamp off, Pad 2 usable, not locked out, no finger on the coin. Resting value 80 counts.
+    outcome: The firmware holds the lamp as ON, wrote HIGH to IN2 and reported it. Whether a relay or a lamp really switched is not known to the firmware.
+    start_values: { baseline: 80, pressLevel: 48, releaseLevel: 64, streak: 0, touched: false, lamp: "OFF", IN2: "LOW" }
+    steps:
+      - at: loop-touch
+        parts: ["touch_pads.Pad 2 (lamp)"]
+        say: The main loop never waits. It calls updateTouchPads() on every pass, and that function decides by itself when 20 ms have passed.
+      - at: read-pad
+        set: { reading: 45 }
+        parts: ["touch_pads.Pad 2 (lamp)"]
+        say: A finger is on the coin. The capacitance of the wire on Pin 10 / GPIO4 rises, so touchRead() returns less than at rest - 45 instead of 80.
+      - at: looks-touched
+        set: { looksTouched: true }
+        parts: ["touch_pads.Pad 2 (lamp)"]
+        say: 45 is below the press level of 48, and the drop of 35 counts is more than the 6 counts required. This sample looks like a touch.
+        ask:
+          question: The reading says "touched". Does the lamp switch on now?
+          options: ["Yes, at once", "No, one sample is not enough"]
+          answer: 1
+          why: One low reading can be a spike. The firmware asks for three in a row, 20 ms apart, before it acts.
+      - at: count-sample
+        set: { streak: 1 }
+        say: First touched sample. The count is 1, the limit is 3, so nothing else happens in this pass.
+      - at: read-pad
+        set: { reading: 44 }
+        parts: ["touch_pads.Pad 2 (lamp)"]
+        say: 20 ms later the next sample is 44. It is still below 48.
+      - at: count-sample
+        set: { streak: 2 }
+        say: Second touched sample in a row. Count 2 of 3.
+      - at: read-pad
+        set: { reading: 46 }
+        parts: ["touch_pads.Pad 2 (lamp)"]
+        say: The third sample is 46, again below the press level.
+      - at: count-sample
+        set: { streak: 3 }
+        say: Count 3 reaches TOUCH_CONFIRM_SAMPLES. The finger stayed for 60 ms - this is a real touch.
+      - at: touch-confirmed
+        set: { touched: true, streak: 0 }
+        parts: ["touch_pads.Pad 2 (lamp)", "relay_module.IN2 (lamp)"]
+        say: The pad is marked touched and the firmware acts once - it asks setDevice() for the opposite of the present state, with the source Touch. Holding the finger does not repeat it.
+      - at: same-state
+        parts: ["relay_module.IN2 (lamp)"]
+        say: The lamp is off and "on" is wanted, so the states differ and the function goes on.
+      - at: relay-write
+        set: { lamp: "ON", source: touch, IN2: "HIGH" }
+        parts: ["relay_module.IN2 (lamp)"]
+        signal: { "relay_module.IN2 (lamp)": HIGH }
+        say: The firmware writes RELAY_ON_LEVEL, which is HIGH in this project, to Pin 39 / GPIO17. That wire goes to IN2 of the relay module.
+        ask:
+          question: The firmware wrote HIGH to IN2. What does it know about the lamp?
+          options: ["That the lamp is lit", "Only that it wrote HIGH"]
+          answer: 1
+          why: Nothing comes back from the relay or the lamp. "ON" is the state the firmware holds. A wrong jumper, a missing supply or a broken lamp would not change it.
+      - at: lockout-start
+        set: { lockout: 250 }
+        parts: ["touch_pads"]
+        say: A relay coil and its contacts make electrical noise. The pads are ignored for the next 250 ms so that the noise cannot look like another touch.
+      - at: relay-report
+        parts: ["relay_module.IN2 (lamp)"]
+        say: 'The change is printed on the Serial Monitor as one line - "[RELAY] Lamp ON (touch)". Live Trace reads exactly this line.'
+
+  - id: lamp-touch-cancelled
+    parts: ["touch_pads.Pad 2 (lamp)"]
+    title: A brush against the coin changes nothing
+    summary: Two low samples are followed by a normal one. The count is cancelled and the output stays as it was.
+    start: The same start as in the first scenario - lamp off, Pad 2 usable, resting value 80 counts.
+    outcome: The lamp stays OFF and IN2 stays LOW. Nothing is printed, so Live Trace shows nothing for this case.
+    start_values: { baseline: 80, pressLevel: 48, releaseLevel: 64, streak: 0, touched: false, lamp: "OFF", IN2: "LOW" }
+    steps:
+      - at: read-pad
+        set: { reading: 45 }
+        parts: ["touch_pads.Pad 2 (lamp)"]
+        say: Something comes near the coin - a sleeve, a cable. The reading falls to 45.
+      - at: count-sample
+        set: { looksTouched: true, streak: 1 }
+        say: Below the press level - count 1 of 3.
+      - at: read-pad
+        set: { reading: 44 }
+        parts: ["touch_pads.Pad 2 (lamp)"]
+        say: The second sample is 44.
+      - at: count-sample
+        set: { streak: 2 }
+        say: Count 2 of 3. One more low sample would confirm a touch.
+        ask:
+          question: The third sample is 80. What happens?
+          options: ["The lamp switches on, two of three were low", "The count returns to 0 and nothing switches"]
+          answer: 1
+          why: The three samples must be consecutive. One sample that does not look touched cancels the count.
+      - at: read-pad
+        set: { reading: 80 }
+        parts: ["touch_pads.Pad 2 (lamp)"]
+        say: The object has gone. The third sample is back at the resting value of 80.
+      - at: looks-touched
+        parts: ["touch_pads.Pad 2 (lamp)"]
+        set: { looksTouched: false }
+        say: 80 is not below 48. This sample does not look like a touch.
+      - at: streak-reset
+        set: { streak: 0 }
+        say: The count is set back to 0. setDevice() was never called, so no pin was written.
+      - at: drift
+        say: 80 is above the release level of 64. Twice per second such a released reading is also used to follow slow changes of the resting value - one sixteenth of the difference at a time.
+
+  - id: lamp-web
+    parts: ["relay_module.IN2 (lamp)"]
+    title: The same lamp from the web page
+    summary: The browser sends one request. The firmware runs the same setDevice() as for a touch, with the source Web, and answers with its state.
+    start: Lamp off. A phone or computer is connected to the board and shows the Web Control page.
+    outcome: Touch and web end in the same function and the same pin. Only the recorded source differs.
+    start_values: { lamp: "OFF", IN2: "LOW" }
+    steps:
+      - at: web-request
+        set: { request: "id=lamp, state=on" }
+        say: 'The page sends POST /api/device with the fields id=lamp and state=on. This step is shown here as an explanation - Circuit Studio itself never sends a request to a board.'
+      - at: web-check
+        say: The load exists and the state is one of on, off or toggle, so the request is accepted. Anything else is answered with an error and changes nothing.
+      - at: web-set
+        parts: ["relay_module.IN2 (lamp)"]
+        say: The handler calls setDevice() - the same function the touch path uses. The only difference is the last argument, Source::Web.
+        ask:
+          question: Which pin does the web path write?
+          options: ["A different pin from the touch path", "The same Pin 39 / GPIO17"]
+          answer: 1
+          why: There is one relay input per load and one function that writes it. That is why the page and the coin can never disagree about a load.
+      - at: relay-write
+        set: { lamp: "ON", source: web, IN2: "HIGH" }
+        parts: ["relay_module.IN2 (lamp)"]
+        signal: { "relay_module.IN2 (lamp)": HIGH }
+        say: HIGH is written to Pin 39 / GPIO17, exactly as in the touch scenario.
+      - at: relay-report
+        say: 'This time the Serial line ends with the other source - "[RELAY] Lamp ON (web)".'
+      - at: web-state
+        say: The answer to the browser is the complete state as the firmware holds it. The page draws what the board reports and does not assume that its own request worked.
+
+live:
+  - id: relay
+    title: Relay change reported
+    match: '^\[RELAY\] (?<label>.+) (?<state>ON|OFF) \((?<source>touch|web|timer|none)\)$'
+    text: "{label}: the firmware reports {state}, caused by {source}."
+    anchor: relay-report
+    state: state
+    part:
+      component: relay_module
+      by: label
+      pins: { Oven: "IN1 (oven)", Lamp: "IN2 (lamp)", TV: "IN3 (TV)", "Air conditioner": "IN4 (AC)" }
+    evidence: Reported by the firmware after it wrote the pin. It does not show the individual pad readings, and it does not prove that a relay or a load switched.
+    examples: ["[RELAY] Lamp ON (touch)", "[RELAY] Lamp OFF (web)", "[RELAY] Oven OFF (timer)", "[RELAY] Air conditioner ON (web)"]
+  - id: pad-calibration
+    title: Resting value of a pad
+    match: '^\[TOUCH\] (?<label>.+) pad on GPIO(?<gpio>\d+): resting value (?<value>\d+)(?<fault> -> too low.*)?$'
+    text: "{label} pad on GPIO{gpio}: resting value {value} counts{fault}"
+    anchor: calibration-report
+    part:
+      component: touch_pads
+      by: label
+      pins: { Oven: "Pad 1 (oven)", Lamp: "Pad 2 (lamp)", TV: "Pad 3 (TV)", "Air conditioner": "Pad 4 (AC)" }
+    evidence: Measured once by the firmware at start-up, as the average of 32 readings.
+    examples: ["[TOUCH] Lamp pad on GPIO4: resting value 78", "[TOUCH] Oven pad on GPIO32: resting value 9 -> too low, pad disabled (check the wire, keep fingers away at power-up)"]
+  - id: long-hold
+    title: Long hold
+    match: '^\[TOUCH\] Long hold: all loads off\.$'
+    text: A pad was held for 3 seconds. The firmware switches every load off.
+    anchor: hold-report
+    evidence: Reported by the firmware. Which pad was held is not part of the message.
+    examples: ["[TOUCH] Long hold: all loads off."]
+  - id: safety-timer
+    title: Maximum on-time reached
+    match: '^\[SAFETY\] (?<label>.+) reached its maximum on-time\.$'
+    text: "{label} reached its maximum on-time and is switched off by the firmware."
+    anchor: safety-report
+    evidence: Reported by the firmware from its own clock.
+    examples: ["[SAFETY] Oven reached its maximum on-time."]
+  - id: network
+    title: Network
+    match: '^\[NET\] (?<message>.+)$'
+    text: "{message}"
+    evidence: Reported by the firmware.
+    examples: ['[NET] Access point "NanoKit-SmartHome" is up. Join it, then open http://192.168.4.1']
+  - id: web
+    title: Web server
+    match: '^\[WEB\] (?<message>.+)$'
+    text: "{message}"
+    evidence: Reported by the firmware.
+    examples: ["[WEB] Server ready on port 80. All loads start OFF."]

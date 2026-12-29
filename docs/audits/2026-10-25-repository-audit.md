@@ -8,7 +8,7 @@ Scope: the `main` snapshot of `ProAmineOfficial/NanoKit-ESP32` (327 files) and t
 
 - All 16 Mermaid diagrams rendered without syntax errors.
 - Every GPIO in the three examples and the application mapped to the correct NanoKit header pin (GPIO5 = Pin 36, GPIO34 = Pin 2, GPIO25 = Pin 3, GPIO26 = Pin 37, GPIO27 = Pin 19, GPIO32 = Pin 7, GPIO2 = Pin 17, GPIO21 = Pin 23, GPIO22 = Pin 18).
-- `examples_on_platformio/ultrasonic_distance/` was a sound reference: clean code, educational comments, correct pins, complete documentation.
+- `examples_on_platformio_and_circuit_studio/ultrasonic_distance/` was a sound reference: clean code, educational comments, correct pins, complete documentation.
 
 ## Findings and fixes
 
