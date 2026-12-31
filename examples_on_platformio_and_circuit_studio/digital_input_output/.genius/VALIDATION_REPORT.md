@@ -3,14 +3,14 @@
 **© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 - Generator: NanoKit Genius Generator 1.1.0
-- Command: `python tools/genius/generate.py --project examples_on_platformio_and_circuit_studio/digital_input_output`
-- Generated: 2026-12-03 15:56:22 UTC
+- Command: `python tools/genius/generate.py`
+- Generated: 2026-12-31 01:38:31 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
 ## Inputs
 
-- `examples_on_platformio_and_circuit_studio/digital_input_output/nanokit.yaml` · sha256 3a1772dcac88
+- `examples_on_platformio_and_circuit_studio/digital_input_output/nanokit.yaml` · sha256 d33e31557c12
 - `examples_on_platformio_and_circuit_studio/digital_input_output/src/main.cpp` · sha256 4b2a58b3d03e
 
 ## Hardware Classification

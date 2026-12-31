@@ -3,7 +3,7 @@
     "name": "NanoKit Genius Generator",
     "version": "1.1.0"
   },
-  "generated_at": "2026-12-03 15:59:37 UTC",
+  "generated_at": "2026-12-31 01:38:31 UTC",
   "project": "examples_on_platformio_and_circuit_studio/interrupts_and_timers",
   "manifest": {
     "genius": 1,
@@ -32,6 +32,7 @@
       {
         "id": "button",
         "name": "Push button",
+        "part": "push-button",
         "kind": "sensor",
         "status": "confirmed",
         "power": {
@@ -56,6 +57,10 @@
       {
         "id": "led",
         "name": "External LED + 220 ohm resistor",
+        "part": "led-5mm",
+        "also": [
+          "resistor"
+        ],
         "kind": "display",
         "status": "confirmed",
         "power": {

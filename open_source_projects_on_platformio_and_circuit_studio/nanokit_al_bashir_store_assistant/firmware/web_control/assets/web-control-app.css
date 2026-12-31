@@ -1,0 +1,55 @@
+/* © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Web Control App control, sheet and offline notice. Shared by every NanoKit web interface, identical in every project.
+   It takes its accent from the page (--accent) when the page defines one, and follows the light or dark appearance of the device. */
+
+.wca-button {
+  font: inherit; font-size: 0.82rem; font-weight: 600; line-height: 1; cursor: pointer;
+  padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(128, 128, 128, 0.35);
+  background: rgba(128, 128, 128, 0.14); color: inherit;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.wca-button:hover { background: rgba(128, 128, 128, 0.24); }
+.wca-button:active { transform: scale(0.97); }
+.wca-button:focus-visible, .wca-action:focus-visible, .wca-close:focus-visible, .wca-retry:focus-visible { outline: 3px solid var(--accent, #0a84ff); outline-offset: 2px; }
+.wca-floating { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 2147483000;
+                background: rgba(28, 32, 40, 0.82); color: #fff; border-color: rgba(255, 255, 255, 0.18); }
+.wca-floating:hover { background: rgba(28, 32, 40, 0.94); }
+
+.wca-sheet {
+  width: min(420px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow: auto; box-sizing: border-box;
+  margin: auto; padding: 22px; border: 0; border-radius: 22px; text-align: left;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 15px; line-height: 1.45;
+  background: rgba(250, 250, 252, 0.96); color: #1d1d1f; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
+}
+.wca-sheet::backdrop { background: rgba(0, 0, 0, 0.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.wca-sheet:not([open]) { display: none; }
+.wca-title { margin: 0 0 4px; font-size: 1.22rem; font-weight: 650; letter-spacing: -0.01em; }
+.wca-mode { margin: 0 0 16px; color: #6e6e73; }
+.wca-actions { display: grid; gap: 10px; }
+.wca-action { font: inherit; font-weight: 600; cursor: pointer; padding: 13px 16px; border-radius: 14px; border: 0; background: rgba(120, 120, 128, 0.16); color: inherit; }
+.wca-action.wca-primary { background: var(--accent, #0a84ff); color: #fff; }
+.wca-action:disabled { opacity: 0.45; cursor: default; }
+.wca-action[hidden] { display: none; }
+.wca-help { margin: 14px 0 0; }
+.wca-facts { margin: 12px 0 0; padding: 12px 14px 12px 30px; border-radius: 14px; background: rgba(120, 120, 128, 0.12); color: #515154; font-size: 0.88rem; }
+.wca-facts li + li { margin-top: 4px; }
+.wca-close { font: inherit; cursor: pointer; display: block; margin: 16px auto 0; padding: 8px 18px; border: 0; border-radius: 999px; background: transparent; color: var(--accent, #0a84ff); font-weight: 600; }
+
+.wca-banner {
+  position: fixed; left: 50%; top: max(12px, env(safe-area-inset-top)); transform: translateX(-50%); z-index: 2147483001;
+  display: flex; align-items: center; gap: 12px; width: min(560px, calc(100vw - 24px)); box-sizing: border-box;
+  padding: 12px 14px; border-radius: 16px; background: #8a2b06; color: #fff; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.3);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 14px; line-height: 1.35;
+}
+.wca-banner[hidden] { display: none; }
+.wca-retry { font: inherit; font-weight: 600; cursor: pointer; flex: none; padding: 7px 12px; border: 0; border-radius: 999px; background: #fff; color: #8a2b06; }
+
+@media (prefers-color-scheme: dark) {
+  .wca-sheet { background: rgba(30, 32, 38, 0.96); color: #f5f5f7; }
+  .wca-mode { color: #a1a1a6; }
+  .wca-facts { color: #c7c7cc; }
+}
+@media (prefers-reduced-motion: reduce) { .wca-button { transition: none; } }

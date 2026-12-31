@@ -1,0 +1,93 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "example/stepper_motor_control",
+ "path": "examples_on_platformio_and_circuit_studio/stepper_motor_control",
+ "name": "Stepper Motor Control",
+ "summary": "Drives a 28BYJ-48 geared stepper through a ULN2003 driver with half-step sequencing and Serial commands.",
+ "status": "complete",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Stepper Motor Control",
+   "wifi": false
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "uln2003",
+   "board": "main",
+   "name": "ULN2003 driver board",
+   "kind": "driver",
+   "status": "confirmed",
+   "part": "uln2003-driver-board",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "IN1",
+     "pin": 3,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "MOTOR_PINS[0]",
+     "note": "First coil control input, general GPIO safe output"
+    },
+    {
+     "name": "IN2",
+     "pin": 37,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "MOTOR_PINS[1]",
+     "note": "Second coil control input, general GPIO safe output"
+    },
+    {
+     "name": "IN3",
+     "pin": 19,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "MOTOR_PINS[2]",
+     "note": "Third coil control input, general GPIO safe output"
+    },
+    {
+     "name": "IN4",
+     "pin": 7,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "MOTOR_PINS[3]",
+     "note": "Fourth coil control input, general GPIO safe output"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Common ground between NanoKit and the driver"
+    },
+    {
+     "name": "VCC",
+     "pin": null,
+     "rail": "external",
+     "note": "5 V motor supply for the driver"
+    }
+   ],
+   "note": "Logic inputs only; motor current flows from the external supply through the driver."
+  },
+  {
+   "id": "stepper",
+   "board": "main",
+   "name": "28BYJ-48 stepper motor",
+   "kind": "actuator",
+   "status": "confirmed",
+   "part": "stepper-28byj-48",
+   "quantity": 1,
+   "terminals": [],
+   "note": "Connected to the driver's 5-pin motor connector, not to NanoKit."
+  }
+ ]
+}

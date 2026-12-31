@@ -31,6 +31,7 @@ buses:
 components:
   - id: colour_sensor
     name: TCS34725 colour sensor
+    part: tcs34725
     kind: sensor
     status: proposed
     bus: i2c0
@@ -43,6 +44,7 @@ components:
 
   - id: presence_sensor
     name: Infrared break-beam sensor
+    part: ir-break-beam
     kind: sensor
     status: proposed
     power: { rail: 3V3 }
@@ -54,6 +56,7 @@ components:
 
   - id: belt_driver
     name: TB6612FNG motor driver (belt)
+    part: tb6612fng
     kind: driver
     status: proposed
     power: { rail: 3V3 }
@@ -68,6 +71,7 @@ components:
 
   - id: gate_servo
     name: Diverter gate servo
+    part: micro-servo
     kind: actuator
     status: proposed
     power: { rail: external }
@@ -78,6 +82,7 @@ components:
 
   - id: start_button
     name: Start / stop push button
+    part: push-button
     kind: sensor
     status: confirmed
     power: { rail: none }
@@ -87,6 +92,7 @@ components:
 
   - id: status_led
     name: Onboard LED
+    part: nanokit-onboard-led
     kind: display
     status: confirmed
     power: { rail: none }

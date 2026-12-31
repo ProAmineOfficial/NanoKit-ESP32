@@ -39,3 +39,7 @@ git add docs/circuit-studio/coverage.md
 # 6. Academic packages of the graduation projects: say when one is older than its sources.
 #    Rebuilding needs python-docx, python-pptx and Pillow, so the hook only reports; GitHub Actions checks it too.
 python tools/academic_package.py --check || echo "Rebuild with: python tools/academic_package.py   then add the changed files in academic/ to the commit."
+
+# 7. Parts library of Circuit Studio: say when the models and pictures are older than registry/parts.yaml or tools/parts3d.
+#    Drawing them needs numpy and Pillow, so the hook only reports; GitHub Actions checks it too.
+python tools/parts_library.py --check || echo "Rebuild with: python tools/parts_library.py   then add docs/circuit-studio/parts.json, board.json, parts/ and parts-coverage.md to the commit."

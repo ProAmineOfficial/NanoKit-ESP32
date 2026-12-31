@@ -3,7 +3,7 @@
     "name": "NanoKit Genius Generator",
     "version": "1.1.0"
   },
-  "generated_at": "2026-12-03 15:59:37 UTC",
+  "generated_at": "2026-12-31 01:38:31 UTC",
   "project": "examples_on_platformio_and_circuit_studio/stepper_motor_control",
   "manifest": {
     "genius": 1,
@@ -32,6 +32,7 @@
       {
         "id": "uln2003",
         "name": "ULN2003 driver board",
+        "part": "uln2003-driver-board",
         "kind": "driver",
         "status": "confirmed",
         "power": {
@@ -83,6 +84,7 @@
       {
         "id": "stepper",
         "name": "28BYJ-48 stepper motor",
+        "part": "stepper-28byj-48",
         "kind": "actuator",
         "status": "confirmed",
         "power": {

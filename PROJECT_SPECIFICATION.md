@@ -547,6 +547,51 @@ An edition of an existing project (for example the academic edition of NanoKit D
 - A firmware target names the folder that holds its sources with `sources:`; its own folder holds only a `platformio.ini` whose `[platformio]` directory options point at those sources and whose environment repeats the original one. A repository test fails when the two differ or when a source file is copied.
 - The edition keeps its own name, category, status, documents and academic package, and reuses the trace file of the project it builds on.
 
+## 14. CIRCUIT STUDIO: ONE RELEASE, SHARED PARTS, YOUR OWN PROJECTS
+
+Circuit Studio is a static page. Everything it shows is generated from this repository, and everything a visitor makes stays in the visitor's browser.
+
+### 14.1 One release, one schema
+
+- The four catalogs have stable identities in `registry/catalog.yaml` (`example`, `application`, `open_source`, `graduation`). A project is addressed as `<category id>/<folder below the catalog directory>`. Renaming a catalog directory changes neither the identity nor the public links: the former names are listed under `former_folders`, and the page keeps opening them.
+- `studio-data.json` carries a `schema` number and its categories. A page refuses data whose schema it does not know and says so; it never draws a list from data it only half understands. A category the page does not know is shown under its own heading, never hidden.
+- A deployment publishes the scripts, styles, data, circuit views, design descriptions, parts and source index of one commit together under `circuit-studio/r/<release>/` (`python tools/site_release.py`). `index.html` names that folder, so a page can never combine the scripts of one revision with the data of another. There is no fallback to the `main` branch for a picture or a file.
+- The page distinguishes four states of its list and names each: no match for the search, an empty repository, a list that did not load (with Retry, and the last coherent list marked as saved), and incompatible data.
+- When a newer release is published, an open page moves to it by itself: at most one reload per release, never while an upload or the Serial monitor is running, never over an unsaved design or an open dialog (then it offers the reload instead), and never in a loop. It never clears a visitor's designs. Nobody has to press F5.
+- Firmware is offered for upload only when it was built from the commit of the page. A build that does not belong to the open project and target is never offered as the right one.
+
+### 14.2 Shared parts
+
+- `registry/parts.yaml` describes every type of part once: stable id, display name, aliases, what it does, its terminals, the supply it usually needs, cautions, and how it is shown. A component in `nanokit.yaml` names its type with `part: <id>`, says how many there are with `quantity:` and lists small extra parts under `also:`. Three sensors in one card are one part with `quantity: 3`, never a part of their own. `part: none` says on purpose that no picture is claimed. The generator warns about a component without `part` and fails on an id that is not in the library.
+- A part that sits on the NanoKit board itself (the onboard LED, the Hall sensor of the module) has `representation: onboard`: Circuit Studio shows the board and marks the place, or the Pin when the place is not recorded in the registry. It gets no model of its own.
+- The models are original drawings made for this repository from simple shapes (`tools/parts3d/`, `python tools/parts_library.py`). None is traced from a photograph or taken from a manufacturer's file. Each records its origin, licence, fidelity and what was verified. `fidelity: illustrative` means what such a part commonly looks like, with nothing measured on a specific unit; `nominal` is reserved for a model whose dimensions come from a named datasheet. A page never calls an illustrative model the model of a product, and a still picture is never counted as a 3D model.
+- An edition that uses `hardware_from:` inherits the parts of the project it builds on.
+
+### 14.3 Part previews
+
+- Resting the pointer anywhere on a component card (header, a pin row, empty space), a tap, or Enter on a focused card opens the preview of its part: the model floats beside the card without a backdrop, the wires and pads of the part light up, and the circuit underneath neither moves nor disappears. It can be pinned, turned, zoomed and closed (button or Escape), stays inside the window, honours reduced motion, and leaves when another project is opened.
+- One preview at a time; a model is fetched when first needed; nothing is drawn while nothing changes. Without WebGL, or when a model does not load, the still picture is shown and the 2D circuit stays fully usable.
+- A preview never triggers a board action. The preview scripts have no access to the board tools.
+
+### 14.4 Your own projects
+
+- The projects of the repository are read-only in Circuit Studio. **New project** starts a blank design on the NanoKit board; **Make a copy** turns an official project into a separate design with its own identity that records the project and release it came from. A project with more than one board is not flattened into one: it opens for reading only, and the page says why.
+- A design is kept in the visitor's browser (IndexedDB) with autosave, a visible state (saved, unsaved, saving, not saved with the reason and Try again) and a recovery copy of the last change. The page warns that clearing the browser's data removes designs. No account, no server, no key: saving never writes to GitHub, and no secret belongs in the browser.
+- A design travels as a versioned `.nanokit.json` file (`format: nanokit-design`, `schema`): board revision, components with their part ids and quantities, wiring, sides and order, notes, authorship and optional source files. An imported file is untrusted data: it is checked field by field, unknown fields are dropped, text is shown as text, nothing in it is run, values that look like stored secrets are not imported, a file that is too large or malformed is refused with the reason, and an existing design is never replaced without a question.
+- **Check the design** reports blockers and warnings from the board registry and the parts library: two drivers on one line, an output on an input-only Pin, flash Pins, boot and USB-serial Pins, a 5 V line into a 3.3 V Pin without a divider or level shifter, supply and ground of every part, shared bus lines, I2C addresses. It always says what it does not check and that a software check does not certify electrical safety.
+- **Export for PlatformIO & Circuit Studio** writes a standard project (`nanokit.yaml`, `platformio.ini`, `src/main.cpp`, `include/`, `lib/`, `test/`, `docs/Wiring.md`, `README.md`, the design file; `web_control/` only for a design that has a web interface). The starter program is marked as generated, names the pins and leaves every one an input. The generated `nanokit.yaml` must pass `python tools/genius/generate.py`; a repository test checks that.
+- A design never gets **Upload**: no firmware was built for it, and the published firmware of the project it was copied from does not fit a wiring that may have changed. Upload stays as it is for unmodified official projects. Source links and lessons of the original are marked stale for a copy whose wiring differs, and are not applied to it.
+
+### 14.5 The six controls of Guided Debug
+
+- **Debug** in the board dock opens Guided Debug and unfolds six controls just above the dock, always in this order from left to right, also in a right-to-left page: Restart, Previous, Play, Pause, Next, Stop. Restart returns to the first event and plays; Previous and Next pause and move one lesson event (not one wire); Pause freezes and keeps what is lit; Stop ends the replay, clears what the lesson lit and returns to Ready without closing the strip. Closing Debug pauses the lesson and keeps its event.
+- The strip and the Code panel share one playback state and one timer (in `code-debug.js`). "Stop at this event" stays an option of the lesson panel. The six are shown for Guided Debug only; a project without a lesson gets a short explanation instead of controls that would play nothing.
+- A lesson is a written replay with illustrative values. None of the six controls can reset a board, write to the Serial port, start an upload or operate hardware; Guided Debug, Live Trace and stepping the real processor with a debug probe stay three different things with three different names.
+
+### 14.6 The canvas and the dock
+
+The circuit ends above the board dock and above the strip that Debug opens: the picture scrolls inside its own frame, and neither the dock nor a tooltip of it lies over a wire or a pad. On a phone the dock follows the canvas instead of floating over it. Project actions (new, open, copy, save, undo, check, export) sit in the project bar above the canvas; actions on a board stay in the dock.
+
 ## Existing Content Rule
 
 When the repository already contains content:

@@ -3,15 +3,15 @@
 **© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 - Generator: NanoKit Genius Generator 1.1.0
-- Command: `python tools/genius/generate.py --project graduation_projects_for_universities_and_institutes/05_cnc_xy_plotter`
-- Generated: 2026-12-24 23:46:43 UTC
+- Command: `python tools/genius/generate.py`
+- Generated: 2026-12-31 01:38:32 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
 ## Inputs
 
 - `graduation_projects_for_universities_and_institutes/05_cnc_xy_plotter/include/plotter_logic.h` · sha256 d7d97b3227ac
-- `graduation_projects_for_universities_and_institutes/05_cnc_xy_plotter/nanokit.yaml` · sha256 e49e0811cd12
+- `graduation_projects_for_universities_and_institutes/05_cnc_xy_plotter/nanokit.yaml` · sha256 3ca058dabd71
 - `graduation_projects_for_universities_and_institutes/05_cnc_xy_plotter/src/main.cpp` · sha256 a578cbc78337
 
 ## Hardware Classification

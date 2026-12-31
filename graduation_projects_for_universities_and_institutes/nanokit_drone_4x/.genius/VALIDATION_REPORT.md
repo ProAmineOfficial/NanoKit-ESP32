@@ -3,8 +3,8 @@
 **© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 - Generator: NanoKit Genius Generator 1.1.0
-- Command: `python tools/genius/generate.py --project graduation_projects_for_universities_and_institutes/nanokit_drone_4x`
-- Generated: 2026-12-28 23:19:45 UTC
+- Command: `python tools/genius/generate.py`
+- Generated: 2026-12-31 01:38:32 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED WITH WARNINGS** (0 errors, 1 warnings)
 
@@ -39,7 +39,7 @@
 - `open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/firmware/src/network/flight_link.cpp` · sha256 180a1e2c4294
 - `open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/firmware/src/sensors/sensor_hub.cpp` · sha256 f134f23419c9
 - `open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/firmware/src/storage/config_store.cpp` · sha256 febedac283d4
-- `open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/nanokit.yaml` · sha256 5138faf2da9c
+- `open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/nanokit.yaml` · sha256 942e347e2163
 
 ## Hardware Classification
 

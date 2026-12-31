@@ -109,6 +109,12 @@ artwork:
   stem: { left: 139, right: 444, top: 492 }
   antenna: [640, 62]      # centre of the PCB antenna, where Wi-Fi links are drawn
   usb: [62, 322]          # micro-USB connector: power, upload and Serial Monitor
+  # Places on the picture that Circuit Studio points at for parts that are on the board itself.
+  # `module` is the metal lid of the NanoKit-iM module (left, top, right, bottom), measured on this picture.
+  # The onboard LED of Pin 17 / GPIO2 has no entry yet: which of the LEDs on the picture it is has not been
+  # confirmed. Add `builtin_led: [x, y]` here once it is, and the page marks it; until then it marks Pin 17.
+  onboard:
+    module: [500, 118, 780, 438]
   pads:
     1: [153, 528.0]
     2: [153, 570.7]

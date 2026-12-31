@@ -1,0 +1,72 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "example/preferences_flash_storage",
+ "path": "examples_on_platformio_and_circuit_studio/preferences_flash_storage",
+ "name": "Preferences Flash Storage",
+ "summary": "Stores a boot counter and the LED state in NVS flash with the Preferences library, so both survive reset and power loss; a button toggles and saves the LED.",
+ "status": "complete",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Preferences Flash Storage",
+   "wifi": false
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "button",
+   "board": "main",
+   "name": "Push button",
+   "kind": "sensor",
+   "status": "confirmed",
+   "part": "push-button",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Leg 1",
+     "pin": 10,
+     "dir": "in",
+     "type": "gpio",
+     "symbol": "BUTTON_PIN",
+     "note": "Internal pull-up keeps the pin HIGH; pressing reads LOW"
+    },
+    {
+     "name": "Leg 2",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Pressing connects the GPIO to ground"
+    }
+   ],
+   "note": "Normally-open momentary switch between the GPIO and GND; the ESP32 internal pull-up replaces an external resistor. Each debounced press toggles the LED and writes the new state to flash."
+  },
+  {
+   "id": "builtin_led",
+   "board": "main",
+   "name": "Onboard LED",
+   "kind": "display",
+   "status": "confirmed",
+   "part": "nanokit-onboard-led",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "LED",
+     "pin": 17,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "BUILTIN_LED_PIN",
+     "note": "Onboard LED on the PWM_OUT0 pin shows the saved state"
+    }
+   ],
+   "note": "Shows the state restored from flash at boot; no wiring needed."
+  }
+ ]
+}

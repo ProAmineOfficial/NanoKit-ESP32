@@ -1,0 +1,496 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "graduation/nanokit_drone_4x",
+ "path": "graduation_projects_for_universities_and_institutes/nanokit_drone_4x",
+ "name": "NanoKit Drone 4X - Academic Edition",
+ "summary": "Graduation project on the open-source NanoKit Drone 4X - flight controller, Flight Deck and camera node - with an editable thesis and presentation.",
+ "status": "bench-development",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "flight",
+   "title": "NanoKit flight controller",
+   "wifi": true
+  },
+  {
+   "id": "camera",
+   "title": "NanoKit 2 camera/audio node",
+   "wifi": true
+  }
+ ],
+ "editable": false,
+ "reason": "This project has 2 boards (NanoKit flight controller, NanoKit 2 camera/audio node). The editor draws one NanoKit board, and a copy must not drop a board or its wires, so this project opens for reading only.",
+ "components": [
+  {
+   "id": "esc",
+   "board": "flight",
+   "name": "4-in-1 ESC (signal inputs)",
+   "kind": "actuator",
+   "status": "confirmed",
+   "part": "esc-4in1",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "M1",
+     "pin": 3,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "MOTOR_1_PIN",
+     "note": "M1 front-left CCW, LEDC channel 0"
+    },
+    {
+     "name": "M2",
+     "pin": 37,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "MOTOR_2_PIN",
+     "note": "M2 front-right CW, LEDC channel 1"
+    },
+    {
+     "name": "M3",
+     "pin": 19,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "MOTOR_3_PIN",
+     "note": "M3 rear-right CCW, LEDC channel 2"
+    },
+    {
+     "name": "M4",
+     "pin": 7,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "MOTOR_4_PIN",
+     "note": "M4 rear-left CW, LEDC channel 3"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Common signal ground with the ESC"
+    }
+   ],
+   "note": "Signal pins are confirmed; analogue 1000-2000 us acceptance is gated by NANOKIT_ESC_ANALOG_PWM_CONFIRMED=0."
+  },
+  {
+   "id": "battery",
+   "board": "flight",
+   "name": "LiPo battery + rated PDB",
+   "kind": "power",
+   "status": "proposed",
+   "part": "lipo-battery",
+   "quantity": 1,
+   "terminals": [],
+   "also": [
+    "power-distribution-board"
+   ],
+   "note": "Select battery, PDB, wire gauge, connectors and capacitor as one measured power system."
+  },
+  {
+   "id": "bec",
+   "board": "flight",
+   "name": "Regulated 5 V BEC",
+   "kind": "power",
+   "status": "proposed",
+   "part": "bec-5v",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "5V out",
+     "pin": 32,
+     "rail": "5V",
+     "note": "Into NanoKit +5V_IN/OUT"
+    },
+    {
+     "name": "GND",
+     "pin": 31,
+     "rail": "GND",
+     "note": "Common ground"
+    }
+   ],
+   "note": "Feeds NanoKit +5V_IN (Pin 11 or Pin 32); USB power is switched off automatically when external 5 V is present."
+  },
+  {
+   "id": "icm20948",
+   "board": "flight",
+   "name": "ICM-20948 IMU",
+   "kind": "sensor",
+   "status": "blocked",
+   "part": "icm-20948",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "SDA (i2c0)",
+     "pin": 23,
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL (i2c0)",
+     "pin": 18,
+     "dir": "bidir",
+     "type": "i2c"
+    }
+   ],
+   "note": "Wiring, address strap, orientation, interrupt pin and driver TODO. Mandatory for arming.",
+   "bus": "i2c0",
+   "address": "0x68 default (unverified)"
+  },
+  {
+   "id": "dps310",
+   "board": "flight",
+   "name": "DPS310 barometer",
+   "kind": "sensor",
+   "status": "blocked",
+   "part": "dps310",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "SDA (i2c0)",
+     "pin": 23,
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL (i2c0)",
+     "pin": 18,
+     "dir": "bidir",
+     "type": "i2c"
+    }
+   ],
+   "note": "Address may collide with BME280; scan the bus or isolate through TCA9548A.",
+   "bus": "i2c0",
+   "address": "0x76/0x77 (unverified)"
+  },
+  {
+   "id": "bme280",
+   "board": "flight",
+   "name": "BME280 environment sensor",
+   "kind": "sensor",
+   "status": "blocked",
+   "part": "bme280",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "SDA (i2c0)",
+     "pin": 23,
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL (i2c0)",
+     "pin": 18,
+     "dir": "bidir",
+     "type": "i2c"
+    }
+   ],
+   "note": "Address may collide with DPS310; scan the bus or isolate through TCA9548A.",
+   "bus": "i2c0",
+   "address": "0x76/0x77 (unverified)"
+  },
+  {
+   "id": "tca9548a",
+   "board": "flight",
+   "name": "TCA9548A I2C multiplexer",
+   "kind": "driver",
+   "status": "blocked",
+   "part": "tca9548a",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "SDA (i2c0)",
+     "pin": 23,
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL (i2c0)",
+     "pin": 18,
+     "dir": "bidir",
+     "type": "i2c"
+    }
+   ],
+   "note": "Required before duplicate-address devices are enabled.",
+   "bus": "i2c0",
+   "address": "0x70 default (unverified)"
+  },
+  {
+   "id": "vl53_ring",
+   "board": "flight",
+   "name": "6x VL53L1CX time-of-flight ring",
+   "kind": "sensor",
+   "status": "blocked",
+   "part": "vl53l1x",
+   "quantity": 6,
+   "terminals": [
+    {
+     "name": "SDA (i2c0)",
+     "pin": 23,
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL (i2c0)",
+     "pin": 18,
+     "dir": "bidir",
+     "type": "i2c"
+    }
+   ],
+   "note": "All six share 0x29, so each needs its own multiplexer channel; mounting TODO.",
+   "bus": "i2c0",
+   "address": "0x29 each, behind TCA9548A channels 0-5"
+  },
+  {
+   "id": "ina226",
+   "board": "flight",
+   "name": "INA226 battery monitor",
+   "kind": "sensor",
+   "status": "blocked",
+   "part": "ina226",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "SDA (i2c0)",
+     "pin": 23,
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL (i2c0)",
+     "pin": 18,
+     "dir": "bidir",
+     "type": "i2c"
+    }
+   ],
+   "note": "Shunt design, address and calibration TODO.",
+   "bus": "i2c0",
+   "address": "0x40 default (unverified)"
+  },
+  {
+   "id": "at24c256",
+   "board": "flight",
+   "name": "AT24C256 EEPROM",
+   "kind": "storage",
+   "status": "blocked",
+   "part": "at24c256",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "SDA (i2c0)",
+     "pin": 23,
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL (i2c0)",
+     "pin": 18,
+     "dir": "bidir",
+     "type": "i2c"
+    }
+   ],
+   "note": "Persistent configuration; write protection and driver TODO.",
+   "bus": "i2c0",
+   "address": "0x50 default (unverified)"
+  },
+  {
+   "id": "gnss_m9n",
+   "board": "flight",
+   "name": "u-blox M9N GNSS",
+   "kind": "sensor",
+   "status": "blocked",
+   "part": "gnss-ublox-m9n",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "TX (uart2)",
+     "pin": 39,
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "RX (uart2)",
+     "pin": 40,
+     "dir": "in",
+     "type": "gpio"
+    }
+   ],
+   "note": "UART pins proposed only; module voltage and antenna placement TODO.",
+   "bus": "uart2"
+  },
+  {
+   "id": "pmw3901",
+   "board": "flight",
+   "name": "PMW3901 optical flow",
+   "kind": "sensor",
+   "status": "blocked",
+   "part": "pmw3901",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "MOSI (vspi)",
+     "pin": 24,
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "MISO (vspi)",
+     "pin": 16,
+     "dir": "in",
+     "type": "gpio"
+    },
+    {
+     "name": "SCLK (vspi)",
+     "pin": 38,
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "CS",
+     "pin": null,
+     "dir": "out",
+     "type": "gpio",
+     "note": "Chip select not assigned yet; Pin 36 / GPIO5 is the recommended VSPI CS"
+    }
+   ],
+   "note": "Chip select, orientation and driver TODO.",
+   "bus": "vspi"
+  },
+  {
+   "id": "hcsr04",
+   "board": "flight",
+   "name": "HC-SR04 bench ranger",
+   "kind": "sensor",
+   "status": "blocked",
+   "part": "hc-sr04",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "TRIG",
+     "pin": null,
+     "dir": "out",
+     "type": "gpio",
+     "note": "Trigger pin not assigned yet"
+    },
+    {
+     "name": "ECHO",
+     "pin": null,
+     "dir": "in",
+     "type": "gpio",
+     "level": "5V",
+     "level_shift": "required",
+     "note": "Echo pin not assigned; must be an input-only ADC1 pin behind level shifting"
+    }
+   ],
+   "note": "Bench distance input only. ECHO is 5 V on most modules and needs a divider or level shifter."
+  },
+  {
+   "id": "status_led",
+   "board": "flight",
+   "name": "Status LED",
+   "kind": "display",
+   "status": "blocked",
+   "part": null,
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "LED",
+     "pin": null,
+     "dir": "out",
+     "type": "gpio",
+     "note": "Pin not assigned yet"
+    }
+   ],
+   "note": "Onboard LED on Pin 17 / GPIO2 is the natural candidate; unconfirmed."
+  },
+  {
+   "id": "buzzer",
+   "board": "flight",
+   "name": "Buzzer",
+   "kind": "actuator",
+   "status": "blocked",
+   "part": "buzzer",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Signal",
+     "pin": null,
+     "dir": "out",
+     "type": "gpio",
+     "note": "Pin not assigned yet"
+    }
+   ],
+   "note": "Arming and failsafe feedback; pin not chosen yet."
+  },
+  {
+   "id": "ov2640",
+   "board": "camera",
+   "name": "OV2640 camera",
+   "kind": "sensor",
+   "status": "blocked",
+   "part": "ov2640-camera",
+   "quantity": 1,
+   "terminals": [],
+   "note": "Requires 8 MB PSRAM verified at runtime and a dedicated camera pin map before any GPIO is assigned."
+  },
+  {
+   "id": "microsd",
+   "board": "camera",
+   "name": "microSD card (SPI)",
+   "kind": "storage",
+   "status": "blocked",
+   "part": "microsd-spi",
+   "quantity": 1,
+   "terminals": [],
+   "note": "Enable only after a latency and current test with the camera running."
+  },
+  {
+   "id": "inmp441",
+   "board": "camera",
+   "name": "INMP441 I2S microphone",
+   "kind": "sensor",
+   "status": "blocked",
+   "part": "inmp441",
+   "quantity": 1,
+   "terminals": [],
+   "note": "I2S pins and clock domain unverified."
+  },
+  {
+   "id": "max98357a",
+   "board": "camera",
+   "name": "MAX98357A I2S speaker amplifier",
+   "kind": "actuator",
+   "status": "blocked",
+   "part": "max98357a",
+   "quantity": 1,
+   "terminals": [],
+   "note": "Shares the I2S clock domain with the microphone."
+  },
+  {
+   "id": "camera_servo",
+   "board": "camera",
+   "name": "Camera tilt servo",
+   "kind": "actuator",
+   "status": "blocked",
+   "part": "micro-servo",
+   "quantity": 1,
+   "terminals": [],
+   "note": "Never powered from a GPIO."
+  },
+  {
+   "id": "bh1750",
+   "board": "camera",
+   "name": "BH1750 ambient light sensor",
+   "kind": "sensor",
+   "status": "blocked",
+   "part": "bh1750",
+   "quantity": 1,
+   "terminals": [],
+   "note": "Exposure hint only; address 0x23 or 0x5C."
+  }
+ ]
+}

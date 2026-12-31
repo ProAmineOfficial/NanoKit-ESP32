@@ -1,0 +1,114 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Trace definition of this project for Circuit Studio (Code panel, Guided Debug, Live Trace).
+# Places in the firmware are named by their text; tools/source_index.py finds the lines and fails when one is gone.
+# The values in a scenario are illustrative: they follow from the constants and formulas of the code and are
+# labelled as such in the panel. They are not measurements, and the example lines only show the format of a report.
+trace: 1
+anchors:
+  rtc:
+    file: src/main.cpp
+    find: RTC_DATA_ATTR uint32_t bootCount = 0;
+    title: A counter that survives deep sleep
+  count:
+    file: src/main.cpp
+    find: ++bootCount;
+    title: Count this start
+  cause:
+    file: src/main.cpp
+    find: const esp_sleep_wakeup_cause_t cause = esp_sleep_get_wakeup_cause();
+    title: Ask the chip why it started
+  blink:
+    file: src/main.cpp
+    find: "digitalWrite(BUILTIN_LED_PIN, HIGH);"
+    title: Blink the onboard LED three times
+    parts:
+    - builtin_led
+  timer:
+    file: src/main.cpp
+    find: "esp_sleep_enable_timer_wakeup(SLEEP_SECONDS * MICROSECONDS_PER_SECOND);"
+    title: "Arm the timer: wake after 10 s"
+  ext0:
+    file: src/main.cpp
+    find: "esp_sleep_enable_ext0_wakeup(WAKE_BUTTON_PIN, 1);"
+    title: "Arm the button: wake when the Pin is HIGH"
+    parts:
+    - wake_button
+  sleep:
+    file: src/main.cpp
+    find: esp_deep_sleep_start();
+    title: Switch almost everything off
+variables:
+  bootCount:
+    note: "Kept in RTC memory, so it survives deep sleep but not a power cut"
+  cause:
+    note: "What ended the sleep: timer, button, or neither after power-on"
+scenarios:
+- id: sleep-and-wake
+  parts:
+  - wake_button
+  - builtin_led
+  title: "Asleep, then woken by the button"
+  summary: "In deep sleep the processor and the memory are off. Waking is a fresh start of the program: only RTC memory and the reason for waking are left."
+  start: The board has just been powered.
+  outcome: "The program never reaches loop(): every wake-up runs setup() once and goes back to sleep."
+  start_values:
+    bootCount: 0
+    cause: '-'
+  steps:
+  - at: count
+    set:
+      bootCount: 1
+    say: "First start after power-on. The counter lives in RTC memory, which stays powered during deep sleep."
+  - at: cause
+    set:
+      cause: power-on / reset
+    say: "The chip reports no wake-up source: this was a power-on, not the end of a sleep."
+  - at: blink
+    parts:
+    - builtin_led.LED
+    signal:
+      builtin_led.LED: 3 blinks
+    say: "The onboard LED on Pin 17 / GPIO2 blinks three times, 150 ms on and 150 ms off, so a wake-up is visible without the Serial Monitor."
+  - at: timer
+    say: The RTC timer is set to 10 x 1 000 000 microseconds.
+  - at: ext0
+    parts:
+    - wake_button.Button leg 1
+    say: The second source is Pin 20 / GPIO33. A pull-down resistor keeps it LOW; the button pulls it HIGH. Only RTC-capable Pins can do this.
+  - at: sleep
+    say: The chip goes to sleep. Nothing after this line runs.
+    ask:
+      question: The button is pressed after 4 seconds. Where does the program continue?
+      options:
+      - "After esp_deep_sleep_start(), in loop()"
+      - "At the beginning of setup(), as after a reset"
+      answer: 1
+      why: Deep sleep ends with a restart. Ordinary variables are back at their initial values; only RTC_DATA_ATTR variables kept theirs.
+  - at: count
+    set:
+      bootCount: 2
+    say: "setup() runs again. The counter was kept: it is now 2."
+  - at: cause
+    set:
+      cause: external button on GPIO33 (ext0)
+    say: "This time the chip names the button as the cause. Had nobody pressed it, the timer would have been named after 10 s."
+live:
+- id: boot
+  title: Start number
+  match: "^Boot number: (?<count>\\d+)$"
+  text: "Start number {count} since power-on."
+  anchor: count
+  evidence: Reported by the firmware at every start.
+  examples:
+  - "Boot number: 2"
+- id: cause
+  title: Wake-up cause
+  match: "^Wake-up cause: (?<cause>.+)$"
+  text: "Woken by: {cause}."
+  anchor: cause
+  part:
+    component: wake_button
+  evidence: "Reported by the firmware at every start, from what the chip recorded."
+  examples:
+  - "Wake-up cause: external button on GPIO33 (ext0)"
+  - "Wake-up cause: timer (sleep period elapsed)"

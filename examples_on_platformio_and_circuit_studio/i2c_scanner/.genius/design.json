@@ -1,0 +1,63 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "example/i2c_scanner",
+ "path": "examples_on_platformio_and_circuit_studio/i2c_scanner",
+ "name": "I2C Scanner",
+ "summary": "Scans the NanoKit I2C0 bus every 5 s, prints every responding 7-bit address with a hint of the usual chip, and explains what to check when nothing answers.",
+ "status": "complete",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "I2C Scanner",
+   "wifi": false
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "i2c_module",
+   "board": "main",
+   "name": "Any 3.3 V I2C module (OLED, BME280, MPU-6050, ...)",
+   "kind": "other",
+   "status": "proposed",
+   "part": "i2c-module-generic",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "SDA (i2c0)",
+     "pin": 23,
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL (i2c0)",
+     "pin": 18,
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "VCC",
+     "pin": 13,
+     "rail": "3V3",
+     "note": "Power the module from the 3.3 V rail only"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Common ground with NanoKit"
+    }
+   ],
+   "note": "Proposed because the scanner works with whichever module you plug in. Most breakout modules carry their own 4.7-10 kOhm pull-ups on SDA and SCL, so no extra resistor is needed.",
+   "bus": "i2c0"
+  }
+ ]
+}

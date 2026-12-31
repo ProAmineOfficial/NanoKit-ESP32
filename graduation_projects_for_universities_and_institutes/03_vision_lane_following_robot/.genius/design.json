@@ -1,0 +1,200 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "graduation/03_vision_lane_following_robot",
+ "path": "graduation_projects_for_universities_and_institutes/03_vision_lane_following_robot",
+ "name": "Camera-Based Lane-Following Robot",
+ "summary": "A camera node finds the lane centre and sends it over a serial link; NanoKit steers the two-wheel robot and stops when the lane is uncertain.",
+ "status": "bench-development",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Camera-Based Lane-Following Robot",
+   "wifi": false
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "vision_node",
+   "board": "main",
+   "name": "ESP32-CAM vision node (OV2640)",
+   "kind": "node",
+   "status": "proposed",
+   "part": "esp32-cam",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "TX (its GPIO14)",
+     "pin": 40,
+     "dir": "in",
+     "type": "uart",
+     "symbol": "VISION_RX_PIN",
+     "note": "Lane frames at 115200 baud arrive on UART2 RX; both boards use 3.3 V logic"
+    },
+    {
+     "name": "GND",
+     "pin": 31,
+     "rail": "GND",
+     "note": "The serial link needs the common ground"
+    }
+   ],
+   "note": "A separate ESP32 board that runs camera_node/. Its camera pins are its own, not NanoKit pins. Proposed until frame rate and link are measured."
+  },
+  {
+   "id": "motor_driver",
+   "board": "main",
+   "name": "TB6612FNG dual motor driver",
+   "kind": "driver",
+   "status": "proposed",
+   "part": "tb6612fng",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "PWMA",
+     "pin": 3,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "LEFT_PWM_PIN",
+     "note": "Speed of the left motor"
+    },
+    {
+     "name": "AIN1",
+     "pin": 37,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "LEFT_IN1_PIN",
+     "note": "Left motor direction input 1"
+    },
+    {
+     "name": "AIN2",
+     "pin": 19,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "LEFT_IN2_PIN",
+     "note": "Left motor direction input 2"
+    },
+    {
+     "name": "STBY",
+     "pin": 8,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "DRIVER_STANDBY_PIN",
+     "note": "LOW puts both outputs to sleep; add a 10 kOhm pull-down so the driver sleeps during reset"
+    },
+    {
+     "name": "PWMB",
+     "pin": 15,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "RIGHT_PWM_PIN",
+     "note": "Speed of the right motor"
+    },
+    {
+     "name": "BIN1",
+     "pin": 38,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "RIGHT_IN1_PIN",
+     "note": "Right motor direction input 1"
+    },
+    {
+     "name": "BIN2",
+     "pin": 16,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "RIGHT_IN2_PIN",
+     "note": "Right motor direction input 2"
+    },
+    {
+     "name": "VCC",
+     "pin": 13,
+     "rail": "3V3",
+     "note": "Logic supply of the driver"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Common ground of board, driver and battery"
+    }
+   ],
+   "note": "Logic from 3.3 V, motors from the fused battery on VM. Proposed until speed, direction and standby are verified on the bench."
+  },
+  {
+   "id": "start_button",
+   "board": "main",
+   "name": "Start / stop push button",
+   "kind": "sensor",
+   "status": "confirmed",
+   "part": "push-button",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Leg 1",
+     "pin": 10,
+     "dir": "in",
+     "type": "gpio",
+     "symbol": "START_BUTTON_PIN",
+     "note": "Internal pull-up keeps the pin HIGH; pressing reads LOW"
+    },
+    {
+     "name": "Leg 2",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Pressing connects the GPIO to ground"
+    }
+   ]
+  },
+  {
+   "id": "status_led",
+   "board": "main",
+   "name": "Onboard LED",
+   "kind": "display",
+   "status": "confirmed",
+   "part": "nanokit-onboard-led",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "LED",
+     "pin": 17,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "STATUS_LED_PIN",
+     "note": "Shows the robot state without extra wiring"
+    }
+   ]
+  },
+  {
+   "id": "regulator",
+   "board": "main",
+   "name": "5 V step-down regulator",
+   "kind": "power",
+   "status": "proposed",
+   "part": "buck-regulator-5v",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "OUT+ 5 V",
+     "pin": 32,
+     "rail": "5V",
+     "note": "Runs the board; USB power is switched off automatically while it is present"
+    },
+    {
+     "name": "OUT-",
+     "pin": 31,
+     "rail": "GND",
+     "note": "Regulator ground"
+    }
+   ],
+   "note": "Feeds the board from the motor battery. Size it for the board plus every 5 V part and verify 5.0 V before connecting the board."
+  }
+ ]
+}

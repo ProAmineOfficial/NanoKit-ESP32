@@ -22,6 +22,7 @@ docs:
 components:
   - id: vision_node
     name: ESP32-CAM vision node (OV2640)
+    part: esp32-cam
     kind: node
     status: proposed
     power: { rail: external }
@@ -32,6 +33,7 @@ components:
 
   - id: motor_driver
     name: TB6612FNG dual motor driver
+    part: tb6612fng
     kind: driver
     status: proposed
     power: { rail: 3V3 }
@@ -49,6 +51,7 @@ components:
 
   - id: start_button
     name: Start / stop push button
+    part: push-button
     kind: sensor
     status: confirmed
     power: { rail: none }
@@ -58,6 +61,7 @@ components:
 
   - id: status_led
     name: Onboard LED
+    part: nanokit-onboard-led
     kind: display
     status: confirmed
     power: { rail: none }
@@ -66,6 +70,7 @@ components:
 
   - id: regulator
     name: 5 V step-down regulator
+    part: buck-regulator-5v
     kind: power
     status: proposed
     power: { rail: external }

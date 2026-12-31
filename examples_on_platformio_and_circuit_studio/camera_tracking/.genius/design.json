@@ -1,0 +1,88 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "example/camera_tracking",
+ "path": "examples_on_platformio_and_circuit_studio/camera_tracking",
+ "name": "Camera Tracking",
+ "summary": "Moves a pan/tilt servo pair toward target coordinates received over Serial from a vision process.",
+ "status": "complete",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Camera Tracking",
+   "wifi": false
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "pan_servo",
+   "board": "main",
+   "name": "Pan servo",
+   "kind": "actuator",
+   "status": "confirmed",
+   "part": "micro-servo",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Signal",
+     "pin": 17,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "PAN_SERVO_PIN",
+     "note": "PWM-capable output; the onboard LED also shows activity"
+    },
+    {
+     "name": "VCC",
+     "pin": null,
+     "rail": "external",
+     "note": "External 5 V servo supply"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Common ground with the servo supply"
+    }
+   ]
+  },
+  {
+   "id": "tilt_servo",
+   "board": "main",
+   "name": "Tilt servo",
+   "kind": "actuator",
+   "status": "confirmed",
+   "part": "micro-servo",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Signal",
+     "pin": 37,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "TILT_SERVO_PIN",
+     "note": "PWM-capable general GPIO"
+    },
+    {
+     "name": "VCC",
+     "pin": null,
+     "rail": "external",
+     "note": "External 5 V servo supply"
+    },
+    {
+     "name": "GND",
+     "pin": 31,
+     "rail": "GND",
+     "note": "Common ground with the servo supply"
+    }
+   ]
+  }
+ ]
+}

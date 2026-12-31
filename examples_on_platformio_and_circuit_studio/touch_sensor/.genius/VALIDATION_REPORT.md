@@ -4,13 +4,13 @@
 
 - Generator: NanoKit Genius Generator 1.1.0
 - Command: `python tools/genius/generate.py`
-- Generated: 2026-12-03 15:59:37 UTC
+- Generated: 2026-12-31 01:38:31 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
 ## Inputs
 
-- `examples_on_platformio_and_circuit_studio/touch_sensor/nanokit.yaml` · sha256 583eeac406fe
+- `examples_on_platformio_and_circuit_studio/touch_sensor/nanokit.yaml` · sha256 64e10472d566
 - `examples_on_platformio_and_circuit_studio/touch_sensor/src/main.cpp` · sha256 f3c66f20c0f3
 
 ## Hardware Classification

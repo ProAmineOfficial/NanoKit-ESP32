@@ -1,0 +1,5 @@
+﻿sku,name_ar,name_fr,name_en,price,currency,qty,reorder_at,shelf
+CAR-01,سيارة حمراء,Voiture rouge,Red car,1500,DZD,4,3,A1
+PUZ-02,لعبة تركيب,Jeu de construction,Building set,1800,DZD,2,2,B2
+TRN-03,قطار صغير,Petit train,Toy train,2200,DZD,0,2,C1
+ROB-04,روبوت صغير,Petit robot,Mini robot,3500,DZD,6,2,D4

@@ -1,0 +1,75 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "example/dual_core_tasks",
+ "path": "examples_on_platformio_and_circuit_studio/dual_core_tasks",
+ "name": "Dual Core Tasks",
+ "summary": "Runs one FreeRTOS blink task pinned to each ESP32 core and reports free heap and task stack usage from loop().",
+ "status": "complete",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Dual Core Tasks",
+   "wifi": false
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "led_core0",
+   "board": "main",
+   "name": "External LED + 220 ohm resistor",
+   "kind": "display",
+   "status": "confirmed",
+   "part": "led-5mm",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Anode via 220 ohm",
+     "pin": 37,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "LED_CORE0_PIN",
+     "note": "Safe general-purpose output toggled by the core 0 task"
+    },
+    {
+     "name": "Cathode",
+     "pin": 31,
+     "rail": "GND",
+     "note": "Return path for the LED current"
+    }
+   ],
+   "also": [
+    "resistor"
+   ],
+   "note": "Blinked every 1000 ms by the task pinned to core 0. Series resistor limits current to about 7 mA at 3.3 V."
+  },
+  {
+   "id": "builtin_led",
+   "board": "main",
+   "name": "Onboard LED",
+   "kind": "display",
+   "status": "confirmed",
+   "part": "nanokit-onboard-led",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "LED",
+     "pin": 17,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "LED_CORE1_PIN",
+     "note": "Onboard LED on the PWM_OUT0 pin toggled by the core 1 task"
+    }
+   ],
+   "note": "Blinked every 300 ms by the task pinned to core 1; needs no wiring."
+  }
+ ]
+}

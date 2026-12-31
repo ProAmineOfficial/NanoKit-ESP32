@@ -3,7 +3,7 @@
     "name": "NanoKit Genius Generator",
     "version": "1.1.0"
   },
-  "generated_at": "2026-12-03 15:56:22 UTC",
+  "generated_at": "2026-12-31 01:38:31 UTC",
   "project": "examples_on_platformio_and_circuit_studio/digital_input_output",
   "manifest": {
     "genius": 1,
@@ -32,6 +32,7 @@
       {
         "id": "button",
         "name": "Push button",
+        "part": "push-button",
         "kind": "sensor",
         "status": "confirmed",
         "power": {
@@ -56,6 +57,10 @@
       {
         "id": "led",
         "name": "External LED + 220 ohm resistor",
+        "part": "led-5mm",
+        "also": [
+          "resistor"
+        ],
         "kind": "display",
         "status": "confirmed",
         "power": {
@@ -80,6 +85,7 @@
       {
         "id": "builtin_led",
         "name": "Onboard LED",
+        "part": "nanokit-onboard-led",
         "kind": "display",
         "status": "confirmed",
         "power": {
@@ -144,5 +150,5 @@
     }
   ],
   "result": "PASSED",
-  "command": "python tools/genius/generate.py --project examples_on_platformio_and_circuit_studio/digital_input_output"
+  "command": "python tools/genius/generate.py"
 }

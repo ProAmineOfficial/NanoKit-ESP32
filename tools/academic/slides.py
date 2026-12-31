@@ -319,11 +319,15 @@ def build(project: Project, target: Path, circuit_view: Path | None, animations:
         deck.table(slide, LEFT, TOP, headers, page, widths, size)
 
     # --------------------------------------------------------------------------------------------- 14 results
-    slide = deck.slide("Results", "No result comes with the reference implementation. Show only values you measured yourself, with their conditions.")
-    deck.panel(slide.shapes, LEFT, TOP, 6.0, BOTTOM - TOP, None, "7A8699", dashed=True, name="Chart frame")
-    deck.text(slide.shapes, LEFT + 0.4, TOP + 2.0, 5.2, 1.2, [("[Insert the chart of your own measurements]", 18, False, MUTED)], name="Chart field", align=PP_ALIGN.CENTER)
-    rows = [[str(e[0]), "[Measured value and unit]", "[Yes / No]"] for e in (sheet.get("experiments") or [])[:8]]
-    deck.table(slide, LEFT + 6.4, TOP, ["ID", "Your result", "Criterion met?"], rows, [0.8, 3.03, 1.9], 14)
+    # Every experiment of the plan gets its own result row: eight per slide, and as many slides as that takes.
+    planned = [[str(e[0]), "[Measured value and unit]", "[Yes / No]"] for e in sheet.get("experiments") or []]
+    groups = [planned[start:start + 8] for start in range(0, len(planned), 8)] or [[]]
+    for index, rows in enumerate(groups):
+        suffix = f" ({index + 1} of {len(groups)})" if len(groups) > 1 else ""
+        slide = deck.slide("Results" + suffix, "No result comes with the reference implementation. Show only values you measured yourself, with their conditions.")
+        deck.panel(slide.shapes, LEFT, TOP, 6.0, BOTTOM - TOP, None, "7A8699", dashed=True, name="Chart frame")
+        deck.text(slide.shapes, LEFT + 0.4, TOP + 2.0, 5.2, 1.2, [("[Insert the chart of your own measurements]", 18, False, MUTED)], name="Chart field", align=PP_ALIGN.CENTER)
+        deck.table(slide, LEFT + 6.4, TOP, ["ID", "Your result", "Criterion met?"], rows, [0.8, 3.03, 1.9], 14)
 
     # --------------------------------------------------------------------------------- 15 safety and limitations
     slide = deck.slide("Safety and limitations", "Be direct about what was not built or measured. Examiners value an honest list of limits.")

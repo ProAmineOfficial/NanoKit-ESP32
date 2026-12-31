@@ -21,6 +21,7 @@ docs:
 components:
   - id: button
     name: Push button
+    part: push-button
     kind: sensor
     status: confirmed
     power: { rail: none }
@@ -31,6 +32,7 @@ components:
 
   - id: builtin_led
     name: Onboard LED
+    part: nanokit-onboard-led
     kind: display
     status: confirmed
     power: { rail: none }

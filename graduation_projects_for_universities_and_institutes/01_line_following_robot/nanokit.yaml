@@ -22,6 +22,7 @@ docs:
 components:
   - id: line_sensors
     name: 5-channel reflectance array
+    part: reflectance-array-5ch
     kind: sensor
     status: proposed
     power: { rail: 3V3 }
@@ -37,6 +38,7 @@ components:
 
   - id: motor_driver
     name: TB6612FNG dual motor driver
+    part: tb6612fng
     kind: driver
     status: proposed
     power: { rail: 3V3 }
@@ -54,6 +56,7 @@ components:
 
   - id: start_button
     name: Start / stop push button
+    part: push-button
     kind: sensor
     status: confirmed
     power: { rail: none }
@@ -63,6 +66,7 @@ components:
 
   - id: status_led
     name: Onboard LED
+    part: nanokit-onboard-led
     kind: display
     status: confirmed
     power: { rail: none }
@@ -71,6 +75,7 @@ components:
 
   - id: regulator
     name: 5 V step-down regulator
+    part: buck-regulator-5v
     kind: power
     status: proposed
     power: { rail: external }

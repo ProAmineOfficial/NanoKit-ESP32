@@ -3,7 +3,7 @@
     "name": "NanoKit Genius Generator",
     "version": "1.1.0"
   },
-  "generated_at": "2026-12-03 15:59:37 UTC",
+  "generated_at": "2026-12-31 01:38:31 UTC",
   "project": "examples_on_platformio_and_circuit_studio/hall_sensor",
   "manifest": {
     "genius": 1,
@@ -32,6 +32,7 @@
       {
         "id": "hall_sensor",
         "name": "Built-in Hall-effect sensor",
+        "part": "esp32-hall-sensor",
         "kind": "sensor",
         "status": "confirmed",
         "power": {
@@ -42,6 +43,7 @@
       {
         "id": "builtin_led",
         "name": "Onboard LED",
+        "part": "nanokit-onboard-led",
         "kind": "display",
         "status": "confirmed",
         "power": {

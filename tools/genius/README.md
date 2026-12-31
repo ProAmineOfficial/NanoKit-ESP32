@@ -179,3 +179,9 @@ The `symbol:` fields of this manifest are also what links code and circuit in Ci
 ## What stays hand-authored
 
 Flowcharts, control loops, and motor layouts describe algorithms rather than pins. They live in `docs/Implementation_Guide.md` and the other `images/*.md` files and are not touched by the generator.
+
+## Parts, catalogs and the design description
+
+- `registry/catalog.yaml` gives the four catalogs their stable identities (`id`, `title`, `folder`, `former_folders`). The generator, the index tools and Circuit Studio read it; no tool carries a directory name of its own. `studio-data.json` has `schema: 2`, the categories, and for every project its identity `<category id>/<folder>` and its parts.
+- A component may carry `part: <id>` (a type from `registry/parts.yaml`), `quantity: <n>` and `also: [<id>, ...]`. A missing `part` is a warning, an id that is not in the library an error, `part: none` a deliberate "no picture". An edition with `hardware_from:` inherits them.
+- `<project>/.genius/design.json` is the wiring of the project as data, in the order of the circuit view: one entry per component card with its part and, per terminal, the board Pin the picture draws it to. Circuit Studio copies it when a visitor makes an editable copy. A project with more than one board is described in full and marked `editable: false` with the reason, so that a copy never drops a board without saying so. The deploy workflow publishes the file beside the picture as `views/<project>/design.json`.

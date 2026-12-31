@@ -1,0 +1,121 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Trace definition of this project for Circuit Studio (Code panel, Guided Debug, Live Trace).
+# Places in the firmware are named by their text; tools/source_index.py finds the lines and fails when one is gone.
+# The values in a scenario are illustrative: they follow from the constants and formulas of the code and are
+# labelled as such in the panel. They are not measurements, and the example lines only show the format of a report.
+trace: 1
+anchors:
+  interval:
+    file: src/main.cpp
+    find: "if (nowMs - lastMeasurementMs >= MEASURE_INTERVAL_MS) {"
+    title: Four measurements per second
+  trigger:
+    file: src/main.cpp
+    find: "digitalWrite(TRIGGER_PIN, HIGH);"
+    title: "Start a burst: TRIG high for 10 microseconds"
+    parts:
+    - hcsr04
+  echo:
+    file: src/main.cpp
+    find: "const uint32_t echoTimeUs = pulseIn(ECHO_PIN, HIGH, ECHO_TIMEOUT_US);"
+    title: Time how long ECHO stays high
+    parts:
+    - hcsr04
+  timeout:
+    file: src/main.cpp
+    find: "if (echoTimeUs == 0) {"
+    title: No echo within 25 ms
+  convert:
+    file: src/main.cpp
+    find: "return (echoTimeUs * SOUND_SPEED_CM_PER_US) / 2.0f;"
+    title: "Time to distance: there and back"
+  median:
+    file: src/main.cpp
+    find: "return samples[samples.size() / 2];"
+    title: Take the middle one of five
+  report:
+    file: src/main.cpp
+    find: "Serial.print(\"Distance: \");"
+    title: Print the distance
+    through: Serial.println(" cm");
+variables:
+  echoTimeUs:
+    unit: us
+    note: "How long ECHO was high: the travel time of the sound, there and back"
+  distance:
+    unit: cm
+    note: echoTimeUs x 0.0343 / 2
+  median:
+    unit: cm
+    note: The middle value of five sorted readings
+scenarios:
+- id: one-measurement
+  parts:
+  - hcsr04
+  title: "One distance, from five echoes"
+  summary: "The board asks for a burst of ultrasound and times the answer. Sound needs 29 microseconds per centimetre, and it travels the distance twice."
+  start: A flat object stands in front of the sensor. The echo times of this walk-through are examples chosen to give round numbers.
+  outcome: "One odd reading among five does not change the result, because the middle value is used, not the average."
+  start_values:
+    echoTimeUs: 0
+    distance: 0
+    median: 0
+  steps:
+  - at: trigger
+    parts:
+    - hcsr04.TRIG
+    signal:
+      hcsr04.TRIG: HIGH for 10 us
+    say: Pin 36 / GPIO5 goes HIGH for 10 microseconds. The module answers by sending eight pulses of ultrasound.
+  - at: echo
+    set:
+      echoTimeUs: 1166
+    parts:
+    - hcsr04.ECHO
+    signal:
+      hcsr04.ECHO: HIGH for 1166 us
+    say: "The module holds ECHO high until the sound comes back. pulseIn() measures that time on Pin 2 / GPIO34: 1166 microseconds here. A module fed from 5 V answers with 5 V, which must reach the board through a divider\
+      \ or a level shifter."
+  - at: convert
+    set:
+      distance: 20.0
+    say: "1166 x 0.0343 is 39.99 cm of travel. Half of it is the distance: 20.0 cm."
+    ask:
+      question: Why is the result divided by 2?
+      options:
+      - The sound travels to the object and back
+      - To average two readings
+      answer: 0
+      why: "ECHO stays high for the whole round trip, so the time covers twice the distance."
+  - at: median
+    set:
+      median: 20.0
+    say: "Five readings are taken 15 ms apart and sorted, for example 19.9, 20.0, 20.0, 20.1 and 31.4. The middle one, 20.0, is the result; the odd 31.4 has no effect."
+  - at: report
+    say: "The program prints \"Distance: 20.0 cm\". Live Trace reads this line."
+  - at: timeout
+    set:
+      echoTimeUs: 0
+    say: "When no echo arrives within 25 000 microseconds, which is about 4.3 m of range, pulseIn() returns 0 and the reading counts as missing. When the middle reading of the five is a missing one, the program prints that\
+      \ no echo was detected."
+live:
+- id: distance
+  title: Distance
+  match: "^Distance: (?<cm>\\d+\\.\\d) cm$"
+  text: "{cm} cm (middle of five echoes)."
+  anchor: report
+  part:
+    component: hcsr04
+  evidence: "Reported by the firmware four times per second, calculated from the echo time with a fixed speed of sound."
+  examples:
+  - "Distance: 20.0 cm"
+- id: no-echo
+  title: No echo
+  match: "^No echo detected\\. Check wiring, target angle, and sensor power\\.$"
+  text: No echo came back within the time limit.
+  anchor: timeout
+  part:
+    component: hcsr04
+  evidence: Reported by the firmware when the middle reading of five is missing.
+  examples:
+  - "No echo detected. Check wiring, target angle, and sensor power."

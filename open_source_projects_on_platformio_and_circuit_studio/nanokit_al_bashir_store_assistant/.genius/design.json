@@ -1,0 +1,418 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "open_source/nanokit_al_bashir_store_assistant",
+ "path": "open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant",
+ "name": "Al-Bashir Store Assistant Robot",
+ "summary": "Countertop store assistant with a fixed base and one moving head that greets, answers from the shop's own catalog through a local gateway, and watches its own base for tilt and vibration.",
+ "status": "bench-development",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Al-Bashir Store Assistant Robot",
+   "wifi": true
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "pan_servo",
+   "board": "main",
+   "name": "SG90-class pan servo (head)",
+   "kind": "actuator",
+   "status": "proposed",
+   "part": "micro-servo",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Signal",
+     "pin": 37,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "PAN_SERVO_PIN",
+     "note": "50 Hz pulse; 1.5 ms is the centre"
+    },
+    {
+     "name": "GND",
+     "pin": 31,
+     "rail": "GND",
+     "note": "Servo ground joins the common ground at the supply"
+    }
+   ],
+   "note": "Turns the whole head. Conservative limits of -45 to +45 degrees until the bracket was measured; the firmware never sweeps to find the end stops. No pulse is sent while AL_BASHIR_BENCH_MOTION is 0."
+  },
+  {
+   "id": "face",
+   "board": "main",
+   "name": "SSD1306 OLED face display (head)",
+   "kind": "display",
+   "status": "proposed",
+   "part": "oled-ssd1306-128x64",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "SDA (i2c0)",
+     "pin": 23,
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL (i2c0)",
+     "pin": 18,
+     "dir": "bidir",
+     "type": "i2c"
+    }
+   ],
+   "note": "The eyes of the robot. Proposed: the usual address of such a module, to be confirmed with the I2C Scanner example.",
+   "bus": "i2c0",
+   "address": "0x3C"
+  },
+  {
+   "id": "status_led",
+   "board": "main",
+   "name": "RGB status LED + resistors (head)",
+   "kind": "actuator",
+   "status": "proposed",
+   "part": "rgb-led",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Red",
+     "pin": 3,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "LED_RED_PIN",
+     "note": "Red part through its resistor"
+    },
+    {
+     "name": "Green",
+     "pin": 20,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "LED_GREEN_PIN",
+     "note": "Green part through its resistor"
+    },
+    {
+     "name": "Blue",
+     "pin": 7,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "LED_BLUE_PIN",
+     "note": "Blue part through its resistor"
+    },
+    {
+     "name": "Cathode",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Common cathode to ground"
+    }
+   ],
+   "also": [
+    "resistor"
+   ],
+   "note": "Common-cathode LED, one 330 Ohm resistor per colour. Every state also has its own rhythm, so colour is never the only sign."
+  },
+  {
+   "id": "range",
+   "board": "main",
+   "name": "HC-SR04 + ECHO divider (head)",
+   "kind": "sensor",
+   "status": "proposed",
+   "part": "hc-sr04",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "TRIG",
+     "pin": 10,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "RANGE_TRIG_PIN",
+     "note": "A 10 microsecond pulse starts one measurement"
+    },
+    {
+     "name": "ECHO",
+     "pin": 2,
+     "dir": "in",
+     "type": "gpio",
+     "level": "5V",
+     "level_shift": "divider",
+     "symbol": "RANGE_ECHO_PIN",
+     "note": "5 V echo pulse reduced by a 1 kOhm / 2 kOhm divider"
+    },
+    {
+     "name": "VCC",
+     "pin": 11,
+     "rail": "5V",
+     "note": "Sensor supply"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Sensor ground"
+    }
+   ],
+   "also": [
+    "voltage-divider-1k-2k"
+   ],
+   "note": "Looks where the head looks. Runs from 5 V, so ECHO is a 5 V signal and must pass the divider. A missing echo is unknown, never zero distance."
+  },
+  {
+   "id": "imu",
+   "board": "main",
+   "name": "MPU-6050 motion sensor (base)",
+   "kind": "sensor",
+   "status": "proposed",
+   "part": "mpu6050",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "SDA (i2c0)",
+     "pin": 23,
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL (i2c0)",
+     "pin": 18,
+     "dir": "bidir",
+     "type": "i2c"
+    }
+   ],
+   "note": "Screwed to the base, never to the head. Reports tilt, rotation and vibration of the base only; it cannot tell why the base moved.",
+   "bus": "i2c0",
+   "address": "0x68"
+  },
+  {
+   "id": "climate",
+   "board": "main",
+   "name": "DHT22 climate + pull-up (base)",
+   "kind": "sensor",
+   "status": "proposed",
+   "part": "dht22",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "DATA",
+     "pin": 19,
+     "dir": "bidir",
+     "type": "gpio",
+     "symbol": "CLIMATE_DATA_PIN",
+     "note": "One-wire data with a 10 kOhm pull-up to 3.3 V"
+    },
+    {
+     "name": "VCC",
+     "pin": 13,
+     "rail": "3V3",
+     "note": "Sensor supply"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Sensor ground"
+    }
+   ],
+   "also": [
+    "resistor"
+   ],
+   "note": "Ambient air near the robot, one reading every 2.5 s. This is not a fire detector."
+  },
+  {
+   "id": "microphone",
+   "board": "main",
+   "name": "INMP441 I2S microphone (base)",
+   "kind": "sensor",
+   "status": "proposed",
+   "part": "inmp441",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "BCLK (i2s0)",
+     "pin": 38,
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "WS (i2s0)",
+     "pin": 16,
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "SD",
+     "pin": 6,
+     "dir": "in",
+     "type": "i2s",
+     "symbol": "AUDIO_IN_PIN",
+     "note": "Serial data from the microphone"
+    },
+    {
+     "name": "L/R",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Selects the left channel"
+    }
+   ],
+   "note": "Read only after the talk button and never while the mute switch is on. Built only with AL_BASHIR_BENCH_AUDIO=1; this firmware keeps no audio and sends none.",
+   "bus": "i2s0"
+  },
+  {
+   "id": "amplifier",
+   "board": "main",
+   "name": "MAX98357A amp + speaker (base)",
+   "kind": "actuator",
+   "status": "proposed",
+   "part": "max98357a",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "BCLK (i2s0)",
+     "pin": 38,
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "WS (i2s0)",
+     "pin": 16,
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "DIN",
+     "pin": 24,
+     "dir": "out",
+     "type": "i2s",
+     "symbol": "AUDIO_OUT_PIN",
+     "note": "Serial data to the amplifier"
+    },
+    {
+     "name": "Vin",
+     "pin": 32,
+     "rail": "5V",
+     "note": "Amplifier supply"
+    },
+    {
+     "name": "GND",
+     "pin": 31,
+     "rail": "GND",
+     "note": "Amplifier ground"
+    }
+   ],
+   "also": [
+    "speaker-small"
+   ],
+   "note": "Plays approved clips only. Built only with AL_BASHIR_BENCH_AUDIO=1.",
+   "bus": "i2s0"
+  },
+  {
+   "id": "talk_button",
+   "board": "main",
+   "name": "Talk button + pull-up (base)",
+   "kind": "sensor",
+   "status": "proposed",
+   "part": "push-button",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Leg 1",
+     "pin": 5,
+     "dir": "in",
+     "type": "gpio",
+     "symbol": "TALK_BUTTON_PIN",
+     "note": "10 kOhm to 3.3 V keeps it HIGH; pressing reads LOW"
+    },
+    {
+     "name": "Leg 2",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Other side of the button"
+    }
+   ],
+   "also": [
+    "resistor"
+   ],
+   "note": "Push-to-talk: the microphone is read only after this button. The Pin is input only, so the 10 kOhm pull-up is an external resistor."
+  },
+  {
+   "id": "mute_switch",
+   "board": "main",
+   "name": "Mic mute switch + pull-up (base)",
+   "kind": "sensor",
+   "status": "proposed",
+   "part": "slide-switch",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Middle leg",
+     "pin": 4,
+     "dir": "in",
+     "type": "gpio",
+     "symbol": "MIC_MUTE_PIN",
+     "note": "10 kOhm to 3.3 V keeps it HIGH; the muted position reads LOW"
+    },
+    {
+     "name": "Outer leg",
+     "pin": 12,
+     "rail": "GND",
+     "note": "The muted position connects the Pin to ground"
+    }
+   ],
+   "also": [
+    "resistor"
+   ],
+   "note": "The firmware reads the position (LOW = muted) and shows it. For a mute that does not depend on software, use a two-pole switch whose second pole opens the supply of the microphone: see docs/Privacy.md."
+  },
+  {
+   "id": "heartbeat",
+   "board": "main",
+   "name": "Onboard LED",
+   "kind": "actuator",
+   "status": "proposed",
+   "part": "nanokit-onboard-led",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "LED",
+     "pin": 17,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "HEARTBEAT_LED_PIN",
+     "note": "The LED soldered on the board"
+    }
+   ],
+   "note": "One short flash per second while the firmware runs."
+  },
+  {
+   "id": "supply",
+   "board": "main",
+   "name": "Regulated 5 V supply (external)",
+   "kind": "power",
+   "status": "proposed",
+   "part": "buck-regulator-5v",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "5V out",
+     "pin": 32,
+     "rail": "5V",
+     "note": "Into NanoKit +5V_IN/OUT"
+    },
+    {
+     "name": "GND",
+     "pin": 31,
+     "rail": "GND",
+     "note": "Common ground of the board and of every part"
+    }
+   ],
+   "note": "Configuration B of docs/Power.md: a regulated 5 V source into Pin 11 or Pin 32, ground on Pin 12 or Pin 31. Never raw 9 V or 12 V on this input. Configuration A is USB alone, with motion and sound switched off."
+  }
+ ]
+}

@@ -195,7 +195,7 @@
 @keyframes bt-pulse { 50% { opacity: 0.45; } }
 
 @media (max-width: 820px) {
-  .bt-root { bottom: 8px; }
+  .bt-root { position: static; }          /* follows the canvas instead of floating over it */
   .bt-dock { flex-wrap: wrap; justify-content: center; padding: 12px 12px 8px; border-radius: 22px; }
   .bt-board { width: 100%; padding: 0 4px 10px; border-right: 0; border-bottom: 1px solid var(--cs-line); }
   .bt-names { flex: 1; }

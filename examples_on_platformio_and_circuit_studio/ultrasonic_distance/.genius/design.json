@@ -1,0 +1,68 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "example/ultrasonic_distance",
+ "path": "examples_on_platformio_and_circuit_studio/ultrasonic_distance",
+ "name": "Ultrasonic Distance",
+ "summary": "Measures distance with an HC-SR04-style ultrasonic sensor and prints median-filtered centimeters.",
+ "status": "complete",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Ultrasonic Distance",
+   "wifi": false
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "hcsr04",
+   "board": "main",
+   "name": "HC-SR04 ultrasonic sensor",
+   "kind": "sensor",
+   "status": "confirmed",
+   "part": "hc-sr04",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "TRIG",
+     "pin": 36,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "TRIGGER_PIN",
+     "note": "Safe digital output for the 10 us trigger pulse"
+    },
+    {
+     "name": "ECHO",
+     "pin": 2,
+     "dir": "in",
+     "type": "gpio",
+     "level": "5V",
+     "level_shift": "required",
+     "symbol": "ECHO_PIN",
+     "note": "Input-only pin is ideal for the echo pulse"
+    },
+    {
+     "name": "VCC",
+     "pin": 13,
+     "rail": "3V3",
+     "note": "Preferred for 3.3 V compatible modules"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Common ground reference, required for correct timing"
+    }
+   ],
+   "note": "Use a 3.3 V compatible module, or level-shift ECHO when the module drives 5 V."
+  }
+ ]
+}

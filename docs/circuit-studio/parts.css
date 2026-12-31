@@ -1,0 +1,70 @@
+/* © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* NanoKit Circuit Studio - the part preview (parts.js). The model floats over the circuit without a backdrop;
+   only the name line and, once pinned, the details have a surface of their own. */
+
+.pv-root {
+  position: fixed; z-index: 60; width: 264px; color: #e8eef6; font-size: 14px; line-height: 1.45;
+  pointer-events: auto; opacity: 0; transform: scale(.55); transition: opacity .26s ease, transform .42s cubic-bezier(.2, .9, .25, 1.12);
+}
+.pv-root.pv-in { opacity: 1; transform: scale(1); }
+.pv-root.pv-closing { opacity: 0; transform: scale(.6); transition: opacity .2s ease, transform .26s ease-in; }
+.pv-root[hidden] { display: none; }
+
+.pv-stage { position: relative; height: 196px; border-radius: 16px; outline: none; touch-action: none; cursor: grab; }
+.pv-stage:active { cursor: grabbing; }
+/* Not a backdrop: a dark haze that fades to nothing, so text under the floating part does not read through it. */
+.pv-stage::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(6, 11, 20, .86) 0%, rgba(6, 11, 20, .7) 55%, rgba(6, 11, 20, 0) 100%); }
+.pv-stage:focus-visible { outline: 2px solid #4dd4ff; outline-offset: 2px; }
+.pv-canvas, .pv-image { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* No backdrop: a soft dark glow behind the part keeps it readable on wires of any colour. */
+.pv-canvas, .pv-image { filter: drop-shadow(0 10px 18px rgba(3, 8, 16, .75)) drop-shadow(0 0 2px rgba(3, 8, 16, .9)); }
+.pv-image { object-fit: contain; }
+.pv-wait { position: absolute; inset: auto 0 6px 0; margin: 0; text-align: center; color: #b3c0d1; font-size: 13px; text-shadow: 0 1px 3px #050a12; }
+.pv-wait:empty { display: none; }
+
+.pv-board { position: absolute; inset: 0; display: grid; place-items: center; }
+.pv-frame { position: relative; width: 240px; height: 190px; overflow: hidden; border-radius: 14px; border: 1px solid #2b415f; background: #0b1220; }
+.pv-frame img { position: absolute; max-width: none; height: auto; }
+.pv-mark { position: absolute; box-sizing: border-box; border: 3px solid #ffd166; border-radius: 10px; box-shadow: 0 0 0 2000px rgba(5, 10, 18, .45), 0 0 14px #ffd166; animation: pv-mark 1.6s ease-in-out infinite; }
+@keyframes pv-mark { 50% { border-color: #fff3c4; } }
+
+.pv-head { display: flex; align-items: center; gap: 6px; margin-top: 2px; padding: 7px 8px 7px 12px; border: 1px solid #2b415f; border-radius: 12px;
+  background: rgba(13, 24, 41, .94); box-shadow: 0 10px 30px rgba(2, 6, 12, .55); }
+.pv-names { flex: 1; min-width: 0; display: grid; }
+.pv-title { font-size: 14px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pv-badge { color: #9fd9ff; font-size: 12px; }
+.pv-tool { width: 30px; height: 30px; display: grid; place-items: center; padding: 0; border: 1px solid #2b415f; border-radius: 9px; background: #13233a; color: #dbe7f5; cursor: pointer; }
+.pv-tool svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.pv-tool:hover { background: #1b3352; }
+.pv-tool:focus-visible, .pv-motion:focus-visible, .pv-link:focus-visible { outline: 2px solid #4dd4ff; outline-offset: 2px; }
+.pv-tool[aria-pressed="true"] { border-color: #ffd166; color: #ffd166; }
+
+.pv-details { display: none; margin-top: 6px; padding: 10px 12px 12px; border: 1px solid #2b415f; border-radius: 12px; background: rgba(13, 24, 41, .96);
+  box-shadow: 0 10px 30px rgba(2, 6, 12, .55); max-height: min(46vh, 340px); overflow: auto; }
+.pv-pinned .pv-details { display: block; }
+.pv-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.pv-controls[hidden] { display: none; }
+.pv-motion { height: 30px; padding: 0 10px; border: 1px solid #2b415f; border-radius: 9px; background: #13233a; color: #dbe7f5; font: inherit; font-size: 13px; cursor: pointer; }
+.pv-motion[aria-pressed="true"] { border-color: #4dd4ff; color: #9fe6ff; }
+.pv-motion[hidden] { display: none; }
+.pv-what { margin: 0 0 6px; }
+.pv-facts p { margin: 6px 0 0; }
+.pv-label { color: #9fb3c9; font-size: 12px; text-transform: none; }
+.pv-wires { margin: 2px 0 0; padding-left: 18px; }
+.pv-caution { padding: 6px 8px; border-left: 3px solid #e0c45b; background: #231c0c; color: #f3deb0; border-radius: 0 8px 8px 0; }
+.pv-quiet, .pv-where { color: #9fb3c9; font-size: 12.5px; }
+.pv-link { font: inherit; color: #8fdcff; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+
+@media (max-width: 560px) {
+  /* A phone: the preview is a sheet at the bottom, so the card that was tapped stays visible above it. */
+  .pv-root { left: 8px !important; right: 8px; top: auto !important; bottom: 8px; width: auto; transform-origin: 50% 100% !important; }
+  .pv-stage { height: 170px; border: 1px solid #2b415f; background: rgba(13, 24, 41, .96); }
+  .pv-stage::before { display: none; }
+  .pv-details { max-height: 32vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv-root, .pv-root.pv-closing { transition: none; transform: none; }
+  .pv-mark { animation: none; }
+}

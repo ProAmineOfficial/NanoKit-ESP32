@@ -49,12 +49,10 @@ TRACE_NAME = "nanokit.trace.yaml"
 REGISTRY = ROOT / "registry" / "nanokit-esp32.yaml"
 DEFAULT_OUT = ROOT / "docs" / "circuit-studio" / "code"
 COVERAGE = ROOT / "docs" / "circuit-studio" / "coverage.md"
-AREAS = (
-    ("examples_on_platformio_and_circuit_studio", "Examples on PlatformIO & Circuit Studio"),
-    ("applications_on_platformio_and_circuit_studio", "Applications on PlatformIO & Circuit Studio"),
-    ("open_source_projects_on_platformio_and_circuit_studio", "Open Source Projects on PlatformIO & Circuit Studio"),
-    ("graduation_projects_for_universities_and_institutes", "Graduation Projects for Universities and Institutes"),
-)
+CATALOG_PATH = ROOT / "registry" / "catalog.yaml"
+# (directory, title) of the four catalogs, from the one file that knows them (registry/catalog.yaml).
+AREAS = tuple((str(category["folder"]), str(category["title"]))
+              for category in (yaml.safe_load(CATALOG_PATH.read_text(encoding="utf-8")) or {}).get("categories") or [])
 SOURCE_SUFFIXES = {".cpp", ".h", ".hpp", ".c", ".ino"}
 PRIVATE_NAME = re.compile(r"secret|credential|password|private|\.local\.", re.IGNORECASE)
 MAX_FILE_BYTES = 200_000

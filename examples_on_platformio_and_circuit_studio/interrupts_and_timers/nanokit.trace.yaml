@@ -1,0 +1,137 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Trace definition of this project for Circuit Studio (Code panel, Guided Debug, Live Trace).
+# Places in the firmware are named by their text; tools/source_index.py finds the lines and fails when one is gone.
+# The values in a scenario are illustrative: they follow from the constants and formulas of the code and are
+# labelled as such in the panel. They are not measurements, and the example lines only show the format of a report.
+trace: 1
+anchors:
+  timer:
+    file: src/main.cpp
+    find: blinkTimer = timerBegin(TIMER_FREQUENCY_HZ);
+    title: A hardware timer that counts microseconds
+  alarm:
+    file: src/main.cpp
+    find: "timerAlarm(blinkTimer, periodUs, true, 0);"
+    title: "Ring every period, again and again"
+  tick:
+    file: src/main.cpp
+    find: timerFired = true;
+    title: The timer interrupt only raises a flag
+  attach:
+    file: src/main.cpp
+    find: "attachInterrupt(digitalPinToInterrupt(BUTTON_PIN), onButtonIsr, FALLING);"
+    title: Call a function on every falling edge of the button
+    parts:
+    - button
+  debounce:
+    file: src/main.cpp
+    find: "if (nowUs - lastAcceptedPressUs < DEBOUNCE_US) {"
+    title: Ignore edges within 50 ms of the last press
+  flag:
+    file: src/main.cpp
+    find: pressPending = true;
+    title: The button interrupt only raises a flag
+  copy:
+    file: src/main.cpp
+    find: const bool handleTimer = timerFired;
+    title: "loop() takes the flags, briefly protected"
+  toggle:
+    file: src/main.cpp
+    find: "digitalWrite(LED_PIN, ledOn ? HIGH : LOW);"
+    title: Switch the LED outside the interrupt
+    parts:
+    - led
+  next:
+    file: src/main.cpp
+    find: "periodIndex = (periodIndex + 1) % PERIOD_COUNT;"
+    title: A press selects the next blink period
+  report:
+    file: src/main.cpp
+    find: Serial.print(reason);
+    title: "Report period, toggles and presses"
+    through: Serial.println(presses);
+variables:
+  period:
+    unit: ms
+    note: "Current entry of the table 1000, 500, 250, 125"
+  timerFired:
+    note: "Set by the timer interrupt, cleared by loop()"
+  pressPending:
+    note: "Set by the button interrupt, cleared by loop()"
+  ledOn:
+    note: State of the LED on Pin 37 / GPIO26
+  toggleCount:
+    note: LED changes since start-up
+scenarios:
+- id: flag-then-work
+  parts:
+  - button
+  - led
+  title: Interrupts raise flags; loop() does the work
+  summary: "Two things happen at times the program cannot predict: the timer rings and the button is pressed. Each interrupt does the least possible and leaves the rest to loop()."
+  start: The board has just started. The LED is off and the blink period is 1000 ms.
+  outcome: "No Serial output and no slow call ever runs inside an interrupt, and the LED still changes exactly when the timer says."
+  start_values:
+    period: 1000
+    timerFired: false
+    pressPending: false
+    ledOn: false
+    toggleCount: 0
+  steps:
+  - at: timer
+    say: "The timer is asked for 1 000 000 counts per second: one count per microsecond."
+  - at: alarm
+    say: "The period from the table is 1000 ms, which is 1 000 000 counts. The alarm reloads itself, so it rings every second without further code."
+  - at: tick
+    set:
+      timerFired: true
+    say: "One second later the timer interrupts whatever was running. The handler sets one flag and returns: an interrupt must be short."
+  - at: copy
+    set:
+      timerFired: false
+    say: "On its next pass loop() copies both flags and clears them. This happens inside a critical section, so an interrupt cannot change a flag halfway through."
+    ask:
+      question: Why does the interrupt not switch the LED and print the status itself?
+      options:
+      - "It could, but the code would be longer"
+      - Printing is slow and must not run inside an interrupt; a flag costs almost nothing
+      answer: 1
+      why: "While an interrupt handler runs, other interrupts wait. Serial output takes milliseconds and can block."
+  - at: toggle
+    set:
+      ledOn: true
+      toggleCount: 1
+    parts:
+    - led.Anode via 220 ohm
+    signal:
+      led.Anode via 220 ohm: HIGH
+    say: "The flag was set, so the LED on Pin 37 / GPIO26 changes and the change is counted."
+  - at: attach
+    parts:
+    - button.Leg 1
+    say: "The button on Pin 10 / GPIO4 pulls the Pin to GND. Each HIGH to LOW edge calls onButtonIsr(), also the edges of contact bounce."
+  - at: debounce
+    say: An edge that arrives less than 50 000 microseconds after the last accepted one is bounce and is dropped.
+  - at: flag
+    set:
+      pressPending: true
+    say: "A real press is counted and flagged, again without doing any work in the interrupt."
+  - at: next
+    set:
+      period: 500
+      pressPending: false
+    say: "loop() sees the flag and moves to the next entry of the table: 500 ms. After 125 ms the table starts again at 1000 ms."
+  - at: report
+    say: "The program prints \"Press detected | blink period: 500 ms | toggles: 1 | presses: 1\". Live Trace reads this line."
+live:
+- id: status
+  title: Blink status
+  match: "^(?<reason>Press detected|Status) \\| blink period: (?<period>\\d+) ms \\| toggles: (?<toggles>\\d+) \\| presses: (?<presses>\\d+)$"
+  text: "{reason}: period {period} ms, {toggles} LED changes, {presses} presses."
+  anchor: report
+  part:
+    component: led
+  evidence: Reported by the firmware after a press and every 2 seconds.
+  examples:
+  - "Press detected | blink period: 500 ms | toggles: 1 | presses: 1"
+  - "Status | blink period: 125 ms | toggles: 40 | presses: 3"

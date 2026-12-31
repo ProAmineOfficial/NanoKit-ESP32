@@ -1,0 +1,123 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Trace definition of this project for Circuit Studio (Code panel, Guided Debug, Live Trace).
+# Places in the firmware are named by their text; tools/source_index.py finds the lines and fails when one is gone.
+# The values in a scenario are illustrative: they follow from the constants and formulas of the code and are
+# labelled as such in the panel. They are not measurements, and the example lines only show the format of a report.
+trace: 1
+anchors:
+  baseline:
+    file: src/main.cpp
+    find: baseline = averageHall(BASELINE_SAMPLES);
+    title: "Measure the resting value once, from 64 samples"
+  sample:
+    file: src/main.cpp
+    find: sum += hallRead();
+    title: Read the Hall sensor inside the ESP32
+    parts:
+    - hall_sensor
+  value:
+    file: src/main.cpp
+    find: const int value = averageHall(SAMPLES_PER_READING);
+    title: A reading is the average of 16 samples
+  delta:
+    file: src/main.cpp
+    find: const int delta = value - baseline;
+    title: How far is it from the resting value?
+  detect:
+    file: src/main.cpp
+    find: "const bool detected = magnitude > DETECT_THRESHOLD;"
+    title: More than 30 counts away means a magnet
+  led:
+    file: src/main.cpp
+    find: "digitalWrite(BUILTIN_LED_PIN, detected ? HIGH : LOW);"
+    title: Show the result on the onboard LED
+    parts:
+    - builtin_led
+  polarity:
+    file: src/main.cpp
+    find: "if (delta > DETECT_THRESHOLD) {"
+    title: The sign tells which face of the magnet
+  report:
+    file: src/main.cpp
+    find: "Serial.print(\"value: \");"
+    title: "Report value, baseline, difference and verdict"
+    through: Serial.println(polarityWord(delta));
+variables:
+  baseline:
+    unit: counts
+    note: "Resting value measured at start-up, with no magnet near"
+  value:
+    unit: counts
+    note: Average of 16 samples
+  delta:
+    unit: counts
+    note: value - baseline; its sign depends on the face of the magnet
+  detected:
+    note: True when delta is more than 30 counts away from zero
+scenarios:
+- id: magnet
+  parts:
+  - hall_sensor
+  - builtin_led
+  title: "A magnet comes near, then is turned over"
+  summary: The sensor inside the chip gives a small number that moves when a magnetic field passes through the module. The program compares every reading with the resting value it measured at start-up.
+  start: "The board has just started and no magnet is near. The numbers of this walk-through are examples: every board rests at its own value."
+  outcome: "A difference of more than 30 counts in either direction lights the LED, and its sign names the face of the magnet."
+  start_values:
+    baseline: 12
+    value: 12
+    delta: 0
+    detected: false
+  steps:
+  - at: baseline
+    say: At start-up 64 samples are averaged with no magnet near. That is the resting value of this board; here it is 12.
+  - at: value
+    set:
+      value: 14
+    say: "Ten times per second 16 samples are averaged. Single samples are noisy, so the average matters."
+  - at: delta
+    set:
+      delta: 2
+    say: "14 - 12 is 2: almost no difference from rest."
+  - at: detect
+    set:
+      detected: false
+    say: "2 is not more than 30, so nothing is detected and the LED stays off."
+  - at: value
+    set:
+      value: 58
+      delta: 46
+    say: "A magnet is brought to the metal shield of the module. The reading rises to 58: 46 counts above rest."
+  - at: detect
+    set:
+      detected: true
+    say: 46 is more than 30.
+  - at: led
+    parts:
+    - builtin_led.LED
+    signal:
+      builtin_led.LED: HIGH
+    say: The onboard LED on Pin 17 / GPIO2 lights.
+  - at: polarity
+    say: A positive difference is printed as "north face (positive delta)".
+    ask:
+      question: The magnet is turned over and the reading becomes -31. What happens?
+      options:
+      - "The LED goes off: the number is negative"
+      - "The LED stays on: -31 is 43 counts below rest"
+      answer: 1
+      why: "The program looks at the size of the difference, -31 - 12 = -43, not at its sign. The sign only changes the word that is printed: south face."
+  - at: report
+    say: Each reading is printed as one line. Live Trace reads it.
+live:
+- id: reading
+  title: Hall reading
+  match: "^value: (?<value>-?\\d+) \\| baseline: (?<baseline>-?\\d+) \\| delta: (?<delta>-?\\d+) \\| (?<verdict>.+)$"
+  text: "Value {value}, {delta} from rest: {verdict}."
+  anchor: report
+  part:
+    component: hall_sensor
+  evidence: "Reported by the firmware ten times per second: an average of 16 samples of the sensor inside the chip."
+  examples:
+  - "value: 58 | baseline: 12 | delta: 46 | north face (positive delta)"
+  - "value: 14 | baseline: 12 | delta: 2 | no magnet"

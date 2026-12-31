@@ -3,8 +3,8 @@
 **© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 - Generator: NanoKit Genius Generator 1.1.0
-- Command: `python tools/genius/generate.py --project graduation_projects_for_universities_and_institutes/09_smart_energy_monitor`
-- Generated: 2026-12-24 23:46:09 UTC
+- Command: `python tools/genius/generate.py`
+- Generated: 2026-12-31 01:38:32 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
@@ -12,7 +12,7 @@
 
 - `graduation_projects_for_universities_and_institutes/09_smart_energy_monitor/include/energy_logic.h` · sha256 e89141733d5d
 - `graduation_projects_for_universities_and_institutes/09_smart_energy_monitor/include/web_files.h` · sha256 a5ce4d3b7507
-- `graduation_projects_for_universities_and_institutes/09_smart_energy_monitor/nanokit.yaml` · sha256 e267bc9b6629
+- `graduation_projects_for_universities_and_institutes/09_smart_energy_monitor/nanokit.yaml` · sha256 6a77d625b684
 - `graduation_projects_for_universities_and_institutes/09_smart_energy_monitor/src/main.cpp` · sha256 ede9944959cd
 
 ## Hardware Classification

@@ -4,13 +4,13 @@
 
 - Generator: NanoKit Genius Generator 1.1.0
 - Command: `python tools/genius/generate.py`
-- Generated: 2026-12-03 15:59:37 UTC
+- Generated: 2026-12-31 01:38:31 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED WITH WARNINGS** (0 errors, 1 warnings)
 
 ## Inputs
 
-- `examples_on_platformio_and_circuit_studio/ultrasonic_distance/nanokit.yaml` · sha256 f4655843a543
+- `examples_on_platformio_and_circuit_studio/ultrasonic_distance/nanokit.yaml` · sha256 fe205f3c5579
 - `examples_on_platformio_and_circuit_studio/ultrasonic_distance/src/main.cpp` · sha256 0e2c635c7912
 
 ## Hardware Classification

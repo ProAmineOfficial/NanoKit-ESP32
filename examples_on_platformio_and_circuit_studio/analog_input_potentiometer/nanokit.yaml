@@ -21,6 +21,7 @@ docs:
 components:
   - id: potentiometer
     name: 10 kOhm potentiometer
+    part: potentiometer-10k
     kind: sensor
     status: confirmed
     power: { rail: 3V3 }
@@ -32,6 +33,7 @@ components:
 
   - id: builtin_led
     name: Onboard LED
+    part: nanokit-onboard-led
     kind: display
     status: confirmed
     power: { rail: none }

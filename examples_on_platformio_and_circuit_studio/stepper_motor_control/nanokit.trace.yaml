@@ -1,0 +1,140 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Trace definition of this project for Circuit Studio (Code panel, Guided Debug, Live Trace).
+# Places in the firmware are named by their text; tools/source_index.py finds the lines and fails when one is gone.
+# The values in a scenario are illustrative: they follow from the constants and formulas of the code and are
+# labelled as such in the panel. They are not measurements, and the example lines only show the format of a report.
+trace: 1
+anchors:
+  schedule:
+    file: src/main.cpp
+    find: remainingSteps = abs(steps);
+    title: A move is a number of half-steps and a direction
+  due:
+    file: src/main.cpp
+    find: "if (remainingSteps > 0 && nowMs - lastStepMs >= stepDelayMs) {"
+    title: "One half-step every 3 ms, without delay()"
+  advance:
+    file: src/main.cpp
+    find: "currentSequenceIndex += clockwise ? 1 : -1;"
+    title: Go to the next row of the sequence
+  wrap:
+    file: src/main.cpp
+    find: "if (currentSequenceIndex > 7) {"
+    title: After row 7 comes row 0
+  apply:
+    file: src/main.cpp
+    find: "digitalWrite(MOTOR_PINS[pinIndex], HALF_STEP_SEQUENCE[sequenceIndex][pinIndex]);"
+    title: Write the row to the four driver inputs
+    parts:
+    - uln2003
+  count:
+    file: src/main.cpp
+    find: --remainingSteps;
+    title: One half-step done
+  finished:
+    file: src/main.cpp
+    find: "if (remainingSteps == 0) {"
+    title: Move finished
+  release:
+    file: src/main.cpp
+    find: "void releaseMotor() {"
+    title: Switch all four coils off
+variables:
+  row:
+    note: Index into the table of 8 half-steps
+  IN1..IN4:
+    note: "Levels written to the driver inputs: which coils carry current"
+  remainingSteps:
+    note: Half-steps still to do in this move
+scenarios:
+- id: half-steps
+  parts:
+  - uln2003
+  - stepper
+  title: Eight rows that turn a motor
+  summary: A stepper motor has four coils. Energising them in a fixed order pulls the rotor round a small angle at a time; the table in the code is that order.
+  start: "The board has just started and scheduled its first move: 2048 half-steps clockwise."
+  outcome: "Direction is nothing but walking the same table forwards or backwards, and speed is the pause between rows."
+  start_values:
+    row: 0
+    IN1..IN4: 0 0 0 0
+    remainingSteps: 2048
+  steps:
+  - at: schedule
+    say: "The move is stored as a count. Nothing turns yet: loop() will take one half-step at a time, so the program can still read commands while the motor runs."
+  - at: due
+    say: 3 ms have passed since the last half-step. 2048 half-steps at 3 ms each take about 6.1 seconds.
+  - at: advance
+    set:
+      row: 1
+    say: Clockwise means the next row down the table.
+  - at: apply
+    set:
+      IN1..IN4: 1 1 0 0
+    parts:
+    - uln2003.IN1
+    - uln2003.IN2
+    - uln2003.IN3
+    - uln2003.IN4
+    signal:
+      uln2003.IN1: HIGH
+      uln2003.IN2: HIGH
+      uln2003.IN3: LOW
+      uln2003.IN4: LOW
+    say: "Row 1 is 1 1 0 0: Pin 3 / GPIO25 and Pin 37 / GPIO26 go HIGH. The ULN2003 driver switches the first two coils on; the board Pins themselves only carry the signal, never the coil current."
+  - at: count
+    set:
+      remainingSteps: 2047
+    say: One half-step is done.
+  - at: apply
+    set:
+      row: 2
+      IN1..IN4: 0 1 0 0
+      remainingSteps: 2046
+    parts:
+    - uln2003.IN1
+    - uln2003.IN2
+    signal:
+      uln2003.IN1: LOW
+      uln2003.IN2: HIGH
+      uln2003.IN3: LOW
+      uln2003.IN4: LOW
+    say: "3 ms later row 2 is written: only the second coil stays on. Rows with one coil and rows with two alternate, which is what makes these half-steps."
+    ask:
+      question: How would the same motor turn the other way?
+      options:
+      - By swapping two wires only
+      - By walking the same table upwards instead of downwards
+      answer: 1
+      why: "The code adds -1 instead of +1 to the row index. The order of the coils is reversed, and so is the rotation."
+  - at: wrap
+    set:
+      row: 0
+      IN1..IN4: 1 0 0 0
+    say: After row 7 the index returns to row 0 and the pattern repeats.
+  - at: finished
+    set:
+      remainingSteps: 0
+    say: When the count reaches 0 the move is over.
+  - at: release
+    set:
+      IN1..IN4: 0 0 0 0
+    parts:
+    - uln2003
+    signal:
+      uln2003.IN1: LOW
+      uln2003.IN2: LOW
+      uln2003.IN3: LOW
+      uln2003.IN4: LOW
+    say: All four inputs go LOW so the coils do not stay hot. The motor no longer holds its position.
+live:
+- id: scheduled
+  title: Move scheduled
+  match: "^Scheduled steps: (?<steps>\\d+)$"
+  text: "A move of {steps} half-steps was scheduled."
+  anchor: schedule
+  part:
+    component: uln2003
+  evidence: Reported by the firmware when a move is stored. It is not proof that the motor turned.
+  examples:
+  - "Scheduled steps: 2048"

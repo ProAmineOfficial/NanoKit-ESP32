@@ -21,6 +21,8 @@ docs:
 components:
   - id: wake_button
     name: Wake button + 10 kOhm pull-down
+    part: push-button
+    also: [resistor]
     kind: sensor
     status: confirmed
     power: { rail: none }
@@ -32,6 +34,7 @@ components:
 
   - id: builtin_led
     name: Onboard LED
+    part: nanokit-onboard-led
     kind: display
     status: confirmed
     power: { rail: none }

@@ -3,15 +3,15 @@
 **© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 - Generator: NanoKit Genius Generator 1.1.0
-- Command: `python tools/genius/generate.py --project graduation_projects_for_universities_and_institutes/10_smart_conveyor_sorter`
-- Generated: 2026-12-24 23:46:46 UTC
+- Command: `python tools/genius/generate.py`
+- Generated: 2026-12-31 01:38:32 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
 ## Inputs
 
 - `graduation_projects_for_universities_and_institutes/10_smart_conveyor_sorter/include/sorter_logic.h` · sha256 d72710f90421
-- `graduation_projects_for_universities_and_institutes/10_smart_conveyor_sorter/nanokit.yaml` · sha256 d45b95e5bc4d
+- `graduation_projects_for_universities_and_institutes/10_smart_conveyor_sorter/nanokit.yaml` · sha256 347d29f52c33
 - `graduation_projects_for_universities_and_institutes/10_smart_conveyor_sorter/src/main.cpp` · sha256 75b6dd190ab1
 
 ## Hardware Classification

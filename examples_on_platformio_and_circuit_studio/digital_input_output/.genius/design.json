@@ -1,0 +1,101 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "example/digital_input_output",
+ "path": "examples_on_platformio_and_circuit_studio/digital_input_output",
+ "name": "Digital Input Output",
+ "summary": "Reads a push button with the internal pull-up, debounces it without delay(), and toggles an LED on each press.",
+ "status": "complete",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Digital Input Output",
+   "wifi": false
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "button",
+   "board": "main",
+   "name": "Push button",
+   "kind": "sensor",
+   "status": "confirmed",
+   "part": "push-button",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Leg 1",
+     "pin": 10,
+     "dir": "in",
+     "type": "gpio",
+     "symbol": "BUTTON_PIN",
+     "note": "Internal pull-up keeps the pin HIGH; pressing reads LOW"
+    },
+    {
+     "name": "Leg 2",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Pressing connects the GPIO to ground"
+    }
+   ],
+   "note": "Normally-open momentary switch between the GPIO and GND; the ESP32 internal pull-up replaces an external resistor."
+  },
+  {
+   "id": "led",
+   "board": "main",
+   "name": "External LED + 220 ohm resistor",
+   "kind": "display",
+   "status": "confirmed",
+   "part": "led-5mm",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Anode via 220 ohm",
+     "pin": 37,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "LED_PIN",
+     "note": "Safe general-purpose output drives the LED HIGH = on"
+    },
+    {
+     "name": "Cathode",
+     "pin": 31,
+     "rail": "GND",
+     "note": "Return path for the LED current"
+    }
+   ],
+   "also": [
+    "resistor"
+   ],
+   "note": "Series resistor limits current to about 7 mA at 3.3 V, well inside the ESP32 GPIO rating."
+  },
+  {
+   "id": "builtin_led",
+   "board": "main",
+   "name": "Onboard LED",
+   "kind": "display",
+   "status": "confirmed",
+   "part": "nanokit-onboard-led",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "LED",
+     "pin": 17,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "BUILTIN_LED_PIN",
+     "note": "Onboard LED on the PWM_OUT0 pin"
+    }
+   ],
+   "note": "Mirrors the external LED so the example can be tried with no wiring at all."
+  }
+ ]
+}

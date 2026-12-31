@@ -8,27 +8,18 @@
 // attributes that the generator writes on every wire, card and pad. It draws nothing of its own.
 // The Code panel, Guided Debug and Live Trace (code-debug.js) use the small interface at the end of this
 // file: they ask for a set of wires and parts to be shown, and they are told what the visitor selected.
+// The project list comes from catalog.js (projects are known by category id, not by directory name) and every
+// file is read through release.js (all files of one deployment, or a clear message). A design the visitor made
+// (editor.js) is drawn with the same data-* attributes, so everything here works on it unchanged.
 
 (() => {
   "use strict";
 
   const REPOSITORY = "https://github.com/ProAmineOfficial/NanoKit-ESP32";
-  const RAW_FILES = "https://raw.githubusercontent.com/ProAmineOfficial/NanoKit-ESP32/main/";
-  const DEFAULT_PROJECT = "applications_on_platformio_and_circuit_studio/smart_home_touch_control";
-  const AREAS = [
-    ["examples_on_platformio_and_circuit_studio", "Examples on PlatformIO & Circuit Studio"],
-    ["applications_on_platformio_and_circuit_studio", "Applications on PlatformIO & Circuit Studio"],
-    ["open_source_projects_on_platformio_and_circuit_studio", "Open Source Projects on PlatformIO & Circuit Studio"],
-    ["graduation_projects_for_universities_and_institutes", "Graduation Projects for Universities and Institutes"],
-  ];
-  // Directory names used until 2026-12-29. A link that still carries one of them keeps working:
-  // the address is rewritten to the current name (docs/roadmap/directory-migration.md).
-  const FORMER_AREAS = {
-    ["examples_on_" + "platformio"]: AREAS[0][0],
-    ["applications_on_" + "platformio"]: AREAS[1][0],
-    ["open_source_" + "projects"]: AREAS[2][0],
-    ["graduation_" + "projects"]: AREAS[3][0],
-  };
+  const DEFAULT_PROJECT = "application/smart_home_touch_control";     // a stable id, not a directory
+  const LOCAL_PREFIX = "my/";                                         // address of a design kept in this browser
+  const release = window.nanokitRelease;
+  const catalog = window.nanokitCatalog;
   const SIGNALS = {
     out: "signal from the board",
     in: "signal to the board",
@@ -85,14 +76,18 @@
   };
 
   const state = {
-    data: null,          // studio-data.json
-    project: null,       // entry of data.projects
+    data: null,          // studio-data.json after catalog.normalise(): categories, projects, board
+    stale: null,         // set when the list shown is the one saved earlier, because a fresh one did not load
+    local: [],           // the visitor's own designs: {path: "my/<id>", name, summary, status} (editor.js)
+    provider: null,      // draws a local design: {view(path) -> SVG text}
+    project: null,       // entry of data.projects, or of local
     svg: null,           // the picture inside the shadow root
     wires: [],           // one record per wire, in wiring order
     sections: 1,         // boards in the picture (a project can have several firmware targets)
     selection: null,     // {kind: "wire", index} | {kind: "pin", pin} | {kind: "part", id, section}
                          // | {kind: "set", wires: [index], parts: [{id, section}], title, origin} from the Code panel
     hover: null,         // wire record under the pointer
+    peek: null,          // {id, section}: a part the preview is showing; its wires light up, the selection stays
     step: -1,            // last wire shown by the stepper
     zoom: 0,             // index into ZOOM_LEVELS
     paused: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -136,65 +131,87 @@
 
   // ------------------------------------------------------------------ project list
 
-  function projectArea(project) {
-    return AREAS.find(([folder]) => project.path.startsWith(folder + "/")) || ["", "Other projects"];
-  }
+  const isLocal = (path) => typeof path === "string" && path.startsWith(LOCAL_PREFIX);
 
   function statusNote(project) {
     return project.status && project.status !== "complete" ? String(project.status).replace(/[-_]/g, " ") : "";
   }
 
+  function projectLink(project) {
+    const link = node("a", { href: "#" + project.path, text: project.name });
+    const note = statusNote(project);
+    if (note) link.append(node("small", { text: note }));
+    if (state.project && project.path === state.project.path) link.setAttribute("aria-current", "page");
+    return link;
+  }
+
+  // The list has four different reasons to be short, and says which one it is: nothing matches the search, the
+  // repository has no project, the list did not load, or the data is of a layout this page must not draw.
   function renderProjectList() {
-    const query = ui.search.value.trim().toLowerCase();
+    const query = ui.search.value.trim();
+    const needle = query.toLowerCase();
     ui.list.replaceChildren();
-    let shown = 0;
-    for (const [folder, title] of AREAS) {
-      const matches = state.data.projects.filter((project) => projectArea(project)[0] === folder
-        && (!query || (project.name + " " + project.summary).toLowerCase().includes(query)));
-      if (!matches.length) continue;
-      ui.list.append(node("h2", { text: title }));
-      for (const project of matches) {
-        const link = node("a", { href: "#" + project.path, text: project.name });
-        const note = statusNote(project);
-        if (note) link.append(node("small", { text: note }));
-        if (state.project && project.path === state.project.path) link.setAttribute("aria-current", "page");
-        ui.list.append(link);
-        shown += 1;
-      }
+    const mine = state.local.filter((project) => !needle || (project.name + " " + (project.summary || "")).toLowerCase().includes(needle));
+    if (state.local.length) {
+      // The visitor's own designs stay apart from the repository's projects and are not counted with them.
+      ui.list.append(node("h2", { class: "cs-mine", text: `My projects (${state.local.length})` }));
+      for (const project of mine) ui.list.append(projectLink(project));
+      if (!mine.length) ui.list.append(node("p", { class: "cs-empty", text: "None of your own designs matches." }));
     }
-    if (!shown) ui.list.append(node("p", { class: "cs-empty", text: "No project matches. Try a part name such as “servo” or “touch”." }));
+    if (!state.data) return;
+    const shown = catalog.groups(state.data, query);
+    for (const group of shown) {
+      const heading = node("h2", { text: group.title });
+      if (group.unknown) heading.title = "This page does not know this category, so it lists the projects under the category's own name.";
+      ui.list.append(heading);
+      for (const project of group.projects) ui.list.append(projectLink(project));
+    }
+    const situation = catalog.listState(state.data, query);
+    if (situation === "empty") {
+      ui.list.append(node("p", { class: "cs-empty", text: "The repository lists no project with a nanokit.yaml yet." }));
+    } else if (situation === "no-match") {
+      const clear = node("button", { type: "button", class: "cs-linklike", text: `Show all ${state.data.projects.length} projects` });
+      clear.addEventListener("click", () => { ui.search.value = ""; renderProjectList(); ui.search.focus(); });
+      ui.list.append(node("p", { class: "cs-empty" }, `No project matches “${query}”. Try a part name such as “servo” or “touch”. `, clear));
+    }
+    if (state.stale) ui.list.append(node("p", { class: "cs-empty cs-stale", text: `This is the list saved on ${state.stale}. It may be out of date.` }));
   }
 
   function renderProjectSelect() {
     ui.select.replaceChildren();
-    for (const [folder, title] of AREAS) {
-      const matches = state.data.projects.filter((project) => projectArea(project)[0] === folder);
-      if (!matches.length) continue;
-      const group = node("optgroup", { label: title });
-      for (const project of matches) group.append(node("option", { value: project.path, text: project.name }));
+    if (state.local.length) {
+      const group = node("optgroup", { label: "My projects" });
+      for (const project of state.local) group.append(node("option", { value: project.path, text: project.name }));
       ui.select.append(group);
     }
+    if (!state.data) return;
+    for (const entry of catalog.groups(state.data, "")) {
+      const group = node("optgroup", { label: entry.title });
+      for (const project of entry.projects) group.append(node("option", { value: project.path, text: project.name }));
+      ui.select.append(group);
+    }
+    if (state.project) ui.select.value = state.project.path;
   }
 
   // ------------------------------------------------------------------ loading a picture
 
+  // The picture belongs to the same release as this page. There is no fallback to the main branch of the
+  // repository any more: that would silently show the wiring of another revision than the list and the code.
   async function downloadView(path) {
-    const sources = [
-      `views/${path}/circuit-view.svg`,                 // published site: copied next to this page at deploy time
-      `../../${path}/images/circuit-view.svg`,          // local preview served from the repository root
-      `${RAW_FILES}${path}/images/circuit-view.svg`,    // anywhere else: the file on the main branch
-    ];
-    for (const source of sources) {
-      try {
-        const response = await fetch(source, { cache: "no-cache" });
-        if (!response.ok) continue;
-        const text = await response.text();
-        if (text.includes("<svg")) return text;
-      } catch (error) {
-        // try the next source
-      }
+    if (isLocal(path)) {
+      if (!state.provider) throw Object.assign(new Error("no editor"), { kind: "missing" });
+      return state.provider.view(path);
     }
-    throw new Error("circuit view not found");
+    try {
+      const text = await release.getText(`views/${path}/circuit-view.svg`);        // published site, and a local copy built like it
+      if (text.includes("<svg")) return text;
+      throw Object.assign(new Error("not a picture"), { kind: "parse" });
+    } catch (error) {
+      if (release.published) throw error;
+      const response = await fetch(`../../${path}/images/circuit-view.svg`, { cache: "no-cache" });   // repository served from its root
+      if (!response.ok) throw Object.assign(new Error(`HTTP ${response.status}`), { kind: "missing" });
+      return response.text();
+    }
   }
 
   function parseView(text) {
@@ -240,26 +257,47 @@
     return wires;
   }
 
-  async function openProject(path) {
-    const project = state.data.projects.find((candidate) => candidate.path === path) || state.data.projects[0];
+  const findProject = (path) => (isLocal(path) ? state.local.find((candidate) => candidate.path === path)
+    : state.data && state.data.projects.find((candidate) => candidate.path === path)) || null;
+
+  // Keyboard users reach every card: the cards of the picture become buttons (Enter or Space selects the part).
+  function prepareView(svg) {
+    svg.querySelectorAll(".card[data-component]").forEach((card) => {
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", `${card.dataset.name || card.dataset.component}: select this part`);
+    });
+  }
+
+  // `keep` redraws the project that is already open (a design after an edit): the selection and the step stay
+  // where they were when they still exist, and nothing is announced as a newly opened project.
+  async function openProject(path, { keep = false } = {}) {
+    const project = findProject(path) || (keep ? null : (state.data && state.data.projects[0]) || state.local[0]);
     if (!project) return;
     const request = ++state.request;
+    const same = keep && state.project && state.project.path === project.path;
+    const kept = same ? { selection: state.selection, step: state.step } : null;
     stopPlaying();
     state.project = project;
     state.selection = null;
     state.hover = null;
+    state.peek = null;
     state.step = -1;
     ui.select.value = project.path;
-    ui.folder.href = `${REPOSITORY}/tree/main/${project.path}`;
+    const local = isLocal(project.path);
+    ui.folder.hidden = local;
+    if (!local) ui.folder.href = `${REPOSITORY}/tree/main/${project.path}`;
     document.title = `${project.name} · NanoKit Circuit Studio`;
     renderProjectList();
-    ui.message.textContent = `Loading ${project.name}.`;
+    if (!same) ui.message.textContent = `Loading ${project.name}.`;
     try {
       const svg = parseView(await downloadView(project.path));
       if (request !== state.request) return;
       if (state.svg) state.svg.remove();
       state.svg = svg;
+      state.svgOf = project.path;
       state.wires = readWires(svg);
+      prepareView(svg);
       svg.classList.toggle("paused", state.paused);
       shadow.appendChild(svg);
       ui.message.textContent = "";
@@ -268,21 +306,38 @@
       if (state.svg) state.svg.remove();
       state.svg = null;
       state.wires = [];
-      ui.message.replaceChildren(
-        `The picture for ${project.name} did not load. Check the connection and reload the page, or read the wiring in the project folder: `,
-        node("a", { href: `${REPOSITORY}/tree/main/${project.path}`, text: "open it on GitHub" }), ".");
+      const retry = node("button", { type: "button", class: "cs-linklike", text: "Try again" });
+      retry.addEventListener("click", () => openProject(project.path));
+      if (local) {
+        ui.message.replaceChildren(`${project.name} could not be drawn. `, retry);
+      } else {
+        // A picture that is missing from a published release usually means a newer release replaced it.
+        const outcome = error.kind === "missing" && release.published ? await release.recover() : "current";
+        if (outcome === "reloading" || request !== state.request) return;
+        ui.message.replaceChildren(`The picture for ${project.name} did not load. `, retry, " or read the wiring in the project folder: ",
+          node("a", { href: `${REPOSITORY}/tree/main/${project.path}`, text: "open it on GitHub" }), ".");
+      }
     }
     renderSteps();
     renderHeader();
+    if (kept && state.svg) {
+      const selection = kept.selection;
+      const valid = selection && ((selection.kind === "wire" && selection.index < state.wires.length) || selection.kind === "pin"
+        || (selection.kind === "part" && state.wires.some((wire) => wire.partId === selection.id)));
+      state.selection = valid ? selection : null;
+      state.step = Math.min(kept.step, state.wires.length - 1);
+    }
     render();
-    // The board tools (board-tools.js) follow the open project through this event.
-    document.dispatchEvent(new CustomEvent("cs:project", { detail: window.circuitStudio.current() }));
+    document.dispatchEvent(new CustomEvent("cs:view", { detail: { root: shadow, svg: state.svg, project: window.circuitStudio.current(), redraw: Boolean(same) } }));
+    // The board tools (board-tools.js) and the Code panel follow the open project through this event.
+    if (!same) document.dispatchEvent(new CustomEvent("cs:project", { detail: window.circuitStudio.current() }));
   }
 
   // ------------------------------------------------------------------ selection
 
   function focusedWires() {
     if (state.hover) return [state.hover];
+    if (state.peek) return state.wires.filter((wire) => wire.partId === state.peek.id && wire.section === state.peek.section);
     const selection = state.selection;
     if (!selection) return [];
     if (selection.kind === "wire") return [state.wires[selection.index]].filter(Boolean);
@@ -330,17 +385,18 @@
     const focused = focusedWires();
     const selection = state.selection;
     if (svg) {
-      svg.classList.toggle("focus", Boolean(state.hover || selection));
+      svg.classList.toggle("focus", Boolean(state.hover || state.peek || selection));
       svg.querySelectorAll(".wire.on, .card.on, .hit.on").forEach((element) => element.classList.remove("on"));
       for (const wire of focused) {
         wire.element.classList.add("on");
         if (wire.card) wire.card.classList.add("on");
       }
-      if (selection && selection.kind === "part" && !state.hover) {
-        const section = svg.querySelectorAll(".section")[selection.section] || svg;
-        section.querySelectorAll(".card").forEach((card) => card.classList.toggle("on", card.dataset.component === selection.id));
+      const shownPart = state.hover ? null : state.peek || (selection && selection.kind === "part" ? selection : null);
+      if (shownPart) {
+        const section = svg.querySelectorAll(".section")[shownPart.section] || svg;
+        section.querySelectorAll(".card").forEach((card) => card.classList.toggle("on", card.dataset.component === shownPart.id));
       }
-      if (selection && selection.kind === "set" && !state.hover) {
+      if (selection && selection.kind === "set" && !state.hover && !state.peek) {
         for (const part of selection.parts) {
           const section = svg.querySelectorAll(".section")[part.section] || svg;
           section.querySelectorAll(".card").forEach((card) => { if (card.dataset.component === part.id) card.classList.add("on"); });
@@ -550,11 +606,20 @@
     const wire = wireAt(event.target);
     if (wire) return select({ kind: "wire", index: state.wires.indexOf(wire) });
     const card = event.target.closest(".card[data-component]");
-    if (card && state.svg) {
-      const sections = [...state.svg.querySelectorAll(".section")];
-      return select({ kind: "part", id: card.dataset.component, section: Math.max(0, sections.indexOf(card.closest(".section"))) });
-    }
+    if (card && state.svg) return selectCard(card);
     return select(null);
+  });
+  function selectCard(card) {
+    const sections = [...state.svg.querySelectorAll(".section")];
+    return select({ kind: "part", id: card.dataset.component, section: Math.max(0, sections.indexOf(card.closest(".section"))) });
+  }
+  shadow.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const card = event.target instanceof Element ? event.target.closest(".card[data-component]") : null;
+    if (!card || !state.svg) return;
+    event.preventDefault();
+    stopPlaying();
+    selectCard(card);
   });
 
   ui.prev.addEventListener("click", () => { stopPlaying(); goToStep(state.step - 1); });
@@ -574,20 +639,24 @@
 
   document.addEventListener("keydown", (event) => {
     // Keys pressed in a field or in the Code panel belong there, also when the panel redrew the control meanwhile.
-    if (event.target instanceof Element && (!event.target.isConnected || event.target.closest("input, select, textarea, .cd-root"))) return;
+    if (event.target instanceof Element && (!event.target.isConnected || event.target.closest("input, select, textarea, dialog, .cd-root, .pv-root, .ed-root, .dd-strip"))) return;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === "ArrowRight") { stopPlaying(); goToStep(state.step + 1); event.preventDefault(); }
     else if (event.key === "ArrowLeft") { stopPlaying(); goToStep(state.step - 1); event.preventDefault(); }
     else if (event.key === "Escape") { stopPlaying(); select(null); }
   });
 
+  // The project an address means. An address with a directory name used before, with the stable id, or with
+  // the project folder alone still opens its project; the address bar then shows the current path, without a
+  // second load (docs/roadmap/directory-migration.md, registry/catalog.yaml).
   function projectFromAddress() {
-    const wanted = decodeURIComponent(window.location.hash.replace(/^#\/?/, ""));
-    const [area, ...rest] = wanted.split("/");
-    if (!FORMER_AREAS[area]) return wanted;
-    const current = [FORMER_AREAS[area], ...rest].join("/");
-    window.history.replaceState(null, "", "#" + current);   // show the current address without a second load
-    return current;
+    let wanted = window.location.hash.replace(/^#\/?/, "");
+    try { wanted = decodeURIComponent(wanted); } catch (error) { /* keep it as written */ }
+    if (isLocal(wanted)) return wanted;
+    const found = state.data ? catalog.resolve(state.data, wanted) : null;
+    if (!found) return wanted;
+    if (found.canonical !== wanted) window.history.replaceState(null, "", "#" + found.canonical);
+    return found.canonical;
   }
   // What is open right now, for tools that load after the first project did.
   // Shows the wires and parts that a place in the code belongs to. `references` come from the source index:
@@ -614,31 +683,161 @@
   }
 
   window.circuitStudio = {
-    current: () => (state.project ? { path: state.project.path, name: state.project.name, view: state.svg } : null),
+    // `kind` is "official" for a project of the repository and "local" for a design kept in this browser. Tools
+    // that act on a board (board-tools.js) offer the published firmware for official projects only.
+    current: () => (state.project ? { path: state.project.path, id: state.project.id || state.project.path, name: state.project.name,
+      kind: isLocal(state.project.path) ? "local" : "official", parts: state.project.parts || [],
+      // The picture of this project, or null while it is still on its way and the previous one is on screen.
+      view: state.svgOf === state.project.path ? state.svg : null } : null),
     wires: () => state.wires.map((wire, index) => ({ index, part: wire.partId, partName: wire.part, label: wire.label, pin: wire.pin, gpio: wire.gpio, board: wire.board })),
     pinName,
     highlight,
     clear: () => { stopPlaying(); select(null); },
+    select: (selection) => { stopPlaying(); select(selection); },
+    // Lights the wires and pads of one part while its preview is open, without changing what is selected.
+    peek(part) {
+      const next = part && part.id ? { id: part.id, section: part.section || 0 } : null;
+      if ((state.peek && next && state.peek.id === next.id && state.peek.section === next.section) || (!state.peek && !next)) return;
+      state.peek = next;
+      render();
+    },
+    selection: () => state.selection,
+    // For the parts preview and the editor: the catalog, the place the picture lives in, and local designs.
+    data: () => state.data,
+    viewRoot: () => shadow,
+    project: (path) => findProject(path),
+    open: (path) => { if (window.location.hash.replace(/^#/, "") === path) openProject(path); else window.location.hash = path; },
+    redraw: () => (state.project ? openProject(state.project.path, { keep: true }) : Promise.resolve()),
+    setLocalProjects(list, provider) {
+      state.local = list.map((item) => ({ ...item, path: item.path.startsWith(LOCAL_PREFIX) ? item.path : LOCAL_PREFIX + item.path }));
+      state.provider = provider || state.provider;
+      state.localReady = true;
+      if (state.project && isLocal(state.project.path)) state.project = findProject(state.project.path) || state.project;
+      renderProjectSelect();
+      renderProjectList();
+      if (state.pending) {
+        const wanted = state.pending;
+        state.pending = null;
+        const fallback = state.data && (state.data.projects.find((project) => project.id === DEFAULT_PROJECT) || state.data.projects[0]);
+        if (findProject(wanted)) openProject(wanted);
+        else if (fallback) { window.history.replaceState(null, "", "#" + fallback.path); openProject(fallback.path); }
+      }
+    },
   };
-  window.addEventListener("hashchange", () => { if (state.data) openProject(projectFromAddress()); });
+  // Keeps the canvas clear of the dock: tells the style sheet where the frame of the picture starts on the page and
+  // how much room the dock under it takes (with the strip that Debug opens above it), whenever either changes.
+  function reserve() {
+    const work = ui.stage.closest(".cs-work");
+    const dock = document.getElementById("bt-root");
+    if (!work) return;
+    const top = Math.round(ui.stage.getBoundingClientRect().top + window.scrollY);
+    const room = dock && !dock.hidden ? Math.round(dock.getBoundingClientRect().height + (parseFloat(window.getComputedStyle(dock).marginTop) || 0)) : 0;
+    if (work.dataset.reserve === `${top}/${room}`) return;
+    work.dataset.reserve = `${top}/${room}`;
+    work.style.setProperty("--cs-stage-top", `${top}px`);
+    work.style.setProperty("--cs-dock", `${room}px`);
+  }
+  window.addEventListener("resize", reserve);
+  if ("ResizeObserver" in window) {
+    const watcher = new ResizeObserver(reserve);
+    const work = ui.stage.closest(".cs-work");
+    for (const element of work ? [...work.children] : []) if (element !== ui.stage.parentNode) watcher.observe(element);
+    watcher.observe(document.querySelector(".cs-top") || document.body);
+    new MutationObserver(() => { for (const element of work.children) if (element !== ui.stage.parentNode) watcher.observe(element); reserve(); }).observe(work, { childList: true });
+    const dock = document.getElementById("bt-root");
+    if (dock) new MutationObserver(reserve).observe(dock, { attributes: true, attributeFilter: ["hidden"] });
+    new MutationObserver(reserve).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  }
+  reserve();
+
+  window.addEventListener("hashchange", () => { if (state.data || state.local.length) openProject(projectFromAddress()); });
 
   // ------------------------------------------------------------------ start
 
-  fetch("studio-data.json", { cache: "no-cache" })
-    .then((response) => (response.ok ? response.json() : Promise.reject(new Error("studio data missing"))))
-    .then((data) => {
-      state.data = data;
-      renderProjectSelect();
-      renderPower();
-      const wanted = projectFromAddress();
-      const first = data.projects.find((project) => project.path === wanted)
-        || data.projects.find((project) => project.path === DEFAULT_PROJECT)
-        || data.projects[0];
-      if (first) openProject(first.path);
-      else ui.message.textContent = "The repository has no project with a nanokit.yaml yet.";
-    })
-    .catch(() => {
-      ui.message.textContent = "The project list did not load. Open this page from the published site, or serve the repository folder with a local web server (see docs/circuit-studio/README.md).";
+  function showCatalog(model) {
+    state.data = model;
+    renderProjectSelect();
+    renderProjectList();
+    renderPower();
+    const wanted = projectFromAddress();
+    if (isLocal(wanted) && !findProject(wanted) && !state.localReady) {
+      // The address names one of the visitor's own designs; the editor opens it as soon as it has read them.
+      state.pending = wanted;
+      ui.message.textContent = "Opening your design.";
+      return;
+    }
+    const first = findProject(wanted)
+      || model.projects.find((project) => project.id === DEFAULT_PROJECT)
+      || model.projects[0];
+    if (first) openProject(first.path);
+    else {
+      ui.message.textContent = "The repository lists no project with a nanokit.yaml yet.";
       ui.count.textContent = "";
-    });
+    }
+    document.dispatchEvent(new CustomEvent("cs:catalog", { detail: { projects: model.projects.length, stale: state.stale } }));
+  }
+
+  // Loads the catalog and decides what to show when it does not arrive as expected:
+  //   it loads and fits            -> shown, and kept as the last coherent catalog of this browser
+  //   it is of another release     -> the page is out of date: fetch the current page once (release.js)
+  //   it does not load             -> the last coherent catalog, marked as saved earlier, or a message with Retry
+  //   it is of an unknown layout   -> never drawn; a message says so and offers the reload
+  async function loadCatalog() {
+    ui.message.textContent = "Loading the project list.";
+    const retry = node("button", { type: "button", class: "cs-linklike", text: "Try again" });
+    retry.addEventListener("click", loadCatalog);
+    let problem = null;
+    try {
+      const data = await release.getJSON("studio-data.json");
+      if (release.published && data.release && data.release !== release.id) throw Object.assign(new Error("another release"), { kind: "mixed" });
+      const model = catalog.normalise(data);
+      state.stale = null;
+      release.clearNotice("catalog");
+      release.kept.set("catalog", { saved: new Date().toISOString(), release: release.id, data });
+      return showCatalog(model);
+    } catch (error) {
+      problem = error;
+    }
+    const incompatible = problem.kind === "incompatible" || problem.kind === "mixed";
+    // A file that is missing or does not fit a published page usually means a newer release replaced this one.
+    if (release.published && (incompatible || problem.kind === "missing")) {
+      const outcome = await release.recover();
+      if (outcome === "reloading") return undefined;
+    }
+    if (incompatible) {
+      ui.message.replaceChildren("This page and the project data are not of the same version, so the list is not shown. ", retry);
+      ui.count.textContent = "";
+      document.dispatchEvent(new CustomEvent("cs:catalog", { detail: { projects: 0, error: "incompatible" } }));
+      return undefined;
+    }
+    const saved = release.kept.get("catalog");
+    if (saved && saved.data) {
+      try {
+        const model = catalog.normalise(saved.data);
+        state.stale = new Date(saved.saved).toLocaleString();
+        release.notice("catalog", `The project list did not load. Showing the list this browser saved on ${state.stale}.`, [{ label: "Try again", run: loadCatalog }]);
+        return showCatalog(model);
+      } catch (error) {
+        release.kept.remove("catalog");
+      }
+    }
+    ui.message.replaceChildren(release.published
+      ? "The project list did not load. Check the connection. "
+      : "The project list did not load. Serve the repository folder with a local web server (docs/circuit-studio/README.md). ", retry);
+    ui.count.textContent = "";
+    if (state.local.length) renderProjectList();
+    document.dispatchEvent(new CustomEvent("cs:catalog", { detail: { projects: 0, error: "failed" } }));
+    return undefined;
+  }
+
+  loadCatalog();
+  // A browser may keep the page and its files for ten minutes. They are of one release, so they work; this
+  // check still moves the visitor to a release published meanwhile, now and whenever the tab is looked at again.
+  const followSite = async () => {
+    if (!release.published) return;
+    const info = await release.latest();
+    if (info && info.release !== release.id) release.recover();
+  };
+  followSite();
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") followSite(); });
 })();

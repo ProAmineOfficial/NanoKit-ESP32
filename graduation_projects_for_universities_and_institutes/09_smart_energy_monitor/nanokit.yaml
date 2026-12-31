@@ -31,6 +31,7 @@ buses:
 components:
   - id: ina219
     name: INA219 current and voltage sensor
+    part: ina219
     kind: sensor
     status: proposed
     bus: i2c0
@@ -43,6 +44,7 @@ components:
 
   - id: load_switch
     name: MOSFET switch module for the load
+    part: mosfet-switch-module
     kind: driver
     status: proposed
     power: { rail: external }

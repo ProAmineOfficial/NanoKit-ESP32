@@ -31,6 +31,7 @@ buses:
 components:
   - id: sht31
     name: SHT31 temperature-humidity sensor
+    part: sht31
     kind: sensor
     status: proposed
     bus: i2c0
@@ -43,6 +44,7 @@ components:
 
   - id: soil_sensor
     name: Capacitive soil moisture sensor
+    part: soil-moisture-capacitive
     kind: sensor
     status: proposed
     power: { rail: 3V3 }
@@ -54,6 +56,7 @@ components:
 
   - id: tank_switch
     name: Tank float switch
+    part: float-switch
     kind: sensor
     status: proposed
     power: { rail: none }
@@ -64,6 +67,7 @@ components:
 
   - id: pump_driver
     name: MOSFET switch module for the pump
+    part: mosfet-switch-module
     kind: driver
     status: proposed
     power: { rail: external }

@@ -1,0 +1,81 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "example/deep_sleep_wakeup",
+ "path": "examples_on_platformio_and_circuit_studio/deep_sleep_wakeup",
+ "name": "Deep Sleep Wakeup",
+ "summary": "Puts the ESP32 into deep sleep, wakes it with a 10 s timer or a push button on an RTC GPIO, and keeps a boot counter alive in RTC memory.",
+ "status": "complete",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Deep Sleep Wakeup",
+   "wifi": false
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "wake_button",
+   "board": "main",
+   "name": "Wake button + 10 kOhm pull-down",
+   "kind": "sensor",
+   "status": "confirmed",
+   "part": "push-button",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Button leg 1",
+     "pin": 20,
+     "dir": "in",
+     "type": "gpio",
+     "symbol": "WAKE_BUTTON_PIN",
+     "note": "RTC GPIO used as the ext0 wake-up source; the pull-down keeps it LOW, pressing drives it HIGH"
+    },
+    {
+     "name": "Button leg 2",
+     "pin": 13,
+     "rail": "3V3",
+     "note": "Pressing connects 3.3 V to the GPIO (never 5 V)"
+    },
+    {
+     "name": "Pull-down resistor",
+     "pin": 12,
+     "rail": "GND",
+     "note": "10 kOhm from the GPIO to ground so the pin never floats"
+    }
+   ],
+   "also": [
+    "resistor"
+   ],
+   "note": "Momentary button between 3.3 V and the GPIO. The 10 kOhm resistor to GND holds the pin LOW while the button is open, so a press is a clean LOW-to-HIGH edge that ext0 can detect in deep sleep."
+  },
+  {
+   "id": "builtin_led",
+   "board": "main",
+   "name": "Onboard LED",
+   "kind": "display",
+   "status": "confirmed",
+   "part": "nanokit-onboard-led",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "LED",
+     "pin": 17,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "BUILTIN_LED_PIN",
+     "note": "Onboard LED on the PWM_OUT0 pin"
+    }
+   ],
+   "note": "Blinks three times at every wake-up so each boot is visible without the Serial Monitor."
+  }
+ ]
+}

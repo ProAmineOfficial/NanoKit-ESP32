@@ -22,6 +22,8 @@ docs:
 components:
   - id: steppers
     name: Three STEP/DIR stepper drivers
+    part: stepper-driver-step-dir
+    quantity: 3
     kind: driver
     status: proposed
     power: { rail: 3V3 }
@@ -39,6 +41,7 @@ components:
 
   - id: estop_contact
     name: Emergency stop monitoring contact
+    part: emergency-stop
     kind: sensor
     status: proposed
     power: { rail: none }
@@ -49,6 +52,7 @@ components:
 
   - id: status_led
     name: Onboard LED
+    part: nanokit-onboard-led
     kind: display
     status: confirmed
     power: { rail: none }

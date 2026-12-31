@@ -1,0 +1,35 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# The four catalogs of the repository - machine-readable.
+#
+# A catalog is identified by its `id`, never by the name of its directory. The id is what a project
+# writes as `category:` in its nanokit.yaml, what Circuit Studio groups its project list by, and the first
+# half of a project's stable identity (`<id>/<project folder>`, for example `application/smart_home_touch_control`).
+# A directory can be renamed again without breaking a published link or a saved design, as long as the old
+# name is added to `former_folders` here. This file and docs/roadmap/directory-migration.md are the only two
+# places that may still spell a former directory name; a repository test enforces that.
+#
+# Read by tools/genius/generate.py (studio-data.json) and tools/source_index.py. A test compares the lists
+# that tools/update_repository_index.py and tools/firmware_bundle.py keep for themselves with this file.
+
+schema: 1
+
+categories:
+  - id: example
+    title: "Examples on PlatformIO & Circuit Studio"
+    folder: examples_on_platformio_and_circuit_studio
+    former_folders: [examples_on_platformio]          # until 2026-12-29
+
+  - id: application
+    title: "Applications on PlatformIO & Circuit Studio"
+    folder: applications_on_platformio_and_circuit_studio
+    former_folders: [applications_on_platformio]      # until 2026-12-29
+
+  - id: open_source
+    title: "Open Source Projects on PlatformIO & Circuit Studio"
+    folder: open_source_projects_on_platformio_and_circuit_studio
+    former_folders: [open_source_projects]            # until 2026-12-29
+
+  - id: graduation
+    title: "Graduation Projects for Universities and Institutes"
+    folder: graduation_projects_for_universities_and_institutes
+    former_folders: [graduation_projects]             # until 2026-12-29

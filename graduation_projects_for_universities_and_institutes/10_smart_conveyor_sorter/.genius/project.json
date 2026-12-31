@@ -3,7 +3,7 @@
     "name": "NanoKit Genius Generator",
     "version": "1.1.0"
   },
-  "generated_at": "2026-12-24 23:46:46 UTC",
+  "generated_at": "2026-12-31 01:38:32 UTC",
   "project": "graduation_projects_for_universities_and_institutes/10_smart_conveyor_sorter",
   "manifest": {
     "genius": 1,
@@ -56,6 +56,7 @@
       {
         "id": "colour_sensor",
         "name": "TCS34725 colour sensor",
+        "part": "tcs34725",
         "kind": "sensor",
         "status": "proposed",
         "bus": "i2c0",
@@ -80,6 +81,7 @@
       {
         "id": "presence_sensor",
         "name": "Infrared break-beam sensor",
+        "part": "ir-break-beam",
         "kind": "sensor",
         "status": "proposed",
         "power": {
@@ -109,6 +111,7 @@
       {
         "id": "belt_driver",
         "name": "TB6612FNG motor driver (belt)",
+        "part": "tb6612fng",
         "kind": "driver",
         "status": "proposed",
         "power": {
@@ -160,6 +163,7 @@
       {
         "id": "gate_servo",
         "name": "Diverter gate servo",
+        "part": "micro-servo",
         "kind": "actuator",
         "status": "proposed",
         "power": {
@@ -185,6 +189,7 @@
       {
         "id": "start_button",
         "name": "Start / stop push button",
+        "part": "push-button",
         "kind": "sensor",
         "status": "confirmed",
         "power": {
@@ -208,6 +213,7 @@
       {
         "id": "status_led",
         "name": "Onboard LED",
+        "part": "nanokit-onboard-led",
         "kind": "display",
         "status": "confirmed",
         "power": {
@@ -379,5 +385,5 @@
     }
   ],
   "result": "PASSED",
-  "command": "python tools/genius/generate.py --project graduation_projects_for_universities_and_institutes/10_smart_conveyor_sorter"
+  "command": "python tools/genius/generate.py"
 }

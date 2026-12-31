@@ -1,0 +1,93 @@
+{
+  "_credit": "© 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir",
+  "_about": "What Al-Bashir says about its own base (tilt, rotation, a bump, lasting vibration) and the fixed parts of its product answers, in four languages, copied from the owner's reviewed demonstration and from the phrases he gave in the project brief. These sentences describe the state of the robot only. None of them names a cause, a person or an emergency.",
+  "languages": [
+    "ar-DZ",
+    "ar",
+    "fr",
+    "en"
+  ],
+  "base": {
+    "stable": {
+      "ar-DZ": "هاك مليح، راني واقف مستقيم!",
+      "ar": "أنا مستقرّ الآن.",
+      "fr": "Je suis bien stable.",
+      "en": "I am stable now."
+    },
+    "head-turns": {
+      "ar-DZ": "راني نشوف يمين ويسار، والقاعدة ثابتة.",
+      "ar": "أحرّك رأسي يميناً ويساراً فيما تبقى القاعدة ثابتة.",
+      "fr": "Ma tête tourne et ma base reste stable.",
+      "en": "My head turns while my base stays still."
+    },
+    "rotation": {
+      "ar-DZ": "بالشوية عليّا، راني ندوخ!",
+      "ar": "على مهلك، أشعر بالدوار!",
+      "fr": "Doucement, j’ai la tête qui tourne !",
+      "en": "Easy there, I feel dizzy!"
+    },
+    "tilt-mild": {
+      "ar-DZ": "أوه، راني مايل شوية! رجّعني مستقيم من فضلك.",
+      "ar": "أشعر بأنني مائل. أعدني إلى وضع مستقيم، من فضلك.",
+      "fr": "Je penche ! Remettez-moi bien droit, s’il vous plaît.",
+      "en": "I’m leaning! Please set me upright."
+    },
+    "brief-bump": {
+      "ar-DZ": "حسّيت بنقزة صغيرة وعدّات.",
+      "ar": "شعرت باهتزاز عابر وانتهى.",
+      "fr": "J’ai senti une petite secousse. Elle est passée.",
+      "en": "I felt a brief bump. It passed."
+    },
+    "recovered": {
+      "ar-DZ": "هاك أحسن، رجعت واقف مليح.",
+      "ar": "أنا مستقرّ الآن.",
+      "fr": "Je suis bien stable.",
+      "en": "I am stable now."
+    }
+  },
+  "owner_notice": {
+    "lasting-vibration": {
+      "ar-DZ": "كاين اهتزاز مستمر في القاعدة. ما نعرفش السبب، من فضلك تأكّد.",
+      "ar": "رصدت اهتزازاً مستمراً في قاعدة الروبوت. السبب غير معروف. يرجى التحقق.",
+      "fr": "Vibrations persistantes à la base. Cause inconnue. Veuillez vérifier.",
+      "en": "Persistent vibration at the base. Cause unknown. Please check."
+    }
+  },
+  "store": {
+    "no-match": {
+      "ar-DZ": "ما لقيتش حاجة مطابقة. جرّب اسم آخر.",
+      "ar": "لم أجد منتجاً مطابقاً. هل تريد البحث باسم آخر؟",
+      "fr": "Aucun produit correspondant. Essayez un autre nom.",
+      "en": "No matching item. Try another name."
+    },
+    "out-of-stock-label": {
+      "ar-DZ": "ماكاش حالياً",
+      "ar": "غير متوفر",
+      "fr": "Indisponible",
+      "en": "Out of stock"
+    }
+  },
+  "store_templates": {
+    "_about": "{name}, {price} and {shelf} are filled from the shop's own list. The numbers come from the list, never from a model.",
+    "available": {
+      "ar-DZ": "{name}؟ راه متوفّر بـ {price}، تلقاه في الرف {shelf}.",
+      "ar": "{name} متاح بسعر {price} في الرف {shelf}.",
+      "fr": "{name} est disponible à {price}, au rayon {shelf}.",
+      "en": "{name} is available for {price} on shelf {shelf}."
+    },
+    "unavailable": {
+      "ar-DZ": "{name} ما راهوش متوفّر حالياً. تحب نشوف لك بديل؟",
+      "ar": "{name} غير متوفر حالياً. هل تريد بديلاً؟",
+      "fr": "{name} est indisponible. Souhaitez-vous une alternative ?",
+      "en": "{name} is out of stock. Would you like an alternative?"
+    }
+  },
+  "owner_notice_templates_ar": {
+    "_about": "Private notices to the shop owner about stock, in Arabic as in the demonstration. They are shown to a signed-in owner only.",
+    "low": "تنبيه للمالك · {name}، المتبقي {qty}، حدّ الطلب {reorder}، الرف {shelf}.",
+    "empty": "نفد مخزون {name} · الرف {shelf}.",
+    "restocked": "عاد مخزون {name} إلى مستوى أعلى من حدّ الطلب.",
+    "still-low": "عادت الكمية، لكنها ما زالت منخفضة · {name}.",
+    "import-summary": "ملخص المخزون · منخفض {low}، نفد {empty}. راجع الكميات في القائمة."
+  }
+}

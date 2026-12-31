@@ -1,0 +1,78 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "example/analog_input_potentiometer",
+ "path": "examples_on_platformio_and_circuit_studio/analog_input_potentiometer",
+ "name": "Analog Input Potentiometer",
+ "summary": "Reads a potentiometer with ADC1 (16-sample average, calibrated millivolts) and shows the value as a text bar and as onboard LED brightness.",
+ "status": "complete",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Analog Input Potentiometer",
+   "wifi": false
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "potentiometer",
+   "board": "main",
+   "name": "10 kOhm potentiometer",
+   "kind": "sensor",
+   "status": "confirmed",
+   "part": "potentiometer-10k",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Wiper (middle leg)",
+     "pin": 2,
+     "dir": "in",
+     "type": "adc",
+     "symbol": "POT_PIN",
+     "note": "ADC1_CH6 on an input-only pin; 11 dB attenuation covers the full 0-3.3 V range"
+    },
+    {
+     "name": "Outer leg A",
+     "pin": 13,
+     "rail": "3V3",
+     "note": "Top of the voltage divider"
+    },
+    {
+     "name": "Outer leg B",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Bottom of the voltage divider"
+    }
+   ],
+   "note": "Voltage divider: the wiper swings from 0 V to 3.3 V as the knob turns. ADC1 was chosen on purpose so the reading survives a future Wi-Fi upgrade; ADC2 is unusable while Wi-Fi runs."
+  },
+  {
+   "id": "builtin_led",
+   "board": "main",
+   "name": "Onboard LED",
+   "kind": "display",
+   "status": "confirmed",
+   "part": "nanokit-onboard-led",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "LED",
+     "pin": 17,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "BUILTIN_LED_PIN",
+     "note": "Onboard LED on the PWM_OUT0 pin"
+    }
+   ],
+   "note": "Brightness follows the knob position through an LEDC channel; nothing is wired to it."
+  }
+ ]
+}

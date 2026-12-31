@@ -1,0 +1,308 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "graduation/04_maze_mapping_robot",
+ "path": "graduation_projects_for_universities_and_institutes/04_maze_mapping_robot",
+ "name": "Maze-Mapping and Navigation Robot",
+ "summary": "Two-wheel robot that explores a grid maze cell by cell, records the walls it sees and plans its route with a flood-fill search.",
+ "status": "bench-development",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Maze-Mapping and Navigation Robot",
+   "wifi": false
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "encoders",
+   "board": "main",
+   "name": "Two quadrature wheel encoders",
+   "kind": "sensor",
+   "status": "proposed",
+   "part": "wheel-encoder-quadrature",
+   "quantity": 2,
+   "terminals": [
+    {
+     "name": "Left A",
+     "pin": 40,
+     "dir": "in",
+     "type": "gpio",
+     "symbol": "LEFT_ENCODER_A_PIN",
+     "note": "Interrupt on every rising edge"
+    },
+    {
+     "name": "Left B",
+     "pin": 39,
+     "dir": "in",
+     "type": "gpio",
+     "symbol": "LEFT_ENCODER_B_PIN",
+     "note": "Its level at the edge gives the direction"
+    },
+    {
+     "name": "Right A",
+     "pin": 36,
+     "dir": "in",
+     "type": "gpio",
+     "symbol": "RIGHT_ENCODER_A_PIN",
+     "note": "Interrupt on every rising edge"
+    },
+    {
+     "name": "Right B",
+     "pin": 24,
+     "dir": "in",
+     "type": "gpio",
+     "symbol": "RIGHT_ENCODER_B_PIN",
+     "note": "Its level at the edge gives the direction"
+    },
+    {
+     "name": "VCC",
+     "pin": 13,
+     "rail": "3V3",
+     "note": "Encoder supply"
+    },
+    {
+     "name": "GND",
+     "pin": 31,
+     "rail": "GND",
+     "note": "Encoder ground"
+    }
+   ],
+   "note": "Powered from 3.3 V so their outputs are 3.3 V. Proposed until counts per millimetre are measured."
+  },
+  {
+   "id": "sonars",
+   "board": "main",
+   "name": "Three HC-SR04 sensors",
+   "kind": "sensor",
+   "status": "proposed",
+   "part": "hc-sr04",
+   "quantity": 3,
+   "terminals": [
+    {
+     "name": "Front TRIG",
+     "pin": 20,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "FRONT_TRIGGER_PIN",
+     "note": "Starts a front measurement"
+    },
+    {
+     "name": "Front ECHO",
+     "pin": 2,
+     "dir": "in",
+     "type": "gpio",
+     "level": "5V",
+     "level_shift": "divider",
+     "symbol": "FRONT_ECHO_PIN",
+     "note": "1 kOhm / 2 kOhm divider"
+    },
+    {
+     "name": "Left TRIG",
+     "pin": 7,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "LEFT_TRIGGER_PIN",
+     "note": "Starts a left measurement"
+    },
+    {
+     "name": "Left ECHO",
+     "pin": 6,
+     "dir": "in",
+     "type": "gpio",
+     "level": "5V",
+     "level_shift": "divider",
+     "symbol": "LEFT_ECHO_PIN",
+     "note": "1 kOhm / 2 kOhm divider"
+    },
+    {
+     "name": "Right TRIG",
+     "pin": 23,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "RIGHT_TRIGGER_PIN",
+     "note": "Starts a right measurement"
+    },
+    {
+     "name": "Right ECHO",
+     "pin": 5,
+     "dir": "in",
+     "type": "gpio",
+     "level": "5V",
+     "level_shift": "divider",
+     "symbol": "RIGHT_ECHO_PIN",
+     "note": "1 kOhm / 2 kOhm divider"
+    },
+    {
+     "name": "VCC",
+     "pin": 11,
+     "rail": "5V",
+     "note": "Sensor supply from the regulator"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Sensor ground"
+    }
+   ],
+   "note": "Front, left and right. Each ECHO is a 5 V signal behind its own divider. Proposed until wall detection is measured in the maze."
+  },
+  {
+   "id": "motor_driver",
+   "board": "main",
+   "name": "TB6612FNG dual motor driver",
+   "kind": "driver",
+   "status": "proposed",
+   "part": "tb6612fng",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "PWMA",
+     "pin": 3,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "LEFT_PWM_PIN",
+     "note": "Speed of the left motor"
+    },
+    {
+     "name": "AIN1",
+     "pin": 37,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "LEFT_IN1_PIN",
+     "note": "Left motor direction input 1"
+    },
+    {
+     "name": "AIN2",
+     "pin": 19,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "LEFT_IN2_PIN",
+     "note": "Left motor direction input 2"
+    },
+    {
+     "name": "STBY",
+     "pin": 8,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "DRIVER_STANDBY_PIN",
+     "note": "LOW puts both outputs to sleep; add a 10 kOhm pull-down so the driver sleeps during reset"
+    },
+    {
+     "name": "PWMB",
+     "pin": 15,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "RIGHT_PWM_PIN",
+     "note": "Speed of the right motor"
+    },
+    {
+     "name": "BIN1",
+     "pin": 38,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "RIGHT_IN1_PIN",
+     "note": "Right motor direction input 1"
+    },
+    {
+     "name": "BIN2",
+     "pin": 16,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "RIGHT_IN2_PIN",
+     "note": "Right motor direction input 2"
+    },
+    {
+     "name": "VCC",
+     "pin": 14,
+     "rail": "3V3",
+     "note": "Logic supply of the driver"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Common ground of board, driver and battery"
+    }
+   ],
+   "note": "Logic from 3.3 V, motors from the fused battery on VM. Proposed until speed, direction and standby are verified on the bench."
+  },
+  {
+   "id": "start_button",
+   "board": "main",
+   "name": "Start / stop push button",
+   "kind": "sensor",
+   "status": "confirmed",
+   "part": "push-button",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Leg 1",
+     "pin": 10,
+     "dir": "in",
+     "type": "gpio",
+     "symbol": "START_BUTTON_PIN",
+     "note": "Internal pull-up keeps the pin HIGH; pressing reads LOW"
+    },
+    {
+     "name": "Leg 2",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Pressing connects the GPIO to ground"
+    }
+   ]
+  },
+  {
+   "id": "status_led",
+   "board": "main",
+   "name": "Onboard LED",
+   "kind": "display",
+   "status": "confirmed",
+   "part": "nanokit-onboard-led",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "LED",
+     "pin": 17,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "STATUS_LED_PIN",
+     "note": "Shows the robot state without extra wiring"
+    }
+   ]
+  },
+  {
+   "id": "regulator",
+   "board": "main",
+   "name": "5 V step-down regulator",
+   "kind": "power",
+   "status": "proposed",
+   "part": "buck-regulator-5v",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "OUT+ 5 V",
+     "pin": 32,
+     "rail": "5V",
+     "note": "Runs the board; USB power is switched off automatically while it is present"
+    },
+    {
+     "name": "OUT-",
+     "pin": 31,
+     "rail": "GND",
+     "note": "Regulator ground"
+    }
+   ],
+   "note": "Feeds the board from the motor battery. Size it for the board plus every 5 V part and verify 5.0 V before connecting the board."
+  }
+ ]
+}

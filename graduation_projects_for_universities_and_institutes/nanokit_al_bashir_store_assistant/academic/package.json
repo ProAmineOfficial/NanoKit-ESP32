@@ -1,0 +1,18 @@
+{
+  "tool": "1.0.0",
+  "files": [
+    "nanokit_al_bashir_store_assistant-report.docx",
+    "nanokit_al_bashir_store_assistant-presentation.pptx"
+  ],
+  "circuit_view": "figures/circuit-view.jpg",
+  "student_details": false,
+  "sources": {
+    "tool": "1.0.0",
+    "academic/project.yaml": "3534ad9f1633bee17f7f5ac1fc66bd5ddc4ecc9ffeb4b906367b47a906f4c547",
+    "nanokit.yaml": "fd5def8068da571e77a4c6d400e71a2769865b56a3bb914298809d981788114c",
+    "images/circuit-view.svg": "6b8909dff06a58633ac623cb13698ac38f9b38670194582801e1e6c000596f58",
+    "hardware_from": "295c2b0fd4d0564d8e1d0e7b4e7ff17db339918c17c069df1155a920f4463297",
+    "registry": "85d5c6ea1e26fad23d7a04fe646326b8d8b3826a76a621db794d7828260c3c8b",
+    "source files": "3565b02726ef70ec69a88cdd734a9c7df4b13fb8aaa9c67f5c47af71b7bc7367"
+  }
+}

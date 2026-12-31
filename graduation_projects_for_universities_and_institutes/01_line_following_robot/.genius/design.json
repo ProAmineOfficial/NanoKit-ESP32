@@ -1,0 +1,238 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "graduation/01_line_following_robot",
+ "path": "graduation_projects_for_universities_and_institutes/01_line_following_robot",
+ "name": "Line-Following Mobile Robot",
+ "summary": "Two-wheel robot that follows a dark line with five reflectance sensors and a PD steering controller.",
+ "status": "bench-development",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Line-Following Mobile Robot",
+   "wifi": false
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "line_sensors",
+   "board": "main",
+   "name": "5-channel reflectance array",
+   "kind": "sensor",
+   "status": "proposed",
+   "part": "reflectance-array-5ch",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "OUT1 far left",
+     "pin": 5,
+     "dir": "in",
+     "type": "adc",
+     "symbol": "SENSOR_1_PIN",
+     "note": "ADC1_CH0, input-only pin"
+    },
+    {
+     "name": "OUT2 left",
+     "pin": 4,
+     "dir": "in",
+     "type": "adc",
+     "symbol": "SENSOR_2_PIN",
+     "note": "ADC1_CH3, input-only pin"
+    },
+    {
+     "name": "OUT3 centre",
+     "pin": 2,
+     "dir": "in",
+     "type": "adc",
+     "symbol": "SENSOR_3_PIN",
+     "note": "ADC1_CH6, input-only pin"
+    },
+    {
+     "name": "OUT4 right",
+     "pin": 6,
+     "dir": "in",
+     "type": "adc",
+     "symbol": "SENSOR_4_PIN",
+     "note": "ADC1_CH7, input-only pin"
+    },
+    {
+     "name": "OUT5 far right",
+     "pin": 7,
+     "dir": "in",
+     "type": "adc",
+     "symbol": "SENSOR_5_PIN",
+     "note": "ADC1_CH4"
+    },
+    {
+     "name": "VCC",
+     "pin": 13,
+     "rail": "3V3",
+     "note": "Sensor supply"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Sensor ground"
+    }
+   ],
+   "note": "Analog outputs, powered from 3.3 V so no output can exceed the GPIO limit. Proposed until the exact module is measured on the bench."
+  },
+  {
+   "id": "motor_driver",
+   "board": "main",
+   "name": "TB6612FNG dual motor driver",
+   "kind": "driver",
+   "status": "proposed",
+   "part": "tb6612fng",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "PWMA",
+     "pin": 3,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "LEFT_PWM_PIN",
+     "note": "Speed of the left motor"
+    },
+    {
+     "name": "AIN1",
+     "pin": 37,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "LEFT_IN1_PIN",
+     "note": "Left motor direction input 1"
+    },
+    {
+     "name": "AIN2",
+     "pin": 19,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "LEFT_IN2_PIN",
+     "note": "Left motor direction input 2"
+    },
+    {
+     "name": "STBY",
+     "pin": 8,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "DRIVER_STANDBY_PIN",
+     "note": "LOW puts both outputs to sleep; add a 10 kOhm pull-down so the driver sleeps during reset"
+    },
+    {
+     "name": "PWMB",
+     "pin": 15,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "RIGHT_PWM_PIN",
+     "note": "Speed of the right motor"
+    },
+    {
+     "name": "BIN1",
+     "pin": 38,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "RIGHT_IN1_PIN",
+     "note": "Right motor direction input 1"
+    },
+    {
+     "name": "BIN2",
+     "pin": 16,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "RIGHT_IN2_PIN",
+     "note": "Right motor direction input 2"
+    },
+    {
+     "name": "VCC",
+     "pin": 14,
+     "rail": "3V3",
+     "note": "Logic supply of the driver"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Common ground of board, driver and battery"
+    }
+   ],
+   "note": "Logic from 3.3 V, motors from the fused battery on VM. Proposed until speed, direction and standby are verified on the bench."
+  },
+  {
+   "id": "start_button",
+   "board": "main",
+   "name": "Start / stop push button",
+   "kind": "sensor",
+   "status": "confirmed",
+   "part": "push-button",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Leg 1",
+     "pin": 10,
+     "dir": "in",
+     "type": "gpio",
+     "symbol": "START_BUTTON_PIN",
+     "note": "Internal pull-up keeps the pin HIGH; pressing reads LOW"
+    },
+    {
+     "name": "Leg 2",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Pressing connects the GPIO to ground"
+    }
+   ]
+  },
+  {
+   "id": "status_led",
+   "board": "main",
+   "name": "Onboard LED",
+   "kind": "display",
+   "status": "confirmed",
+   "part": "nanokit-onboard-led",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "LED",
+     "pin": 17,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "STATUS_LED_PIN",
+     "note": "Shows the robot state without extra wiring"
+    }
+   ]
+  },
+  {
+   "id": "regulator",
+   "board": "main",
+   "name": "5 V step-down regulator",
+   "kind": "power",
+   "status": "proposed",
+   "part": "buck-regulator-5v",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "OUT+ 5 V",
+     "pin": 32,
+     "rail": "5V",
+     "note": "Runs the board; USB power is switched off automatically while it is present"
+    },
+    {
+     "name": "OUT-",
+     "pin": 31,
+     "rail": "GND",
+     "note": "Regulator ground"
+    }
+   ],
+   "note": "Feeds the board from the motor battery. Size it for at least 1 A and verify 5.0 V before connecting the board."
+  }
+ ]
+}

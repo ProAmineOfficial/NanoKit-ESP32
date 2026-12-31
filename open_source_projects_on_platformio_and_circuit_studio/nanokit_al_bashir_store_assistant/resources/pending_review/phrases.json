@@ -1,0 +1,143 @@
+{
+  "_credit": "© 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir",
+  "_about": "Sentences written for this delivery and NOT yet reviewed by the owner or by a native speaker of each language. The robot and the gateway use them so that every state has words, but they belong in resources/reviewed/ only after the owner has read and corrected them. Algerian Darija above all needs his ear.",
+  "review": "pending",
+  "languages": [
+    "ar-DZ",
+    "ar",
+    "fr",
+    "en"
+  ],
+  "robot": {
+    "welcome": {
+      "ar-DZ": "مرحبا بيك! أنا البشير، نعاونك في المحل.",
+      "ar": "أهلاً بك! أنا البشير، مساعد المتجر.",
+      "fr": "Bienvenue ! Je suis Al-Bashir, l’assistant du magasin.",
+      "en": "Welcome! I’m Al-Bashir, your store assistant."
+    },
+    "press-to-talk": {
+      "ar-DZ": "اضغط على الزر وتكلّم معايا.",
+      "ar": "اضغط على الزر ثم تحدّث.",
+      "fr": "Appuyez sur le bouton, puis parlez.",
+      "en": "Press the button, then speak."
+    },
+    "mic-muted": {
+      "ar-DZ": "الميكروفون مطفي. نقدر نجاوبك بالكتابة.",
+      "ar": "الميكروفون مغلق. يمكنني الإجابة كتابةً.",
+      "fr": "Le microphone est coupé. Je peux répondre par écrit.",
+      "en": "The microphone is off. I can answer in writing."
+    },
+    "offline": {
+      "ar-DZ": "ما نقدرش نوصل لقائمة المحل دروك. اسأل البائع من فضلك.",
+      "ar": "لا أستطيع الوصول إلى قائمة المتجر الآن. اسأل البائع من فضلك.",
+      "fr": "Je ne peux pas consulter la liste du magasin pour le moment. Demandez au vendeur, s’il vous plaît.",
+      "en": "I cannot reach the shop’s list right now. Please ask the staff."
+    },
+    "timeout": {
+      "ar-DZ": "ما سمعتش مليح. عاود من فضلك.",
+      "ar": "لم أسمع جيداً. أعد من فضلك.",
+      "fr": "Je n’ai pas bien entendu. Pouvez-vous répéter ?",
+      "en": "I did not catch that. Please try again."
+    },
+    "ask-staff": {
+      "ar-DZ": "هذي يجاوبك عليها البائع.",
+      "ar": "هذا سؤال يجيبك عنه البائع.",
+      "fr": "Le vendeur pourra vous répondre sur ce point.",
+      "en": "The staff can help you with that."
+    },
+    "place-stable": {
+      "ar-DZ": "حطّني على بلاصة مستوية من فضلك.",
+      "ar": "ضعني على سطح مستوٍ من فضلك.",
+      "fr": "Posez-moi sur une surface plane, s’il vous plaît.",
+      "en": "Please put me on a level surface."
+    },
+    "after-hours": {
+      "ar-DZ": "المحل مغلوق دروك. مرحبا بيك في وقت الخدمة.",
+      "ar": "المتجر مغلق الآن. أهلاً بك في أوقات العمل.",
+      "fr": "Le magasin est fermé. À bientôt pendant les heures d’ouverture.",
+      "en": "The shop is closed now. See you during opening hours."
+    }
+  },
+  "store": {
+    "quantity-private": {
+      "ar-DZ": "نقدر نقول لك إذا كان متوفّر ولا لا. الكمية يعطيهالك البائع.",
+      "ar": "أستطيع أن أخبرك إن كان متوفراً. الكمية يخبرك بها البائع.",
+      "fr": "Je peux vous dire si l’article est disponible. Pour la quantité, demandez au vendeur.",
+      "en": "I can tell you whether it is available. For the quantity, please ask the staff."
+    },
+    "budget-list": {
+      "ar-DZ": "تحت {limit}، عندنا: {items}.",
+      "ar": "بأقل من {limit} لدينا: {items}.",
+      "fr": "À moins de {limit}, nous avons : {items}.",
+      "en": "Under {limit}, we have: {items}."
+    },
+    "budget-none": {
+      "ar-DZ": "ما لقيتش حاجة متوفّرة تحت {limit}.",
+      "ar": "لا يوجد منتج متوفر بأقل من {limit}.",
+      "fr": "Aucun article disponible à moins de {limit}.",
+      "en": "Nothing available under {limit}."
+    },
+    "list-all": {
+      "ar-DZ": "عندنا: {items}.",
+      "ar": "لدينا: {items}.",
+      "fr": "Nous avons : {items}.",
+      "en": "We have: {items}."
+    },
+    "list-empty": {
+      "ar-DZ": "القائمة فارغة دروك. اسأل البائع من فضلك.",
+      "ar": "القائمة فارغة الآن. اسأل البائع من فضلك.",
+      "fr": "La liste est vide pour le moment. Demandez au vendeur, s’il vous plaît.",
+      "en": "The list is empty right now. Please ask the staff."
+    },
+    "several-match": {
+      "ar-DZ": "لقيت أكثر من منتج: {items}. واش من واحد؟",
+      "ar": "وجدت أكثر من منتج: {items}. أيّها تقصد؟",
+      "fr": "J’ai trouvé plusieurs articles : {items}. Lequel ?",
+      "en": "I found several items: {items}. Which one?"
+    },
+    "price-of": {
+      "ar-DZ": "{name} بـ {price}.",
+      "ar": "سعر {name} هو {price}.",
+      "fr": "{name} coûte {price}.",
+      "en": "{name} costs {price}."
+    },
+    "thanks": {
+      "ar-DZ": "بلا مزيّة! مرحبا بيك.",
+      "ar": "على الرحب والسعة.",
+      "fr": "Avec plaisir !",
+      "en": "You’re welcome!"
+    },
+    "fallback": {
+      "ar-DZ": "نقدر نعاونك تلقى منتج في المحل. قول لي اسمه.",
+      "ar": "أستطيع مساعدتك في العثور على منتج في المتجر. ما اسمه؟",
+      "fr": "Je peux vous aider à trouver un article du magasin. Quel est son nom ?",
+      "en": "I can help you find an item in this shop. What is it called?"
+    },
+    "stale-note": {
+      "ar-DZ": "تأكّد من البائع من فضلك، القائمة عندي قديمة شوية.",
+      "ar": "يُرجى التأكد من البائع، فالقائمة لديّ ليست حديثة.",
+      "fr": "Merci de confirmer avec le vendeur : ma liste n’est pas récente.",
+      "en": "Please confirm with the staff: my list is not recent."
+    }
+  },
+  "owner_notice": {
+    "warm": {
+      "ar-DZ": "حرارة الهواء قرب الروبوت بقات مرتفعة مدّة. من فضلك تأكّد. هذا ماشي كاشف حريق.",
+      "ar": "بقيت حرارة الهواء قرب الروبوت مرتفعة مدّة. يرجى التحقق. هذا ليس كاشف حريق.",
+      "fr": "La température de l’air près du robot est restée élevée. Veuillez vérifier. Ceci n’est pas un détecteur d’incendie.",
+      "en": "The air temperature near the robot stayed high. Please check. This is not a fire detector."
+    },
+    "after-hours-motion": {
+      "ar-DZ": "كاين حركة قدّام الروبوت بعد الإغلاق. من فضلك تأكّد.",
+      "ar": "رُصدت حركة أمام الروبوت بعد الإغلاق. يرجى التحقق.",
+      "fr": "Un mouvement a été détecté devant le robot après la fermeture. Veuillez vérifier.",
+      "en": "Movement was detected in front of the robot after closing. Please check."
+    },
+    "catalog-stale": {
+      "ar-DZ": "قائمة المحل ما تجدّدتش من {days} يوم.",
+      "ar": "لم تُحدَّث قائمة المتجر منذ {days} يوماً.",
+      "fr": "La liste du magasin n’a pas été mise à jour depuis {days} jours.",
+      "en": "The shop’s list has not been updated for {days} days."
+    }
+  }
+}

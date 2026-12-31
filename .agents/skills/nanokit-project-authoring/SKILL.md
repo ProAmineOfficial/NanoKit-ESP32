@@ -54,9 +54,32 @@ Circuit Studio shows the source of a project beside its circuit and explains its
 5. Do not add a breakpoint, step or watch control: they need a JTAG probe and PlatformIO (`docs/software/hardware-debugging.md`). Do not make the panel connect, upload, reset or send anything. Flight scenarios are offline explanations.
 6. An edition of an existing project copies nothing: `hardware_from: <folder>` in its manifest, `sources: <folder>` on each firmware target, and a `platformio.ini` whose `[platformio]` directory options point at the original sources with the same environment. It reuses the trace file of the project it builds on.
 
-## 6. Check and report
+## 6. Parts, designs and the Circuit Studio release
 
-1. `python tools/genius/generate.py`, `python tools/update_repository_index.py`, `python tools/web_control.py`, `python tools/academic_package.py --check`, `python tools/source_index.py --check`, `python -m pytest tools/genius/tests tools/tests -q`.
+Circuit Studio shows what each part looks like, lets a visitor draw a design of their own, and is published as one release per commit (specification, section 14).
+
+1. Give every component its shared part: `part: <id>` from `registry/parts.yaml`, with `quantity:` when a card stands for several of the same and `also:` for small extra parts such as a series resistor. Write `part: none` only when no picture is to be claimed, with a comment that says why.
+2. A kind of part that is not in the library yet gets one entry in `registry/parts.yaml` (terminals, usual supply, cautions) and one model function in `tools/parts3d/models.py`, drawn from simple shapes. Do not copy a product picture or a manufacturer's file, and do not call a typical drawing the model of a product: `fidelity` stays `illustrative` unless the dimensions come from a datasheet you name. A part on the board itself is `representation: onboard`.
+3. Run `python tools/parts_library.py` (it needs numpy and Pillow). It writes `docs/circuit-studio/parts.json`, the models, the still pictures and `parts-coverage.md`; `--check` fails when they are older than their sources.
+4. `python tools/genius/generate.py` also writes `.genius/design.json` for every project: the wiring as data, which Circuit Studio copies when a visitor makes an editable copy. Do not edit it.
+5. Do not give Circuit Studio an account, a server, a key or a write to GitHub. Official projects stay read-only there; a design is never offered the firmware of an official project; the preview, the editor and the six controls of Guided Debug must not reach a board.
+6. A change to the scripts, styles or data of `docs/circuit-studio/` is deployed as one release: `python tools/site_release.py local --out <folder>` builds the site as the deploy workflow does, for a browser check.
+
+## 7. A project with a program beside the board, and with words
+
+The first such project is `open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant` (a robot, a gateway for a shop's computer, sentences in four languages). Follow it:
+
+- **The line between the programs is the design.** The firmware knows its sensors and its state. The companion program knows the data. What crosses to the board is a named cue from a fixed list, checked on the board; never text, an angle or a pin. A repository test compares the list on both sides.
+- **Decisions in headers without pin access**, tested on a computer; `main.cpp` only connects parts to decisions. Parts that move or make sound stay off behind a build switch until the supply was measured.
+- **A reading that is missing stays "unknown"** through the firmware, the API and the page. It never becomes 0. A commanded value is never shown as a measured one.
+- **Real data stays out of the repository**: a list, notices, a password hash and any key live in a data folder on the user's computer. The repository holds invented demonstration data and an example settings file whose secrets are empty. No key in firmware, in Web Control or in a test.
+- **Words are data with an owner.** Sentences the owner reviewed are in `resources/reviewed/`; sentences written for a delivery are in `resources/pending_review/` and say so. Tests compare the reviewed sentences word for word wherever they are used, and search every public sentence for claims the sensors cannot support (a cause, a person, an emergency).
+- **A service that costs money or sends data away is off by default**, needs every setting filled in by the owner, and is reported as "written, not run" until it was run with his key.
+- `tools/tests/test_al_bashir.py` is the pattern for the cross-checks of such a project, and it runs the project's own test suites so that the repository checks cover them.
+
+## 8. Check and report
+
+1. `python tools/genius/generate.py`, `python tools/update_repository_index.py`, `python tools/web_control.py`, `python tools/academic_package.py --check`, `python tools/source_index.py --check`, `python tools/parts_library.py --check`, `python -m pytest tools/genius/tests tools/tests -q`.
 2. `pio run` for every affected project, and `pio run -t buildfs` when it has `web_control/`. Explain the two uploads: `pio run -t upload` and `pio run -t uploadfs`.
 3. Report each item as confirmed, proposed, blocked, untested or verified. A browser check is not a hardware test, a compile outside PlatformIO is not a PlatformIO build, and a guided scenario is not an experiment.
 4. When a rule changes, update `PROJECT_SPECIFICATION.md`, the area standards, `AGENTS.md`, `CLAUDE.md` and both copies of this skill (`.agents/skills/` and `.claude/skills/`) in the same task. Do not claim skill updates that were not made.
