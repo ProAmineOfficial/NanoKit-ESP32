@@ -4,7 +4,7 @@
 /* Code panel, Guided Debug and Live Trace of Circuit Studio (code-debug.js).
    Every class is prefixed with cd- and the colours come from the variables of studio.css. */
 
-.cs-split { --cd-height: clamp(440px, calc(100vh - 262px), 860px); display: grid; grid-template-columns: minmax(0, 1fr); }
+.cs-split { --cd-height: min(var(--cs-stage-max, calc(100vh - 262px)), 860px); display: grid; grid-template-columns: minmax(0, 1fr); }
 .cs-split.cd-open { grid-template-columns: minmax(0, var(--cd-share, 50%)) 14px minmax(0, 1fr); }
 .cs-split.cd-open .cs-stage { max-height: var(--cd-height); }
 .cd-root[hidden], .cd-grip[hidden], .cd-root [hidden] { display: none !important; }

@@ -1,0 +1,174 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "graduation/05_cnc_xy_plotter",
+ "path": "graduation_projects_for_universities_and_institutes/05_cnc_xy_plotter",
+ "name": "Two-Axis CNC Pen Plotter",
+ "summary": "XY plotter that reads a small G-code subset from the Serial Monitor, homes on two end switches and draws straight segments with a pen lifted by a servo.",
+ "status": "bench-development",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Two-Axis CNC Pen Plotter",
+   "wifi": false
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "x_driver",
+   "board": "main",
+   "name": "X stepper driver (STEP/DIR)",
+   "kind": "driver",
+   "status": "proposed",
+   "part": "stepper-driver-step-dir",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "STEP",
+     "pin": 37,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "X_STEP_PIN",
+     "note": "One pulse moves the X axis one microstep"
+    },
+    {
+     "name": "DIR",
+     "pin": 3,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "X_DIR_PIN",
+     "note": "Level selects the X direction"
+    },
+    {
+     "name": "ENABLE",
+     "pin": 8,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "DRIVERS_ENABLE_PIN",
+     "note": "Shared by both drivers, LOW = motors powered; a 10 kOhm pull-up to 3.3 V keeps them off during reset"
+    },
+    {
+     "name": "VDD",
+     "pin": 13,
+     "rail": "3V3",
+     "note": "Logic supply"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Logic ground joined with the motor supply ground"
+    }
+   ],
+   "note": "A4988-class driver: logic from 3.3 V, motor from the fused 12 V supply. Set its current limit before connecting the motor. Proposed until bench-verified."
+  },
+  {
+   "id": "y_driver",
+   "board": "main",
+   "name": "Y stepper driver (STEP/DIR)",
+   "kind": "driver",
+   "status": "proposed",
+   "part": "stepper-driver-step-dir",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "STEP",
+     "pin": 19,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "Y_STEP_PIN",
+     "note": "One pulse moves the Y axis one microstep"
+    },
+    {
+     "name": "DIR",
+     "pin": 15,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "Y_DIR_PIN",
+     "note": "Level selects the Y direction"
+    },
+    {
+     "name": "VDD",
+     "pin": 14,
+     "rail": "3V3",
+     "note": "Logic supply"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Logic ground joined with the motor supply ground"
+    }
+   ],
+   "note": "Same type and setting as the X driver; its ENABLE input is wired to Pin 8 / GPIO13 together with the X driver."
+  },
+  {
+   "id": "pen_servo",
+   "board": "main",
+   "name": "Pen-lift servo",
+   "kind": "actuator",
+   "status": "proposed",
+   "part": "micro-servo",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Signal",
+     "pin": 20,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "PEN_SERVO_PIN",
+     "note": "50 Hz pulse; one angle lifts the pen, one lowers it"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Servo ground joins the common ground"
+    }
+   ],
+   "note": "Fed from a 5 V regulator, never from a GPIO. Proposed until its two pen angles are set on the machine."
+  },
+  {
+   "id": "end_switches",
+   "board": "main",
+   "name": "X and Y end switches",
+   "kind": "sensor",
+   "status": "proposed",
+   "part": "limit-switch",
+   "quantity": 2,
+   "terminals": [
+    {
+     "name": "X min",
+     "pin": 7,
+     "dir": "in",
+     "type": "gpio",
+     "symbol": "X_MIN_PIN",
+     "note": "Internal pull-up; LOW while the switch is closed, HIGH when pressed"
+    },
+    {
+     "name": "Y min",
+     "pin": 10,
+     "dir": "in",
+     "type": "gpio",
+     "symbol": "Y_MIN_PIN",
+     "note": "Internal pull-up; LOW while the switch is closed, HIGH when pressed"
+    },
+    {
+     "name": "Common",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Both switches return to ground"
+    }
+   ],
+   "note": "Normally-closed contacts to ground: a broken wire reads like a pressed switch, which is the safe side."
+  }
+ ]
+}

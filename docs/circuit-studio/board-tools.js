@@ -26,7 +26,10 @@ const USB_BRIDGES = [
 const ROM_BAUD = 115200;                    // speed the ESP32 bootloader starts at
 const UPLOAD_BAUD = 921600;                 // upload_speed of every project in the repository
 const MONITOR_BAUD = 115200;                // monitor_speed of every project in the repository
-const FIRMWARE_ROOT = new URL("../firmware/", import.meta.url);
+// The firmware lives beside the releases of the page (release.js): one folder per site, with the commit it was
+// built from in its list. Every file is compared with its published checksum before it is written to a board.
+const release = window.nanokitRelease;
+const FIRMWARE_ROOT = new URL(release ? release.site("../firmware/") : "../firmware/", document.baseURI);
 const ESPTOOL = new URL("vendor/esptool-js/bundle.js", import.meta.url);
 const DRIVER_GUIDE = "https://github.com/ProAmineOfficial/NanoKit-ESP32/blob/main/docs/hardware/usb-driver.md";
 const DRIVER_DOWNLOAD = "https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers";
@@ -173,8 +176,18 @@ async function loadIndex() {
   refresh();
 }
 
+// True when the firmware on the site was built from the same commit as this page. A local copy has no release
+// and cannot tell; it offers what its firmware folder holds.
+function firmwareFits() {
+  if (!release || !release.published || !state.index || !state.index.commit) return true;
+  return String(state.index.commit).startsWith(release.id);
+}
+
 function chooseTargets() {
-  const path = state.project && state.project.path;
+  // A design the visitor made or changed has no published build. It is never matched with the firmware of the
+  // project it was copied from: uploading that would put a program on the board that does not fit the wiring shown.
+  const official = state.project && state.project.kind !== "local";
+  const path = official && firmwareFits() ? state.project.path : null;
   const all = (state.index && state.index.targets) || [];
   // A project with several boards keeps one PlatformIO folder per board below the project folder.
   state.targets = path ? all.filter((item) => item.target === path || item.target.startsWith(`${path}/`)) : [];
@@ -693,6 +706,11 @@ function paintUpload() {
   if (state.index === undefined) ui.uploadIntro.textContent = "Looking for the firmware of this project.";
   else if (!state.index) {
     ui.uploadIntro.textContent = "This copy of Circuit Studio has no firmware files. The published site receives them from GitHub Actions; on a PC, build the project with PlatformIO and run tools/firmware_bundle.py.";
+  } else if (state.project && state.project.kind === "local") {
+    ui.uploadIntro.textContent = `${state.project.name} is your own design. No firmware was built for it, so there is nothing to upload from this page, and the program of the project it may have been copied from is not offered: it would not fit this wiring. Export the design for PlatformIO & Circuit Studio and build it on a computer.`;
+  } else if (!firmwareFits()) {
+    ui.uploadIntro.textContent = "The firmware on the site was built from another version than this page, so it is not offered. Reload the page to get the matching version.";
+    if (release && !state.asked) { state.asked = true; release.recover(); }
   } else if (!target) {
     ui.uploadIntro.textContent = state.project
       ? `${state.project.name} has no published firmware. Its last build on GitHub may have failed; the project folder still builds with PlatformIO on a PC.`
@@ -788,6 +806,11 @@ function refresh() {
   if (!ui.dock) return;
   const supported = "serial" in navigator;
   const upload = state.busy === "upload";
+  // The page never reloads itself for a newer release while the board is being programmed or read.
+  if (release) {
+    if (state.busy || state.monitor.open) release.hold("board", upload ? "An upload is running." : "The Serial monitor is reading the board.");
+    else release.release("board");
+  }
   paintDock();
   for (const name of ["connect", "upload", "monitor", "help"]) {
     const open = state.sheet === name;
@@ -811,7 +834,7 @@ function refresh() {
 function followProject(detail) {
   if (!detail || !detail.path) return;
   const changed = !state.project || state.project.path !== detail.path;
-  state.project = { path: detail.path, name: detail.name };
+  state.project = { path: detail.path, name: detail.name, kind: detail.kind || "official" };
   state.view = detail.view || null;
   if (changed) {
     state.upload.parts = [];

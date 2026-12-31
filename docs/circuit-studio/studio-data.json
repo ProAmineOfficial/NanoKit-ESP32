@@ -1,4 +1,39 @@
 {
+ "schema": 2,
+ "categories": [
+  {
+   "id": "example",
+   "title": "Examples on PlatformIO & Circuit Studio",
+   "folder": "examples_on_platformio_and_circuit_studio",
+   "former_folders": [
+    "examples_on_platformio"
+   ]
+  },
+  {
+   "id": "application",
+   "title": "Applications on PlatformIO & Circuit Studio",
+   "folder": "applications_on_platformio_and_circuit_studio",
+   "former_folders": [
+    "applications_on_platformio"
+   ]
+  },
+  {
+   "id": "open_source",
+   "title": "Open Source Projects on PlatformIO & Circuit Studio",
+   "folder": "open_source_projects_on_platformio_and_circuit_studio",
+   "former_folders": [
+    "open_source_projects"
+   ]
+  },
+  {
+   "id": "graduation",
+   "title": "Graduation Projects for Universities and Institutes",
+   "folder": "graduation_projects_for_universities_and_institutes",
+   "former_folders": [
+    "graduation_projects"
+   ]
+  }
+ ],
  "board": {
   "name": "NanoKit Integrated ESP32",
   "revision": "V2020 SMD/THT",
@@ -533,247 +568,1130 @@
  },
  "projects": [
   {
+   "id": "example/analog_input_potentiometer",
    "path": "examples_on_platformio_and_circuit_studio/analog_input_potentiometer",
    "name": "Analog Input Potentiometer",
    "category": "example",
    "status": "complete",
    "summary": "Reads a potentiometer with ADC1 (16-sample average, calibrated millivolts) and shows the value as a text bar and as onboard LED brightness.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 2
+   "components": 2,
+   "parts": [
+    {
+     "component": "potentiometer",
+     "node": "main",
+     "part": "potentiometer-10k"
+    },
+    {
+     "component": "builtin_led",
+     "node": "main",
+     "part": "nanokit-onboard-led"
+    }
+   ]
   },
   {
+   "id": "example/camera_tracking",
    "path": "examples_on_platformio_and_circuit_studio/camera_tracking",
    "name": "Camera Tracking",
    "category": "example",
    "status": "complete",
    "summary": "Moves a pan/tilt servo pair toward target coordinates received over Serial from a vision process.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 2
+   "components": 2,
+   "parts": [
+    {
+     "component": "pan_servo",
+     "node": "main",
+     "part": "micro-servo"
+    },
+    {
+     "component": "tilt_servo",
+     "node": "main",
+     "part": "micro-servo"
+    }
+   ]
   },
   {
+   "id": "example/deep_sleep_wakeup",
    "path": "examples_on_platformio_and_circuit_studio/deep_sleep_wakeup",
    "name": "Deep Sleep Wakeup",
    "category": "example",
    "status": "complete",
    "summary": "Puts the ESP32 into deep sleep, wakes it with a 10 s timer or a push button on an RTC GPIO, and keeps a boot counter alive in RTC memory.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 2
+   "components": 2,
+   "parts": [
+    {
+     "component": "wake_button",
+     "node": "main",
+     "part": "push-button",
+     "also": [
+      "resistor"
+     ]
+    },
+    {
+     "component": "builtin_led",
+     "node": "main",
+     "part": "nanokit-onboard-led"
+    }
+   ]
   },
   {
+   "id": "example/digital_input_output",
    "path": "examples_on_platformio_and_circuit_studio/digital_input_output",
    "name": "Digital Input Output",
    "category": "example",
    "status": "complete",
    "summary": "Reads a push button with the internal pull-up, debounces it without delay(), and toggles an LED on each press.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 3
+   "components": 3,
+   "parts": [
+    {
+     "component": "button",
+     "node": "main",
+     "part": "push-button"
+    },
+    {
+     "component": "led",
+     "node": "main",
+     "part": "led-5mm",
+     "also": [
+      "resistor"
+     ]
+    },
+    {
+     "component": "builtin_led",
+     "node": "main",
+     "part": "nanokit-onboard-led"
+    }
+   ]
   },
   {
+   "id": "example/dual_core_tasks",
    "path": "examples_on_platformio_and_circuit_studio/dual_core_tasks",
    "name": "Dual Core Tasks",
    "category": "example",
    "status": "complete",
    "summary": "Runs one FreeRTOS blink task pinned to each ESP32 core and reports free heap and task stack usage from loop().",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 2
+   "components": 2,
+   "parts": [
+    {
+     "component": "led_core0",
+     "node": "main",
+     "part": "led-5mm",
+     "also": [
+      "resistor"
+     ]
+    },
+    {
+     "component": "builtin_led",
+     "node": "main",
+     "part": "nanokit-onboard-led"
+    }
+   ]
   },
   {
+   "id": "example/hall_sensor",
    "path": "examples_on_platformio_and_circuit_studio/hall_sensor",
    "name": "Hall Sensor",
    "category": "example",
    "status": "complete",
    "summary": "Reads the Hall-effect sensor built into the ESP32 chip, averages the noisy value, and lights the onboard LED when a magnet comes near the module.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 2
+   "components": 2,
+   "parts": [
+    {
+     "component": "hall_sensor",
+     "node": "main",
+     "part": "esp32-hall-sensor"
+    },
+    {
+     "component": "builtin_led",
+     "node": "main",
+     "part": "nanokit-onboard-led"
+    }
+   ]
   },
   {
+   "id": "example/i2c_scanner",
    "path": "examples_on_platformio_and_circuit_studio/i2c_scanner",
    "name": "I2C Scanner",
    "category": "example",
    "status": "complete",
    "summary": "Scans the NanoKit I2C0 bus every 5 s, prints every responding 7-bit address with a hint of the usual chip, and explains what to check when nothing answers.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 1
+   "components": 1,
+   "parts": [
+    {
+     "component": "i2c_module",
+     "node": "main",
+     "part": "i2c-module-generic"
+    }
+   ]
   },
   {
+   "id": "example/interrupts_and_timers",
    "path": "examples_on_platformio_and_circuit_studio/interrupts_and_timers",
    "name": "Interrupts and Timers",
    "category": "example",
    "status": "complete",
    "summary": "Blinks an LED from a hardware timer alarm and changes the blink period from a debounced GPIO interrupt, with all work done in loop() behind flags.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 2
+   "components": 2,
+   "parts": [
+    {
+     "component": "button",
+     "node": "main",
+     "part": "push-button"
+    },
+    {
+     "component": "led",
+     "node": "main",
+     "part": "led-5mm",
+     "also": [
+      "resistor"
+     ]
+    }
+   ]
   },
   {
+   "id": "example/preferences_flash_storage",
    "path": "examples_on_platformio_and_circuit_studio/preferences_flash_storage",
    "name": "Preferences Flash Storage",
    "category": "example",
    "status": "complete",
    "summary": "Stores a boot counter and the LED state in NVS flash with the Preferences library, so both survive reset and power loss; a button toggles and saves the LED.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 2
+   "components": 2,
+   "parts": [
+    {
+     "component": "button",
+     "node": "main",
+     "part": "push-button"
+    },
+    {
+     "component": "builtin_led",
+     "node": "main",
+     "part": "nanokit-onboard-led"
+    }
+   ]
   },
   {
+   "id": "example/pwm_led_fade",
    "path": "examples_on_platformio_and_circuit_studio/pwm_led_fade",
    "name": "PWM LED Fade",
    "category": "example",
    "status": "complete",
    "summary": "Fades an LED up and down with the ESP32 LEDC peripheral at 5 kHz / 8 bits, scheduled with millis() and corrected for perceived brightness.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 2
+   "components": 2,
+   "parts": [
+    {
+     "component": "led",
+     "node": "main",
+     "part": "led-5mm",
+     "also": [
+      "resistor"
+     ]
+    },
+    {
+     "component": "builtin_led",
+     "node": "main",
+     "part": "nanokit-onboard-led"
+    }
+   ]
   },
   {
+   "id": "example/stepper_motor_control",
    "path": "examples_on_platformio_and_circuit_studio/stepper_motor_control",
    "name": "Stepper Motor Control",
    "category": "example",
    "status": "complete",
    "summary": "Drives a 28BYJ-48 geared stepper through a ULN2003 driver with half-step sequencing and Serial commands.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 2
+   "components": 2,
+   "parts": [
+    {
+     "component": "uln2003",
+     "node": "main",
+     "part": "uln2003-driver-board"
+    },
+    {
+     "component": "stepper",
+     "node": "main",
+     "part": "stepper-28byj-48"
+    }
+   ]
   },
   {
+   "id": "example/touch_sensor",
    "path": "examples_on_platformio_and_circuit_studio/touch_sensor",
    "name": "Touch Sensor",
    "category": "example",
    "status": "complete",
    "summary": "Reads the ESP32 built-in capacitive touch channel T0 through a bare wire, calibrates a baseline at start-up, and lights an LED while the pad is touched.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 2
+   "components": 2,
+   "parts": [
+    {
+     "component": "touch_pad",
+     "node": "main",
+     "part": "touch-pad-foil"
+    },
+    {
+     "component": "led",
+     "node": "main",
+     "part": "led-5mm",
+     "also": [
+      "resistor"
+     ]
+    }
+   ]
   },
   {
+   "id": "example/ultrasonic_distance",
    "path": "examples_on_platformio_and_circuit_studio/ultrasonic_distance",
    "name": "Ultrasonic Distance",
    "category": "example",
    "status": "complete",
    "summary": "Measures distance with an HC-SR04-style ultrasonic sensor and prints median-filtered centimeters.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 1
+   "components": 1,
+   "parts": [
+    {
+     "component": "hcsr04",
+     "node": "main",
+     "part": "hc-sr04"
+    }
+   ]
   },
   {
+   "id": "application/face_rotation_tracking_camera",
    "path": "applications_on_platformio_and_circuit_studio/face_rotation_tracking_camera",
    "name": "Face Rotation Tracking Camera",
    "category": "application",
    "status": "complete",
    "summary": "Rotates a camera on a pan/tilt mount toward a detected face reported by a companion vision process.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 3
+   "components": 3,
+   "parts": [
+    {
+     "component": "pan_servo",
+     "node": "esp32",
+     "part": "micro-servo"
+    },
+    {
+     "component": "tilt_servo",
+     "node": "esp32",
+     "part": "micro-servo"
+    },
+    {
+     "component": "builtin_led",
+     "node": "esp32",
+     "part": "nanokit-onboard-led"
+    }
+   ]
   },
   {
+   "id": "application/smart_home_touch_control",
    "path": "applications_on_platformio_and_circuit_studio/smart_home_touch_control",
    "name": "Smart Home Touch and Web Control",
    "category": "application",
    "status": "bench-development",
    "summary": "Switches four 220 V loads (oven, lamp, TV, air conditioner) from four touch pads and from a web page served by the board.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir and Abdel Azim Anwar",
-   "components": 3
+   "components": 3,
+   "parts": [
+    {
+     "component": "touch_pads",
+     "node": "main",
+     "part": "touch-pad-coin",
+     "quantity": 4
+    },
+    {
+     "component": "relay_module",
+     "node": "main",
+     "part": "relay-module-4ch-hw280"
+    },
+    {
+     "component": "builtin_led",
+     "node": "main",
+     "part": "nanokit-onboard-led"
+    }
+   ]
   },
   {
+   "id": "open_source/nanokit_al_bashir_store_assistant",
+   "path": "open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant",
+   "name": "Al-Bashir Store Assistant Robot",
+   "category": "open_source",
+   "status": "bench-development",
+   "summary": "Countertop store assistant with a fixed base and one moving head that greets, answers from the shop's own catalog through a local gateway, and watches its own base for tilt and vibration.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 12,
+   "parts": [
+    {
+     "component": "pan_servo",
+     "node": "main",
+     "part": "micro-servo"
+    },
+    {
+     "component": "face",
+     "node": "main",
+     "part": "oled-ssd1306-128x64"
+    },
+    {
+     "component": "status_led",
+     "node": "main",
+     "part": "rgb-led",
+     "also": [
+      "resistor"
+     ]
+    },
+    {
+     "component": "range",
+     "node": "main",
+     "part": "hc-sr04",
+     "also": [
+      "voltage-divider-1k-2k"
+     ]
+    },
+    {
+     "component": "imu",
+     "node": "main",
+     "part": "mpu6050"
+    },
+    {
+     "component": "climate",
+     "node": "main",
+     "part": "dht22",
+     "also": [
+      "resistor"
+     ]
+    },
+    {
+     "component": "microphone",
+     "node": "main",
+     "part": "inmp441"
+    },
+    {
+     "component": "amplifier",
+     "node": "main",
+     "part": "max98357a",
+     "also": [
+      "speaker-small"
+     ]
+    },
+    {
+     "component": "talk_button",
+     "node": "main",
+     "part": "push-button",
+     "also": [
+      "resistor"
+     ]
+    },
+    {
+     "component": "mute_switch",
+     "node": "main",
+     "part": "slide-switch",
+     "also": [
+      "resistor"
+     ]
+    },
+    {
+     "component": "heartbeat",
+     "node": "main",
+     "part": "nanokit-onboard-led"
+    },
+    {
+     "component": "supply",
+     "node": "main",
+     "part": "buck-regulator-5v"
+    }
+   ]
+  },
+  {
+   "id": "open_source/nanokit_drone_4x_quadcopter",
    "path": "open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter",
    "name": "NanoKit Drone 4X",
    "category": "open_source",
    "status": "bench-development",
    "summary": "Safety-first Quad-X flight controller with a browser Flight Deck and an isolated camera/audio payload node.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 21
+   "components": 21,
+   "parts": [
+    {
+     "component": "esc",
+     "node": "flight",
+     "part": "esc-4in1"
+    },
+    {
+     "component": "battery",
+     "node": "flight",
+     "part": "lipo-battery",
+     "also": [
+      "power-distribution-board"
+     ]
+    },
+    {
+     "component": "bec",
+     "node": "flight",
+     "part": "bec-5v"
+    },
+    {
+     "component": "icm20948",
+     "node": "flight",
+     "part": "icm-20948"
+    },
+    {
+     "component": "dps310",
+     "node": "flight",
+     "part": "dps310"
+    },
+    {
+     "component": "bme280",
+     "node": "flight",
+     "part": "bme280"
+    },
+    {
+     "component": "tca9548a",
+     "node": "flight",
+     "part": "tca9548a"
+    },
+    {
+     "component": "vl53_ring",
+     "node": "flight",
+     "part": "vl53l1x",
+     "quantity": 6
+    },
+    {
+     "component": "ina226",
+     "node": "flight",
+     "part": "ina226"
+    },
+    {
+     "component": "at24c256",
+     "node": "flight",
+     "part": "at24c256"
+    },
+    {
+     "component": "gnss_m9n",
+     "node": "flight",
+     "part": "gnss-ublox-m9n"
+    },
+    {
+     "component": "pmw3901",
+     "node": "flight",
+     "part": "pmw3901"
+    },
+    {
+     "component": "hcsr04",
+     "node": "flight",
+     "part": "hc-sr04"
+    },
+    {
+     "component": "status_led",
+     "node": "flight",
+     "part": null
+    },
+    {
+     "component": "buzzer",
+     "node": "flight",
+     "part": "buzzer"
+    },
+    {
+     "component": "ov2640",
+     "node": "camera",
+     "part": "ov2640-camera"
+    },
+    {
+     "component": "microsd",
+     "node": "camera",
+     "part": "microsd-spi"
+    },
+    {
+     "component": "inmp441",
+     "node": "camera",
+     "part": "inmp441"
+    },
+    {
+     "component": "max98357a",
+     "node": "camera",
+     "part": "max98357a"
+    },
+    {
+     "component": "camera_servo",
+     "node": "camera",
+     "part": "micro-servo"
+    },
+    {
+     "component": "bh1750",
+     "node": "camera",
+     "part": "bh1750"
+    }
+   ]
   },
   {
+   "id": "graduation/01_line_following_robot",
    "path": "graduation_projects_for_universities_and_institutes/01_line_following_robot",
    "name": "Line-Following Mobile Robot",
    "category": "graduation",
    "status": "bench-development",
    "summary": "Two-wheel robot that follows a dark line with five reflectance sensors and a PD steering controller.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 5
+   "components": 5,
+   "parts": [
+    {
+     "component": "line_sensors",
+     "node": "main",
+     "part": "reflectance-array-5ch"
+    },
+    {
+     "component": "motor_driver",
+     "node": "main",
+     "part": "tb6612fng"
+    },
+    {
+     "component": "start_button",
+     "node": "main",
+     "part": "push-button"
+    },
+    {
+     "component": "status_led",
+     "node": "main",
+     "part": "nanokit-onboard-led"
+    },
+    {
+     "component": "regulator",
+     "node": "main",
+     "part": "buck-regulator-5v"
+    }
+   ]
   },
   {
+   "id": "graduation/02_obstacle_avoidance_robot",
    "path": "graduation_projects_for_universities_and_institutes/02_obstacle_avoidance_robot",
    "name": "Ultrasonic Obstacle-Avoidance Robot",
    "category": "graduation",
    "status": "bench-development",
    "summary": "Two-wheel robot that stops in front of an obstacle, scans left and right with a servo-mounted ultrasonic sensor and turns to the clearer side.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 6
+   "components": 6,
+   "parts": [
+    {
+     "component": "ultrasonic",
+     "node": "main",
+     "part": "hc-sr04"
+    },
+    {
+     "component": "scan_servo",
+     "node": "main",
+     "part": "micro-servo"
+    },
+    {
+     "component": "motor_driver",
+     "node": "main",
+     "part": "tb6612fng"
+    },
+    {
+     "component": "start_button",
+     "node": "main",
+     "part": "push-button"
+    },
+    {
+     "component": "status_led",
+     "node": "main",
+     "part": "nanokit-onboard-led"
+    },
+    {
+     "component": "regulator",
+     "node": "main",
+     "part": "buck-regulator-5v"
+    }
+   ]
   },
   {
+   "id": "graduation/03_vision_lane_following_robot",
    "path": "graduation_projects_for_universities_and_institutes/03_vision_lane_following_robot",
    "name": "Camera-Based Lane-Following Robot",
    "category": "graduation",
    "status": "bench-development",
    "summary": "A camera node finds the lane centre and sends it over a serial link; NanoKit steers the two-wheel robot and stops when the lane is uncertain.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 5
+   "components": 5,
+   "parts": [
+    {
+     "component": "vision_node",
+     "node": "main",
+     "part": "esp32-cam"
+    },
+    {
+     "component": "motor_driver",
+     "node": "main",
+     "part": "tb6612fng"
+    },
+    {
+     "component": "start_button",
+     "node": "main",
+     "part": "push-button"
+    },
+    {
+     "component": "status_led",
+     "node": "main",
+     "part": "nanokit-onboard-led"
+    },
+    {
+     "component": "regulator",
+     "node": "main",
+     "part": "buck-regulator-5v"
+    }
+   ]
   },
   {
+   "id": "graduation/04_maze_mapping_robot",
    "path": "graduation_projects_for_universities_and_institutes/04_maze_mapping_robot",
    "name": "Maze-Mapping and Navigation Robot",
    "category": "graduation",
    "status": "bench-development",
    "summary": "Two-wheel robot that explores a grid maze cell by cell, records the walls it sees and plans its route with a flood-fill search.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 6
+   "components": 6,
+   "parts": [
+    {
+     "component": "encoders",
+     "node": "main",
+     "part": "wheel-encoder-quadrature",
+     "quantity": 2
+    },
+    {
+     "component": "sonars",
+     "node": "main",
+     "part": "hc-sr04",
+     "quantity": 3
+    },
+    {
+     "component": "motor_driver",
+     "node": "main",
+     "part": "tb6612fng"
+    },
+    {
+     "component": "start_button",
+     "node": "main",
+     "part": "push-button"
+    },
+    {
+     "component": "status_led",
+     "node": "main",
+     "part": "nanokit-onboard-led"
+    },
+    {
+     "component": "regulator",
+     "node": "main",
+     "part": "buck-regulator-5v"
+    }
+   ]
   },
   {
+   "id": "graduation/05_cnc_xy_plotter",
    "path": "graduation_projects_for_universities_and_institutes/05_cnc_xy_plotter",
    "name": "Two-Axis CNC Pen Plotter",
    "category": "graduation",
    "status": "bench-development",
    "summary": "XY plotter that reads a small G-code subset from the Serial Monitor, homes on two end switches and draws straight segments with a pen lifted by a servo.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 4
+   "components": 4,
+   "parts": [
+    {
+     "component": "x_driver",
+     "node": "main",
+     "part": "stepper-driver-step-dir"
+    },
+    {
+     "component": "y_driver",
+     "node": "main",
+     "part": "stepper-driver-step-dir"
+    },
+    {
+     "component": "pen_servo",
+     "node": "main",
+     "part": "micro-servo"
+    },
+    {
+     "component": "end_switches",
+     "node": "main",
+     "part": "limit-switch",
+     "quantity": 2
+    }
+   ]
   },
   {
+   "id": "graduation/06_cnc_digital_twin",
    "path": "graduation_projects_for_universities_and_institutes/06_cnc_digital_twin",
    "name": "Three-Axis CNC Digital Twin",
    "category": "graduation",
    "status": "bench-development",
    "summary": "Checks a G-code job against the machine envelope, simulates its three-axis motion in real time and shows the moving tool on a web page; the stepper outputs stay disabled in this baseline.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 3
+   "components": 3,
+   "parts": [
+    {
+     "component": "steppers",
+     "node": "main",
+     "part": "stepper-driver-step-dir",
+     "quantity": 3
+    },
+    {
+     "component": "estop_contact",
+     "node": "main",
+     "part": "emergency-stop"
+    },
+    {
+     "component": "status_led",
+     "node": "main",
+     "part": "nanokit-onboard-led"
+    }
+   ]
   },
   {
+   "id": "graduation/07_smart_greenhouse",
    "path": "graduation_projects_for_universities_and_institutes/07_smart_greenhouse",
    "name": "Smart Greenhouse and Irrigation System",
    "category": "graduation",
    "status": "bench-development",
    "summary": "Measures air temperature, humidity and soil moisture, waters with hysteresis and run-time limits, and shows everything on a web page served by the board.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 4
+   "components": 4,
+   "parts": [
+    {
+     "component": "sht31",
+     "node": "main",
+     "part": "sht31"
+    },
+    {
+     "component": "soil_sensor",
+     "node": "main",
+     "part": "soil-moisture-capacitive"
+    },
+    {
+     "component": "tank_switch",
+     "node": "main",
+     "part": "float-switch"
+    },
+    {
+     "component": "pump_driver",
+     "node": "main",
+     "part": "mosfet-switch-module"
+    }
+   ]
   },
   {
+   "id": "graduation/08_industrial_condition_monitor",
    "path": "graduation_projects_for_universities_and_institutes/08_industrial_condition_monitor",
    "name": "Industrial Motor Condition Monitoring",
    "category": "graduation",
    "status": "bench-development",
    "summary": "Samples the vibration of a low-voltage bench motor, computes RMS and a frequency spectrum, compares them with a learned baseline and shows an advisory status on a web page.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 3
+   "components": 3,
+   "parts": [
+    {
+     "component": "mpu6050",
+     "node": "main",
+     "part": "mpu6050"
+    },
+    {
+     "component": "thermistor",
+     "node": "main",
+     "part": "ntc-10k-probe",
+     "also": [
+      "resistor"
+     ]
+    },
+    {
+     "component": "advisory_led",
+     "node": "main",
+     "part": "led-5mm",
+     "also": [
+      "resistor"
+     ]
+    }
+   ]
   },
   {
+   "id": "graduation/09_smart_energy_monitor",
    "path": "graduation_projects_for_universities_and_institutes/09_smart_energy_monitor",
    "name": "Smart Low-Voltage Energy Monitoring",
    "category": "graduation",
    "status": "bench-development",
    "summary": "Measures voltage, current and power of a low-voltage DC load, integrates the energy, trips on overcurrent and shows live data on a web page served by the board.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 2
+   "components": 2,
+   "parts": [
+    {
+     "component": "ina219",
+     "node": "main",
+     "part": "ina219"
+    },
+    {
+     "component": "load_switch",
+     "node": "main",
+     "part": "mosfet-switch-module"
+    }
+   ]
   },
   {
+   "id": "graduation/10_smart_conveyor_sorter",
    "path": "graduation_projects_for_universities_and_institutes/10_smart_conveyor_sorter",
    "name": "Smart Conveyor and Object Sorting System",
    "category": "graduation",
    "status": "bench-development",
    "summary": "Miniature conveyor that detects each object, classifies its colour against learned references and sets a servo gate so the object leaves the belt into its bin.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 6
+   "components": 6,
+   "parts": [
+    {
+     "component": "colour_sensor",
+     "node": "main",
+     "part": "tcs34725"
+    },
+    {
+     "component": "presence_sensor",
+     "node": "main",
+     "part": "ir-break-beam"
+    },
+    {
+     "component": "belt_driver",
+     "node": "main",
+     "part": "tb6612fng"
+    },
+    {
+     "component": "gate_servo",
+     "node": "main",
+     "part": "micro-servo"
+    },
+    {
+     "component": "start_button",
+     "node": "main",
+     "part": "push-button"
+    },
+    {
+     "component": "status_led",
+     "node": "main",
+     "part": "nanokit-onboard-led"
+    }
+   ]
   },
   {
+   "id": "graduation/nanokit_al_bashir_store_assistant",
+   "path": "graduation_projects_for_universities_and_institutes/nanokit_al_bashir_store_assistant",
+   "name": "Al-Bashir Store Assistant Robot - Academic Edition",
+   "category": "graduation",
+   "status": "bench-development",
+   "summary": "Graduation project on the open-source Al-Bashir store assistant robot - presence, a moving head, base motion classes and a local shop gateway - with an editable thesis and presentation.",
+   "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+   "components": 12,
+   "parts": [
+    {
+     "component": "pan_servo",
+     "node": "main",
+     "part": "micro-servo"
+    },
+    {
+     "component": "face",
+     "node": "main",
+     "part": "oled-ssd1306-128x64"
+    },
+    {
+     "component": "status_led",
+     "node": "main",
+     "part": "rgb-led",
+     "also": [
+      "resistor"
+     ]
+    },
+    {
+     "component": "range",
+     "node": "main",
+     "part": "hc-sr04",
+     "also": [
+      "voltage-divider-1k-2k"
+     ]
+    },
+    {
+     "component": "imu",
+     "node": "main",
+     "part": "mpu6050"
+    },
+    {
+     "component": "climate",
+     "node": "main",
+     "part": "dht22",
+     "also": [
+      "resistor"
+     ]
+    },
+    {
+     "component": "microphone",
+     "node": "main",
+     "part": "inmp441"
+    },
+    {
+     "component": "amplifier",
+     "node": "main",
+     "part": "max98357a",
+     "also": [
+      "speaker-small"
+     ]
+    },
+    {
+     "component": "talk_button",
+     "node": "main",
+     "part": "push-button",
+     "also": [
+      "resistor"
+     ]
+    },
+    {
+     "component": "mute_switch",
+     "node": "main",
+     "part": "slide-switch",
+     "also": [
+      "resistor"
+     ]
+    },
+    {
+     "component": "heartbeat",
+     "node": "main",
+     "part": "nanokit-onboard-led"
+    },
+    {
+     "component": "supply",
+     "node": "main",
+     "part": "buck-regulator-5v"
+    }
+   ]
+  },
+  {
+   "id": "graduation/nanokit_drone_4x",
    "path": "graduation_projects_for_universities_and_institutes/nanokit_drone_4x",
    "name": "NanoKit Drone 4X - Academic Edition",
    "category": "graduation",
    "status": "bench-development",
    "summary": "Graduation project on the open-source NanoKit Drone 4X - flight controller, Flight Deck and camera node - with an editable thesis and presentation.",
    "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
-   "components": 21
+   "components": 21,
+   "parts": [
+    {
+     "component": "esc",
+     "node": "flight",
+     "part": "esc-4in1"
+    },
+    {
+     "component": "battery",
+     "node": "flight",
+     "part": "lipo-battery",
+     "also": [
+      "power-distribution-board"
+     ]
+    },
+    {
+     "component": "bec",
+     "node": "flight",
+     "part": "bec-5v"
+    },
+    {
+     "component": "icm20948",
+     "node": "flight",
+     "part": "icm-20948"
+    },
+    {
+     "component": "dps310",
+     "node": "flight",
+     "part": "dps310"
+    },
+    {
+     "component": "bme280",
+     "node": "flight",
+     "part": "bme280"
+    },
+    {
+     "component": "tca9548a",
+     "node": "flight",
+     "part": "tca9548a"
+    },
+    {
+     "component": "vl53_ring",
+     "node": "flight",
+     "part": "vl53l1x",
+     "quantity": 6
+    },
+    {
+     "component": "ina226",
+     "node": "flight",
+     "part": "ina226"
+    },
+    {
+     "component": "at24c256",
+     "node": "flight",
+     "part": "at24c256"
+    },
+    {
+     "component": "gnss_m9n",
+     "node": "flight",
+     "part": "gnss-ublox-m9n"
+    },
+    {
+     "component": "pmw3901",
+     "node": "flight",
+     "part": "pmw3901"
+    },
+    {
+     "component": "hcsr04",
+     "node": "flight",
+     "part": "hc-sr04"
+    },
+    {
+     "component": "status_led",
+     "node": "flight",
+     "part": null
+    },
+    {
+     "component": "buzzer",
+     "node": "flight",
+     "part": "buzzer"
+    },
+    {
+     "component": "ov2640",
+     "node": "camera",
+     "part": "ov2640-camera"
+    },
+    {
+     "component": "microsd",
+     "node": "camera",
+     "part": "microsd-spi"
+    },
+    {
+     "component": "inmp441",
+     "node": "camera",
+     "part": "inmp441"
+    },
+    {
+     "component": "max98357a",
+     "node": "camera",
+     "part": "max98357a"
+    },
+    {
+     "component": "camera_servo",
+     "node": "camera",
+     "part": "micro-servo"
+    },
+    {
+     "component": "bh1750",
+     "node": "camera",
+     "part": "bh1750"
+    }
+   ]
   }
  ]
 }

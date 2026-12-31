@@ -1,0 +1,151 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "graduation/06_cnc_digital_twin",
+ "path": "graduation_projects_for_universities_and_institutes/06_cnc_digital_twin",
+ "name": "Three-Axis CNC Digital Twin",
+ "summary": "Checks a G-code job against the machine envelope, simulates its three-axis motion in real time and shows the moving tool on a web page; the stepper outputs stay disabled in this baseline.",
+ "status": "bench-development",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Three-Axis CNC Digital Twin",
+   "wifi": true
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "steppers",
+   "board": "main",
+   "name": "Three STEP/DIR stepper drivers",
+   "kind": "driver",
+   "status": "proposed",
+   "part": "stepper-driver-step-dir",
+   "quantity": 3,
+   "terminals": [
+    {
+     "name": "X STEP",
+     "pin": 37,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "X_STEP_PIN",
+     "note": "Reserved for the X axis"
+    },
+    {
+     "name": "X DIR",
+     "pin": 3,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "X_DIR_PIN",
+     "note": "Reserved for the X axis"
+    },
+    {
+     "name": "Y STEP",
+     "pin": 19,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "Y_STEP_PIN",
+     "note": "Reserved for the Y axis"
+    },
+    {
+     "name": "Y DIR",
+     "pin": 15,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "Y_DIR_PIN",
+     "note": "Reserved for the Y axis"
+    },
+    {
+     "name": "Z STEP",
+     "pin": 38,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "Z_STEP_PIN",
+     "note": "Reserved for the Z axis"
+    },
+    {
+     "name": "Z DIR",
+     "pin": 16,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "Z_DIR_PIN",
+     "note": "Reserved for the Z axis"
+    },
+    {
+     "name": "ENABLE",
+     "pin": 8,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "DRIVERS_ENABLE_PIN",
+     "note": "Shared, LOW = motors powered; held HIGH by the baseline, with a 10 kOhm pull-up to 3.3 V"
+    },
+    {
+     "name": "VDD",
+     "pin": 13,
+     "rail": "3V3",
+     "note": "Logic supply of the drivers"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Logic ground joined with the motor supply ground"
+    }
+   ],
+   "note": "Optional test frame. The baseline firmware holds ENABLE HIGH and sends no steps: the pins are reserved and checked, nothing moves. Proposed until a frame is built."
+  },
+  {
+   "id": "estop_contact",
+   "board": "main",
+   "name": "Emergency stop monitoring contact",
+   "kind": "sensor",
+   "status": "proposed",
+   "part": "emergency-stop",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Contact 1",
+     "pin": 7,
+     "dir": "in",
+     "type": "gpio",
+     "symbol": "ESTOP_PIN",
+     "note": "Internal pull-up; LOW = released, HIGH = pressed or wire broken"
+    },
+    {
+     "name": "Contact 2",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Return of the contact"
+    }
+   ],
+   "note": "Second, normally-closed contact of the emergency stop switch. The switch itself cuts the motor supply; this contact only tells the firmware. Read only when ESTOP_CONTACT_FITTED is true."
+  },
+  {
+   "id": "status_led",
+   "board": "main",
+   "name": "Onboard LED",
+   "kind": "display",
+   "status": "confirmed",
+   "part": "nanokit-onboard-led",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "LED",
+     "pin": 17,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "STATUS_LED_PIN",
+     "note": "On while a job is being simulated"
+    }
+   ]
+  }
+ ]
+}

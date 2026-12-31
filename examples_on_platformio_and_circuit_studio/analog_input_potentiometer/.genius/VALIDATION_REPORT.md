@@ -4,13 +4,13 @@
 
 - Generator: NanoKit Genius Generator 1.1.0
 - Command: `python tools/genius/generate.py`
-- Generated: 2026-12-03 15:59:37 UTC
+- Generated: 2026-12-31 01:38:31 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
 ## Inputs
 
-- `examples_on_platformio_and_circuit_studio/analog_input_potentiometer/nanokit.yaml` · sha256 f0c618d1c177
+- `examples_on_platformio_and_circuit_studio/analog_input_potentiometer/nanokit.yaml` · sha256 384820710448
 - `examples_on_platformio_and_circuit_studio/analog_input_potentiometer/src/main.cpp` · sha256 50775a51d0a5
 
 ## Hardware Classification

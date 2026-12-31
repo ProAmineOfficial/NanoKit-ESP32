@@ -1,0 +1,430 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Design sheet of the academic edition of Al-Bashir, the store assistant robot.
+# tools/academic_package.py builds the thesis (Word) and the presentation (PowerPoint) from this file, the
+# manifest and the board registry. Every statement here describes the reference implementation in
+# open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant; nothing is a measured result.
+title: Al-Bashir Store Assistant Robot
+keywords: [service robot, human-robot interaction, ultrasonic ranging, inertial sensing, finite state machine, privacy by design, edge computing]
+web: true
+
+abstract: >
+  Al-Bashir is a small robot for the counter of a shop, built on one NanoKit Integrated ESP32. It has a fixed base
+  and one moving head that carries a face display, a status light and an ultrasonic sensor on a single servo. When
+  someone comes near, the robot turns to them and greets once. A customer asks for a product by a button or by
+  typing; the answer is put together on the shop's own computer from the shop's own list, as a reviewed sentence
+  with the price and the shelf, and never with a quantity. A motion sensor in the base lets the robot say that it
+  leans or is being turned and report lasting vibration to the owner without naming a cause. The firmware keeps
+  every decision in code that touches no pin and is tested on a computer. The reference implementation is a bench
+  platform: it has not been built or run on hardware, and every pin and current is a proposal.
+
+problem: >
+  A shop robot is watched by the people it serves, and it stands in a place where it sees, hears and knows more
+  than a customer expects. Two questions follow. First, how much can a robot with one distance sensor and one
+  inertial sensor reliably do for a customer and a shopkeeper, and where does that reliability end? Second, how is
+  such a robot built so that the shop's data and the customers' privacy stay on the premises, and so that it never
+  claims to know more than its sensors measure: who stands in front of it, why its base shook, whether the warm
+  air means danger? This project treats both as engineering questions with testable answers.
+
+objectives:
+  - Detect a person in front of a moving head with one ultrasonic sensor and a learned empty scene, and greet once per approach.
+  - Move the head inside limits of travel, speed and acceleration, and hold it still when the base leans.
+  - Classify the motion of the base from an inertial sensor into rest, knock, shaking, tilt, rotation and recovery, and separate the robot's own noise from outside motion.
+  - Keep every decision in code without pin access, and verify it on a computer before any hardware exists.
+  - Answer product questions from a local list with reviewed sentences, so that no model can invent a price and no customer is told a quantity.
+  - Give the owner private notices about stock and about the robot's own reports, and nothing to the public that names a cause, a person or an emergency.
+  - Measure on the bench how well the thresholds chosen on paper hold on a real counter, and state the limits.
+
+scope: >
+  Included in the reference implementation: the firmware with its state machine, presence detection, head limiter,
+  base motion classifier, climate monitor and small drivers; Web Control with a presentation mode, a question page
+  and a device page; the local gateway with the list, the stock file import, notices, the owner's sign-in and the
+  dialogue; a computer test of the decisions and a computer experiment with synthetic traces. Not included: any
+  bench result, a tuned threshold, a printed bracket, a housing, recorded speech, sending the robot's own
+  microphone sound anywhere, counting people at a door, and a voice service that was run. These are the work of
+  the graduation project that builds on this edition.
+
+bom:
+  - ["NanoKit Integrated ESP32", 1, "Controller of the robot"]
+  - ["USB data cable", 1, "Power for the first tests, upload and Serial Monitor"]
+  - ["SG90-class micro servo", 1, "Turns the head; proposed"]
+  - ["SSD1306 OLED module 128 x 64, I2C", 1, "The face; proposed"]
+  - ["HC-SR04 ultrasonic sensor with a 1 kOhm / 2 kOhm divider", 1, "Distance in front of the head; proposed"]
+  - ["RGB LED, common cathode, with three 330 Ohm resistors", 1, "Status light; proposed"]
+  - ["MPU-6050 module", 1, "Motion of the base; proposed"]
+  - ["DHT22 with a 10 kOhm pull-up", 1, "Air near the robot; proposed"]
+  - ["INMP441 microphone and MAX98357A amplifier with a small speaker", 1, "Sound; proposed, switched off in the delivered build"]
+  - ["Push button and slide switch, each with a 10 kOhm pull-up", 1, "Talk button and microphone mute"]
+  - ["Regulated 5 V supply with a fuse, capacitor at the servo", 1, "Selection pending: sized from measured current"]
+  - ["Printed head bracket and servo mount", 1, "Editable source in the open-source project; proposed dimensions"]
+  - ["Computer in the shop", 1, "Runs the local gateway"]
+  - ["Multimeter, and a logic analyser or oscilloscope", 1, "Divider voltage, supply dips, servo pulse"]
+  - ["Tape measure, protractor, room thermometer", 1, "References for the experiments"]
+
+power: >
+  For the first tests the board is powered from USB and neither the servo nor the amplifier is connected: the
+  delivered firmware sends no servo pulse and plays no sound. The complete robot runs from a regulated 5 V supply on
+  Pin 11 or Pin 32 with ground on Pin 12 or Pin 31. The servo and the amplifier take their current from that supply
+  with their own wires, never from a board Pin, and all grounds meet at one point. Never connect 9 V or 12 V to the
+  5 V input. The supply is selected from measured current; the open-source project gives planning values only.
+
+features:
+  - ["State machine: one greeting per approach, talk button, typed question, every timeout", "host-tested"]
+  - ["Presence against a learned empty scene; a missing echo is unknown", "host-tested"]
+  - ["Head limiter: travel, speed and acceleration limits", "host-tested"]
+  - ["Base motion classes and separation of the robot's own noise", "host-tested"]
+  - ["Warm air that lasts; a silent sensor is a fault", "host-tested"]
+  - ["Drivers for display, motion sensor, climate sensor and ultrasonic sensor", "not hardware-tested"]
+  - ["Web Control with presentation mode, question page and device page", "not hardware-tested"]
+  - ["Local gateway: list, stock file import, notices, owner sign-in, dialogue", "host-tested"]
+  - ["Cues from the gateway to the robot; private notices from the robot's reports", "not hardware-tested"]
+  - ["Sound output of approved clips, loudness number of the microphone", "not hardware-tested"]
+  - ["Voice through a cloud provider", "not implemented"]
+  - ["Sending the robot's microphone sound to the gateway", "not implemented"]
+  - ["Counting people at a door", "not implemented"]
+
+interface: |
+  The robot opens the Wi-Fi network `Al-Bashir-` followed by four characters. Its password and the owner's pairing code are printed once on the Serial Monitor at the first start. Join the network and open `http://192.168.4.1/`.
+
+  | Section of Web Control | What it is |
+  |---|---|
+  | اكتشف البشير, المتجر, الحركة, المخزون, التغذية | Presentation mode: a written dialogue, a shop with four invented products, a simulated base, an owner's demonstration and the power paths. It needs no robot, keeps nothing and sends nothing. The header shows "عرض تجريبي" while it is open; the last scene leads back with "العودة للمتجر" |
+  | اسأل البشير | A typed question. Served by the shop's gateway it is answered from the shop's list; served by the robot alone it is answered from the reviewed sentences and the demonstration |
+  | الجهاز | What the board reports, with the age of each reading, a picture of the base as the motion sensor sees it, and the owner's named actions |
+
+  | Request to the robot | Purpose |
+  |---|---|
+  | `GET /api/state` | Its report as JSON. A range without an echo is `known: false`, never 0 |
+  | `POST /api/owner/login`, `POST /api/owner/action` | The owner's sign-in with the pairing code, and one named action |
+  | `POST /api/cue` | One of four words from the gateway: `alive`, `thinking`, `reply`, `done` |
+
+  The presentation's "بيانات المناقشة" button puts the institution, the students, the supervisor and the team's own contribution under the page for the length of the visit.
+
+first_run:
+  - Connect nothing but the USB cable. Upload the firmware and the Web Control files; they are two uploads.
+  - Open the Serial Monitor at 115200 baud before the first start and write down the three `[OWNER]` lines. They are shown once.
+  - Join the robot's Wi-Fi, open `http://192.168.4.1/` and walk through the presentation mode.
+  - Open "الجهاز". With no part connected the range is unknown, the air sensor reports no reading and the motion sensor is unavailable. That is the correct state: nothing is invented.
+  - Follow the bring-up plan of the open-source project part by part. Connect the servo only after the supply was measured.
+
+host_test: |
+  R=../../open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant
+  g++ -std=c++17 -Wall -Wextra -Werror -I$R/firmware/include $R/firmware/test/test_logic.cpp -o test_logic && ./test_logic
+  g++ -std=c++17 -Wall -Wextra -Werror -I$R/firmware/include test/experiment_traces.cpp -o experiment_traces && ./experiment_traces
+  (cd $R/gateway && python -m pytest tests -q)
+
+theory:
+  - name: Ultrasonic ranging and the middle of five
+    text: >
+      The sensor sends a burst of ultrasound and holds its echo line high until the sound returns. Half the echo
+      time multiplied by the speed of sound is the distance. An echo that never comes, a result under 3 cm or over
+      350 cm carries no information and is kept as "unknown", a third value beside a number. The firmware keeps the
+      last five bursts and reports their middle value when at least three of them are known, which removes single
+      wrong echoes without the delay of an average.
+    equations:
+      - "d = t_echo * 0.0343 cm/us / 2"
+      - "d unknown  if  t_echo = 0  or  d < 3 cm  or  d > 350 cm"
+      - "d_filtered = median of the known values among the last 5,   unknown if fewer than 3 are known"
+  - name: Presence against a learned empty scene
+    text: >
+      A shelf at 90 cm must not be greeted. For each of three directions the owner lets the robot measure the scene
+      with nobody in it. Later, something counts as new when it is inside the greeting range and clearly nearer
+      than that scene. Presence is believed only after it lasted, and withdrawn only after it was absent for a
+      while, so a passer-by and a single missing echo do not toggle the state. A direction whose scene was never
+      learned reports nobody.
+    equations:
+      - "new = d known  and  d <= 120 cm  and  d < d_empty - 20 cm"
+      - "present  after  new for 700 ms;     gone  after  not new for 3 s"
+      - "one greeting per presence;  the next needs a departure and 60 s"
+  - name: Head motion under limits
+    text: >
+      The state machine asks for one of three head angles. A limiter turns the request into a commanded angle that
+      changes with bounded speed and bounded acceleration and starts to brake in time to stop at the target. The
+      servo receives a pulse whose width is linear in the angle. The servo reports nothing back, so the firmware
+      knows the angle it commanded and never the angle reached; the page says so.
+    equations:
+      - "|theta| <= 45 deg,   |d theta / dt| <= 60 deg/s,   |d2 theta / dt2| <= 180 deg/s2"
+      - "braking distance = v^2 / (2 * 180 deg/s2)"
+      - "pulse = 1500 us + 10 us/deg * theta"
+      - "time for 30 deg = 2 * (60/180) s + (30 - 2*10)/60 s = 0.83 s"
+  - name: Lean and vibration from an inertial sensor
+    text: >
+      At rest the accelerometer measures gravity. A slow filter follows the direction of gravity; its angle to the
+      direction learned at calibration is the lean of the base. What remains of the acceleration after gravity is
+      removed is motion of the base, summarised as a root mean square over a quarter second. Classes follow from
+      thresholds with hold times: a lean that lasts, a rotation rate that lasts, a vibration that keeps receiving
+      new energy, or a single peak that dies away. Vibration during the robot's own head movement or sound must
+      last much longer to count and is marked as its own.
+    equations:
+      - "lean = arccos( g_now . g_calibrated )"
+      - "a_linear = a - g_now,    v_rms = sqrt( mean( |a_linear|^2 ) over 250 ms )"
+      - "tilt: lean >= 8 deg for 0.8 s;   severe: lean >= 25 deg for 0.5 s;   back: lean < 5 deg for 1.5 s"
+      - "shaking: v_rms >= 0.035 g with new energy for 1.5 s  (4 s during the robot's own activity)"
+      - "knock: one peak >= 0.25 g;    rotation: rate >= 60 deg/s for 0.15 s"
+  - name: A state machine with time limits
+    text: >
+      The behaviour of the robot is a set of named states with explicit transitions. Every state that waits for
+      something also has a time after which it gives up and says so, which makes the machine free of dead ends and
+      lets each rule be tested alone. Two conditions, the shop being closed and a fault, win over every state. The
+      microphone is permitted in exactly one state, which only the talk button can enter.
+    equations:
+      - "listening <= 8 s,   thinking <= 10 s,   speaking <= 20 s,   waiting <= 30 s"
+      - "microphone may run  iff  state = listening  and  mute switch off"
+  - name: Answers from data, not from a model
+    text: >
+      A question is brought to a plain form (no accents, no Arabic short vowels, one shape for letters written in
+      several ways) and compared with the reviewed questions and with the names in the list. The answer is a
+      reviewed sentence with the name, the price and the shelf copied from the list. Because no model writes the
+      sentence, a price cannot be invented, and because the public view of the list has no quantity column, a
+      quantity cannot leak. What the robot receives is one of four cue words, so no text can become a movement.
+    equations:
+      - "public view = (name, price, currency, shelf, available = quantity > 0)"
+      - "cue in {alive, thinking, reply, done}"
+  - name: Stock states and notices
+    text: >
+      A product is fine, low (at or below its reorder level) or empty. A notice is written when the state changes
+      and not again while it stays the same, so the owner is told once per event.
+    equations:
+      - "state = empty if q = 0;  low if 0 < q <= reorder level;  fine otherwise"
+      - "4 -> 3 -> 2 -> 0 -> 5 -> 3  at reorder level 3  gives  low, empty, (restocked), low"
+
+flowchart: |
+    A([Every 20 ms]) --> B[/Range, base motion, air, buttons, cues/]
+    B --> C{Closed, or a fault?}
+    C -- Yes --> D[No greeting, no listening]
+    C -- No --> E{Someone new for 700 ms?}
+    E -- Yes --> F[Turn to them, greet once]
+    E -- No --> G{Talk button or typed question?}
+    F --> G
+    G -- Button --> H[Listen, at most 8 s]
+    G -- Typed --> I[Thinking, at most 10 s]
+    H --> J{Gateway reachable?}
+    J -- No --> K[Say that the list cannot be reached]
+    J -- Yes --> I
+    I --> L[Show the reply, then wait]
+    G -- Neither --> M{Base leaning?}
+    M -- Yes --> N[Hold the head still, say so once]
+    M -- No --> O[/Head limiter, servo pulse, face, status light/]
+    D --> O
+    K --> O
+    L --> O
+    N --> O
+    O --> B
+    class A start
+    class C,E,G,J,M decision
+    class D,F,H,I,K,L,N process
+    class B,O io
+
+# Short flow for the presentation: at most nine boxes, drawn left to right on one slide.
+overview: |
+    A([Customer comes near]) --> B[/Ultrasonic range on the moving head/]
+    B --> C{Nearer than the empty scene?}
+    C -- Yes --> D[Turn and greet once]
+    D --> E[/Question by button or typing/]
+    E --> F[Gateway: reviewed sentence and facts from the list]
+    F --> G[/Reply on the page; a cue word to the robot/]
+    C -- No --> H[Stay idle, watch the base]
+
+pseudocode: |
+  setup: pins, radio on, owner secrets at the first start, I2C, display, motion sensor (calibrates at rest),
+         LittleFS without formatting, Wi-Fi, web server
+
+  loop, never waiting:
+      answer one web request
+      debounce the talk button and the mute switch
+      every 80 ms:  ultrasonic burst; echo time from an interrupt; no echo within 25 ms -> unknown
+                    a reading counts only while the head stands still
+                    range = median of five;  presence = range against the empty scene of this direction
+      every 10 ms:  one inertial sample -> lean, rotation, vibration -> class of base motion
+      every 2.5 s:  one climate reading -> ok, warm after 60 s, fault after 15 s of silence
+      every 20 ms:  state = step(inputs)           # robot_logic.h, no pin access
+                    commanded angle = limiter(target, dt), held while the base leans
+                    servo pulse (only in a build with motion on), status light
+      every 100 ms: draw the face
+      every 2 s:    report on Serial
+
+  gateway, on the shop's computer:
+      question -> plain form -> reviewed question? product name? budget? quantity (never told)?
+               -> reviewed sentence filled from the public view of the list
+      cue "thinking" before, "reply" after;  "alive" every 3 s
+      owner: sale or restock -> state change -> one private notice
+
+wiring_notes:
+  - Every connection is proposed. The pin table below is validated against the board registry, not against a built robot.
+  - The ultrasonic sensor runs from 5 V and answers with 5 V. ECHO reaches Pin 2 / GPIO34 only through the 1 kOhm / 2 kOhm divider. Measure the divider first.
+  - The servo and the amplifier are fed from the regulated 5 V supply with their own wires. Only their signal wire and the common ground reach the board.
+  - The display on the head and the motion sensor on the base share I2C on Pin 23 / GPIO21 (SDA) and Pin 18 / GPIO22 (SCL). Give the head's cable a slack loop at the axis.
+  - The talk button (Pin 5 / GPIO36) and the mute switch (Pin 4 / GPIO39) are on input-only Pins without internal pull-ups. Each needs its 10 kOhm resistor to 3.3 V.
+  - The motion sensor is screwed to the rigid base, never to the head.
+
+wiring_order:
+  - Ground first, then the motion sensor and the display on I2C, then the climate sensor with its pull-up.
+  - The talk button and the mute switch with their pull-ups, then the status LED with its three resistors.
+  - The ultrasonic sensor last of the small parts, after its divider was measured below 3.4 V.
+  - Stop and run the restricted bring-up on USB power alone.
+  - Connect the servo, with its horn removed, only after the regulated supply was measured under load; then the amplifier, the speaker and the microphone.
+
+safety:
+  - The robot runs from regulated 5 V only. Never connect 9 V or 12 V to the 5 V input.
+  - Disconnect the supply and the USB cable before every change of wiring.
+  - Keep motion switched off in the firmware until the supply was measured with the real servo, and fit the head only after the servo was centred.
+  - The head moves slowly and inside 45 degrees each side. Leave no gap between head and base that closes on a finger, and do not widen the limits before the free travel was measured.
+  - The robot is not a fire detector, an earthquake sensor or an alarm. Do not present it as one in a report or a demonstration.
+  - Tell people that a microphone is present, show them the mute switch, and record nothing of them for an experiment without their consent and the approval your institution requires.
+  - Use invented products for every demonstration and every published figure. A real shop's list, notices and passwords do not belong in a thesis or in a repository.
+
+calibration:
+  - Motion sensor - the robot learns the upright position at every start while it stands still for two seconds, and refuses while it moves or leans more than 12 degrees. Repeat it from the owner's actions after the robot was placed.
+  - Empty scene - with nobody in front, let the robot measure each direction. Repeat whenever the robot or the furniture was moved.
+  - Head centre - centre the servo with the horn removed, then fit the bracket looking straight ahead.
+  - Thresholds - every threshold in the firmware is a starting value. Change one at a time, repeat the experiment and report both values.
+
+experiments:
+  - ["E1", "Ranging accuracy", "A flat board at 20, 40, 60, 80, 100 and 120 cm by tape measure, ten readings each", "Mean error and spread per distance", "State them; mean error within 3 cm is the working target"]
+  - ["E2", "Unknown is not zero", "Point the sensor into the open room; then unplug ECHO", "Reported range", "Unknown in both cases, never a number"]
+  - ["E3", "Presence and single greeting", "With the empty scene learned, walk up 20 times, stay 10 s, leave", "Greetings per approach; time from arrival to greeting", "Exactly one per approach; state the time"]
+  - ["E4", "False greetings", "Leave the robot alone for one hour with people passing beyond 120 cm", "Greetings without a person in range", "State the number; target 0"]
+  - ["E5", "Head motion", "Record the servo pulse and a video of the head for 20 turns", "Pulse width against commanded angle; reached angle by protractor; time per turn", "State all three; no contact with an end stop"]
+  - ["E6", "Supply under load", "Measure the 5 V at the servo and the total current at rest, during a turn and with the head held", "Lowest voltage; three currents", "No restart of the board; choose the supply from these values"]
+  - ["E7", "Base motion classes", "At rest; one tap; a vibrating phone on the counter for 10 s; lift one side by 10 and by 30 degrees; turn the base by hand. Ten repeats each", "Confusion table of applied motion against reported class; time to the report", "State the table; no class reported at rest"]
+  - ["E8", "The robot's own noise", "Let the head turn 50 times and, with sound on, play a clip 20 times, on a quiet counter", "Events reported as outside motion", "State the number; target 0"]
+  - ["E9", "Warm air", "Warm the sensor with moving warm air beside a reference thermometer, then let it cool", "Reading against reference; time until warm is reported and cleared", "Warm only after 60 s above the threshold"]
+  - ["E10", "Answers from the list", "Ask 30 prepared questions in each language against the demonstration list", "Share of correct product, price and shelf; quantities told", "State the share; quantities told must be 0"]
+  - ["E11", "Privacy of the microphone", "In a build with sound on, watch the loudness number in every state while speaking", "States in which the number changes", "Only while the talk button holds the listening state and the mute switch is off"]
+
+troubleshooting:
+  - ["Range always unknown", "5 V at the sensor, the divider, TRIG and ECHO swapped"]
+  - ["Greets nobody", "First setup not finished, empty scene not learned, person beyond 120 cm, or the scene was learned with someone in it"]
+  - ["Greets a shelf", "The robot or the shelf was moved after the scene was learned; learn it again"]
+  - ["Base reported as leaning on a level table", "Sensor not mounted flat, or calibrated while leaning; repeat the calibration"]
+  - ["Shaking reported all the time", "Measure the noise floor of the counter first (E7 at rest), then raise the threshold and report both values"]
+  - ["The board restarts when the head moves", "The supply - its rating, the capacitor at the servo, the wires (E6)"]
+  - ["The page opens but the device section says no connection", "The page was opened from a disk or from the gateway without a robot address"]
+  - ["Build fails after moving the folder", "The build entry reaches the sources by a relative path - keep the repository layout"]
+
+literature:
+  - Ultrasonic time-of-flight ranging - beam width, multipath, temperature dependence of the speed of sound
+  - Robust filtering of sensor data - median and other order-statistic filters, hysteresis and debouncing
+  - Presence detection and background models in low-cost robotics
+  - Motion profiles for position-controlled actuators - trapezoidal and S-curve profiles
+  - Inertial measurement - accelerometer and gyroscope errors, tilt estimation, complementary filtering
+  - Vibration measurement and event detection with MEMS accelerometers, and why single-station data cannot identify an earthquake
+  - Finite state machines in embedded software and their verification by host-side tests
+  - Human-robot interaction in retail - greeting behaviour, expressiveness, acceptance
+  - Privacy by design and data minimisation for devices with microphones in public places, and the data protection law of your country
+  - Information retrieval for short multilingual queries - text normalisation for Arabic and French
+  - Security of local web services and of device pairing on unencrypted networks
+
+limitations:
+  - No bench result exists for this reference implementation. The robot has not been built.
+  - Every threshold, range and timing is a starting value chosen on paper.
+  - The servo gives no feedback, so the firmware cannot know whether the head reached its angle or is blocked.
+  - One ultrasonic cone cannot tell one person from two, a person from a trolley, or count people.
+  - One inertial sensor on one counter cannot tell why the base moved.
+  - The DHT22 measures air near the robot slowly and is no safety device.
+  - Web Control on the robot uses plain HTTP inside the robot's own Wi-Fi, and the board's storage is not encrypted. Physical possession of the robot is control of the robot.
+  - The dialogue matches words. It does not understand a sentence, and it answers only what it was built to answer.
+  - Several sentences of the robot were written for this edition and are not yet reviewed by a native speaker; the open-source project keeps them in a separate file.
+
+future_work:
+  - Build the robot, run the experiments and replace every starting value by a measured one.
+  - Record real inertial and range traces and feed them to the computer experiment beside the synthetic ones.
+  - Replace the ultrasonic sensor by a time-of-flight sensor and compare the false greetings.
+  - Add a current sensor so that the page can show a measured supply current and detect a blocked head.
+  - Design the housing of the base and measure how it changes the vibration reaching the sensor.
+  - Add recorded speech reviewed by native speakers, and measure the robot's own noise with sound on.
+  - Study a doorway sensor and a tested counting rule before any count of entries is shown.
+  - Serve Web Control over an encrypted link before any use outside a bench.
+
+# ---- Entries read by the document helper and the report (this edition has its own layout) ----------------------
+status_note: >
+  **Status: bench development.** The firmware compiles in a pre-check, and its decisions and the gateway are tested
+  on a computer. Nothing in this project has been built or run on real hardware, so every part is marked *proposed*
+  and there are no measured results. The experiments and their result columns are the student's to fill in.
+
+layout: |
+  nanokit_al_bashir_store_assistant/
+  ├── firmware/platformio.ini      build entry of the robot's firmware; the sources are not copied
+  ├── test/experiment_traces.cpp   computer experiment: synthetic inertial and range traces through the real decision code
+  ├── docs/                        wiring, implementation, Web Control, the blank results sheet
+  ├── academic/                    design sheet, editable thesis (Word) and presentation (PowerPoint)
+  ├── images/                      circuit view and diagrams, generated by Genius
+  └── nanokit.yaml                 manifest; hardware_from the open-source Al-Bashir
+
+  Source code, built by the entry above and kept in one place:
+  ../../open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant/
+  ├── firmware/src, firmware/include     the robot: drivers and five decision headers without pin access
+  ├── firmware/web_control/              Web Control and Web Control App, with the presentation mode
+  ├── firmware/test/                     computer test of the decisions
+  ├── gateway/                           the local service of the shop's computer and its tests
+  ├── resources/                         the reviewed sentences and the demonstration list
+  └── mechanical/                        editable source of the head bracket
+
+build: |
+  ```bash
+  # Run from this project folder.
+  pio run -d firmware
+  pio run -d firmware --target upload      # the program
+  pio run -d firmware --target buildfs
+  pio run -d firmware --target uploadfs    # the Web Control files; again after every change in web_control/
+  pio device monitor -b 115200
+  ```
+
+  The `platformio.ini` of this edition contains no code. It tells PlatformIO to compile the sources of the open-source project, so there is one firmware to maintain and the thesis always describes the code that is built. Keep the repository layout: the paths are relative. The delivered build keeps motion and sound switched off (`AL_BASHIR_BENCH_MOTION=0`, `AL_BASHIR_BENCH_AUDIO=0`).
+
+tests_intro: >
+  The five decision headers of the firmware touch no pin, so they are compiled unchanged on a computer. The first
+  command runs their test; the second runs this edition's experiment, which sends synthetic inertial and range
+  traces through the same code and prints what the firmware decided and after how long; the third tests the
+  gateway. Every number these programs print is the answer of the code to an invented signal, not a measurement:
+
+web_control_dir: ../../open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant/firmware/web_control
+
+web_control_note: >
+  The folder belongs to the open-source project
+  ([`firmware/web_control/`](../../../open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant/firmware/web_control/));
+  the build entry of this edition names it as `data_dir`. Its first five sections are the **presentation mode**
+  "اكتشف البشير" for a defence: they run without a robot, with invented data, under the visible label
+  "عرض تجريبي", and the "بيانات المناقشة" button shows the institution, the students and the supervisor on the page
+  for the length of the visit. The same files are served by the local gateway on the shop's computer, where the
+  question page answers from the real list.
+
+source_roles:
+  "firmware/platformio.ini": Build entry of the robot's firmware. It compiles the sources of the open-source project.
+  "test/experiment_traces.cpp": Computer experiment. Synthetic inertial and range traces through the unchanged decision code; prints what was decided and after how long.
+
+attribution: >
+  This edition is an academic presentation of **Al-Bashir**, an open-source project of this repository
+  ([`open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant`](../../open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant/README.md)),
+  created and developed by Amine Saoud ibn al-Bashir (Pro_Amine LLC) and licensed under GNU AGPL-3.0-only with the
+  additional terms of the repository `NOTICE`. The firmware, Web Control, the gateway and the hardware definition
+  are used from that project unchanged; this folder adds the thesis material, the experiments, a blank results
+  sheet and a computer experiment. In your own report keep this attribution, and describe separately what you
+  designed, built, measured and changed yourself.
+
+more_docs:
+  - ["Blank results sheet for the experiments", "docs/Results_Sheet.md"]
+  - ["Bring-up and first physical tests", "../../open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant/docs/Bring_Up.md"]
+  - ["Implementation of the reference robot", "../../open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant/docs/Implementation_Guide.md"]
+  - ["Power configurations and planning values", "../../open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant/docs/Power.md"]
+  - ["Local vibration monitoring: what one sensor can know", "../../open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant/docs/Local_Vibration_Monitoring.md"]
+  - ["Privacy", "../../open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant/docs/Privacy.md"]
+  - ["Safety", "../../open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant/docs/Safety.md"]
+  - ["Gateway setup and the no-key demonstration", "../../open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant/docs/Gateway_Setup.md"]
+  - ["Demonstration script in Arabic", "../../open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant/docs/Demo_Script_AR.md"]
+  - ["Bill of materials: verified, proposed, blocked", "../../open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant/docs/Bill_of_Materials.md"]
+
+software: >
+  The software is three programs with a narrow line between them. The firmware knows its sensors and its state and
+  nothing of the shop. The gateway on the shop's computer knows the list and the sentences and nothing of the
+  robot's pins. Web Control shows what the page it came from tells it. Inside the firmware, `main.cpp` reads parts
+  and writes outputs, and every decision is in one of five headers that include no hardware header, which is why
+  the same files are compiled into the robot and into a test on a computer. The gateway uses the Python standard
+  library only and keeps the shop's data in a folder outside the repository.
+
+software_layers:
+  - ["Web Control", "web_control/ · presentation mode, question page, device page; separate HTML, CSS and JavaScript on LittleFS"]
+  - ["Gateway · shop's computer", "List in SQLite, stock file import, notices, owner sign-in, dialogue without a key, four cue words"]
+  - ["Firmware · decisions", "robot_logic, presence_logic, motion_limiter, motion_classifier, climate_logic: no pin access"]
+  - ["Firmware · parts", "main.cpp and drivers.h: ultrasonic echo by interrupt, I2C display and motion sensor, DHT22, servo pulse, status light"]
+  - ["test/", "Decisions checked on a computer; synthetic traces through the same code"]
+software_layer_main: 2

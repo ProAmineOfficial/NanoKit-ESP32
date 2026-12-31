@@ -1,0 +1,129 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Trace definition of this project for Circuit Studio (Code panel, Guided Debug, Live Trace).
+# Places in the firmware are named by their text; tools/source_index.py finds the lines and fails when one is gone.
+# The values in a scenario are illustrative: they follow from the constants and formulas of the code and are
+# labelled as such in the panel. They are not measurements, and the example lines only show the format of a report.
+trace: 1
+anchors:
+  open:
+    file: src/main.cpp
+    find: "prefs.begin(NVS_NAMESPACE, false);"
+    title: Open the storage area called nanokit
+  boots:
+    file: src/main.cpp
+    find: "bootCount = prefs.getUInt(KEY_BOOTS, 0) + 1;"
+    title: Read the stored start count and add one
+  store-boots:
+    file: src/main.cpp
+    find: "prefs.putUInt(KEY_BOOTS, bootCount);"
+    title: Write the new count to flash
+  restore:
+    file: src/main.cpp
+    find: "ledOn = prefs.getBool(KEY_LED, false);"
+    title: Read the stored LED state
+  apply:
+    file: src/main.cpp
+    find: "digitalWrite(BUILTIN_LED_PIN, ledOn ? HIGH : LOW);"
+    title: Put the LED in that state
+    parts:
+    - builtin_led
+  press:
+    file: src/main.cpp
+    find: "if (stableButtonLevel == LOW) {"
+    title: A debounced press
+    parts:
+    - button
+  save:
+    file: src/main.cpp
+    find: "prefs.putBool(KEY_LED, ledOn);"
+    title: "Write the LED state to flash, only when it changed"
+  clear:
+    file: src/main.cpp
+    find: prefs.clear();
+    title: The clear command erases the area
+variables:
+  bootCount:
+    note: Starts counted in flash; it survives power cuts
+  ledOn:
+    note: "State of the onboard LED, also kept in flash"
+scenarios:
+- id: remember
+  parts:
+  - button
+  - builtin_led
+  title: What the board remembers without power
+  summary: Ordinary variables are lost when power goes. The Preferences library keeps named values in a part of the flash memory called NVS.
+  start: The board starts for the third time. So far nothing was saved for the LED.
+  outcome: "The LED comes back in the state it had, and the start count keeps growing, across resets and power cuts."
+  start_values:
+    bootCount: 0
+    ledOn: false
+  steps:
+  - at: open
+    say: The area is opened for reading and writing. Each value in it has a short key.
+  - at: boots
+    set:
+      bootCount: 3
+    say: "The key \"boots\" holds 2 from the last start. Had it never been written, the 0 given as second argument would be used. Plus one makes 3."
+  - at: store-boots
+    say: "3 is written back at once, so the next start will read it."
+  - at: restore
+    set:
+      ledOn: false
+    say: "The key \"led\" does not exist yet. The default, false, is used."
+  - at: apply
+    parts:
+    - builtin_led.LED
+    signal:
+      builtin_led.LED: LOW
+    say: The onboard LED on Pin 17 / GPIO2 stays off.
+  - at: press
+    set:
+      ledOn: true
+    parts:
+    - button.Leg 1
+    say: The button on Pin 10 / GPIO4 is pressed. After the 40 ms debounce wait the LED state flips.
+  - at: save
+    say: The new state is written to flash right away.
+    ask:
+      question: "Why is the state saved only on a press, and not on every pass of loop()?"
+      options:
+      - Flash wears out a little with every write
+      - Reading it back would be slower
+      answer: 0
+      why: A flash cell survives a limited number of erase cycles. Writing only when a value changes keeps the wear negligible.
+  - at: boots
+    set:
+      bootCount: 4
+    say: "Power is removed and connected again. The count read from flash is 3, so this start is number 4."
+  - at: restore
+    set:
+      ledOn: true
+    say: The key "led" now holds true.
+  - at: apply
+    parts:
+    - builtin_led.LED
+    signal:
+      builtin_led.LED: HIGH
+    say: "The LED is on from the first moment, without any press."
+  - at: clear
+    say: "Typing clear in the Serial Monitor erases both keys and restarts the board; the count then begins at 1 again. A lesson never sends that command: it is yours to type."
+live:
+- id: stats
+  title: Stored values
+  match: "^Stats \\| boots: (?<boots>\\d+) \\| LED: (?<led>ON|OFF) \\| free NVS entries: (?<free>\\d+)$"
+  text: "Start number {boots}, LED {led}, {free} free entries in the storage area."
+  anchor: boots
+  evidence: Reported by the firmware at start-up and when stats is typed.
+  examples:
+  - "Stats | boots: 4 | LED: ON | free NVS entries: 494"
+- id: saved
+  title: State saved
+  match: "^Saved \\| LED: (?<led>ON|OFF)$"
+  text: "The LED state {led} was written to flash."
+  anchor: save
+  part:
+    component: builtin_led
+  evidence: Reported by the firmware after it called the write function. It does not read the value back.
+  examples:
+  - "Saved | LED: ON"

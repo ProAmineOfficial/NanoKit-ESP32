@@ -1,0 +1,148 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "graduation/07_smart_greenhouse",
+ "path": "graduation_projects_for_universities_and_institutes/07_smart_greenhouse",
+ "name": "Smart Greenhouse and Irrigation System",
+ "summary": "Measures air temperature, humidity and soil moisture, waters with hysteresis and run-time limits, and shows everything on a web page served by the board.",
+ "status": "bench-development",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Smart Greenhouse and Irrigation System",
+   "wifi": true
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "sht31",
+   "board": "main",
+   "name": "SHT31 temperature-humidity sensor",
+   "kind": "sensor",
+   "status": "proposed",
+   "part": "sht31",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "SDA (i2c0)",
+     "pin": 23,
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL (i2c0)",
+     "pin": 18,
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "VIN",
+     "pin": 13,
+     "rail": "3V3",
+     "note": "Sensor supply"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Sensor ground"
+    }
+   ],
+   "note": "Address 0x44 with the ADDR pin low. Proposed until read on the bench.",
+   "bus": "i2c0",
+   "address": "0x44"
+  },
+  {
+   "id": "soil_sensor",
+   "board": "main",
+   "name": "Capacitive soil moisture sensor",
+   "kind": "sensor",
+   "status": "proposed",
+   "part": "soil-moisture-capacitive",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "AOUT",
+     "pin": 2,
+     "dir": "in",
+     "type": "adc",
+     "symbol": "SOIL_PIN",
+     "note": "ADC1_CH6 on an input-only pin; works while Wi-Fi is on"
+    },
+    {
+     "name": "VCC",
+     "pin": 14,
+     "rail": "3V3",
+     "note": "Sensor supply"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Sensor ground"
+    }
+   ],
+   "note": "Powered from 3.3 V so its analog output stays inside the ADC range. Proposed until its dry and wet readings are measured."
+  },
+  {
+   "id": "tank_switch",
+   "board": "main",
+   "name": "Tank float switch",
+   "kind": "sensor",
+   "status": "proposed",
+   "part": "float-switch",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Contact 1",
+     "pin": 7,
+     "dir": "in",
+     "type": "gpio",
+     "symbol": "TANK_SWITCH_PIN",
+     "note": "Internal pull-up; LOW = water present"
+    },
+    {
+     "name": "Contact 2",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Return of the switch"
+    }
+   ],
+   "note": "Closed while there is water. An empty tank, a broken wire and an unplugged switch all read the same and all block the pump."
+  },
+  {
+   "id": "pump_driver",
+   "board": "main",
+   "name": "MOSFET switch module for the pump",
+   "kind": "driver",
+   "status": "proposed",
+   "part": "mosfet-switch-module",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "SIG",
+     "pin": 37,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "PUMP_PIN",
+     "note": "HIGH runs the pump; a 10 kOhm pull-down keeps it off during reset"
+    },
+    {
+     "name": "GND",
+     "pin": 31,
+     "rail": "GND",
+     "note": "Common ground of board and pump supply"
+    }
+   ],
+   "note": "Logic-level MOSFET module with a flyback diode across the pump. Proposed until it is shown to switch fully at 3.3 V."
+  }
+ ]
+}

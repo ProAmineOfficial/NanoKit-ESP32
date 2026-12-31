@@ -9,9 +9,9 @@
   "sources": {
     "tool": "1.0.0",
     "academic/project.yaml": "08edd8f977eb1783249ff5ef70f48f7ac78293da39ea926801526208542d56a4",
-    "nanokit.yaml": "d10ebef8cf42ed57097727c5b51b93662de61ba754838144c65bce2529e176bd",
+    "nanokit.yaml": "69dfbd6745172a4951d171f9cd69e3531433c77dc47ad325e1304a0d2b439016",
     "images/circuit-view.svg": "bcf668fc17f7c044b7d251c8a84147aac9e2ef8f2c3099bc25b22933e519118c",
-    "registry": "fd4b7a131db5ad7825334024255634fb68419dc576ad26066c392af15ed80b0f",
+    "registry": "85d5c6ea1e26fad23d7a04fe646326b8d8b3826a76a621db794d7828260c3c8b",
     "source files": "a4496f1e8e6287ccc6e83600ce9ec66002e82375e7e7334ddacd3a1386fd430c"
   }
 }

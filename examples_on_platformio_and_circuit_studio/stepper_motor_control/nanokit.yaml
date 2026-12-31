@@ -21,6 +21,7 @@ docs:
 components:
   - id: uln2003
     name: ULN2003 driver board
+    part: uln2003-driver-board
     kind: driver
     status: confirmed
     power: { rail: external, note: "5 V motor supply, never from a GPIO" }
@@ -35,6 +36,7 @@ components:
 
   - id: stepper
     name: 28BYJ-48 stepper motor
+    part: stepper-28byj-48
     kind: actuator
     status: confirmed
     power: { rail: external }

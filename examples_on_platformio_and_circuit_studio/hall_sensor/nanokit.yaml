@@ -21,6 +21,7 @@ docs:
 components:
   - id: hall_sensor
     name: Built-in Hall-effect sensor
+    part: esp32-hall-sensor
     kind: sensor
     status: confirmed
     power: { rail: none }
@@ -28,6 +29,7 @@ components:
 
   - id: builtin_led
     name: Onboard LED
+    part: nanokit-onboard-led
     kind: display
     status: confirmed
     power: { rail: none }

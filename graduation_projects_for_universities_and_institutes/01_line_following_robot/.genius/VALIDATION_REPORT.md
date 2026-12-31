@@ -3,15 +3,15 @@
 **© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 - Generator: NanoKit Genius Generator 1.1.0
-- Command: `python tools/genius/generate.py --project graduation_projects_for_universities_and_institutes/01_line_following_robot`
-- Generated: 2026-12-24 23:45:59 UTC
+- Command: `python tools/genius/generate.py`
+- Generated: 2026-12-31 01:38:31 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
 ## Inputs
 
 - `graduation_projects_for_universities_and_institutes/01_line_following_robot/include/line_logic.h` · sha256 e9959032faaf
-- `graduation_projects_for_universities_and_institutes/01_line_following_robot/nanokit.yaml` · sha256 b2d0d35681bd
+- `graduation_projects_for_universities_and_institutes/01_line_following_robot/nanokit.yaml` · sha256 e9ac2b5e54ef
 - `graduation_projects_for_universities_and_institutes/01_line_following_robot/src/main.cpp` · sha256 4b49def4b1b8
 
 ## Hardware Classification

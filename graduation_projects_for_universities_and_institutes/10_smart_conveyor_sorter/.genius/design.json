@@ -1,0 +1,222 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "graduation/10_smart_conveyor_sorter",
+ "path": "graduation_projects_for_universities_and_institutes/10_smart_conveyor_sorter",
+ "name": "Smart Conveyor and Object Sorting System",
+ "summary": "Miniature conveyor that detects each object, classifies its colour against learned references and sets a servo gate so the object leaves the belt into its bin.",
+ "status": "bench-development",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Smart Conveyor and Object Sorting System",
+   "wifi": false
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "colour_sensor",
+   "board": "main",
+   "name": "TCS34725 colour sensor",
+   "kind": "sensor",
+   "status": "proposed",
+   "part": "tcs34725",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "SDA (i2c0)",
+     "pin": 23,
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL (i2c0)",
+     "pin": 18,
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "VIN",
+     "pin": 13,
+     "rail": "3V3",
+     "note": "Sensor supply"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Sensor ground"
+    }
+   ],
+   "note": "Mounted above the belt inside a shade, with its own white LED on. Proposed until the references are learned on the real belt.",
+   "bus": "i2c0",
+   "address": "0x29"
+  },
+  {
+   "id": "presence_sensor",
+   "board": "main",
+   "name": "Infrared break-beam sensor",
+   "kind": "sensor",
+   "status": "proposed",
+   "part": "ir-break-beam",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Receiver OUT",
+     "pin": 7,
+     "dir": "in",
+     "type": "gpio",
+     "symbol": "PRESENCE_PIN",
+     "note": "Internal pull-up; LOW = object present"
+    },
+    {
+     "name": "VCC",
+     "pin": 14,
+     "rail": "3V3",
+     "note": "Supply of emitter and receiver"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Sensor ground"
+    }
+   ],
+   "note": "Beam across the belt under the colour sensor. Open-collector receiver: LOW while an object breaks the beam. Proposed until tested with the real objects."
+  },
+  {
+   "id": "belt_driver",
+   "board": "main",
+   "name": "TB6612FNG motor driver (belt)",
+   "kind": "driver",
+   "status": "proposed",
+   "part": "tb6612fng",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "PWMA",
+     "pin": 3,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "BELT_PWM_PIN",
+     "note": "Belt speed"
+    },
+    {
+     "name": "AIN1",
+     "pin": 37,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "BELT_IN1_PIN",
+     "note": "Belt direction input 1"
+    },
+    {
+     "name": "AIN2",
+     "pin": 19,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "BELT_IN2_PIN",
+     "note": "Belt direction input 2"
+    },
+    {
+     "name": "STBY",
+     "pin": 8,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "DRIVER_STANDBY_PIN",
+     "note": "LOW puts the driver to sleep; add a 10 kOhm pull-down so the belt stays still during reset"
+    },
+    {
+     "name": "VCC",
+     "pin": 13,
+     "rail": "3V3",
+     "note": "Logic supply of the driver"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Common ground of board, driver and motor supply"
+    }
+   ],
+   "note": "Channel A drives the belt motor from the fused motor supply on VM. Proposed until belt speed against PWM is measured."
+  },
+  {
+   "id": "gate_servo",
+   "board": "main",
+   "name": "Diverter gate servo",
+   "kind": "actuator",
+   "status": "proposed",
+   "part": "micro-servo",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Signal",
+     "pin": 20,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "GATE_SERVO_PIN",
+     "note": "50 Hz pulse; the angle selects the bin"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Servo ground joins the common ground"
+    }
+   ],
+   "note": "Fed from a 5 V regulator, never from a GPIO. Proposed until its three gate angles are set on the machine."
+  },
+  {
+   "id": "start_button",
+   "board": "main",
+   "name": "Start / stop push button",
+   "kind": "sensor",
+   "status": "confirmed",
+   "part": "push-button",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Leg 1",
+     "pin": 10,
+     "dir": "in",
+     "type": "gpio",
+     "symbol": "START_BUTTON_PIN",
+     "note": "Internal pull-up keeps the pin HIGH; pressing reads LOW"
+    },
+    {
+     "name": "Leg 2",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Pressing connects the GPIO to ground"
+    }
+   ]
+  },
+  {
+   "id": "status_led",
+   "board": "main",
+   "name": "Onboard LED",
+   "kind": "display",
+   "status": "confirmed",
+   "part": "nanokit-onboard-led",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "LED",
+     "pin": 17,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "STATUS_LED_PIN",
+     "note": "Shows the machine state without extra wiring"
+    }
+   ]
+  }
+ ]
+}

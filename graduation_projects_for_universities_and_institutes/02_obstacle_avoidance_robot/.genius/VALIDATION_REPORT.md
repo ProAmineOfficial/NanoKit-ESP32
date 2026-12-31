@@ -3,8 +3,8 @@
 **© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 - Generator: NanoKit Genius Generator 1.1.0
-- Command: `python tools/genius/generate.py --project graduation_projects_for_universities_and_institutes/02_obstacle_avoidance_robot`
-- Generated: 2026-12-24 23:46:00 UTC
+- Command: `python tools/genius/generate.py`
+- Generated: 2026-12-31 01:38:32 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED WITH WARNINGS** (0 errors, 1 warnings)
 
@@ -12,7 +12,7 @@
 
 - `graduation_projects_for_universities_and_institutes/02_obstacle_avoidance_robot/include/avoid_logic.h` · sha256 353f094d5832
 - `graduation_projects_for_universities_and_institutes/02_obstacle_avoidance_robot/include/robot_base.h` · sha256 c0c9ea51672a
-- `graduation_projects_for_universities_and_institutes/02_obstacle_avoidance_robot/nanokit.yaml` · sha256 440469189f4d
+- `graduation_projects_for_universities_and_institutes/02_obstacle_avoidance_robot/nanokit.yaml` · sha256 3802a68c3919
 - `graduation_projects_for_universities_and_institutes/02_obstacle_avoidance_robot/src/main.cpp` · sha256 39ccdd76461b
 
 ## Hardware Classification

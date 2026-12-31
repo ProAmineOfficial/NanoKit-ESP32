@@ -3,7 +3,7 @@
     "name": "NanoKit Genius Generator",
     "version": "1.1.0"
   },
-  "generated_at": "2026-12-28 23:19:45 UTC",
+  "generated_at": "2026-12-31 01:38:32 UTC",
   "project": "graduation_projects_for_universities_and_institutes/nanokit_drone_4x",
   "manifest": {
     "genius": 1,
@@ -113,6 +113,7 @@
       {
         "id": "esc",
         "name": "4-in-1 ESC (signal inputs)",
+        "part": "esc-4in1",
         "kind": "actuator",
         "firmware": "flight",
         "status": "confirmed",
@@ -164,6 +165,10 @@
       {
         "id": "battery",
         "name": "LiPo battery + rated PDB",
+        "part": "lipo-battery",
+        "also": [
+          "power-distribution-board"
+        ],
         "kind": "power",
         "firmware": "flight",
         "status": "proposed",
@@ -175,6 +180,7 @@
       {
         "id": "bec",
         "name": "Regulated 5 V BEC",
+        "part": "bec-5v",
         "kind": "power",
         "firmware": "flight",
         "status": "proposed",
@@ -198,6 +204,7 @@
       {
         "id": "icm20948",
         "name": "ICM-20948 IMU",
+        "part": "icm-20948",
         "kind": "sensor",
         "firmware": "flight",
         "status": "blocked",
@@ -211,6 +218,7 @@
       {
         "id": "dps310",
         "name": "DPS310 barometer",
+        "part": "dps310",
         "kind": "sensor",
         "firmware": "flight",
         "status": "blocked",
@@ -224,6 +232,7 @@
       {
         "id": "bme280",
         "name": "BME280 environment sensor",
+        "part": "bme280",
         "kind": "sensor",
         "firmware": "flight",
         "status": "blocked",
@@ -237,6 +246,7 @@
       {
         "id": "tca9548a",
         "name": "TCA9548A I2C multiplexer",
+        "part": "tca9548a",
         "kind": "driver",
         "firmware": "flight",
         "status": "blocked",
@@ -250,6 +260,8 @@
       {
         "id": "vl53_ring",
         "name": "6x VL53L1CX time-of-flight ring",
+        "part": "vl53l1x",
+        "quantity": 6,
         "kind": "sensor",
         "firmware": "flight",
         "status": "blocked",
@@ -263,6 +275,7 @@
       {
         "id": "ina226",
         "name": "INA226 battery monitor",
+        "part": "ina226",
         "kind": "sensor",
         "firmware": "flight",
         "status": "blocked",
@@ -276,6 +289,7 @@
       {
         "id": "at24c256",
         "name": "AT24C256 EEPROM",
+        "part": "at24c256",
         "kind": "storage",
         "firmware": "flight",
         "status": "blocked",
@@ -289,6 +303,7 @@
       {
         "id": "gnss_m9n",
         "name": "u-blox M9N GNSS",
+        "part": "gnss-ublox-m9n",
         "kind": "sensor",
         "firmware": "flight",
         "status": "blocked",
@@ -301,6 +316,7 @@
       {
         "id": "pmw3901",
         "name": "PMW3901 optical flow",
+        "part": "pmw3901",
         "kind": "sensor",
         "firmware": "flight",
         "status": "blocked",
@@ -321,6 +337,7 @@
       {
         "id": "hcsr04",
         "name": "HC-SR04 bench ranger",
+        "part": "hc-sr04",
         "kind": "sensor",
         "firmware": "flight",
         "status": "blocked",
@@ -348,6 +365,7 @@
       {
         "id": "status_led",
         "name": "Status LED",
+        "part": "none",
         "kind": "display",
         "firmware": "flight",
         "status": "blocked",
@@ -367,6 +385,7 @@
       {
         "id": "buzzer",
         "name": "Buzzer",
+        "part": "buzzer",
         "kind": "actuator",
         "firmware": "flight",
         "status": "blocked",
@@ -386,6 +405,7 @@
       {
         "id": "ov2640",
         "name": "OV2640 camera",
+        "part": "ov2640-camera",
         "kind": "sensor",
         "firmware": "camera",
         "status": "blocked",
@@ -397,6 +417,7 @@
       {
         "id": "microsd",
         "name": "microSD card (SPI)",
+        "part": "microsd-spi",
         "kind": "storage",
         "firmware": "camera",
         "status": "blocked",
@@ -408,6 +429,7 @@
       {
         "id": "inmp441",
         "name": "INMP441 I2S microphone",
+        "part": "inmp441",
         "kind": "sensor",
         "firmware": "camera",
         "status": "blocked",
@@ -419,6 +441,7 @@
       {
         "id": "max98357a",
         "name": "MAX98357A I2S speaker amplifier",
+        "part": "max98357a",
         "kind": "actuator",
         "firmware": "camera",
         "status": "blocked",
@@ -430,6 +453,7 @@
       {
         "id": "camera_servo",
         "name": "Camera tilt servo",
+        "part": "micro-servo",
         "kind": "actuator",
         "firmware": "camera",
         "status": "blocked",
@@ -442,6 +466,7 @@
       {
         "id": "bh1750",
         "name": "BH1750 ambient light sensor",
+        "part": "bh1750",
         "kind": "sensor",
         "firmware": "camera",
         "status": "blocked",
@@ -592,5 +617,5 @@
     }
   ],
   "result": "PASSED WITH WARNINGS",
-  "command": "python tools/genius/generate.py --project graduation_projects_for_universities_and_institutes/nanokit_drone_4x"
+  "command": "python tools/genius/generate.py"
 }

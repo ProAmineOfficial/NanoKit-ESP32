@@ -40,6 +40,8 @@ env/
 # Local environment and secrets
 .env
 .env.*
+# An example with empty values is documentation and belongs in the repository.
+!.env.example
 *.local
 
 # OS and editor files

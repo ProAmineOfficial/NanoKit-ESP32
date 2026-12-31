@@ -4,7 +4,7 @@
 
 ## Current Status
 
-This directory is written by NanoKit Genius Generator 1.1.0 (`tools/genius/generate.py`). Last run: 2026-12-28 23:19:45 UTC — result **PASSED WITH WARNINGS**.
+This directory is written by NanoKit Genius Generator 1.1.0 (`tools/genius/generate.py`). Last run: 2026-12-31 01:55:45 UTC — result **PASSED WITH WARNINGS**.
 
 Inputs: `nanokit.yaml` in this project, `registry/nanokit-esp32.yaml`, and the firmware source constants listed in the report.
 
@@ -12,6 +12,7 @@ Inputs: `nanokit.yaml` in this project, `registry/nanokit-esp32.yaml`, and the f
 
 - `VALIDATION_REPORT.md` — generator, command, inputs, rules, findings, code evidence.
 - `project.json` — the same data for machines (Git Architecture Diagram, Genius, CI).
+- `design.json` — the wiring as data, in the order of the circuit view: what Circuit Studio copies when a visitor makes an editable copy.
 
 ## Generated Elsewhere In This Project
 

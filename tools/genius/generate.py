@@ -33,6 +33,7 @@ import argparse
 import base64
 import datetime as _dt
 import hashlib
+import html
 import json
 import os
 import re
@@ -61,17 +62,38 @@ SCHEMA_VERSION = 1
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY_PATH = ROOT / "registry" / "nanokit-esp32.yaml"
 
-PROJECT_AREAS = {
-    "examples_on_platformio_and_circuit_studio": "example",
-    "applications_on_platformio_and_circuit_studio": "application",
-    "open_source_projects_on_platformio_and_circuit_studio": "open_source",
-    "graduation_projects_for_universities_and_institutes": "graduation",
-}
+CATALOG_PATH = ROOT / "registry" / "catalog.yaml"
+PARTS_PATH = ROOT / "registry" / "parts.yaml"
+STUDIO_SCHEMA = 2        # studio-data.json: 2 adds `schema`, `categories`, project `id` and project `parts`
+
+
+def load_catalog() -> list[dict[str, Any]]:
+    """The four catalogs: stable id, title, directory and the directory names used before (registry/catalog.yaml)."""
+    data = yaml.safe_load(CATALOG_PATH.read_text(encoding="utf-8")) or {}
+    return [{"id": str(c["id"]), "title": str(c["title"]), "folder": str(c["folder"]),
+             "former_folders": [str(name) for name in c.get("former_folders") or []]} for c in data.get("categories") or []]
+
+
+CATALOG = load_catalog()
+
+
+def load_part_ids() -> set[str]:
+    """Ids of the shared parts (registry/parts.yaml). A component names its type with `part: <id>`."""
+    if not PARTS_PATH.is_file():
+        return set()
+    data = yaml.safe_load(PARTS_PATH.read_text(encoding="utf-8")) or {}
+    return {str(part["id"]) for part in data.get("parts") or [] if part.get("id")}
+
+
+PART_IDS = load_part_ids()
+PROJECT_AREAS = {category["folder"]: category["id"] for category in CATALOG}      # directory -> category id
 
 VALID_STATUS = {"confirmed", "proposed", "blocked"}
 VALID_KINDS = {"sensor", "actuator", "driver", "display", "storage", "comm", "power", "node", "other"}
 VALID_DIRS = {"out", "in", "bidir"}
 VALID_SIGNAL_TYPES = {"gpio", "pwm", "adc", "dac", "uart", "spi", "i2s", "i2c", "touch"}
+# Roles of a shared bus that the board drives. The clocks of I2S (BCLK, WS) belong here: the ESP32 is the bus master.
+BUS_OUTPUT_ROLES = {"SCL", "SCLK", "SCK", "MOSI", "CS", "TX", "BCLK", "LRCLK", "LRC", "WS", "MCLK", "DOUT"}
 
 PIN_KEYS = {"pin", "gpio", "dir", "type", "symbol", "note", "level", "level_shift", "rail", "header"}
 BUS_PIN_KEYS = {"role", "gpio", "symbol", "note", "header"}
@@ -302,6 +324,17 @@ def validate_schema(project: Project) -> None:
             project.error("schema", f"component {cid}: kind must be one of {sorted(VALID_KINDS)}.")
         if _status(comp) not in VALID_STATUS:
             project.error("schema", f"component {cid}: status must be one of {sorted(VALID_STATUS)}.")
+        # The shared part this card stands for. `part: none` says on purpose that no picture is claimed.
+        part = comp.get("part")
+        if part is None:
+            project.warn("part", f"component {cid} names no shared part (`part: <id>` from registry/parts.yaml), so Circuit Studio has no picture for it.", cid)
+        elif str(part) != "none" and PART_IDS and str(part) not in PART_IDS:
+            project.error("part", f"component {cid}: part {part!r} is not in registry/parts.yaml. Add the part there or correct the id.", cid)
+        for extra in comp.get("also") or []:
+            if PART_IDS and str(extra) not in PART_IDS:
+                project.error("part", f"component {cid}: `also` names {extra!r}, which is not in registry/parts.yaml.", cid)
+        if "quantity" in comp and (not isinstance(comp["quantity"], int) or isinstance(comp["quantity"], bool) or comp["quantity"] < 1):
+            project.error("schema", f"component {cid}: quantity must be a whole number of 1 or more.", cid)
         for pin in comp.get("pins") or []:
             unknown = set(pin) - PIN_KEYS
             if unknown:
@@ -388,7 +421,7 @@ def validate_hardware(project: Project, registry: Registry) -> None:
                 continue
             if bpin.get("header") is not None and registry.header_of(int(gpio)) != int(bpin["header"]):
                 project.error("header-mismatch", f"{where}: NanoKit Pin {bpin['header']} does not carry GPIO{gpio} (registry says Pin {registry.header_of(int(gpio))}).", where)
-            direction = "bidir" if bus["type"] in {"i2c", "onewire"} else ("out" if bpin.get("role", "").upper() in {"SCL", "SCLK", "SCK", "MOSI", "CS", "TX", "BCLK", "LRCLK", "DOUT"} else "in")
+            direction = "bidir" if bus["type"] in {"i2c", "onewire"} else ("out" if str(bpin.get("role", "")).upper() in BUS_OUTPUT_ROLES else "in")
             _gpio_rules(project, registry, int(gpio), direction, bus["type"], wifi, where)
             claim(fw.get("id", "main"), int(gpio), f"bus {bus['id']} {bpin.get('role')}", where)
 
@@ -794,7 +827,7 @@ def render_pin_rows(project: Project, registry: Registry, style: str) -> list[st
             gpio = int(gpio)
             header = registry.header_of(gpio)
             role = str(bpin.get("role"))
-            direction = "Bidirectional" if bus["type"] in {"i2c", "onewire"} else ("Output" if role.upper() in {"SCL", "SCLK", "SCK", "MOSI", "CS", "TX"} else "Input")
+            direction = "Bidirectional" if bus["type"] in {"i2c", "onewire"} else ("Output" if role.upper() in BUS_OUTPUT_ROLES else "Input")
             devices = ", ".join(c.get("name", c["id"]) for c in _components(project) if c.get("bus") == bus["id"]) or "bus"
             status = _status(bus)
             if style == "readme":
@@ -877,7 +910,7 @@ def build_circuit_model(project: Project, registry: Registry) -> dict[str, Any]:
             for bpin in bus.get("pins") or []:
                 gpio = bpin.get("gpio")
                 role = str(bpin.get("role"))
-                direction = "bidir" if bus["type"] in {"i2c", "onewire"} else ("out" if role.upper() in {"SCL", "SCLK", "SCK", "MOSI", "CS", "TX"} else "in")
+                direction = "bidir" if bus["type"] in {"i2c", "onewire"} else ("out" if role.upper() in BUS_OUTPUT_ROLES else "in")
                 pins.append({"label": f"{role} ({bus['id']})", "gpio": None if gpio is None else int(gpio),
                              "header": None if gpio is None else registry.header_of(int(gpio)), "rail": None, "dir": direction, "status": bus_status})
         for pin in comp.get("pins") or []:
@@ -961,6 +994,95 @@ def write_circuit_view(project: Project, registry: Registry) -> Path | None:
 STUDIO_DATA = ROOT / "docs" / "circuit-studio" / "studio-data.json"
 
 
+def project_identity(project: Project) -> str:
+    """`<category id>/<path below the catalog directory>`: stays the same when a catalog directory is renamed."""
+    parts = project.rel.split("/")
+    category = PROJECT_AREAS.get(parts[0]) or str(project.manifest.get("category") or "other")
+    return category + "/" + "/".join(parts[1:])
+
+
+def project_parts(project: Project) -> list[dict[str, Any]]:
+    """Which shared part (registry/parts.yaml) every component card stands for, per firmware node."""
+    rows = []
+    for comp in _components(project):
+        row: dict[str, Any] = {"component": str(comp.get("id")), "node": str(_firmware_of(project, comp).get("id", "main")),
+                               "part": str(comp["part"]) if comp.get("part") and str(comp["part"]) != "none" else None}
+        if comp.get("quantity") not in (None, 1):
+            row["quantity"] = int(comp["quantity"])
+        if comp.get("also"):
+            row["also"] = [str(item) for item in comp["also"]]
+        rows.append(row)
+    return rows
+
+
+DESIGN_SCHEMA = 1
+_WIRE_TAG = re.compile(r'<g class="wire[^"]*"((?: data-[a-z]+="[^"]*")+)>')
+_SECTION_TAG = re.compile(r'<g class="section" data-node="([^"]*)">')
+
+
+def project_design(project: Project, registry: Registry, view: Path | None) -> dict[str, Any]:
+    """The wiring of a project as data: what the editor of Circuit Studio starts from when a visitor makes a copy.
+
+    It says the same as the circuit view, in the same order: one entry per component card with the part it stands for
+    and, per terminal, the board Pin the picture draws it to. A project with more than one board is described in full
+    but marked as not editable, with the reason, so a copy never loses a board or a wire without saying so."""
+    model = build_circuit_model(project, registry)
+    drawn: dict[tuple[str, str, str], int] = {}
+    if view is not None and view.is_file():
+        text = view.read_text(encoding="utf-8")
+        marks = [(match.start(), match.group(1)) for match in _SECTION_TAG.finditer(text)]
+        for match in _WIRE_TAG.finditer(text):
+            attributes = dict(re.findall(r'data-([a-z]+)="([^"]*)"', match.group(1)))
+            node = next((name for start, name in reversed(marks) if start < match.start()), "main")
+            drawn[(node, html.unescape(attributes.get("component", "")), html.unescape(attributes.get("label", "")))] = int(attributes["pin"])
+    manifest_components = {str(comp.get("id")): comp for comp in _components(project)}
+    boards = []
+    components = []
+    for node in model["nodes"]:
+        boards.append({"id": node["id"], "title": node["title"], "wifi": bool(node.get("wifi"))})
+        for card in node["components"]:
+            comp = manifest_components.get(card["id"], {})
+            declared = {str(pin.get("pin")): pin for pin in comp.get("pins") or []}
+            terminals = []
+            for pin in card["pins"]:
+                source = declared.get(pin["label"], {})
+                header = pin.get("header") or drawn.get((node["id"], card["id"], pin["label"]))
+                terminal: dict[str, Any] = {"name": pin["label"], "pin": header}
+                if pin.get("rail"):
+                    terminal["rail"] = pin["rail"]
+                else:
+                    terminal["dir"] = pin.get("dir") or "in"
+                    terminal["type"] = str(source.get("type") or ("i2c" if "(i2c" in pin["label"] else "gpio"))
+                for key in ("level", "level_shift", "symbol", "note"):
+                    if source.get(key):
+                        terminal[key] = str(source[key])
+                terminals.append(terminal)
+            entry: dict[str, Any] = {"id": card["id"], "board": node["id"], "name": card["name"], "kind": card["kind"], "status": card["status"],
+                                     "part": str(comp["part"]) if comp.get("part") and str(comp["part"]) != "none" else None,
+                                     "quantity": int(comp.get("quantity") or 1), "terminals": terminals}
+            if comp.get("also"):
+                entry["also"] = [str(item) for item in comp["also"]]
+            if comp.get("note"):
+                entry["note"] = str(comp["note"])
+            if comp.get("bus"):
+                entry["bus"] = str(comp["bus"])
+            if comp.get("address") is not None:
+                entry["address"] = str(comp["address"])
+            components.append(entry)
+    reason = ""
+    if len(boards) > 1:
+        reason = (f"This project has {len(boards)} boards ({', '.join(board['title'] for board in boards)}). The editor draws one NanoKit board, "
+                  "and a copy must not drop a board or its wires, so this project opens for reading only.")
+    return {"format": "nanokit-design", "schema": DESIGN_SCHEMA, "origin": "official", "id": project_identity(project), "path": project.rel,
+            "name": project.name, "summary": str(project.manifest.get("summary") or ""), "status": str(project.manifest.get("status") or ""),
+            "credit": credit_plain(project.manifest), "board": {"id": registry.board.get("id") or "nanokit-esp32", "revision": registry.board.get("revision")},
+            "boards": boards, "editable": not reason, "reason": reason, "components": components}
+
+
+def write_design(project: Project, registry: Registry, view: Path | None) -> None:
+    write_if_changed(project.path / ".genius" / "design.json", json.dumps(project_design(project, registry, view), indent=1, ensure_ascii=False) + "\n")
+
+
 def write_studio_data(projects: list[Project], registry: Registry) -> None:
     """Project list and board pins for the interactive Circuit Studio page (docs/circuit-studio/)."""
     if not STUDIO_DATA.parent.is_dir():
@@ -988,11 +1110,17 @@ def write_studio_data(projects: list[Project], registry: Registry) -> None:
         pins.append({"pin": pin["header"], "label": pin.get("label"), "gpio": pin.get("gpio"), "vr": pin.get("vr"),
                      "functions": pin.get("functions") or [], "rail": pin.get("rail"), "notes": [n for n in notes if n]})
     data = {
+        # `schema` grows when a field changes its meaning; a page that does not know a schema refuses the file
+        # instead of drawing a wrong list. `categories` carries the identity of the four catalogs, so the page
+        # needs no directory name of its own. `release` is added at deployment (tools/site_release.py).
+        "schema": STUDIO_SCHEMA,
+        "categories": [{"id": c["id"], "title": c["title"], "folder": c["folder"], "former_folders": c["former_folders"]} for c in CATALOG],
         "board": {"name": registry.board.get("name"), "revision": registry.board.get("revision"), "pins": pins,
                   "power": registry.data.get("power") or {}},
-        "projects": [{"path": p.rel, "name": p.name, "category": p.manifest.get("category"), "status": p.manifest.get("status"),
+        "projects": [{"id": project_identity(p), "path": p.rel, "name": p.name, "category": p.manifest.get("category"),
+                      "status": p.manifest.get("status"),
                       "summary": p.manifest.get("summary") or "", "credit": credit_plain(p.manifest),
-                      "components": len(_components(p))} for p in projects],
+                      "components": len(_components(p)), "parts": project_parts(p)} for p in projects],
     }
     write_if_changed(STUDIO_DATA, json.dumps(data, indent=1, ensure_ascii=False) + "\n")
 
@@ -1185,6 +1313,7 @@ def write_genius_reports(project: Project, registry: Registry, command: str, dry
         "",
         "- `VALIDATION_REPORT.md` — generator, command, inputs, rules, findings, code evidence.",
         "- `project.json` — the same data for machines (Git Architecture Diagram, Genius, CI).",
+        "- `design.json` — the wiring as data, in the order of the circuit view: what Circuit Studio copies when a visitor makes an editable copy.",
         "",
         "## Generated Elsewhere In This Project",
         "",
@@ -1246,6 +1375,7 @@ def process(project: Project, registry: Registry, command: str, check_only: bool
     replace_block(project, readme_doc, MARK_README, readme_block, False)
     replace_block(project, wiring_doc, MARK_WIRING, wiring_block, False)
     write_genius_reports(project, registry, command, False)
+    write_design(project, registry, view)
     if render:
         for path in (c_path, s_path):
             if not render_svg(path):

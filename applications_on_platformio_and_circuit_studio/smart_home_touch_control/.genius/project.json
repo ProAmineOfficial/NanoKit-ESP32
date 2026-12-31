@@ -3,7 +3,7 @@
     "name": "NanoKit Genius Generator",
     "version": "1.1.0"
   },
-  "generated_at": "2026-12-03 16:09:18 UTC",
+  "generated_at": "2026-12-31 01:38:31 UTC",
   "project": "applications_on_platformio_and_circuit_studio/smart_home_touch_control",
   "manifest": {
     "genius": 1,
@@ -35,6 +35,8 @@
       {
         "id": "touch_pads",
         "name": "Four touch pads (coins)",
+        "part": "touch-pad-coin",
+        "quantity": 4,
         "kind": "sensor",
         "status": "confirmed",
         "power": {
@@ -79,6 +81,7 @@
       {
         "id": "relay_module",
         "name": "4-channel 5 V relay module (HW-280)",
+        "part": "relay-module-4ch-hw280",
         "kind": "driver",
         "status": "proposed",
         "power": {
@@ -129,6 +132,7 @@
       {
         "id": "builtin_led",
         "name": "Onboard LED",
+        "part": "nanokit-onboard-led",
         "kind": "display",
         "status": "confirmed",
         "power": {
@@ -290,5 +294,5 @@
     }
   ],
   "result": "PASSED",
-  "command": "python tools/genius/generate.py --project applications_on_platformio_and_circuit_studio/smart_home_touch_control"
+  "command": "python tools/genius/generate.py"
 }

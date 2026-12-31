@@ -3,7 +3,7 @@
     "name": "NanoKit Genius Generator",
     "version": "1.1.0"
   },
-  "generated_at": "2026-12-24 23:46:00 UTC",
+  "generated_at": "2026-12-31 01:38:32 UTC",
   "project": "graduation_projects_for_universities_and_institutes/02_obstacle_avoidance_robot",
   "manifest": {
     "genius": 1,
@@ -34,6 +34,7 @@
       {
         "id": "ultrasonic",
         "name": "HC-SR04 ultrasonic sensor",
+        "part": "hc-sr04",
         "kind": "sensor",
         "status": "proposed",
         "power": {
@@ -72,6 +73,7 @@
       {
         "id": "scan_servo",
         "name": "SG90 scan servo",
+        "part": "micro-servo",
         "kind": "actuator",
         "status": "proposed",
         "power": {
@@ -97,6 +99,7 @@
       {
         "id": "motor_driver",
         "name": "TB6612FNG dual motor driver",
+        "part": "tb6612fng",
         "kind": "driver",
         "status": "proposed",
         "power": {
@@ -170,6 +173,7 @@
       {
         "id": "start_button",
         "name": "Start / stop push button",
+        "part": "push-button",
         "kind": "sensor",
         "status": "confirmed",
         "power": {
@@ -193,6 +197,7 @@
       {
         "id": "status_led",
         "name": "Onboard LED",
+        "part": "nanokit-onboard-led",
         "kind": "display",
         "status": "confirmed",
         "power": {
@@ -211,6 +216,7 @@
       {
         "id": "regulator",
         "name": "5 V step-down regulator",
+        "part": "buck-regulator-5v",
         "kind": "power",
         "status": "proposed",
         "power": {
@@ -393,5 +399,5 @@
     }
   ],
   "result": "PASSED WITH WARNINGS",
-  "command": "python tools/genius/generate.py --project graduation_projects_for_universities_and_institutes/02_obstacle_avoidance_robot"
+  "command": "python tools/genius/generate.py"
 }

@@ -1,0 +1,138 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Trace definition of this project for Circuit Studio (Code panel, Guided Debug, Live Trace).
+# Places in the firmware are named by their text; tools/source_index.py finds the lines and fails when one is gone.
+# The values in a scenario are illustrative: they follow from the constants and formulas of the code and are
+# labelled as such in the panel. They are not measurements, and the example lines only show the format of a report.
+trace: 1
+anchors:
+  parse:
+    file: src/main.cpp
+    find: "return std::sscanf(line.c_str(), \"X=%d Y=%d\", &targetX, &targetY) == 2;"
+    title: Read a target position sent over Serial
+  error-x:
+    file: src/main.cpp
+    find: const int errorX = targetX - FRAME_CENTER_X;
+    title: How far is the target from the centre of the picture?
+  pan:
+    file: src/main.cpp
+    find: "panAngle = constrain(panAngle + errorX * TRACKING_GAIN, 20.0f, 160.0f);"
+    title: "Turn a little towards it, within limits"
+  tilt:
+    file: src/main.cpp
+    find: "tiltAngle = constrain(tiltAngle - errorY * TRACKING_GAIN, 30.0f, 150.0f);"
+    title: The same for up and down
+  pulse:
+    file: src/main.cpp
+    find: "const float pulseUs = SERVO_MIN_US + (safeAngle / 180.0f) * (SERVO_MAX_US - SERVO_MIN_US);"
+    title: An angle becomes a pulse width
+  duty:
+    file: src/main.cpp
+    find: "return static_cast<uint32_t>((pulseUs * ((1UL << SERVO_PWM_BITS) - 1UL)) / 20000.0f);"
+    title: A pulse width becomes a 16-bit duty
+  write-pan:
+    file: src/main.cpp
+    find: "writeServo(PAN_SERVO_PIN, panAngle);"
+    title: Send the pan servo its pulse
+    parts:
+    - pan_servo
+  write-tilt:
+    file: src/main.cpp
+    find: "writeServo(TILT_SERVO_PIN, tiltAngle);"
+    title: Send the tilt servo its pulse
+    parts:
+    - tilt_servo
+  report:
+    file: src/main.cpp
+    find: Serial.print("Target X=");
+    title: Report target and angles
+    through: "Serial.println(tiltAngle, 1);"
+variables:
+  target:
+    unit: px
+    note: "Where a program on the PC saw the object, in a 320 x 240 picture"
+  errorX:
+    unit: px
+    note: target X - 160
+  panAngle:
+    unit: deg
+    note: Kept between 20 and 160
+  tiltAngle:
+    unit: deg
+    note: Kept between 30 and 150
+  pulse:
+    unit: us
+    note: 500 + angle / 180 x 2000
+  duty:
+    unit: of 65535
+    note: "pulse x 65535 / 20000, for the 50 Hz signal"
+scenarios:
+- id: follow
+  parts:
+  - pan_servo
+  - tilt_servo
+  title: From a position in the picture to a servo pulse
+  summary: "The board does not see anything itself: a program on the PC finds the object and sends its position. The board turns the two servos a small step towards it each time."
+  start: "Both servos stand at 90 degrees. The PC reports the object 60 pixels right of the centre, at the same height."
+  outcome: "Each message moves the camera by a fraction of the error, so it glides to the target instead of jumping, and it stops by itself when the object is centred."
+  start_values:
+    target: X=220 Y=120
+    errorX: 0
+    panAngle: 90.0
+    tiltAngle: 90.0
+    pulse: 1500
+    duty: 4915
+  steps:
+  - at: parse
+    say: The line "X=220 Y=120" arrives over USB. A line in any other form is ignored.
+  - at: error-x
+    set:
+      errorX: 60
+    say: 220 - 160 is 60 pixels to the right. The vertical error is 120 - 120 = 0.
+  - at: pan
+    set:
+      panAngle: 92.1
+    say: "60 x 0.035 is 2.1 degrees. The new pan angle is 92.1, well inside the limits of 20 and 160 that protect the mechanics."
+    ask:
+      question: The object stays at X=220 and the same line arrives again. What is the pan angle now?
+      options:
+      - Still 92.1
+      - '94.2'
+      answer: 1
+      why: "The correction is added every time. The camera keeps turning until the PC reports the object at the centre, where the error and the correction are 0."
+  - at: tilt
+    set:
+      tiltAngle: 90.0
+    say: With no vertical error the tilt angle stays 90.0.
+  - at: pulse
+    set:
+      pulse: 1523
+    say: "92.1 / 180 x 2000 is 1023 microseconds on top of the 500 for 0 degrees: a pulse of about 1523 microseconds."
+  - at: duty
+    set:
+      duty: 4991
+    say: A servo signal repeats every 20 000 microseconds. 1523.3 / 20000 of the 16-bit range 65535 is 4991.
+  - at: write-pan
+    parts:
+    - pan_servo.Signal
+    signal:
+      pan_servo.Signal: pulse 1523 us
+    say: The pan servo on Pin 17 / GPIO2 receives the new pulse. The servo is fed from its own 5 V supply; the board Pin carries only the signal.
+  - at: write-tilt
+    parts:
+    - tilt_servo.Signal
+    signal:
+      tilt_servo.Signal: pulse 1500 us
+    say: The tilt servo on Pin 37 / GPIO26 keeps its 1500 microsecond pulse for 90 degrees.
+  - at: report
+    say: "The program prints \"Target X=220 Y=120 -> pan=92.1 tilt=90.0\". Live Trace reads this line."
+live:
+- id: target
+  title: Target and angles
+  match: "^Target X=(?<x>-?\\d+) Y=(?<y>-?\\d+) -> pan=(?<pan>\\d+\\.\\d) tilt=(?<tilt>\\d+\\.\\d)$"
+  text: "Target at {x}, {y}: pan {pan} degrees, tilt {tilt} degrees."
+  anchor: report
+  part:
+    component: pan_servo
+  evidence: "Reported by the firmware for every target it received: the angles it asked for, not the angles the servos reached."
+  examples:
+  - "Target X=220 Y=120 -> pan=92.1 tilt=90.0"

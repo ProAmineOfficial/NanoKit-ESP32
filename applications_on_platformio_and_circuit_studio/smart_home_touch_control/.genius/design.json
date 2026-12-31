@@ -1,0 +1,146 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "application/smart_home_touch_control",
+ "path": "applications_on_platformio_and_circuit_studio/smart_home_touch_control",
+ "name": "Smart Home Touch and Web Control",
+ "summary": "Switches four 220 V loads (oven, lamp, TV, air conditioner) from four touch pads and from a web page served by the board.",
+ "status": "bench-development",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir and Abdel Azim Anwar",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Smart Home Touch and Web Control",
+   "wifi": true
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "touch_pads",
+   "board": "main",
+   "name": "Four touch pads (coins)",
+   "kind": "sensor",
+   "status": "confirmed",
+   "part": "touch-pad-coin",
+   "quantity": 4,
+   "terminals": [
+    {
+     "name": "Pad 1 (oven)",
+     "pin": 7,
+     "dir": "in",
+     "type": "touch",
+     "symbol": "TOUCH_OVEN_PIN",
+     "note": "Touch channel T9; no boot role, so a finger on the coin cannot disturb start-up"
+    },
+    {
+     "name": "Pad 2 (lamp)",
+     "pin": 10,
+     "dir": "in",
+     "type": "touch",
+     "symbol": "TOUCH_LAMP_PIN",
+     "note": "Touch channel T0"
+    },
+    {
+     "name": "Pad 3 (TV)",
+     "pin": 19,
+     "dir": "in",
+     "type": "touch",
+     "symbol": "TOUCH_TV_PIN",
+     "note": "Touch channel T7"
+    },
+    {
+     "name": "Pad 4 (AC)",
+     "pin": 20,
+     "dir": "in",
+     "type": "touch",
+     "symbol": "TOUCH_AC_PIN",
+     "note": "Touch channel T8"
+    }
+   ],
+   "note": "One metal coin per load on a single jumper wire. The ESP32 measures the capacitance of each wire, so a pad needs no supply and no ground."
+  },
+  {
+   "id": "relay_module",
+   "board": "main",
+   "name": "4-channel 5 V relay module (HW-280)",
+   "kind": "driver",
+   "status": "proposed",
+   "part": "relay-module-4ch-hw280",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "IN1 (oven)",
+     "pin": 40,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "RELAY_OVEN_PIN",
+     "note": "HIGH switches relay 1 on; the pin has no role at boot"
+    },
+    {
+     "name": "IN2 (lamp)",
+     "pin": 39,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "RELAY_LAMP_PIN",
+     "note": "HIGH switches relay 2 on"
+    },
+    {
+     "name": "IN3 (TV)",
+     "pin": 38,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "RELAY_TV_PIN",
+     "note": "HIGH switches relay 3 on"
+    },
+    {
+     "name": "IN4 (AC)",
+     "pin": 37,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "RELAY_AC_PIN",
+     "note": "HIGH switches relay 4 on"
+    },
+    {
+     "name": "DC+",
+     "pin": 32,
+     "rail": "5V",
+     "note": "Coil supply: about 70 mA per energised relay, so use a charger or a separate 5 V supply"
+    },
+    {
+     "name": "DC-",
+     "pin": 31,
+     "rail": "GND",
+     "note": "Common ground between the module and NanoKit"
+    }
+   ],
+   "note": "Proposed until measured on the bench with this pin assignment: set the four trigger jumpers to H (high-level trigger) and check that no relay clicks during reset. The module family is the one used in the original build by Abdel Azim Anwar."
+  },
+  {
+   "id": "builtin_led",
+   "board": "main",
+   "name": "Onboard LED",
+   "kind": "display",
+   "status": "confirmed",
+   "part": "nanokit-onboard-led",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "LED",
+     "pin": 17,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "STATUS_LED_PIN",
+     "note": "Onboard LED on the PWM_OUT0 pin"
+    }
+   ],
+   "note": "Heartbeat. One short flash per second means the firmware is running and serving the page."
+  }
+ ]
+}

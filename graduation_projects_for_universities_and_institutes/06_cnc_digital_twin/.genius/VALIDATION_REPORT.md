@@ -3,8 +3,8 @@
 **© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 - Generator: NanoKit Genius Generator 1.1.0
-- Command: `python tools/genius/generate.py --project graduation_projects_for_universities_and_institutes/06_cnc_digital_twin`
-- Generated: 2026-12-24 23:46:00 UTC
+- Command: `python tools/genius/generate.py`
+- Generated: 2026-12-31 01:38:32 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
@@ -12,7 +12,7 @@
 
 - `graduation_projects_for_universities_and_institutes/06_cnc_digital_twin/include/twin_logic.h` · sha256 4c67a0f8e6cd
 - `graduation_projects_for_universities_and_institutes/06_cnc_digital_twin/include/web_files.h` · sha256 a5ce4d3b7507
-- `graduation_projects_for_universities_and_institutes/06_cnc_digital_twin/nanokit.yaml` · sha256 745d385e049d
+- `graduation_projects_for_universities_and_institutes/06_cnc_digital_twin/nanokit.yaml` · sha256 93274b5881ff
 - `graduation_projects_for_universities_and_institutes/06_cnc_digital_twin/src/main.cpp` · sha256 42bccb1c7f7c
 
 ## Hardware Classification

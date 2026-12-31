@@ -1,0 +1,130 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Trace definition of this project for Circuit Studio (Code panel, Guided Debug, Live Trace).
+# Places in the firmware are named by their text; tools/source_index.py finds the lines and fails when one is gone.
+# The values in a scenario are illustrative: they follow from the constants and formulas of the code and are
+# labelled as such in the panel. They are not measurements, and the example lines only show the format of a report.
+trace: 1
+anchors:
+  pullup:
+    file: src/main.cpp
+    find: "pinMode(BUTTON_PIN, INPUT_PULLUP);"
+    title: Hold the button Pin HIGH with the internal pull-up
+    parts:
+    - button
+  read:
+    file: src/main.cpp
+    find: const int rawLevel = digitalRead(BUTTON_PIN);
+    title: Read the button
+    parts:
+    - button
+  changed:
+    file: src/main.cpp
+    find: "if (rawLevel != lastRawLevel) {"
+    title: A change restarts the 40 ms wait
+  stable:
+    file: src/main.cpp
+    find: "const bool stableLongEnough = (nowMs - lastChangeMs) >= DEBOUNCE_MS;"
+    title: Has the level stayed the same for 40 ms?
+  press:
+    file: src/main.cpp
+    find: "if (stableButtonLevel == LOW) {"
+    title: LOW means pressed
+  toggle:
+    file: src/main.cpp
+    find: "ledOn = !ledOn;"
+    title: Toggle the LED state
+  write-led:
+    file: src/main.cpp
+    find: "digitalWrite(LED_PIN, ledOn ? HIGH : LOW);"
+    title: Write the state to the external LED
+    parts:
+    - led
+  write-builtin:
+    file: src/main.cpp
+    find: "digitalWrite(BUILTIN_LED_PIN, ledOn ? HIGH : LOW);"
+    title: Write the same state to the onboard LED
+    parts:
+    - builtin_led
+  report:
+    file: src/main.cpp
+    find: Serial.print(reason);
+    title: "Report button, LED and press count"
+    through: Serial.println(pressCount);
+variables:
+  rawLevel:
+    note: "What digitalRead() returns right now: HIGH while the button is open, LOW while it is pressed"
+  stableButtonLevel:
+    note: The level after it stayed the same for 40 ms
+  ledOn:
+    note: The state both LEDs follow
+  pressCount:
+    note: Presses counted since start-up
+scenarios:
+- id: one-press
+  parts:
+  - button
+  - led
+  title: One press toggles the LED once
+  summary: "A mechanical button bounces for a few milliseconds. The program waits until the level has been the same for 40 ms, so one press counts once."
+  start: The LED is off and the button is released.
+  outcome: "The LED is on and the press count is 1. Releasing the button changes nothing: only a press toggles."
+  start_values:
+    rawLevel: HIGH
+    stableButtonLevel: HIGH
+    ledOn: false
+    pressCount: 0
+  steps:
+  - at: pullup
+    say: "The button sits between Pin 10 / GPIO4 and GND. While it is open, the internal pull-up holds the Pin HIGH, so no external resistor is needed."
+  - at: read
+    set:
+      rawLevel: LOW
+    signal:
+      button.Leg 1: LOW
+    say: "The button is pressed. It connects the Pin to GND, and digitalRead() returns LOW."
+  - at: changed
+    say: "The level is different from last time, so the time of the change is noted. Every bounce of the contacts lands here again and restarts the wait."
+  - at: stable
+    say: 40 ms after the last change the level is still LOW. Now it is taken as real.
+    ask:
+      question: Why does the program wait 40 ms before it believes the button?
+      options:
+      - Because the processor is slow
+      - Because the contacts bounce and would count several presses
+      answer: 1
+      why: "A press makes the contacts open and close a few times within milliseconds. Without the wait, one press could toggle the LED twice and leave it where it was."
+  - at: press
+    set:
+      stableButtonLevel: LOW
+    say: "The stable level went from HIGH to LOW: that is a press. A release (LOW to HIGH) is noted too, but does nothing."
+  - at: toggle
+    set:
+      ledOn: true
+      pressCount: 1
+    say: The LED state flips and the press is counted.
+  - at: write-led
+    parts:
+    - led.Anode via 220 ohm
+    signal:
+      led.Anode via 220 ohm: HIGH
+    say: Pin 37 / GPIO26 goes HIGH. Current flows through the 220 ohm resistor and the LED.
+  - at: write-builtin
+    parts:
+    - builtin_led.LED
+    signal:
+      builtin_led.LED: HIGH
+    say: "The onboard LED on Pin 17 / GPIO2 follows, so the example also works without the external LED."
+  - at: report
+    say: "The program prints \"Press detected | button: pressed | LED: ON | presses: 1\". Live Trace reads this line."
+live:
+- id: state
+  title: Button and LED
+  match: "^(?<reason>Press detected|Status) \\| button: (?<button>pressed|released) \\| LED: (?<led>ON|OFF) \\| presses: (?<count>\\d+)$"
+  text: "{reason}: button {button}, LED {led}, {count} presses so far."
+  anchor: report
+  part:
+    component: led
+  evidence: "Reported by the firmware after a press and every 2 seconds. It is what the program wrote to the Pin, not proof that the LED lit."
+  examples:
+  - "Press detected | button: pressed | LED: ON | presses: 1"
+  - "Status | button: released | LED: OFF | presses: 4"

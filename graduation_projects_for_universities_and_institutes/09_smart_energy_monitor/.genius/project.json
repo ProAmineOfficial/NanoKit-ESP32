@@ -3,7 +3,7 @@
     "name": "NanoKit Genius Generator",
     "version": "1.1.0"
   },
-  "generated_at": "2026-12-24 23:46:09 UTC",
+  "generated_at": "2026-12-31 01:38:32 UTC",
   "project": "graduation_projects_for_universities_and_institutes/09_smart_energy_monitor",
   "manifest": {
     "genius": 1,
@@ -56,6 +56,7 @@
       {
         "id": "ina219",
         "name": "INA219 current and voltage sensor",
+        "part": "ina219",
         "kind": "sensor",
         "status": "proposed",
         "bus": "i2c0",
@@ -80,6 +81,7 @@
       {
         "id": "load_switch",
         "name": "MOSFET switch module for the load",
+        "part": "mosfet-switch-module",
         "kind": "driver",
         "status": "proposed",
         "power": {
@@ -182,5 +184,5 @@
     }
   ],
   "result": "PASSED",
-  "command": "python tools/genius/generate.py --project graduation_projects_for_universities_and_institutes/09_smart_energy_monitor"
+  "command": "python tools/genius/generate.py"
 }

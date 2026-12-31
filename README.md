@@ -149,6 +149,7 @@ NanoKit-ESP32/
 |-- applications_on_platformio_and_circuit_studio/
 |   |-- face_rotation_tracking_camera/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -183,6 +184,7 @@ NanoKit-ESP32/
 |   |   `-- README.md
 |   |-- smart_home_touch_control/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -304,8 +306,120 @@ NanoKit-ESP32/
 |   |-- architecture/
 |   |   `-- README.md
 |   |-- audits/
-|   |   `-- 2026-10-25-repository-audit.md
+|   |   |-- 2026-10-25-repository-audit.md
+|   |   `-- 2026-12-31-circuit-studio-and-al-bashir-review.md
 |   |-- circuit-studio/
+|   |   |-- parts/
+|   |   |   |-- at24c256.glb
+|   |   |   |-- at24c256.webp
+|   |   |   |-- bec-5v.glb
+|   |   |   |-- bec-5v.webp
+|   |   |   |-- bh1750.glb
+|   |   |   |-- bh1750.webp
+|   |   |   |-- bme280.glb
+|   |   |   |-- bme280.webp
+|   |   |   |-- buck-regulator-5v.glb
+|   |   |   |-- buck-regulator-5v.webp
+|   |   |   |-- buzzer.glb
+|   |   |   |-- buzzer.webp
+|   |   |   |-- dht22.glb
+|   |   |   |-- dht22.webp
+|   |   |   |-- dps310.glb
+|   |   |   |-- dps310.webp
+|   |   |   |-- emergency-stop.glb
+|   |   |   |-- emergency-stop.webp
+|   |   |   |-- esc-4in1.glb
+|   |   |   |-- esc-4in1.webp
+|   |   |   |-- esp32-cam.glb
+|   |   |   |-- esp32-cam.webp
+|   |   |   |-- float-switch.glb
+|   |   |   |-- float-switch.webp
+|   |   |   |-- gnss-ublox-m9n.glb
+|   |   |   |-- gnss-ublox-m9n.webp
+|   |   |   |-- hc-sr04.glb
+|   |   |   |-- hc-sr04.webp
+|   |   |   |-- i2c-module-generic.glb
+|   |   |   |-- i2c-module-generic.webp
+|   |   |   |-- icm-20948.glb
+|   |   |   |-- icm-20948.webp
+|   |   |   |-- ina219.glb
+|   |   |   |-- ina219.webp
+|   |   |   |-- ina226.glb
+|   |   |   |-- ina226.webp
+|   |   |   |-- inmp441.glb
+|   |   |   |-- inmp441.webp
+|   |   |   |-- ir-break-beam.glb
+|   |   |   |-- ir-break-beam.webp
+|   |   |   |-- led-5mm.glb
+|   |   |   |-- led-5mm.webp
+|   |   |   |-- level-shifter-4ch.glb
+|   |   |   |-- level-shifter-4ch.webp
+|   |   |   |-- limit-switch.glb
+|   |   |   |-- limit-switch.webp
+|   |   |   |-- lipo-battery.glb
+|   |   |   |-- lipo-battery.webp
+|   |   |   |-- max98357a.glb
+|   |   |   |-- max98357a.webp
+|   |   |   |-- micro-servo.glb
+|   |   |   |-- micro-servo.webp
+|   |   |   |-- microsd-spi.glb
+|   |   |   |-- microsd-spi.webp
+|   |   |   |-- mosfet-switch-module.glb
+|   |   |   |-- mosfet-switch-module.webp
+|   |   |   |-- mpu6050.glb
+|   |   |   |-- mpu6050.webp
+|   |   |   |-- ntc-10k-probe.glb
+|   |   |   |-- ntc-10k-probe.webp
+|   |   |   |-- oled-ssd1306-128x64.glb
+|   |   |   |-- oled-ssd1306-128x64.webp
+|   |   |   |-- ov2640-camera.glb
+|   |   |   |-- ov2640-camera.webp
+|   |   |   |-- pmw3901.glb
+|   |   |   |-- pmw3901.webp
+|   |   |   |-- potentiometer-10k.glb
+|   |   |   |-- potentiometer-10k.webp
+|   |   |   |-- power-distribution-board.glb
+|   |   |   |-- power-distribution-board.webp
+|   |   |   |-- push-button.glb
+|   |   |   |-- push-button.webp
+|   |   |   |-- reflectance-array-5ch.glb
+|   |   |   |-- reflectance-array-5ch.webp
+|   |   |   |-- relay-module-4ch-hw280.glb
+|   |   |   |-- relay-module-4ch-hw280.webp
+|   |   |   |-- resistor.glb
+|   |   |   |-- resistor.webp
+|   |   |   |-- rgb-led.glb
+|   |   |   |-- rgb-led.webp
+|   |   |   |-- sht31.glb
+|   |   |   |-- sht31.webp
+|   |   |   |-- slide-switch.glb
+|   |   |   |-- slide-switch.webp
+|   |   |   |-- soil-moisture-capacitive.glb
+|   |   |   |-- soil-moisture-capacitive.webp
+|   |   |   |-- speaker-small.glb
+|   |   |   |-- speaker-small.webp
+|   |   |   |-- stepper-28byj-48.glb
+|   |   |   |-- stepper-28byj-48.webp
+|   |   |   |-- stepper-driver-step-dir.glb
+|   |   |   |-- stepper-driver-step-dir.webp
+|   |   |   |-- tb6612fng.glb
+|   |   |   |-- tb6612fng.webp
+|   |   |   |-- tca9548a.glb
+|   |   |   |-- tca9548a.webp
+|   |   |   |-- tcs34725.glb
+|   |   |   |-- tcs34725.webp
+|   |   |   |-- touch-pad-coin.glb
+|   |   |   |-- touch-pad-coin.webp
+|   |   |   |-- touch-pad-foil.glb
+|   |   |   |-- touch-pad-foil.webp
+|   |   |   |-- uln2003-driver-board.glb
+|   |   |   |-- uln2003-driver-board.webp
+|   |   |   |-- vl53l1x.glb
+|   |   |   |-- vl53l1x.webp
+|   |   |   |-- voltage-divider-1k-2k.glb
+|   |   |   |-- voltage-divider-1k-2k.webp
+|   |   |   |-- wheel-encoder-quadrature.glb
+|   |   |   `-- wheel-encoder-quadrature.webp
 |   |   |-- vendor/
 |   |   |   `-- esptool-js/
 |   |   |       |-- bundle.js
@@ -315,11 +429,25 @@ NanoKit-ESP32/
 |   |   |       `-- README.md
 |   |   |-- board-tools.css
 |   |   |-- board-tools.js
+|   |   |-- board-top.webp
+|   |   |-- board.json
+|   |   |-- catalog.js
 |   |   |-- code-debug.css
 |   |   |-- code-debug.js
 |   |   |-- coverage.md
+|   |   |-- debug-dock.css
+|   |   |-- debug-dock.js
+|   |   |-- design.js
+|   |   |-- editor.css
+|   |   |-- editor.js
 |   |   |-- index.html
+|   |   |-- parts-coverage.md
+|   |   |-- parts-viewer.js
+|   |   |-- parts.css
+|   |   |-- parts.js
+|   |   |-- parts.json
 |   |   |-- README.md
+|   |   |-- release.js
 |   |   |-- studio-data.json
 |   |   |-- studio.css
 |   |   `-- studio.js
@@ -373,6 +501,7 @@ NanoKit-ESP32/
 |-- examples_on_platformio_and_circuit_studio/
 |   |-- analog_input_potentiometer/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -396,11 +525,13 @@ NanoKit-ESP32/
 |   |   |-- test/
 |   |   |   `-- README.md
 |   |   |-- .gitignore
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
 |   |-- camera_tracking/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -421,11 +552,13 @@ NanoKit-ESP32/
 |   |   |   `-- main.cpp
 |   |   |-- test/
 |   |   |   `-- README.md
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
 |   |-- deep_sleep_wakeup/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -449,11 +582,13 @@ NanoKit-ESP32/
 |   |   |-- test/
 |   |   |   `-- README.md
 |   |   |-- .gitignore
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
 |   |-- digital_input_output/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -477,11 +612,13 @@ NanoKit-ESP32/
 |   |   |-- test/
 |   |   |   `-- README.md
 |   |   |-- .gitignore
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
 |   |-- dual_core_tasks/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -505,11 +642,13 @@ NanoKit-ESP32/
 |   |   |-- test/
 |   |   |   `-- README.md
 |   |   |-- .gitignore
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
 |   |-- hall_sensor/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -533,11 +672,13 @@ NanoKit-ESP32/
 |   |   |-- test/
 |   |   |   `-- README.md
 |   |   |-- .gitignore
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
 |   |-- i2c_scanner/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -561,11 +702,13 @@ NanoKit-ESP32/
 |   |   |-- test/
 |   |   |   `-- README.md
 |   |   |-- .gitignore
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
 |   |-- interrupts_and_timers/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -589,11 +732,13 @@ NanoKit-ESP32/
 |   |   |-- test/
 |   |   |   `-- README.md
 |   |   |-- .gitignore
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
 |   |-- preferences_flash_storage/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -617,11 +762,13 @@ NanoKit-ESP32/
 |   |   |-- test/
 |   |   |   `-- README.md
 |   |   |-- .gitignore
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
 |   |-- pwm_led_fade/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -651,6 +798,7 @@ NanoKit-ESP32/
 |   |   `-- README.md
 |   |-- stepper_motor_control/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -671,11 +819,13 @@ NanoKit-ESP32/
 |   |   |   `-- main.cpp
 |   |   |-- test/
 |   |   |   `-- README.md
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
 |   |-- touch_sensor/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -699,11 +849,13 @@ NanoKit-ESP32/
 |   |   |-- test/
 |   |   |   `-- README.md
 |   |   |-- .gitignore
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
 |   |-- ultrasonic_distance/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -727,6 +879,7 @@ NanoKit-ESP32/
 |   |   |-- test/
 |   |   |   `-- README.md
 |   |   |-- .gitignore
+|   |   |-- nanokit.trace.yaml
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
@@ -735,6 +888,7 @@ NanoKit-ESP32/
 |-- graduation_projects_for_universities_and_institutes/
 |   |-- 01_line_following_robot/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -764,6 +918,7 @@ NanoKit-ESP32/
 |   |   `-- README.md
 |   |-- 02_obstacle_avoidance_robot/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -793,6 +948,7 @@ NanoKit-ESP32/
 |   |   `-- README.md
 |   |-- 03_vision_lane_following_robot/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -829,6 +985,7 @@ NanoKit-ESP32/
 |   |   `-- README.md
 |   |-- 04_maze_mapping_robot/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -858,6 +1015,7 @@ NanoKit-ESP32/
 |   |   `-- README.md
 |   |-- 05_cnc_xy_plotter/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -886,6 +1044,7 @@ NanoKit-ESP32/
 |   |   `-- README.md
 |   |-- 06_cnc_digital_twin/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -928,6 +1087,7 @@ NanoKit-ESP32/
 |   |   `-- README.md
 |   |-- 07_smart_greenhouse/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -970,6 +1130,7 @@ NanoKit-ESP32/
 |   |   `-- README.md
 |   |-- 08_industrial_condition_monitor/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -1012,6 +1173,7 @@ NanoKit-ESP32/
 |   |   `-- README.md
 |   |-- 09_smart_energy_monitor/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -1054,6 +1216,7 @@ NanoKit-ESP32/
 |   |   `-- README.md
 |   |-- 10_smart_conveyor_sorter/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -1080,8 +1243,37 @@ NanoKit-ESP32/
 |   |   |-- nanokit.yaml
 |   |   |-- platformio.ini
 |   |   `-- README.md
+|   |-- nanokit_al_bashir_store_assistant/
+|   |   |-- .genius/
+|   |   |   |-- design.json
+|   |   |   |-- project.json
+|   |   |   |-- README.md
+|   |   |   `-- VALIDATION_REPORT.md
+|   |   |-- academic/
+|   |   |   |-- figures/
+|   |   |   |   `-- circuit-view.jpg
+|   |   |   |-- nanokit_al_bashir_store_assistant-presentation.pptx
+|   |   |   |-- nanokit_al_bashir_store_assistant-report.docx
+|   |   |   |-- package.json
+|   |   |   `-- project.yaml
+|   |   |-- docs/
+|   |   |   |-- Implementation_Guide.md
+|   |   |   |-- Results_Sheet.md
+|   |   |   |-- Web_Control.md
+|   |   |   `-- Wiring.md
+|   |   |-- firmware/
+|   |   |   `-- platformio.ini
+|   |   |-- images/
+|   |   |   |-- circuit-view.svg
+|   |   |   |-- connection-diagram.md
+|   |   |   `-- system-diagram.md
+|   |   |-- test/
+|   |   |   `-- experiment_traces.cpp
+|   |   |-- nanokit.yaml
+|   |   `-- README.md
 |   |-- nanokit_drone_4x/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -1122,8 +1314,107 @@ NanoKit-ESP32/
 |   |   `-- README.md
 |   |-- hackathon_projects/
 |   |   `-- README.md
+|   |-- nanokit_al_bashir_store_assistant/
+|   |   |-- .genius/
+|   |   |   |-- design.json
+|   |   |   |-- project.json
+|   |   |   |-- README.md
+|   |   |   `-- VALIDATION_REPORT.md
+|   |   |-- docs/
+|   |   |   |-- Bill_of_Materials.md
+|   |   |   |-- Bring_Up.md
+|   |   |   |-- Demo_Script_AR.md
+|   |   |   |-- Gateway_Setup.md
+|   |   |   |-- Implementation_Guide.md
+|   |   |   |-- Local_Vibration_Monitoring.md
+|   |   |   |-- Optional_Sensors.md
+|   |   |   |-- Pairing_and_Recovery.md
+|   |   |   |-- Power.md
+|   |   |   |-- Privacy.md
+|   |   |   |-- Safety.md
+|   |   |   `-- Wiring.md
+|   |   |-- firmware/
+|   |   |   |-- .vscode/
+|   |   |   |   `-- extensions.json
+|   |   |   |-- include/
+|   |   |   |   |-- al_bashir_pins.h
+|   |   |   |   |-- climate_logic.h
+|   |   |   |   |-- drivers.h
+|   |   |   |   |-- motion_classifier.h
+|   |   |   |   |-- motion_limiter.h
+|   |   |   |   |-- presence_logic.h
+|   |   |   |   |-- README.md
+|   |   |   |   `-- robot_logic.h
+|   |   |   |-- lib/
+|   |   |   |   `-- README.md
+|   |   |   |-- src/
+|   |   |   |   `-- main.cpp
+|   |   |   |-- test/
+|   |   |   |   |-- README.md
+|   |   |   |   `-- test_logic.cpp
+|   |   |   |-- web_control/
+|   |   |   |   |-- assets/
+|   |   |   |   |   |-- icon-192.png
+|   |   |   |   |   |-- icon-512.png
+|   |   |   |   |   |-- web-control-app.css
+|   |   |   |   |   `-- web-control-app.js
+|   |   |   |   |-- app.js
+|   |   |   |   |-- index.html
+|   |   |   |   |-- manifest.json
+|   |   |   |   |-- service-worker.js
+|   |   |   |   `-- style.css
+|   |   |   |-- .gitignore
+|   |   |   |-- platformio.ini
+|   |   |   `-- README.md
+|   |   |-- gateway/
+|   |   |   |-- al_bashir_gateway/
+|   |   |   |   |-- providers/
+|   |   |   |   |   |-- __init__.py
+|   |   |   |   |   `-- openai_voice.py
+|   |   |   |   |-- __init__.py
+|   |   |   |   |-- __main__.py
+|   |   |   |   |-- alerts.py
+|   |   |   |   |-- auth.py
+|   |   |   |   |-- catalog.py
+|   |   |   |   |-- config.py
+|   |   |   |   |-- dialogue.py
+|   |   |   |   |-- importer.py
+|   |   |   |   |-- robot_link.py
+|   |   |   |   |-- server.py
+|   |   |   |   |-- text.py
+|   |   |   |   `-- watch.py
+|   |   |   |-- tests/
+|   |   |   |   |-- conftest.py
+|   |   |   |   |-- test_auth.py
+|   |   |   |   |-- test_catalog_and_alerts.py
+|   |   |   |   |-- test_dialogue.py
+|   |   |   |   |-- test_import.py
+|   |   |   |   |-- test_server.py
+|   |   |   |   `-- test_watch.py
+|   |   |   |-- .env.example
+|   |   |   |-- .gitignore
+|   |   |   |-- README.md
+|   |   |   `-- requirements-dev.txt
+|   |   |-- images/
+|   |   |   |-- circuit-view.svg
+|   |   |   |-- connection-diagram.md
+|   |   |   `-- system-diagram.md
+|   |   |-- mechanical/
+|   |   |   |-- head_bracket.scad
+|   |   |   `-- README.md
+|   |   |-- resources/
+|   |   |   |-- pending_review/
+|   |   |   |   `-- phrases.json
+|   |   |   `-- reviewed/
+|   |   |       |-- creator_profile.json
+|   |   |       |-- demo_catalog.csv
+|   |   |       `-- robot_phrases.json
+|   |   |-- nanokit.trace.yaml
+|   |   |-- nanokit.yaml
+|   |   `-- README.md
 |   |-- nanokit_drone_4x_quadcopter/
 |   |   |-- .genius/
+|   |   |   |-- design.json
 |   |   |   |-- project.json
 |   |   |   |-- README.md
 |   |   |   `-- VALIDATION_REPORT.md
@@ -1232,7 +1523,9 @@ NanoKit-ESP32/
 |   |-- PROJECT_STANDARD.md
 |   `-- README.md
 |-- registry/
+|   |-- catalog.yaml
 |   |-- nanokit-esp32.yaml
+|   |-- parts.yaml
 |   `-- README.md
 |-- simulator/
 |   |-- assets/
@@ -1286,10 +1579,19 @@ NanoKit-ESP32/
 |   |   |-- generate.py
 |   |   |-- manifest_reference.py
 |   |   `-- README.md
+|   |-- parts3d/
+|   |   |-- kit.py
+|   |   `-- models.py
 |   |-- tests/
+|   |   |-- design_runner.js
 |   |   |-- test_academic_package.py
+|   |   |-- test_al_bashir.py
+|   |   |-- test_circuit_studio_catalog.py
 |   |   |-- test_circuit_studio_code_panel.py
+|   |   |-- test_circuit_studio_debug_dock.py
+|   |   |-- test_circuit_studio_editor.py
 |   |   |-- test_firmware_bundle.py
+|   |   |-- test_parts_library.py
 |   |   |-- test_repository_index.py
 |   |   |-- test_repository_standards.py
 |   |   |-- test_shared_hardware.py
@@ -1297,7 +1599,9 @@ NanoKit-ESP32/
 |   |   `-- test_web_control.py
 |   |-- academic_package.py
 |   |-- firmware_bundle.py
+|   |-- parts_library.py
 |   |-- README.md
+|   |-- site_release.py
 |   |-- source_index.py
 |   |-- sync_with_github.ps1
 |   |-- update_repository_index.py

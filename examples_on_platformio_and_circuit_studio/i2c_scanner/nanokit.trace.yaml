@@ -1,0 +1,125 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Trace definition of this project for Circuit Studio (Code panel, Guided Debug, Live Trace).
+# Places in the firmware are named by their text; tools/source_index.py finds the lines and fails when one is gone.
+# The values in a scenario are illustrative: they follow from the constants and formulas of the code and are
+# labelled as such in the panel. They are not measurements, and the example lines only show the format of a report.
+trace: 1
+anchors:
+  begin:
+    file: src/main.cpp
+    find: "Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN);"
+    title: Start the bus on its two Pins
+    parts:
+    - i2c_module
+  clock:
+    file: src/main.cpp
+    find: Wire.setClock(I2C_CLOCK_HZ);
+    title: "100 kHz: the speed every module accepts"
+  each:
+    file: src/main.cpp
+    find: "for (uint8_t address = FIRST_ADDRESS; address <= LAST_ADDRESS; ++address) {"
+    title: Try every address from 0x08 to 0x77
+  call:
+    file: src/main.cpp
+    find: Wire.beginTransmission(address);
+    title: Call one address
+    parts:
+    - i2c_module
+  answer:
+    file: src/main.cpp
+    find: const uint8_t error = Wire.endTransmission();
+    title: Did anyone acknowledge?
+  found:
+    file: src/main.cpp
+    find: "if (error == 0) {"
+    title: 0 means a device answered
+  hint:
+    file: src/main.cpp
+    find: "if (address >= hint.first && address <= hint.last) {"
+    title: Look the address up in the table of usual chips
+  nothing:
+    file: src/main.cpp
+    find: "if (found == 0) {"
+    title: "Nobody answered: print what to check"
+  report:
+    file: src/main.cpp
+    find: Serial.print("  Found device at 0x");
+    title: Print the address and the hint
+    through: Serial.println(hintFor(address));
+variables:
+  address:
+    note: The 7-bit address being called
+  error:
+    note: "0 when a device acknowledged, another number when none did"
+  found:
+    note: Devices found in this scan
+scenarios:
+- id: one-module
+  parts:
+  - i2c_module
+  title: Who is on the bus?
+  summary: Every I2C device has an address. The scanner calls each possible address once and notes who acknowledges.
+  start: One module is connected. In this walk-through it answers at 0x3C; which address your module uses is a property of the module.
+  outcome: "The address is what the bus proves. The name beside it is only the usual chip at that address, which is why the scanner calls it a hint."
+  start_values:
+    address: '0x08'
+    error: '-'
+    found: 0
+  steps:
+  - at: begin
+    say: "SDA is Pin 23 / GPIO21 and SCL is Pin 18 / GPIO22. Both lines are open-drain: devices only pull them low, and a resistor to 3.3 V pulls them high again."
+  - at: each
+    say: 0x08 to 0x77 are the 112 addresses ordinary devices may use. A scan repeats every 5 seconds.
+  - at: call
+    set:
+      address: '0x3B'
+    say: The board sends the address 0x3B on the bus and waits one clock for an acknowledge.
+  - at: answer
+    set:
+      error: 2
+    say: "No device pulled SDA low in that clock. The call ends with an error code: nobody lives at 0x3B."
+  - at: call
+    set:
+      address: '0x3C'
+    say: "Next address: 0x3C."
+  - at: answer
+    set:
+      error: 0
+    say: This time a device pulled SDA low. The error code is 0.
+  - at: found
+    set:
+      found: 1
+    say: The address is counted as found.
+    ask:
+      question: The scanner prints "SSD1306 OLED display" for 0x3C. How sure is that?
+      options:
+      - "Certain: the chip told its name"
+      - It is the usual chip at that address; another kind of chip could answer there too
+      answer: 1
+      why: I2C has no way to ask a device what it is. The scanner only knows that something acknowledged the address and looks the address up in a table.
+  - at: hint
+    say: "0x3C lies in the entry 0x3C to 0x3D of the table, which names the SSD1306 OLED display."
+  - at: report
+    say: "The line \"Found device at 0x3C  -> SSD1306 OLED display\" is printed. Live Trace reads it."
+  - at: nothing
+    say: "Had nobody answered, the scanner would print what to check, in order: power, the two wires, the pull-up resistors."
+live:
+- id: found
+  title: Device found
+  match: "^\\s*Found device at 0x(?<address>[0-9A-F]{2})\\s+-> (?<hint>.+)$"
+  text: "A device acknowledged address 0x{address}. Usual chip there: {hint}."
+  anchor: report
+  part:
+    component: i2c_module
+  evidence: "Reported by the firmware when a device acknowledged the address. The name is a table lookup, not something the device said."
+  examples:
+  - "  Found device at 0x3C  -> SSD1306 OLED display"
+  - "  Found device at 0x68  -> MPU-6050 IMU or DS3231 RTC"
+- id: scan
+  title: Scan started
+  match: "^Scan (?<number>\\d+):$"
+  text: "Scan number {number} starts."
+  anchor: each
+  evidence: Reported by the firmware every 5 seconds.
+  examples:
+  - "Scan 3:"

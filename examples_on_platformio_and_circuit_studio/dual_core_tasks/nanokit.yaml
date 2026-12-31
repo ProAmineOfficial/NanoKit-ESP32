@@ -21,6 +21,8 @@ docs:
 components:
   - id: led_core0
     name: External LED + 220 ohm resistor
+    part: led-5mm
+    also: [resistor]
     kind: display
     status: confirmed
     power: { rail: none }
@@ -31,6 +33,7 @@ components:
 
   - id: builtin_led
     name: Onboard LED
+    part: nanokit-onboard-led
     kind: display
     status: confirmed
     power: { rail: none }

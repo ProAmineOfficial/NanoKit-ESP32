@@ -4,14 +4,14 @@
 
 - Generator: NanoKit Genius Generator 1.1.0
 - Command: `python tools/genius/generate.py`
-- Generated: 2026-12-25 00:37:39 UTC
+- Generated: 2026-12-31 01:38:31 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
 ## Inputs
 
 - `applications_on_platformio_and_circuit_studio/smart_home_touch_control/include/secrets.example.h` · sha256 a05b33a4db53
-- `applications_on_platformio_and_circuit_studio/smart_home_touch_control/nanokit.yaml` · sha256 91f879fd1ef7
+- `applications_on_platformio_and_circuit_studio/smart_home_touch_control/nanokit.yaml` · sha256 e29f97ae4e4c
 - `applications_on_platformio_and_circuit_studio/smart_home_touch_control/src/main.cpp` · sha256 8da61f8dc372
 
 ## Hardware Classification

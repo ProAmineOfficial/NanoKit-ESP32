@@ -1,0 +1,133 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Trace definition of this project for Circuit Studio (Code panel, Guided Debug, Live Trace).
+# Places in the firmware are named by their text; tools/source_index.py finds the lines and fails when one is gone.
+# The values in a scenario are illustrative: they follow from the constants and formulas of the code and are
+# labelled as such in the panel. They are not measurements, and the example lines only show the format of a report.
+trace: 1
+anchors:
+  create0:
+    file: src/main.cpp
+    find: "xTaskCreatePinnedToCore(blinkCore0Task,"
+    title: Start a task that may only run on core 0
+  create1:
+    file: src/main.cpp
+    find: "xTaskCreatePinnedToCore(blinkCore1Task, \"blinkCore1\""
+    title: Start a second task on core 1
+  toggle0:
+    file: src/main.cpp
+    find: "digitalWrite(LED_CORE0_PIN, on ? HIGH : LOW);"
+    title: "Core 0 task: switch the external LED"
+    parts:
+    - led_core0
+  wait0:
+    file: src/main.cpp
+    find: vTaskDelay(pdMS_TO_TICKS(CORE0_BLINK_MS));
+    title: "Core 0 task: sleep 1000 ms"
+  toggle1:
+    file: src/main.cpp
+    find: "digitalWrite(LED_CORE1_PIN, on ? HIGH : LOW);"
+    title: "Core 1 task: switch the onboard LED"
+    parts:
+    - builtin_led
+  wait1:
+    file: src/main.cpp
+    find: vTaskDelay(pdMS_TO_TICKS(CORE1_BLINK_MS));
+    title: "Core 1 task: sleep 300 ms"
+  report:
+    file: src/main.cpp
+    find: "Serial.print(\"Report | free heap: \");"
+    title: Report free memory every 5 s
+    through: Serial.println(" B");
+  idle:
+    file: src/main.cpp
+    find: vTaskDelay(pdMS_TO_TICKS(10));
+    title: "loop() also sleeps, so it does not starve the others"
+variables:
+  time:
+    unit: ms
+    note: Time since both tasks started
+  core 0 LED:
+    note: State of the LED on Pin 37 / GPIO26
+  core 1 LED:
+    note: State of the onboard LED on Pin 17 / GPIO2
+scenarios:
+- id: two-rhythms
+  parts:
+  - led_core0
+  - builtin_led
+  title: "Two LEDs, two rhythms, no delay() in loop()"
+  summary: "The ESP32 has two processor cores. Each task here is a small program with its own endless loop, and FreeRTOS gives each of them a core."
+  start: setup() is running.
+  outcome: "Each task keeps its own rhythm because it sleeps with vTaskDelay(), which hands the core to someone else."
+  start_values:
+    time: 0
+    core 0 LED: "off"
+    core 1 LED: "off"
+  steps:
+  - at: create0
+    say: "A task is created from the function blinkCore0Task, with 2048 bytes of stack, and pinned to core 0, where the Wi-Fi and Bluetooth work also runs."
+  - at: create1
+    say: "The second task is pinned to core 1, the core that also runs setup() and loop()."
+  - at: toggle0
+    set:
+      core 0 LED: "on"
+    parts:
+    - led_core0.Anode via 220 ohm
+    signal:
+      led_core0.Anode via 220 ohm: HIGH
+    say: The task on core 0 switches Pin 37 / GPIO26 on.
+  - at: toggle1
+    set:
+      core 1 LED: "on"
+    parts:
+    - builtin_led.LED
+    signal:
+      builtin_led.LED: HIGH
+    say: The task on core 1 switches the onboard LED on Pin 17 / GPIO2 on.
+  - at: wait1
+    say: The core 1 task asks to sleep for 300 ms. It uses no processor time while it sleeps.
+    ask:
+      question: Why vTaskDelay() and not delay() in a busy loop?
+      options:
+      - It is more precise
+      - A sleeping task gives its core to the other tasks
+      answer: 1
+      why: A task that waits by counting would keep its core busy and could starve everything else that shares it.
+  - at: toggle1
+    set:
+      time: 300
+      core 1 LED: "off"
+    parts:
+    - builtin_led.LED
+    signal:
+      builtin_led.LED: LOW
+    say: 300 ms later it wakes and switches the onboard LED off.
+  - at: toggle0
+    set:
+      time: 1000
+      core 0 LED: "off"
+    parts:
+    - led_core0.Anode via 220 ohm
+    signal:
+      led_core0.Anode via 220 ohm: LOW
+    say: At 1000 ms the core 0 task wakes for the first time. Meanwhile the onboard LED has changed three times.
+  - at: report
+    say: "Every 5 s loop() prints the free heap and how much of each task's stack was never used. Those numbers depend on the build, so the walk-through gives none."
+live:
+- id: started
+  title: Task started
+  match: "^(?<task>blinkCore[01]Task) started on core (?<core>[01])$"
+  text: "{task} runs on core {core}."
+  anchor: create0
+  evidence: Reported once by each task when it starts.
+  examples:
+  - blinkCore0Task started on core 0
+  - blinkCore1Task started on core 1
+- id: memory
+  title: Memory report
+  match: "^Report \\| free heap: (?<heap>\\d+) B \\| stack never used: core0 task (?<stack0>\\d+) B, core1 task (?<stack1>\\d+) B$"
+  text: "Free heap {heap} B; unused stack {stack0} B and {stack1} B."
+  anchor: report
+  evidence: Reported by the firmware every 5 seconds.
+  examples:
+  - "Report | free heap: 280000 B | stack never used: core0 task 1200 B, core1 task 1180 B"

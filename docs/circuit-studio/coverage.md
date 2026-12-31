@@ -10,19 +10,19 @@ What each column means: **Source** is the number of published source files of al
 
 | Project | Targets | Source | Pin links | Anchors | Guided | Live | JTAG pins |
 |---|---:|---:|---:|---:|---|---:|---|
-| [Analog Input Potentiometer](../../examples_on_platformio_and_circuit_studio/analog_input_potentiometer/README.md) | 1 | 1 | 2 | - | - | - | free |
-| [Camera Tracking](../../examples_on_platformio_and_circuit_studio/camera_tracking/README.md) | 1 | 1 | 2 | - | - | - | free |
-| [Deep Sleep Wakeup](../../examples_on_platformio_and_circuit_studio/deep_sleep_wakeup/README.md) | 1 | 1 | 2 | - | - | - | free |
-| [Digital Input Output](../../examples_on_platformio_and_circuit_studio/digital_input_output/README.md) | 1 | 1 | 3 | - | - | - | free |
-| [Dual Core Tasks](../../examples_on_platformio_and_circuit_studio/dual_core_tasks/README.md) | 1 | 1 | 2 | - | - | - | free |
-| [Hall Sensor](../../examples_on_platformio_and_circuit_studio/hall_sensor/README.md) | 1 | 1 | 1 | - | - | - | free |
-| [I2C Scanner](../../examples_on_platformio_and_circuit_studio/i2c_scanner/README.md) | 1 | 1 | 2 | - | - | - | free |
-| [Interrupts and Timers](../../examples_on_platformio_and_circuit_studio/interrupts_and_timers/README.md) | 1 | 1 | 2 | - | - | - | free |
-| [Preferences Flash Storage](../../examples_on_platformio_and_circuit_studio/preferences_flash_storage/README.md) | 1 | 1 | 2 | - | - | - | free |
+| [Analog Input Potentiometer](../../examples_on_platformio_and_circuit_studio/analog_input_potentiometer/README.md) | 1 | 1 | 2 | 8 | 1 (8 steps) | 1 | free |
+| [Camera Tracking](../../examples_on_platformio_and_circuit_studio/camera_tracking/README.md) | 1 | 1 | 2 | 9 | 1 (9 steps) | 1 | free |
+| [Deep Sleep Wakeup](../../examples_on_platformio_and_circuit_studio/deep_sleep_wakeup/README.md) | 1 | 1 | 2 | 7 | 1 (8 steps) | 2 | free |
+| [Digital Input Output](../../examples_on_platformio_and_circuit_studio/digital_input_output/README.md) | 1 | 1 | 3 | 9 | 1 (9 steps) | 1 | free |
+| [Dual Core Tasks](../../examples_on_platformio_and_circuit_studio/dual_core_tasks/README.md) | 1 | 1 | 2 | 8 | 1 (8 steps) | 2 | free |
+| [Hall Sensor](../../examples_on_platformio_and_circuit_studio/hall_sensor/README.md) | 1 | 1 | 1 | 8 | 1 (9 steps) | 1 | free |
+| [I2C Scanner](../../examples_on_platformio_and_circuit_studio/i2c_scanner/README.md) | 1 | 1 | 2 | 9 | 1 (10 steps) | 2 | free |
+| [Interrupts and Timers](../../examples_on_platformio_and_circuit_studio/interrupts_and_timers/README.md) | 1 | 1 | 2 | 10 | 1 (10 steps) | 1 | free |
+| [Preferences Flash Storage](../../examples_on_platformio_and_circuit_studio/preferences_flash_storage/README.md) | 1 | 1 | 2 | 8 | 1 (11 steps) | 2 | free |
 | [PWM LED Fade](../../examples_on_platformio_and_circuit_studio/pwm_led_fade/README.md) | 1 | 1 | 2 | 9 | 1 (10 steps) | 2 | free |
-| [Stepper Motor Control](../../examples_on_platformio_and_circuit_studio/stepper_motor_control/README.md) | 1 | 1 | 4 | - | - | - | free |
-| [Touch Sensor](../../examples_on_platformio_and_circuit_studio/touch_sensor/README.md) | 1 | 1 | 2 | - | - | - | free |
-| [Ultrasonic Distance](../../examples_on_platformio_and_circuit_studio/ultrasonic_distance/README.md) | 1 | 1 | 2 | - | - | - | free |
+| [Stepper Motor Control](../../examples_on_platformio_and_circuit_studio/stepper_motor_control/README.md) | 1 | 1 | 4 | 8 | 1 (9 steps) | 1 | free |
+| [Touch Sensor](../../examples_on_platformio_and_circuit_studio/touch_sensor/README.md) | 1 | 1 | 2 | 8 | 1 (9 steps) | 1 | free |
+| [Ultrasonic Distance](../../examples_on_platformio_and_circuit_studio/ultrasonic_distance/README.md) | 1 | 1 | 2 | 7 | 1 (6 steps) | 2 | free |
 
 ## Applications on PlatformIO & Circuit Studio
 
@@ -35,6 +35,7 @@ What each column means: **Source** is the number of published source files of al
 
 | Project | Targets | Source | Pin links | Anchors | Guided | Live | JTAG pins |
 |---|---:|---:|---:|---:|---|---:|---|
+| [Al-Bashir Store Assistant Robot](../../open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant/README.md) | 1 | 8 | 16 | 36 | 8 (49 steps) | 9 | free |
 | [NanoKit Drone 4X](../../open_source_projects_on_platformio_and_circuit_studio/nanokit_drone_4x_quadcopter/README.md) | 2 | 28 | 6 | 22 | 3 (18 steps) | 4 | free |
 
 ## Graduation Projects for Universities and Institutes
@@ -51,6 +52,7 @@ What each column means: **Source** is the number of published source files of al
 | [Industrial Motor Condition Monitoring](../../graduation_projects_for_universities_and_institutes/08_industrial_condition_monitor/README.md) | 1 | 3 | 4 | - | - | - | free |
 | [Smart Low-Voltage Energy Monitoring](../../graduation_projects_for_universities_and_institutes/09_smart_energy_monitor/README.md) | 1 | 3 | 3 | - | - | - | free |
 | [Smart Conveyor and Object Sorting System](../../graduation_projects_for_universities_and_institutes/10_smart_conveyor_sorter/README.md) | 1 | 2 | 10 | - | - | - | 1 in use |
+| [Al-Bashir Store Assistant Robot - Academic Edition](../../graduation_projects_for_universities_and_institutes/nanokit_al_bashir_store_assistant/README.md) | 1 | 8 | 16 | 36 | 8 (49 steps) | 9 | free |
 | [NanoKit Drone 4X - Academic Edition](../../graduation_projects_for_universities_and_institutes/nanokit_drone_4x/README.md) | 2 | 28 | 6 | 22 | 3 (18 steps) | 4 | free |
 
 Hardware debugging (breakpoints, stepping, watch) is not part of Circuit Studio: see [Hardware debugging with PlatformIO](../software/hardware-debugging.md).

@@ -3,7 +3,7 @@
     "name": "NanoKit Genius Generator",
     "version": "1.1.0"
   },
-  "generated_at": "2026-12-03 15:59:37 UTC",
+  "generated_at": "2026-12-31 01:38:31 UTC",
   "project": "examples_on_platformio_and_circuit_studio/i2c_scanner",
   "manifest": {
     "genius": 1,
@@ -54,6 +54,7 @@
       {
         "id": "i2c_module",
         "name": "Any 3.3 V I2C module (OLED, BME280, MPU-6050, ...)",
+        "part": "i2c-module-generic",
         "kind": "other",
         "status": "proposed",
         "bus": "i2c0",

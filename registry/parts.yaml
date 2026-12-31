@@ -1,0 +1,788 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# The shared parts library of NanoKit - machine-readable.
+#
+# One entry per TYPE of part. A project does not repeat what a part is: a component in its nanokit.yaml names the
+# type with `part: <id>` and keeps what is its own (its instance id, how many there are, which board Pins its
+# terminals go to, on which firmware target). Three sensors in one card are `part: hc-sr04` with `quantity: 3`,
+# never a part of their own. A card that also needs a small extra part lists it under `also:`.
+#
+# What an entry says:
+#   id              stable; never reused for something else. Rename the directory of a project, not this.
+#   name, aliases   display name, and the names project cards use for it
+#   kind            sensor | actuator | driver | display | storage | comm | power | node | other  (as in nanokit.yaml)
+#   what            one sentence for a beginner: what the part does
+#   representation  model    an original 3D model exists (tools/parts3d/models.py, function named by `model`)
+#                   onboard  the part is on the NanoKit board itself; Circuit Studio points at the board instead
+#                   none     no picture; say why in `verification`
+#   fidelity        illustrative  the model shows what such a part commonly looks like. It is NOT a drawing of one
+#                                 product: proportions are typical, nothing was measured on a specific unit.
+#                   nominal       dimensions were taken from the datasheet named in `verification` (none yet)
+#   motion          what the optional animation of the model shows (purely illustrative, never a measurement)
+#   origin, license who drew the model and under which licence it is published
+#   verification    what was checked, and what was not
+#   supply          the rail the part is normally fed from on NanoKit, and a note when that needs care
+#   terminals       what can be wired, for the project editor of Circuit Studio and its checks:
+#                     name, then either `rail:` (5V | 3V3 | GND | external) or a signal with
+#                     dir: out (the board drives it) | in (the part drives the board Pin) | bidir
+#                     type: gpio | pwm | adc | dac | i2c | spi | uart | i2s | touch   (as in nanokit.yaml)
+#                     level: 5V   when the part can put 5 V on the board Pin (the ESP32 is not 5 V tolerant)
+#   i2c_address     the address the part usually answers at. Taken from general knowledge of the part, NOT read
+#                   from the owner's module: run the I2C Scanner example before relying on it.
+#   cautions        what a beginner must know before wiring it
+#
+# Every model here is an original drawing made for this repository from simple shapes. None is traced from a
+# photograph or taken from a manufacturer's file, and none claims to be the exact model of a product.
+# Run `python tools/parts_library.py` after changing this file: it checks every project against it and writes
+# docs/circuit-studio/parts.json, the models, the previews and docs/circuit-studio/parts-coverage.md.
+
+schema: 1
+
+defaults:
+  origin: "Original drawing for this repository (tools/parts3d)"
+  license: AGPL-3.0-only
+  fidelity: illustrative
+  verification: "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product."
+
+parts:
+  # ------------------------------------------------------------------------------- on the NanoKit board
+  - id: nanokit-onboard-led
+    name: Onboard LED of the NanoKit board
+    aliases: [Onboard LED, Onboard status LED]
+    kind: display
+    what: "The LED that is soldered on the board. The firmware switches it through Pin 17 / GPIO2, so it needs no wiring."
+    representation: onboard
+    locate: builtin_led
+    verification: "Pin 17 / GPIO2 is from the board registry. The place of this LED on the board picture is not recorded in the registry yet, so Circuit Studio points at Pin 17 and says so."
+    terminals:
+      - { name: LED, dir: out, type: gpio, fixed_gpio: 2 }
+
+  - id: esp32-hall-sensor
+    name: Hall-effect sensor inside the ESP32
+    aliases: [Built-in Hall-effect sensor]
+    kind: sensor
+    what: "A magnetic field sensor inside the ESP32 chip, under the metal lid of the module. It has no pins of its own."
+    representation: onboard
+    locate: module
+    verification: "The sensor is part of the ESP32 chip; Circuit Studio points at the module on the board picture (rectangle measured on the artwork)."
+    terminals: []
+
+  # ----------------------------------------------------------------------------------- actuators, drivers
+  - id: relay-module-4ch-hw280
+    name: 4-channel 5 V relay module (HW-280)
+    aliases: ["4-channel 5 V relay module (HW-280)"]
+    kind: driver
+    what: "Four relays on one board. Each relay is a switch that a board Pin opens and closes, so a 3.3 V signal can switch a separate circuit."
+    representation: model
+    model: relay_module_4ch
+    motion: "The four channel LEDs light one after the other, as when IN1 to IN4 are switched in turn."
+    supply: { rail: 5V, note: "About 70 mA per energised relay: use a charger or a separate 5 V supply, not a computer's USB port, for four relays." }
+    terminals:
+      - { name: IN1, dir: out, type: gpio }
+      - { name: IN2, dir: out, type: gpio }
+      - { name: IN3, dir: out, type: gpio }
+      - { name: IN4, dir: out, type: gpio }
+      - { name: DC+, rail: 5V }
+      - { name: DC-, rail: GND }
+    cautions:
+      - "Whether HIGH or LOW switches a relay on depends on the module and its jumpers. Take it from the project, never from a picture."
+      - "The screw terminals can carry mains voltage. Mains wiring is work for a qualified person, with the supply disconnected."
+
+  - id: micro-servo
+    name: Micro servo (SG90 class)
+    aliases: [Pan servo, Tilt servo, SG90 scan servo, Pen-lift servo, Diverter gate servo, Camera tilt servo]
+    kind: actuator
+    what: "A small motor that turns its horn to the angle the signal asks for and holds it there."
+    representation: model
+    model: micro_servo
+    motion: "The horn sweeps between two angles."
+    supply: { rail: external, note: "Feed the servo from its own 5 V supply and join the grounds. A servo that starts to move can pull the board's supply down." }
+    terminals:
+      - { name: Signal, dir: out, type: pwm }
+      - { name: VCC, rail: external }
+      - { name: GND, rail: GND }
+    cautions: ["Start with small movements: the horn must never be driven against a mechanical stop."]
+
+  - id: stepper-28byj-48
+    name: 28BYJ-48 stepper motor
+    aliases: [28BYJ-48 stepper motor]
+    kind: actuator
+    what: "A geared stepper motor. It turns in small fixed steps, so the firmware knows how far it has turned."
+    representation: model
+    model: stepper_28byj48
+    motion: "The output shaft turns."
+    supply: { rail: external }
+    terminals: []
+    cautions: ["It plugs into its driver board; it is never wired to a board Pin directly."]
+
+  - id: uln2003-driver-board
+    name: ULN2003 driver board
+    aliases: [ULN2003 driver board]
+    kind: driver
+    what: "Seven transistor switches in one chip. Four of them drive the four coils of a small stepper motor."
+    representation: model
+    model: uln2003_board
+    motion: "The four coil LEDs light in the order of a full-step sequence."
+    supply: { rail: external }
+    terminals:
+      - { name: IN1, dir: out, type: gpio }
+      - { name: IN2, dir: out, type: gpio }
+      - { name: IN3, dir: out, type: gpio }
+      - { name: IN4, dir: out, type: gpio }
+      - { name: GND, rail: GND }
+      - { name: VCC, rail: external }
+
+  - id: tb6612fng
+    name: TB6612FNG dual motor driver
+    aliases: [TB6612FNG dual motor driver, "TB6612FNG motor driver (belt)"]
+    kind: driver
+    what: "Drives two DC motors forwards and backwards, each with its own speed, from logic signals."
+    representation: model
+    model: tb6612fng
+    supply: { rail: 3V3, note: "VCC is the logic supply. The motors are fed through VM from their own supply." }
+    terminals:
+      - { name: PWMA, dir: out, type: pwm }
+      - { name: AIN1, dir: out, type: gpio }
+      - { name: AIN2, dir: out, type: gpio }
+      - { name: STBY, dir: out, type: gpio }
+      - { name: PWMB, dir: out, type: pwm }
+      - { name: BIN1, dir: out, type: gpio }
+      - { name: BIN2, dir: out, type: gpio }
+      - { name: VCC, rail: 3V3 }
+      - { name: GND, rail: GND }
+
+  - id: stepper-driver-step-dir
+    name: STEP/DIR stepper driver carrier
+    aliases: ["X stepper driver (STEP/DIR)", "Y stepper driver (STEP/DIR)", Three STEP/DIR stepper drivers]
+    kind: driver
+    what: "Turns one pulse on STEP into one step of a stepper motor; DIR chooses the direction."
+    representation: model
+    model: stepper_driver
+    supply: { rail: 3V3, note: "VDD is the logic supply. The motor supply is separate and must match the driver and the motor." }
+    terminals:
+      - { name: STEP, dir: out, type: gpio }
+      - { name: DIR, dir: out, type: gpio }
+      - { name: ENABLE, dir: out, type: gpio }
+      - { name: VDD, rail: 3V3 }
+      - { name: GND, rail: GND }
+    cautions: ["Never connect or disconnect a motor while the driver is powered."]
+
+  - id: mosfet-switch-module
+    name: MOSFET switch module
+    aliases: [MOSFET switch module for the load, MOSFET switch module for the pump]
+    kind: driver
+    what: "An electronic switch for a low-voltage DC load such as a pump or a lamp, controlled by one board Pin."
+    representation: model
+    model: mosfet_module
+    motion: "The LED of the module shows when the load is switched on."
+    supply: { rail: external }
+    terminals:
+      - { name: SIG, dir: out, type: gpio }
+      - { name: GND, rail: GND }
+
+  - id: esc-4in1
+    name: 4-in-1 electronic speed controller
+    aliases: ["4-in-1 ESC (signal inputs)"]
+    kind: actuator
+    what: "Four motor controllers on one board. Each takes a throttle signal and drives one brushless motor."
+    representation: model
+    model: esc_4in1
+    supply: { rail: external }
+    terminals:
+      - { name: M1, dir: out, type: pwm }
+      - { name: M2, dir: out, type: pwm }
+      - { name: M3, dir: out, type: pwm }
+      - { name: M4, dir: out, type: pwm }
+      - { name: GND, rail: GND }
+    cautions: ["Remove the propellers before any test on the bench."]
+
+  - id: buzzer
+    name: Buzzer
+    aliases: [Buzzer]
+    kind: actuator
+    what: "Makes a tone when a board Pin drives it."
+    representation: model
+    model: buzzer
+    motion: "Rings stand for the sound."
+    supply: { rail: 3V3 }
+    terminals:
+      - { name: Signal, dir: out, type: pwm }
+      - { name: GND, rail: GND }
+
+  - id: speaker-small
+    name: Small loudspeaker
+    aliases: []
+    kind: actuator
+    what: "Turns the output of an audio amplifier into sound. It is wired to an amplifier, never to a board Pin."
+    representation: model
+    model: speaker
+    motion: "Rings stand for the sound."
+    terminals: []
+
+  # --------------------------------------------------------------------------------- displays and lights
+  - id: led-5mm
+    name: LED, 5 mm
+    aliases: ["External LED + 220 ohm resistor", "Advisory LED + 220 ohm resistor"]
+    kind: display
+    what: "A light that a board Pin switches on. It always needs a resistor in series, or it draws too much current."
+    representation: model
+    model: led_5mm_red
+    motion: "The LED blinks."
+    terminals:
+      - { name: Anode via 220 ohm, dir: out, type: gpio }
+      - { name: Cathode, rail: GND }
+    cautions: ["The longer leg is the anode (plus). Without the series resistor the LED or the Pin can be damaged."]
+
+  - id: rgb-led
+    name: RGB LED, 5 mm
+    aliases: []
+    kind: display
+    what: "Three LEDs (red, green, blue) in one housing. Each colour has its own leg and its own series resistor."
+    representation: model
+    model: rgb_led
+    terminals:
+      - { name: Red via resistor, dir: out, type: pwm }
+      - { name: Green via resistor, dir: out, type: pwm }
+      - { name: Blue via resistor, dir: out, type: pwm }
+      - { name: Common, rail: GND }
+    cautions: ["RGB LEDs exist with a common cathode and with a common anode. Check which one you have before wiring the common leg."]
+
+  - id: oled-ssd1306-128x64
+    name: OLED display, 128 x 64, SSD1306 class
+    aliases: []
+    kind: display
+    what: "A small graphic display on the I2C bus."
+    representation: model
+    model: oled_display
+    motion: "Two eyes blink on the screen: an example of what a firmware can draw."
+    supply: { rail: 3V3 }
+    i2c_address: "0x3C"
+    terminals:
+      - { name: VCC, rail: 3V3 }
+      - { name: GND, rail: GND }
+      - { name: SDA, dir: bidir, type: i2c }
+      - { name: SCL, dir: out, type: i2c }
+
+  # ------------------------------------------------------------------------------------ simple inputs
+  - id: push-button
+    name: Push button
+    aliases: [Push button, Start / stop push button, "Wake button + 10 kOhm pull-down"]
+    kind: sensor
+    what: "Connects its two sides while it is pressed. The firmware reads that as a level on a board Pin."
+    representation: model
+    model: push_button
+    motion: "The cap is pressed and released."
+    terminals:
+      - { name: Leg 1, dir: in, type: gpio }
+      - { name: Leg 2, rail: GND }
+
+  - id: potentiometer-10k
+    name: Potentiometer, 10 kOhm
+    aliases: [10 kOhm potentiometer]
+    kind: sensor
+    what: "A knob that divides a voltage. The middle leg gives a voltage between the two outer legs."
+    representation: model
+    model: potentiometer
+    motion: "The shaft turns from one end stop to the other."
+    supply: { rail: 3V3 }
+    terminals:
+      - { name: Wiper (middle leg), dir: in, type: adc }
+      - { name: Outer leg A, rail: 3V3 }
+      - { name: Outer leg B, rail: GND }
+    cautions: ["Feed it from 3.3 V. With 5 V on an outer leg the middle leg can exceed what a board Pin tolerates."]
+
+  - id: touch-pad-coin
+    name: Touch pad (coin on a wire)
+    aliases: [Four touch pads (coins)]
+    kind: sensor
+    what: "A piece of metal on a single wire. The ESP32 measures its capacitance, which changes when a finger comes near."
+    representation: model
+    model: touch_pad_coin
+    terminals:
+      - { name: Pad, dir: in, type: touch }
+
+  - id: touch-pad-foil
+    name: Touch pad (foil on a jumper wire)
+    aliases: [Touch pad (jumper wire / foil)]
+    kind: sensor
+    what: "A piece of foil on a jumper wire, read by a touch-capable board Pin."
+    representation: model
+    model: touch_pad_foil
+    terminals:
+      - { name: Pad wire, dir: in, type: touch }
+
+  - id: slide-switch
+    name: Slide switch (two positions)
+    aliases: [Mic mute switch]
+    kind: sensor
+    what: "A small switch that stays where it is pushed. The firmware reads its position as a level on a board Pin."
+    representation: model
+    model: slide_switch
+    motion: "The knob slides from one position to the other."
+    terminals:
+      - { name: Middle leg, dir: in, type: gpio }
+      - { name: Outer leg, rail: GND }
+    cautions: ["A switch that the firmware only reads cannot cut a signal by itself. Where the switch must really disconnect something, its contact has to be in that line."]
+
+  - id: limit-switch
+    name: Limit switch (microswitch with lever)
+    aliases: [X and Y end switches]
+    kind: sensor
+    what: "A switch with a lever. A moving part of a machine presses it at the end of its travel."
+    representation: model
+    model: limit_switch
+    motion: "The lever is pressed and released."
+    terminals:
+      - { name: Contact, dir: in, type: gpio }
+      - { name: Common, rail: GND }
+
+  - id: emergency-stop
+    name: Emergency stop button (monitoring contact)
+    aliases: [Emergency stop monitoring contact]
+    kind: sensor
+    what: "A latching push button. The firmware only reads its contact to know that it was pressed."
+    representation: model
+    model: emergency_stop
+    motion: "The button is pressed."
+    terminals:
+      - { name: Contact 1, dir: in, type: gpio }
+      - { name: Contact 2, rail: GND }
+    cautions: ["A contact that the firmware reads is not a safety function. The stop circuit of a machine must cut the power by itself, without software."]
+
+  - id: float-switch
+    name: Float switch
+    aliases: [Tank float switch]
+    kind: sensor
+    what: "A switch that a float opens or closes when the liquid reaches it."
+    representation: model
+    model: float_switch
+    motion: "The float rises and falls."
+    terminals:
+      - { name: Contact 1, dir: in, type: gpio }
+      - { name: Contact 2, rail: GND }
+
+  # --------------------------------------------------------------------------------------------- sensors
+  - id: hc-sr04
+    name: HC-SR04 ultrasonic distance sensor
+    aliases: [HC-SR04 ultrasonic sensor, HC-SR04 bench ranger, Three HC-SR04 sensors]
+    kind: sensor
+    what: "Measures distance with a short burst of ultrasound: TRIG starts it, and ECHO stays high for as long as the sound travels."
+    representation: model
+    model: hc_sr04
+    motion: "Rings stand for the ultrasound leaving the sensor."
+    supply: { rail: 5V, note: "The common module needs 5 V and then answers with a 5 V pulse on ECHO." }
+    terminals:
+      - { name: VCC, rail: 5V }
+      - { name: TRIG, dir: out, type: gpio }
+      - { name: ECHO, dir: in, type: gpio, level: 5V }
+      - { name: GND, rail: GND }
+    cautions: ["ECHO carries 5 V. It must reach the board through a divider (1 kOhm and 2 kOhm, as in the repository's robots) or a level shifter."]
+
+  - id: reflectance-array-5ch
+    name: Reflectance sensor array, 5 channels
+    aliases: [5-channel reflectance array]
+    kind: sensor
+    what: "Five infrared sensors in a row. Each one reports how much light the floor under it reflects, which is how a robot sees a line."
+    representation: model
+    model: reflectance_array
+    supply: { rail: 3V3 }
+    terminals:
+      - { name: OUT1, dir: in, type: adc }
+      - { name: OUT2, dir: in, type: adc }
+      - { name: OUT3, dir: in, type: adc }
+      - { name: OUT4, dir: in, type: adc }
+      - { name: OUT5, dir: in, type: adc }
+      - { name: VCC, rail: 3V3 }
+      - { name: GND, rail: GND }
+
+  - id: wheel-encoder-quadrature
+    name: Quadrature wheel encoder
+    aliases: [Two quadrature wheel encoders]
+    kind: sensor
+    what: "Gives two pulse trains while a wheel turns. Their order tells the direction, their count the distance."
+    representation: model
+    model: wheel_encoder
+    motion: "The slotted wheel turns through the sensor."
+    supply: { rail: 3V3 }
+    terminals:
+      - { name: A, dir: in, type: gpio }
+      - { name: B, dir: in, type: gpio }
+      - { name: VCC, rail: 3V3 }
+      - { name: GND, rail: GND }
+
+  - id: ir-break-beam
+    name: Infrared break-beam sensor
+    aliases: [Infrared break-beam sensor]
+    kind: sensor
+    what: "An infrared light and a receiver facing each other. The output changes when something interrupts the beam."
+    representation: model
+    model: ir_break_beam
+    motion: "The beam between emitter and receiver is shown."
+    supply: { rail: 3V3 }
+    terminals:
+      - { name: Receiver OUT, dir: in, type: gpio }
+      - { name: VCC, rail: 3V3 }
+      - { name: GND, rail: GND }
+
+  - id: soil-moisture-capacitive
+    name: Capacitive soil moisture sensor
+    aliases: [Capacitive soil moisture sensor]
+    kind: sensor
+    what: "Gives a voltage that falls as the soil around its blade gets wetter."
+    representation: model
+    model: soil_moisture
+    supply: { rail: 3V3 }
+    terminals:
+      - { name: AOUT, dir: in, type: adc }
+      - { name: VCC, rail: 3V3 }
+      - { name: GND, rail: GND }
+    cautions: ["Keep the electronics at the top of the board out of the soil: only the blade below the line goes in."]
+
+  - id: ntc-10k-probe
+    name: NTC temperature probe, 10 kOhm
+    aliases: [NTC 10 kOhm temperature probe]
+    kind: sensor
+    what: "A resistor whose value falls as it gets warmer. With a second, fixed resistor it forms a divider that an analog Pin reads."
+    representation: model
+    model: ntc_probe
+    supply: { rail: 3V3 }
+    terminals:
+      - { name: Divider middle, dir: in, type: adc }
+      - { name: Resistor top, rail: 3V3 }
+      - { name: Probe bottom, rail: GND }
+
+  - id: dht22
+    name: DHT22 / AM2302 temperature and humidity sensor
+    aliases: []
+    kind: sensor
+    what: "Measures air temperature and relative humidity and sends both on one data wire."
+    representation: model
+    model: dht22
+    supply: { rail: 3V3 }
+    terminals:
+      - { name: VCC, rail: 3V3 }
+      - { name: DATA, dir: bidir, type: gpio }
+      - { name: GND, rail: GND }
+    cautions: ["The data wire needs a pull-up resistor to the supply unless the module already carries one."]
+
+  - id: sht31
+    name: SHT31 temperature and humidity sensor
+    aliases: [SHT31 temperature-humidity sensor]
+    kind: sensor
+    what: "Measures air temperature and relative humidity on the I2C bus."
+    representation: model
+    model: breakout_sht31
+    supply: { rail: 3V3 }
+    i2c_address: "0x44"
+    terminals: &i2c_3v3
+      - { name: VIN, rail: 3V3 }
+      - { name: GND, rail: GND }
+      - { name: SDA, dir: bidir, type: i2c }
+      - { name: SCL, dir: out, type: i2c }
+
+  - id: bme280
+    name: BME280 environment sensor
+    aliases: [BME280 environment sensor]
+    kind: sensor
+    what: "Measures air pressure, temperature and humidity on the I2C bus."
+    representation: model
+    model: breakout_bme280
+    supply: { rail: 3V3 }
+    i2c_address: "0x76"
+    terminals: *i2c_3v3
+
+  - id: dps310
+    name: DPS310 barometer
+    aliases: [DPS310 barometer]
+    kind: sensor
+    what: "Measures air pressure precisely enough to tell a change in height of a few centimetres."
+    representation: model
+    model: breakout_dps310
+    supply: { rail: 3V3 }
+    i2c_address: "0x77"
+    terminals: *i2c_3v3
+
+  - id: mpu6050
+    name: MPU-6050 accelerometer and gyroscope
+    aliases: [MPU6050 accelerometer]
+    kind: sensor
+    what: "Measures acceleration and rotation rate on three axes each."
+    representation: model
+    model: breakout_mpu6050
+    supply: { rail: 3V3 }
+    i2c_address: "0x68"
+    terminals: *i2c_3v3
+
+  - id: icm-20948
+    name: ICM-20948 nine-axis motion sensor
+    aliases: [ICM-20948 IMU]
+    kind: sensor
+    what: "Accelerometer, gyroscope and magnetometer in one chip."
+    representation: model
+    model: breakout_icm20948
+    supply: { rail: 3V3 }
+    i2c_address: "0x68"
+    terminals: *i2c_3v3
+
+  - id: bh1750
+    name: BH1750 ambient light sensor
+    aliases: [BH1750 ambient light sensor]
+    kind: sensor
+    what: "Measures how bright the surroundings are, in lux."
+    representation: model
+    model: breakout_bh1750
+    supply: { rail: 3V3 }
+    i2c_address: "0x23"
+    terminals: *i2c_3v3
+
+  - id: tcs34725
+    name: TCS34725 colour sensor
+    aliases: [TCS34725 colour sensor]
+    kind: sensor
+    what: "Measures red, green, blue and clear light, lit by its own white LED."
+    representation: model
+    model: breakout_tcs34725
+    motion: "The illumination LED of the board is shown lit."
+    supply: { rail: 3V3 }
+    i2c_address: "0x29"
+    terminals: *i2c_3v3
+
+  - id: vl53l1x
+    name: VL53L1X time-of-flight distance sensor
+    aliases: [6x VL53L1CX time-of-flight ring]
+    kind: sensor
+    what: "Measures distance with the travel time of infrared laser light."
+    representation: model
+    model: breakout_vl53l1x
+    supply: { rail: 3V3 }
+    i2c_address: "0x29"
+    terminals: *i2c_3v3
+    cautions: ["Several of these on one bus share an address: they need a multiplexer or their shutdown pins to be told apart."]
+
+  - id: ina219
+    name: INA219 current and voltage sensor
+    aliases: [INA219 current and voltage sensor]
+    kind: sensor
+    what: "Measures the current through its shunt resistor and the voltage of the supply it is inserted in."
+    representation: model
+    model: breakout_ina219
+    supply: { rail: 3V3 }
+    i2c_address: "0x40"
+    terminals: *i2c_3v3
+
+  - id: ina226
+    name: INA226 current and power monitor
+    aliases: [INA226 battery monitor]
+    kind: sensor
+    what: "Measures current, voltage and power of a supply through a shunt resistor."
+    representation: model
+    model: breakout_ina226
+    supply: { rail: 3V3 }
+    i2c_address: "0x40"
+    terminals: *i2c_3v3
+
+  - id: pmw3901
+    name: PMW3901 optical flow sensor
+    aliases: [PMW3901 optical flow]
+    kind: sensor
+    what: "A small downward camera that reports how far the ground has moved under it."
+    representation: model
+    model: breakout_pmw3901
+    supply: { rail: 3V3 }
+    terminals:
+      - { name: VIN, rail: 3V3 }
+      - { name: GND, rail: GND }
+      - { name: CS, dir: out, type: spi }
+
+  - id: inmp441
+    name: INMP441 I2S microphone
+    aliases: [INMP441 I2S microphone]
+    kind: sensor
+    what: "A digital microphone. It sends sound as numbers on the I2S bus."
+    representation: model
+    model: microphone_i2s
+    supply: { rail: 3V3 }
+    terminals:
+      - { name: VDD, rail: 3V3 }
+      - { name: GND, rail: GND }
+      - { name: SCK, dir: out, type: i2s }
+      - { name: WS, dir: out, type: i2s }
+      - { name: SD, dir: in, type: i2s }
+
+  - id: ov2640-camera
+    name: OV2640 camera module
+    aliases: [OV2640 camera]
+    kind: sensor
+    what: "A 2-megapixel camera on a flat cable. It plugs into a camera board, not into single board Pins."
+    representation: model
+    model: ov2640_camera
+    terminals: []
+
+  - id: gnss-ublox-m9n
+    name: u-blox M9N GNSS receiver
+    aliases: [u-blox M9N GNSS]
+    kind: sensor
+    what: "Receives satellite navigation signals and reports position and time over a serial line."
+    representation: model
+    model: gnss_module
+    supply: { rail: 3V3 }
+    terminals:
+      - { name: VCC, rail: 3V3 }
+      - { name: GND, rail: GND }
+      - { name: TX (to board RX), dir: in, type: uart }
+      - { name: RX (from board TX), dir: out, type: uart }
+
+  # ------------------------------------------------------------------------------- bus parts and storage
+  - id: i2c-module-generic
+    name: Any 3.3 V I2C module
+    aliases: ["Any 3.3 V I2C module (OLED, BME280, MPU-6050, ...)"]
+    kind: other
+    what: "A stand-in for whichever I2C module is plugged in: the I2C Scanner example finds its address."
+    representation: model
+    model: generic_board
+    verification: "A neutral board on purpose: the project works with any I2C module, so the picture shows none in particular."
+    supply: { rail: 3V3 }
+    terminals:
+      - { name: VCC, rail: 3V3 }
+      - { name: GND, rail: GND }
+      - { name: SDA, dir: bidir, type: i2c }
+      - { name: SCL, dir: out, type: i2c }
+
+  - id: tca9548a
+    name: TCA9548A I2C multiplexer
+    aliases: [TCA9548A I2C multiplexer]
+    kind: driver
+    what: "Connects one of eight I2C branches to the bus at a time, so parts with the same address can share it."
+    representation: model
+    model: breakout_tca9548a
+    supply: { rail: 3V3 }
+    i2c_address: "0x70"
+    terminals: *i2c_3v3
+
+  - id: at24c256
+    name: AT24C256 EEPROM
+    aliases: [AT24C256 EEPROM]
+    kind: storage
+    what: "A small memory that keeps its content without power, on the I2C bus."
+    representation: model
+    model: breakout_at24c256
+    supply: { rail: 3V3 }
+    i2c_address: "0x50"
+    terminals: *i2c_3v3
+
+  - id: microsd-spi
+    name: microSD card module (SPI)
+    aliases: [microSD card (SPI)]
+    kind: storage
+    what: "Holds a microSD card and connects it to the SPI bus."
+    representation: model
+    model: microsd_module
+    supply: { rail: 3V3 }
+    terminals:
+      - { name: VCC, rail: 3V3 }
+      - { name: GND, rail: GND }
+      - { name: CS, dir: out, type: spi }
+      - { name: MOSI, dir: out, type: spi }
+      - { name: MISO, dir: in, type: spi }
+      - { name: SCK, dir: out, type: spi }
+
+  - id: max98357a
+    name: MAX98357A I2S amplifier
+    aliases: [MAX98357A I2S speaker amplifier]
+    kind: actuator
+    what: "Takes digital sound from the I2S bus and drives a loudspeaker directly."
+    representation: model
+    model: amplifier_i2s
+    supply: { rail: 5V }
+    terminals:
+      - { name: VIN, rail: 5V }
+      - { name: GND, rail: GND }
+      - { name: BCLK, dir: out, type: i2s }
+      - { name: LRC, dir: out, type: i2s }
+      - { name: DIN, dir: out, type: i2s }
+    cautions: ["The two speaker outputs are a bridge: neither of them may touch ground."]
+
+  # ------------------------------------------------------------------------------------- nodes and power
+  - id: esp32-cam
+    name: ESP32-CAM board
+    aliases: ["ESP32-CAM vision node (OV2640)"]
+    kind: node
+    what: "A second ESP32 board with a camera. It runs its own firmware and talks to the NanoKit over a serial line."
+    representation: model
+    model: esp32_cam
+    supply: { rail: external }
+    terminals:
+      - { name: TX, dir: in, type: uart }
+      - { name: GND, rail: GND }
+
+  - id: buck-regulator-5v
+    name: 5 V step-down regulator
+    aliases: [5 V step-down regulator]
+    kind: power
+    what: "Turns a higher battery voltage into a steady 5 V for the board and its parts."
+    representation: model
+    model: buck_regulator
+    supply: { rail: external }
+    terminals:
+      - { name: OUT+ 5 V, rail: 5V }
+      - { name: OUT-, rail: GND }
+    cautions: ["Set and measure the output at 5 V before connecting the board. An adjustable regulator can deliver much more."]
+
+  - id: bec-5v
+    name: Regulated 5 V BEC
+    aliases: [Regulated 5 V BEC]
+    kind: power
+    what: "A small regulator that feeds 5 V electronics from the flight battery."
+    representation: model
+    model: bec_5v
+    supply: { rail: external }
+    terminals:
+      - { name: 5V out, rail: 5V }
+      - { name: GND, rail: GND }
+
+  - id: lipo-battery
+    name: LiPo battery pack
+    aliases: ["LiPo battery + rated PDB"]
+    kind: power
+    what: "The energy source of a mobile build. It never connects to the board directly: a regulator sits in between."
+    representation: model
+    model: lipo_battery
+    terminals: []
+    cautions: ["A lithium battery can burn when it is shorted, overcharged or damaged. Charge it only with a charger made for it, and never leave it charging unattended."]
+
+  - id: power-distribution-board
+    name: Power distribution board
+    aliases: []
+    kind: power
+    what: "Spreads the battery supply to several consumers over thick copper."
+    representation: model
+    model: power_distribution_board
+    terminals: []
+
+  # ------------------------------------------------------------------------------- small helper parts
+  - id: resistor
+    name: Resistor
+    aliases: []
+    kind: other
+    what: "Limits a current or, in pairs, divides a voltage."
+    representation: model
+    model: resistor
+    terminals: []
+
+  - id: voltage-divider-1k-2k
+    name: Voltage divider, 1 kOhm and 2 kOhm
+    aliases: []
+    kind: other
+    what: "Two resistors in series. A 5 V signal across both gives about 3.3 V where they meet, which a board Pin may read."
+    representation: model
+    model: voltage_divider
+    verification: "The pair of values is the one the repository's obstacle-avoidance and maze robots document for the ECHO line. It was not measured on a bench in this repository."
+    terminals: []
+
+  - id: level-shifter-4ch
+    name: Bidirectional level shifter, 4 channels
+    aliases: []
+    kind: other
+    what: "Lets a 3.3 V side and a 5 V side exchange signals in both directions, on four lines."
+    representation: model
+    model: level_shifter
+    terminals: []

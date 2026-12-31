@@ -1,0 +1,128 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101417">
+  <title>البشير · مساعد المتجر | NanoKit ESP32</title>
+  <!-- The icon is written inline, so the browser does not ask the board for a favicon file. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='4' y='8' width='32' height='24' rx='9' fill='%2317252c' stroke='%2360e2d7' stroke-width='2.4'/%3E%3Crect x='12' y='15' width='4' height='8' rx='2' fill='%2356fae6'/%3E%3Crect x='24' y='15' width='4' height='8' rx='2' fill='%2356fae6'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/web-control-app.css">
+</head>
+<body>
+<!--
+  One Web Control for the robot, in three parts:
+    1. "اكتشف البشير" and the four pages after it are the demonstration: invented products, written dialogue, a
+       simulated base. They work without a robot and without a network, and the header says "عرض تجريبي".
+    2. "اسأل البشير" sends a typed question to the shop's computer when the page is served by the local gateway.
+    3. "الجهاز" shows what the board reports and gives the signed-in owner a few named actions.
+  The page is one file set on LittleFS: no library and no internet connection are needed.
+-->
+<div class="shell">
+<header><div class="status" id="modeLabel" data-mode="demo" role="status">عرض تجريبي · بيانات تجريبية</div><div class="brand"><span class="mark"><i></i><i></i><i></i></span>NanoKit <small>AL-BASHIR</small></div>
+<!-- Shared Web Control App control: Open Web Control or Install Web Control App. -->
+<span data-web-control-app></span></header>
+<div class="topnav"><nav class="sections" aria-label="أقسام العرض">
+<button id="tab0" aria-controls="page0"><svg viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5 3v-4a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3Z"/><path d="M8 9h8m-8 4h5"/></svg>الحوار</button>
+<button id="tab1" aria-controls="page1"><svg viewBox="0 0 24 24"><path d="M4 8h16l1 13H3L4 8Zm4 2V6a4 4 0 0 1 8 0v4"/></svg>المتجر</button>
+<button id="tab2" aria-controls="page2"><svg viewBox="0 0 24 24"><path d="M2 12h4l3-9 5 18 4-9h4"/></svg>الحركة</button>
+<button id="tab3" aria-controls="page3"><svg viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5V7Zm0 0l9 5 9-5m-9 5v10M8 4.4l9 5"/></svg>المخزون</button>
+<button id="tab4" aria-controls="page4"><svg viewBox="0 0 24 24"><path d="M8 2v6m8-6v6M5 8h14v4a7 7 0 0 1-14 0V8Zm7 11v3"/></svg>التغذية</button>
+<button id="tab5" aria-controls="page5"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Zm-7 9a7 7 0 0 0 14 0m-7 7v3"/></svg>اسأل البشير</button>
+<button id="tab6" aria-controls="page6"><svg viewBox="0 0 24 24"><path d="M5 9h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Zm7-6v6M8.5 14h.01M15.5 14h.01"/></svg>الجهاز</button>
+</nav><label class="muted">لغة البشير &nbsp;<select id="language"><option value="0">الدارجة الجزائرية</option><option value="1">العربية الفصحى</option><option value="2">Français</option><option value="3">English</option></select></label></div>
+<div class="panel"><main>
+<section id="page0">
+<div class="line"><div class="front">اكتشف البشير</div><span class="muted" id="count"></span></div>
+<div aria-live="polite"><h1 class="qa" id="ask"></h1><div class="speaker">البشير</div><p id="reply" class="speech"></p></div>
+<div class="track" id="track" aria-label="أسئلة الحوار"></div>
+<nav><button id="next" class="primary"></button><button class="secondary" id="prev">السابق</button></nav>
+<div class="line" style="margin-top:10px"><button class="muted" id="reset">إعادة الحوار</button><button class="muted" id="store">الذهاب للمتجر</button></div>
+</section>
+<section id="page1" hidden>
+<h2>مساعد الزبون</h2><p class="brief">اختر منتجاً أو ابحث باسمه. غيّر لغة البشير لقراءة الجواب نفسه بلغة أخرى.</p>
+<form id="find" class="finder"><input id="query" type="search" aria-label="اسم المنتج" placeholder="سيارة، voiture، car …" maxlength="80" autocomplete="off"><button>بحث</button></form>
+<div class="items" id="items"></div><div class="speaker">البشير</div><div class="prompt" id="answer" aria-live="polite"></div>
+<div class="choices"><button id="budget">أقل من 2000 دج</button><button id="all">كل المنتجات</button><button id="creator">من اخترعك؟</button></div>
+</section>
+<section id="page2" hidden>
+<div class="line"><h2>كيف يشعر البشير بالحركة؟</h2><bdi class="pill teal">MPU-6050</bdi></div>
+<p class="brief">الحسّاس في قاعدة الروبوت. حرّك المؤشر لإمالة الجسم كله، وقارن ذلك بدوران الرأس وحده. جميع الحركات هنا محاكاة.</p>
+<label class="subhead" for="tilt">ميل القاعدة <bdi id="angle" class="strong">0°</bdi></label>
+<input id="tilt" type="range" min="-24" max="24" step="1" value="0" aria-label="ميل القاعدة بالدرجات">
+<div id="motionKeys" class="mode"><button id="mPan">دوران الرأس</button><button id="mTurn">تدوير الجسم</button><button id="mTap">لمسة خفيفة</button><button id="mShake">اهتزاز مستمر</button><button id="mRest">عودة للاستقرار</button></div>
+<div id="mHeading" class="speaker">البشير</div><div id="motionText" class="prompt" aria-live="polite"></div>
+<p class="note">يسجّل المستشعر حركة القاعدة. لا يحدّد مصدر الاهتزاز ولا يتنبّأ بالزلازل. لا يصدر هذا العرض أي أمر إخلاء.</p>
+</section>
+<section id="page3" hidden>
+<div class="line"><h2>تجربة صاحب المحل</h2><span class="pill owner">محاكاة</span></div>
+<p class="brief">جرّب بيع سيارة واحدة لتصل إلى حدّ التنبيه. تظهر الأعداد هنا فقط. هذه صفحة عرض مفتوحة، استخدم بيانات وهمية.</p>
+<div class="subhead"><span id="summary"></span><button id="restore" class="compact">إعادة الأمثلة</button></div>
+<div class="stocklist" id="stock"></div>
+<div class="prompt active compact" id="demoAlerts" role="status"></div>
+<div class="entry"><label>استيراد ملف<input type="file" id="upload" accept=".csv,.xlsx" aria-label="استيراد ملف مخزون تجريبي"></label><button id="sample">نموذج CSV لـ Excel</button><button id="guard">حركة بعد الإغلاق</button></div>
+<div id="statusFile" class="note" role="status"></div><div id="confirmRow" class="choices" hidden><button id="apply">تطبيق في العرض</button><button id="discard">إلغاء</button></div>
+<p class="note">ملف CSV بترميز UTF-8 أو ورقة XLSX واحدة مطابقة للنموذج، دون صيغ. الحد 200 منتج و1 ميغابايت. تُمسح التغييرات عند تحديث الصفحة.</p>
+</section>
+<section id="page4" hidden>
+<h2>تغذية البشير وتوصيله</h2><p class="brief">اختر حالة لترى مسار التغذية. يعتمد المثال على لوحة NanoKit Integrated ESP32 V2020.</p>
+<div id="powerKeys" class="mode"><button id="usb">USB فقط</button><button id="ext">مصدر 5V خارجي</button><button id="both">خارجي مع USB</button></div>
+<div class="prompt" id="powerText"></div>
+<div class="box"><span>1</span><div><b>القاعدة الثابتة</b><p>لوحة NanoKit وMPU-6050 وDHT22 والميكروفون ومضخّم الصوت والسماعة. يتشارك حسّاس الحركة والشاشة ناقل I²C بعد التحقق من توافقهما.</p></div></div>
+<div class="box"><span>2</span><div><b>الرأس المتحرّك</b><p>يحمل السيرفو شاشة العينين وHC-SR04 وإضاءة RGB معاً. توجّه الرأس مستقل عن ميل القاعدة.</p></div></div>
+<div class="box"><span>3</span><div><b>حاسوب المتجر</b><p>يتصل بالشبكة المحلية لمعالجة الصوت والمخزون. يمكن إضافة خدمة ذكاء اصطناعي سحابية من الحاسوب بإذن المالك.</p></div></div>
+<p class="note">اختيار توضيحي فقط. لا تستخدم 9V أو 12V على مدخل 5V. <a href="https://github.com/ProAmineOfficial/NanoKit-ESP32/blob/main/docs/hardware/nanokit-integrated-esp32-pinout.md" target="_blank" rel="noopener noreferrer">مرجع اللوحة</a></p>
+</section>
+<section id="page5" hidden>
+<div class="line"><h2>اسأل البشير</h2><span class="pill" id="talkSource"></span></div>
+<p class="brief" id="talkBrief"></p>
+<form id="askForm" class="finder"><input id="askText" type="text" aria-label="سؤالك للبشير" placeholder="اكتب سؤالك هنا …" maxlength="200" autocomplete="off"><button>إرسال</button></form>
+<div class="choices" id="askChips" aria-label="أسئلة مقترحة"></div>
+<div class="chat" id="askLog" aria-live="polite"></div>
+<div class="line voiceRow"><button id="holdToTalk" class="secondary" disabled>اضغط مطوّلاً للتحدّث</button><span class="muted" id="voiceNote"></span></div>
+<p class="note">لا يعمل الميكروفون إلا أثناء الضغط على الزر. لا يُحفظ الصوت ولا نصّ السؤال. لا يذكر البشير الكميات للزبائن.</p>
+</section>
+<section id="page6" hidden>
+<div class="line"><h2>حالة البشير الآن</h2><span class="pill" id="deviceSource"></span></div>
+<p class="brief" id="deviceBrief"></p>
+<div class="readings" id="readings"></div>
+<div class="imu" id="imuView" hidden>
+<div class="imuPlate" id="imuPlate" aria-hidden="true"><i></i></div>
+<div><b id="imuClass"></b><p class="muted" id="imuNumbers"></p><p class="muted" id="imuNote"></p></div>
+</div>
+<div class="ownerBox">
+<div class="line"><h2 class="small">صاحب المحل</h2><button id="ownerOut" class="compact" hidden>خروج</button></div>
+<form id="ownerForm" class="finder"><input id="ownerSecret" type="password" aria-label="رمز المالك" maxlength="80" autocomplete="off"><button id="ownerIn">دخول</button></form>
+<p class="note" id="ownerNote" role="status"></p>
+<div id="ownerRobot" hidden><div class="choices" id="ownerActions"></div></div>
+<div id="ownerStore" hidden>
+<div class="subhead"><span id="realSummary"></span><button id="undoImport" class="compact">تراجع عن آخر استيراد</button></div>
+<div class="stocklist" id="realStock"></div>
+<div class="prompt active compact" id="realAlerts" role="status"></div>
+<div class="entry"><label>استيراد قائمة المتجر<input type="file" id="realUpload" accept=".csv,.xlsx" aria-label="استيراد قائمة المتجر"></label><button id="ackAlerts">قرأت التنبيهات</button></div>
+<div id="realFile" class="note" role="status"></div><div id="realConfirm" class="choices" hidden><button id="realApply">تطبيق على قائمة المتجر</button><button id="realDiscard">إلغاء</button></div>
+</div>
+</div>
+<p class="note">تعرض هذه الصفحة ما أرسلته اللوحة كما هو. تقرير اللوحة ليس دليلاً على أن جزءاً تحرّك فعلاً. لا يحدّد الحسّاس سبب الاهتزاز.</p>
+</section>
+</main>
+<aside>
+<div id="stage" class="stage" data-face="0" role="img" aria-label="رسم توضيحي لرأس البشير المتحرك مع حساس مسافة وشاشة للعينين">
+<div id="stageMark">NANOKIT ESP32</div><div class="bot"><div class="base">NanoKit</div><div class="joint"></div><div class="head"><div class="sonar"><i></i><i></i></div><div class="face"><div class="eyes"><i></i><i></i></div><div class="mouth"></div></div><div class="light"></div></div></div>
+<div class="stageLabel" id="caption"></div></div>
+<div class="captionline" id="path"></div>
+</aside></div>
+<footer><div class="meta"><div>تصميم وتطوير الروبوت</div><div class="credit">أمين سعود ابن البشير · <bdi>Pro_Amine</bdi></div><div class="muted">صفحات العرض التجريبي محلية · لا ترسل صوتاً أو أوامر إلى أي جهاز.</div><div id="about"></div></div><div class="tools"><button id="edit">بيانات المناقشة</button></div>
+<p class="legal" dir="ltr">© 2026 <a href="https://proamine.tech/">Pro_Amine LLC</a> · Created &amp; Developed by Amine Saoud ibn al-Bashir</p></footer>
+</div>
+<dialog id="sheet"><form method="dialog" id="team"><h2>بيانات المناقشة</h2><p class="muted">تظهر البيانات في أسفل العرض حتى إغلاق الصفحة أو تحديثها.</p>
+<label>الجامعة أو المعهد<input maxlength="90" name="school"></label><label>فريق الطلبة<input maxlength="120" name="students"></label><label>الأستاذ المؤطّر<input maxlength="90" name="supervisor"></label><label>مساهمة الفريق في المشروع<input maxlength="160" name="work"></label><div class="line"><button class="primary" value="ok">عرض البيانات</button><button value="cancel">إلغاء</button></div></form></dialog>
+<script src="assets/web-control-app.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

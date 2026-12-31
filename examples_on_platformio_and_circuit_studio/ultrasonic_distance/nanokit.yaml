@@ -23,6 +23,7 @@ docs:
 components:
   - id: hcsr04
     name: HC-SR04 ultrasonic sensor
+    part: hc-sr04
     kind: sensor
     status: confirmed
     power: { rail: 3V3 }

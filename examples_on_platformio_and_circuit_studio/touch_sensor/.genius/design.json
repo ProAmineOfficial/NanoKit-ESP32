@@ -1,0 +1,75 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "example/touch_sensor",
+ "path": "examples_on_platformio_and_circuit_studio/touch_sensor",
+ "name": "Touch Sensor",
+ "summary": "Reads the ESP32 built-in capacitive touch channel T0 through a bare wire, calibrates a baseline at start-up, and lights an LED while the pad is touched.",
+ "status": "complete",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Touch Sensor",
+   "wifi": false
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "touch_pad",
+   "board": "main",
+   "name": "Touch pad (jumper wire / foil)",
+   "kind": "sensor",
+   "status": "confirmed",
+   "part": "touch-pad-foil",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Pad wire",
+     "pin": 10,
+     "dir": "in",
+     "type": "touch",
+     "symbol": "TOUCH_PIN",
+     "note": "Touch channel T0; the count drops when a finger adds capacitance to the wire"
+    }
+   ],
+   "note": "A bare jumper wire is already a working pad; a small piece of aluminium foil folded over its end gives a larger, more comfortable touch surface."
+  },
+  {
+   "id": "led",
+   "board": "main",
+   "name": "External LED + 220 ohm resistor",
+   "kind": "display",
+   "status": "confirmed",
+   "part": "led-5mm",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Anode via 220 ohm",
+     "pin": 37,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "LED_PIN",
+     "note": "Safe general-purpose output lights the LED while the pad is touched"
+    },
+    {
+     "name": "Cathode",
+     "pin": 31,
+     "rail": "GND",
+     "note": "Return path for the LED current"
+    }
+   ],
+   "also": [
+    "resistor"
+   ],
+   "note": "Series resistor limits current to about 7 mA at 3.3 V, well inside the ESP32 GPIO rating."
+  }
+ ]
+}

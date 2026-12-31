@@ -1,0 +1,1146 @@
+{
+ "schema": 1,
+ "generated_by": "tools/parts_library.py",
+ "board": {
+  "id": "nanokit-esp32",
+  "name": "NanoKit Integrated ESP32",
+  "revision": "V2020 SMD/THT",
+  "logic_voltage": 3.3,
+  "five_volt_tolerant": false,
+  "platformio": {
+   "platform": "espressif32",
+   "board": "esp32dev",
+   "framework": "arduino"
+  }
+ },
+ "rails": {
+  "GND": {
+   "pins": [
+    12,
+    31
+   ],
+   "note": "Ground rail"
+  },
+  "3V3": {
+   "pins": [
+    13,
+    14
+   ],
+   "note": "3.3 V output rail, approx. 0.5 W (PC) / 1 W (charger) available for sensors"
+  },
+  "5V": {
+   "pins": [
+    11,
+    32
+   ],
+   "note": "5 V in/out rail, approx. 1 W (PC) / 3 W (charger); also the external power input"
+  }
+ },
+ "power": {
+  "usb_computer": "0.5 A x 5 V = 2.5 W into the board",
+  "usb_charger": "1 A x 5 V, about 5 W; protection trips near 5.5 W and recovers automatically",
+  "output_5v": "Pin 11 or Pin 32: about 1 W from a computer, about 3 W from a charger",
+  "input_5v": "Pin 11 or Pin 32: an external battery or supply runs the board with about 2.6 W",
+  "output_3v3": "Pin 13 or Pin 14: about 0.5 W from a computer, about 1 W from a charger",
+  "source_switching": "USB power is disconnected automatically while an external 5 V source is present",
+  "battery": "1S Li-ion/LiPo (3.0-4.2 V, 3.7 V nominal) through TP4056 + TPS61023 or through IP5306, 5 V output into Pin 11 or Pin 32",
+  "cooling": "optional 0.5 W fan for the microcontroller"
+ },
+ "recommended": {
+  "builtin_led": 2,
+  "i2c0": {
+   "sda": 21,
+   "scl": 22
+  },
+  "uart2": {
+   "tx": 17,
+   "rx": 16
+  },
+  "vspi": {
+   "mosi": 23,
+   "miso": 19,
+   "sclk": 18,
+   "cs": 5
+  },
+  "hspi": {
+   "mosi": 13,
+   "miso": 12,
+   "sclk": 14,
+   "cs": 15
+  },
+  "safe_outputs": [
+   25,
+   26,
+   27,
+   32,
+   33,
+   4,
+   2,
+   5,
+   18,
+   19,
+   23,
+   16,
+   17,
+   13,
+   14
+  ],
+  "safe_inputs": [
+   34,
+   35,
+   36,
+   39,
+   32,
+   33,
+   25,
+   26,
+   27,
+   4,
+   16,
+   17,
+   18,
+   19,
+   23,
+   5
+  ]
+ },
+ "pins": [
+  {
+   "pin": 1,
+   "gpio": null,
+   "label": "Pull-down",
+   "rail": null,
+   "kind": "pulldown",
+   "functions": [],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": "10 kOhm pull-down reference for MOSFET/transistor circuits, not a GPIO"
+  },
+  {
+   "pin": 2,
+   "gpio": 34,
+   "label": "VR_ADC_IN6",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "ADC1_CH6"
+   ],
+   "flash": false,
+   "input_only": true,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": 1,
+   "adc_channel": 6,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 3,
+   "gpio": 25,
+   "label": "VR_DAC_OUT1",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "DAC1",
+    "ADC2_CH8"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": 2,
+   "adc_channel": 8,
+   "touch": null,
+   "dac": 1,
+   "note": null
+  },
+  {
+   "pin": 4,
+   "gpio": 39,
+   "label": "VR_ADC_IN3",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "SensorVN",
+    "ADC1_CH3"
+   ],
+   "flash": false,
+   "input_only": true,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": 1,
+   "adc_channel": 3,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 5,
+   "gpio": 36,
+   "label": "VR_ADC_IN0",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "SensorVP",
+    "ADC1_CH0"
+   ],
+   "flash": false,
+   "input_only": true,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": 1,
+   "adc_channel": 0,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 6,
+   "gpio": 35,
+   "label": "VR_GPIO00",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "ADC1_CH7"
+   ],
+   "flash": false,
+   "input_only": true,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": 1,
+   "adc_channel": 7,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 7,
+   "gpio": 32,
+   "label": "VR_ADC_IN4",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "ADC1_CH4",
+    "TOUCH9",
+    "XTAL_P"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": 1,
+   "adc_channel": 4,
+   "touch": 9,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 8,
+   "gpio": 13,
+   "label": "VR_SPI_MOSI0",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "HSPI_MOSI",
+    "ADC2_CH4",
+    "TOUCH4"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": 2,
+   "adc_channel": 4,
+   "touch": 4,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 9,
+   "gpio": 15,
+   "label": "VR_SPI_CS0",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "HSPI_CS",
+    "ADC2_CH3",
+    "TOUCH3"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": "Must not be pulled low at boot (disables boot log); keep free of pull-downs",
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": 2,
+   "adc_channel": 3,
+   "touch": 3,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 10,
+   "gpio": 4,
+   "label": "VR_GPIO01",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "ADC2_CH0",
+    "TOUCH0"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": 2,
+   "adc_channel": 0,
+   "touch": 0,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 11,
+   "gpio": null,
+   "label": "+5V_IN/OUT",
+   "rail": "5V",
+   "kind": "power",
+   "functions": [],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 12,
+   "gpio": null,
+   "label": "VR_GND",
+   "rail": "GND",
+   "kind": "ground",
+   "functions": [],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 13,
+   "gpio": null,
+   "label": "+3V3_OUT",
+   "rail": "3V3",
+   "kind": "power",
+   "functions": [],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 14,
+   "gpio": null,
+   "label": "+3V3_OUT",
+   "rail": "3V3",
+   "kind": "power",
+   "functions": [],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 15,
+   "gpio": 14,
+   "label": "VR_SPI_SCLK0",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "HSPI_CLK",
+    "ADC2_CH6",
+    "TOUCH6"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": 2,
+   "adc_channel": 6,
+   "touch": 6,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 16,
+   "gpio": 19,
+   "label": "VR_SPI_MISO1",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "VSPI_MISO"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 17,
+   "gpio": 2,
+   "label": "VR_PWM_OUT0",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "PWM",
+    "ADC2_CH2",
+    "TOUCH2",
+    "BUILTIN_LED"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": "must be low or floating at boot for download mode; the onboard LED and a signal output are acceptable loads",
+   "builtin_led": true,
+   "adc_unit": 2,
+   "adc_channel": 2,
+   "touch": 2,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 18,
+   "gpio": 22,
+   "label": "VR_I2C_SCL0",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "I2C_SCL"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 19,
+   "gpio": 27,
+   "label": "VR_GPIO02",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "ADC2_CH7",
+    "TOUCH7"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": 2,
+   "adc_channel": 7,
+   "touch": 7,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 20,
+   "gpio": 33,
+   "label": "VR_GPIO03",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "ADC1_CH5",
+    "TOUCH8",
+    "XTAL_N"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": 1,
+   "adc_channel": 5,
+   "touch": 8,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 21,
+   "gpio": 11,
+   "label": "VR_GPIO04",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "HSPI_FLASH_CMD"
+   ],
+   "flash": true,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 22,
+   "gpio": 10,
+   "label": "VR_GPIO05",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "HSPI_FLASH_D3"
+   ],
+   "flash": true,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 23,
+   "gpio": 21,
+   "label": "VR_I2C_SDA0",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "I2C_SDA"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 24,
+   "gpio": 23,
+   "label": "VR_SPI_MOSI1",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "VSPI_MOSI"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 25,
+   "gpio": 1,
+   "label": "VR_UART_TX0",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "UART0_TX"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": true,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 26,
+   "gpio": 3,
+   "label": "VR_UART_RX0",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "UART0_RX"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": true,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 27,
+   "gpio": 9,
+   "label": "VR_GPIO06",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "HSPI_FLASH_D2"
+   ],
+   "flash": true,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 28,
+   "gpio": 6,
+   "label": "VR_GPIO07",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "HSPI_FLASH_SCK"
+   ],
+   "flash": true,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 29,
+   "gpio": 7,
+   "label": "VR_GPIO08",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "HSPI_FLASH_D0"
+   ],
+   "flash": true,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 30,
+   "gpio": 8,
+   "label": "VR_GPIO09",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "HSPI_FLASH_D1"
+   ],
+   "flash": true,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 31,
+   "gpio": null,
+   "label": "VR_GND",
+   "rail": "GND",
+   "kind": "ground",
+   "functions": [],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 32,
+   "gpio": null,
+   "label": "+5V_IN/OUT",
+   "rail": "5V",
+   "kind": "power",
+   "functions": [],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 33,
+   "gpio": 12,
+   "label": "VR_SPI_MISO0",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "HSPI_MISO",
+    "ADC2_CH5",
+    "TOUCH5"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": "Must not be pulled high at reset (selects 1.8 V flash and prevents boot)",
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": 2,
+   "adc_channel": 5,
+   "touch": 5,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 34,
+   "gpio": 0,
+   "label": "VR_BOOT",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "BOOT",
+    "ADC2_CH1",
+    "TOUCH1"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": "BOOT pin, must be high at power-on; avoid for normal applications",
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": 2,
+   "adc_channel": 1,
+   "touch": 1,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 35,
+   "gpio": null,
+   "label": "VR_RST",
+   "rail": null,
+   "kind": "reset",
+   "functions": [
+    "EN"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": "Reset / Enable, not a GPIO"
+  },
+  {
+   "pin": 36,
+   "gpio": 5,
+   "label": "VR_SPI_CS1",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "VSPI_CS"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": "affects SDIO slave timing only; safe as a general output",
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 37,
+   "gpio": 26,
+   "label": "VR_GPIO10",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "DAC2",
+    "ADC2_CH9"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": 2,
+   "adc_channel": 9,
+   "touch": null,
+   "dac": 2,
+   "note": null
+  },
+  {
+   "pin": 38,
+   "gpio": 18,
+   "label": "VR_SPI_SCLK1",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "VSPI_CLK"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 39,
+   "gpio": 17,
+   "label": "VR_UART_TX2",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "UART2_TX"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  },
+  {
+   "pin": 40,
+   "gpio": 16,
+   "label": "VR_UART_RX2",
+   "rail": null,
+   "kind": null,
+   "functions": [
+    "UART2_RX"
+   ],
+   "flash": false,
+   "input_only": false,
+   "uart0": false,
+   "strapping": null,
+   "strapping_minor": null,
+   "builtin_led": false,
+   "adc_unit": null,
+   "adc_channel": null,
+   "touch": null,
+   "dac": null,
+   "note": null
+  }
+ ],
+ "artwork": {
+  "image": "board-top.webp",
+  "width": 820,
+  "height": 1393,
+  "stem": {
+   "left": 139,
+   "right": 444,
+   "top": 492
+  },
+  "antenna": [
+   640,
+   62
+  ],
+  "usb": [
+   62,
+   322
+  ],
+  "onboard": {
+   "module": [
+    500,
+    118,
+    780,
+    438
+   ]
+  },
+  "pads": {
+   "1": [
+    153,
+    528.0
+   ],
+   "2": [
+    153,
+    570.7
+   ],
+   "3": [
+    153,
+    613.4
+   ],
+   "4": [
+    153,
+    656.0
+   ],
+   "5": [
+    153,
+    698.7
+   ],
+   "6": [
+    153,
+    741.4
+   ],
+   "7": [
+    153,
+    784.1
+   ],
+   "8": [
+    153,
+    826.8
+   ],
+   "9": [
+    153,
+    869.4
+   ],
+   "10": [
+    153,
+    912.1
+   ],
+   "11": [
+    153,
+    954.8
+   ],
+   "12": [
+    153,
+    997.5
+   ],
+   "13": [
+    153,
+    1040.2
+   ],
+   "14": [
+    153,
+    1082.8
+   ],
+   "15": [
+    153,
+    1125.5
+   ],
+   "16": [
+    153,
+    1168.2
+   ],
+   "17": [
+    153,
+    1210.9
+   ],
+   "18": [
+    153,
+    1253.6
+   ],
+   "19": [
+    153,
+    1296.2
+   ],
+   "20": [
+    153,
+    1338.9
+   ],
+   "21": [
+    430,
+    1340.5
+   ],
+   "22": [
+    430,
+    1297.7
+   ],
+   "23": [
+    430,
+    1254.9
+   ],
+   "24": [
+    430,
+    1212.1
+   ],
+   "25": [
+    430,
+    1169.3
+   ],
+   "26": [
+    430,
+    1126.6
+   ],
+   "27": [
+    430,
+    1083.8
+   ],
+   "28": [
+    430,
+    1041.0
+   ],
+   "29": [
+    430,
+    998.2
+   ],
+   "30": [
+    430,
+    955.4
+   ],
+   "31": [
+    430,
+    912.6
+   ],
+   "32": [
+    430,
+    869.8
+   ],
+   "33": [
+    430,
+    827.0
+   ],
+   "34": [
+    430,
+    784.2
+   ],
+   "35": [
+    430,
+    741.5
+   ],
+   "36": [
+    430,
+    698.7
+   ],
+   "37": [
+    430,
+    655.9
+   ],
+   "38": [
+    430,
+    613.1
+   ],
+   "39": [
+    430,
+    570.3
+   ],
+   "40": [
+    430,
+    527.5
+   ]
+  }
+ }
+}

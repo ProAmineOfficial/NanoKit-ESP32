@@ -3,8 +3,8 @@
 **© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 - Generator: NanoKit Genius Generator 1.1.0
-- Command: `python tools/genius/generate.py --project graduation_projects_for_universities_and_institutes/08_industrial_condition_monitor`
-- Generated: 2026-12-24 23:46:01 UTC
+- Command: `python tools/genius/generate.py`
+- Generated: 2026-12-31 01:38:32 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
@@ -12,7 +12,7 @@
 
 - `graduation_projects_for_universities_and_institutes/08_industrial_condition_monitor/include/vibration_logic.h` · sha256 ca849b27b503
 - `graduation_projects_for_universities_and_institutes/08_industrial_condition_monitor/include/web_files.h` · sha256 a5ce4d3b7507
-- `graduation_projects_for_universities_and_institutes/08_industrial_condition_monitor/nanokit.yaml` · sha256 70f7cc6400b2
+- `graduation_projects_for_universities_and_institutes/08_industrial_condition_monitor/nanokit.yaml` · sha256 0cb47cb2f30a
 - `graduation_projects_for_universities_and_institutes/08_industrial_condition_monitor/src/main.cpp` · sha256 531d24e8280a
 
 ## Hardware Classification

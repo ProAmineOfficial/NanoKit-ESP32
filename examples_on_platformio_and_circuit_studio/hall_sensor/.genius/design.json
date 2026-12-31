@@ -1,0 +1,57 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "example/hall_sensor",
+ "path": "examples_on_platformio_and_circuit_studio/hall_sensor",
+ "name": "Hall Sensor",
+ "summary": "Reads the Hall-effect sensor built into the ESP32 chip, averages the noisy value, and lights the onboard LED when a magnet comes near the module.",
+ "status": "complete",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Hall Sensor",
+   "wifi": false
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "hall_sensor",
+   "board": "main",
+   "name": "Built-in Hall-effect sensor",
+   "kind": "sensor",
+   "status": "confirmed",
+   "part": "esp32-hall-sensor",
+   "quantity": 1,
+   "terminals": [],
+   "note": "Inside the ESP32 chip, under the metal shield of the NanoKit-iM module; nothing is wired. hallRead() measures through ADC1 channels 0 and 3, i.e. NanoKit Pin 5 / GPIO36 and NanoKit Pin 4 / GPIO39, which must stay unconnected while the sensor is used."
+  },
+  {
+   "id": "builtin_led",
+   "board": "main",
+   "name": "Onboard LED",
+   "kind": "display",
+   "status": "confirmed",
+   "part": "nanokit-onboard-led",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "LED",
+     "pin": 17,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "BUILTIN_LED_PIN",
+     "note": "Onboard LED on the PWM_OUT0 pin"
+    }
+   ],
+   "note": "Lights while the averaged reading differs from the baseline by more than the detection threshold."
+  }
+ ]
+}

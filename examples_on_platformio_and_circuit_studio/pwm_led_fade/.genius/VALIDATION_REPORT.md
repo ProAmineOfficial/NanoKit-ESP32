@@ -4,13 +4,13 @@
 
 - Generator: NanoKit Genius Generator 1.1.0
 - Command: `python tools/genius/generate.py`
-- Generated: 2026-12-03 15:59:37 UTC
+- Generated: 2026-12-31 01:38:31 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
 ## Inputs
 
-- `examples_on_platformio_and_circuit_studio/pwm_led_fade/nanokit.yaml` · sha256 07b18f528829
+- `examples_on_platformio_and_circuit_studio/pwm_led_fade/nanokit.yaml` · sha256 2897ab05f527
 - `examples_on_platformio_and_circuit_studio/pwm_led_fade/src/main.cpp` · sha256 54ba61aa1c30
 
 ## Hardware Classification

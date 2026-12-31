@@ -62,6 +62,7 @@ components:
   # ---------------------------------------------------------------- confirmed
   - id: esc
     name: 4-in-1 ESC (signal inputs)
+    part: esc-4in1
     kind: actuator
     firmware: flight
     status: confirmed
@@ -77,6 +78,8 @@ components:
   # ----------------------------------------------------------- power chain
   - id: battery
     name: LiPo battery + rated PDB
+    part: lipo-battery
+    also: [power-distribution-board]
     kind: power
     firmware: flight
     status: proposed
@@ -84,6 +87,7 @@ components:
     note: Select battery, PDB, wire gauge, connectors and capacitor as one measured power system.
   - id: bec
     name: Regulated 5 V BEC
+    part: bec-5v
     kind: power
     firmware: flight
     status: proposed
@@ -96,6 +100,7 @@ components:
   # --------------------------------------------- I2C sensors (all blocked/TODO)
   - id: icm20948
     name: ICM-20948 IMU
+    part: icm-20948
     kind: sensor
     firmware: flight
     status: blocked
@@ -105,6 +110,7 @@ components:
     note: Wiring, address strap, orientation, interrupt pin and driver TODO. Mandatory for arming.
   - id: dps310
     name: DPS310 barometer
+    part: dps310
     kind: sensor
     firmware: flight
     status: blocked
@@ -114,6 +120,7 @@ components:
     note: Address may collide with BME280; scan the bus or isolate through TCA9548A.
   - id: bme280
     name: BME280 environment sensor
+    part: bme280
     kind: sensor
     firmware: flight
     status: blocked
@@ -123,6 +130,7 @@ components:
     note: Address may collide with DPS310; scan the bus or isolate through TCA9548A.
   - id: tca9548a
     name: TCA9548A I2C multiplexer
+    part: tca9548a
     kind: driver
     firmware: flight
     status: blocked
@@ -132,6 +140,8 @@ components:
     note: Required before duplicate-address devices are enabled.
   - id: vl53_ring
     name: 6x VL53L1CX time-of-flight ring
+    part: vl53l1x
+    quantity: 6
     kind: sensor
     firmware: flight
     status: blocked
@@ -141,6 +151,7 @@ components:
     note: All six share 0x29, so each needs its own multiplexer channel; mounting TODO.
   - id: ina226
     name: INA226 battery monitor
+    part: ina226
     kind: sensor
     firmware: flight
     status: blocked
@@ -150,6 +161,7 @@ components:
     note: Shunt design, address and calibration TODO.
   - id: at24c256
     name: AT24C256 EEPROM
+    part: at24c256
     kind: storage
     firmware: flight
     status: blocked
@@ -161,6 +173,7 @@ components:
   # ------------------------------------------------ other flight peripherals
   - id: gnss_m9n
     name: u-blox M9N GNSS
+    part: gnss-ublox-m9n
     kind: sensor
     firmware: flight
     status: blocked
@@ -169,6 +182,7 @@ components:
     note: UART pins proposed only; module voltage and antenna placement TODO.
   - id: pmw3901
     name: PMW3901 optical flow
+    part: pmw3901
     kind: sensor
     firmware: flight
     status: blocked
@@ -179,6 +193,7 @@ components:
       - { pin: CS, gpio: null, dir: out, note: Chip select not assigned yet; Pin 36 / GPIO5 is the recommended VSPI CS }
   - id: hcsr04
     name: HC-SR04 bench ranger
+    part: hc-sr04
     kind: sensor
     firmware: flight
     status: blocked
@@ -189,6 +204,7 @@ components:
       - { pin: ECHO, gpio: null, dir: in, level: 5V, level_shift: required, note: Echo pin not assigned; must be an input-only ADC1 pin behind level shifting }
   - id: status_led
     name: Status LED
+    part: none        # which LED this will be is not decided (see the note): no picture is claimed for it
     kind: display
     firmware: flight
     status: blocked
@@ -198,6 +214,7 @@ components:
       - { pin: LED, gpio: null, dir: out, note: Pin not assigned yet }
   - id: buzzer
     name: Buzzer
+    part: buzzer
     kind: actuator
     firmware: flight
     status: blocked
@@ -209,6 +226,7 @@ components:
   # --------------------------------------------- camera/audio payload node
   - id: ov2640
     name: OV2640 camera
+    part: ov2640-camera
     kind: sensor
     firmware: camera
     status: blocked
@@ -216,6 +234,7 @@ components:
     note: Requires 8 MB PSRAM verified at runtime and a dedicated camera pin map before any GPIO is assigned.
   - id: microsd
     name: microSD card (SPI)
+    part: microsd-spi
     kind: storage
     firmware: camera
     status: blocked
@@ -223,6 +242,7 @@ components:
     note: Enable only after a latency and current test with the camera running.
   - id: inmp441
     name: INMP441 I2S microphone
+    part: inmp441
     kind: sensor
     firmware: camera
     status: blocked
@@ -230,6 +250,7 @@ components:
     note: I2S pins and clock domain unverified.
   - id: max98357a
     name: MAX98357A I2S speaker amplifier
+    part: max98357a
     kind: actuator
     firmware: camera
     status: blocked
@@ -237,6 +258,7 @@ components:
     note: Shares the I2S clock domain with the microphone.
   - id: camera_servo
     name: Camera tilt servo
+    part: micro-servo
     kind: actuator
     firmware: camera
     status: blocked
@@ -244,6 +266,7 @@ components:
     note: Never powered from a GPIO.
   - id: bh1750
     name: BH1750 ambient light sensor
+    part: bh1750
     kind: sensor
     firmware: camera
     status: blocked

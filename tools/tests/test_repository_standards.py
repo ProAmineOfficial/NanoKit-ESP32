@@ -37,7 +37,7 @@ def test_the_two_copies_of_the_skill_are_identical():
     assert read(AGENT_SKILL) == read(CLAUDE_SKILL), "edit .agents/skills and .claude/skills together"
 
 
-@pytest.mark.parametrize("path", ["README.md", "PROJECT_SPECIFICATION.md", "AGENTS.md", "docs/index.html", "docs/circuit-studio/studio.js",
+@pytest.mark.parametrize("path", ["README.md", "PROJECT_SPECIFICATION.md", "AGENTS.md", "docs/index.html", "docs/circuit-studio/catalog.js", "registry/catalog.yaml",
                                   "tools/update_repository_index.py", ".agents/skills/nanokit-project-authoring/SKILL.md"])
 def test_public_titles_are_used(path):
     text = read(ROOT / path).replace("&amp;", "&")
@@ -117,7 +117,8 @@ FORMER_DIRECTORIES = ("examples_on_" + "platformio", "applications_on_" + "platf
 
 def test_the_former_directory_names_are_gone():
     """Renamed on 2026-12-29. Only the migration mapping may still spell a former name."""
-    allowed = {"docs/roadmap/directory-migration.md"}
+    # The mapping for people, the one for tools, and the copy of it that Circuit Studio receives with its data.
+    allowed = {"docs/roadmap/directory-migration.md", "registry/catalog.yaml", "docs/circuit-studio/studio-data.json"}
     pattern = re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(FORMER_DIRECTORIES) + r")(?![A-Za-z0-9_])")
     hits = sorted({p.relative_to(ROOT).as_posix() for p in tracked_text_files() if p.relative_to(ROOT).as_posix() not in allowed and pattern.search(read(p))})
     assert hits == [], "use the current directory names (docs/roadmap/directory-migration.md)"
@@ -127,8 +128,12 @@ def test_the_former_directory_names_are_gone():
 
 
 def test_circuit_studio_still_opens_links_with_a_former_directory_name():
+    """The former names live in registry/catalog.yaml and reach the page with its data (tests in test_circuit_studio_catalog.py)."""
+    catalog = read(ROOT / "registry" / "catalog.yaml")
+    data = read(ROOT / "docs" / "circuit-studio" / "studio-data.json")
+    assert all(name in catalog and f'"{name}"' in data for name in FORMER_DIRECTORIES)
     script = read(ROOT / "docs" / "circuit-studio" / "studio.js")
-    assert "FORMER_AREAS" in script and "history.replaceState" in script and all('"' + name.split("_on_")[0] + "_on_" in script or name.split("_")[0] in script for name in FORMER_DIRECTORIES)
+    assert "catalog.resolve" in script and "history.replaceState" in script
 
 
 def test_graduation_standard_describes_the_academic_package():

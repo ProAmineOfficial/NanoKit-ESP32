@@ -4,13 +4,13 @@
 
 - Generator: NanoKit Genius Generator 1.1.0
 - Command: `python tools/genius/generate.py`
-- Generated: 2026-12-03 15:59:37 UTC
+- Generated: 2026-12-31 01:38:31 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
 ## Inputs
 
-- `examples_on_platformio_and_circuit_studio/deep_sleep_wakeup/nanokit.yaml` · sha256 bf9cbb87e67d
+- `examples_on_platformio_and_circuit_studio/deep_sleep_wakeup/nanokit.yaml` · sha256 96e01fcb9f76
 - `examples_on_platformio_and_circuit_studio/deep_sleep_wakeup/src/main.cpp` · sha256 451b8f97f858
 
 ## Hardware Classification

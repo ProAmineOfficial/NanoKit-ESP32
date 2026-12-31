@@ -13,6 +13,9 @@
 | `source_index.py` | Code panel of Circuit Studio: publishes the source of every project with the links between pin constants and the circuit, the guided scenarios and the live trace rules of each `nanokit.trace.yaml`, and writes `docs/circuit-studio/coverage.md`. Fails when a place named in a trace file is no longer found exactly once in the source. `--check` writes nothing. |
 | `genius/manifest_reference.py` | Resolves `hardware_from:` and firmware `sources:` for a project that builds on the hardware and firmware of another one; used by the generator, the academic package tool and the source index. |
 | `tests/` | Self-tests for `firmware_bundle.py`, `web_control.py`, `academic_package.py`, `source_index.py`, the shared-hardware reference, the safety rules of the Code panel, and the consistency of titles, standards and agent instructions (`python -m pytest tools/tests -q`). |
+| `parts_library.py`, `parts3d/` | Parts library of Circuit Studio: checks every component's `part:` against `registry/parts.yaml`, draws the original models (`parts3d/models.py`, pure numpy, no 3D program) and writes `docs/circuit-studio/parts.json`, `board.json`, the GLB models, the transparent still pictures and `parts-coverage.md`. `--check` fails when they are older than their sources. Needs numpy and Pillow. |
+| `site_release.py` | Makes Circuit Studio one coherent release: `build` copies scripts, styles, data, views, design descriptions, parts and the source index of one commit into `circuit-studio/r/<release>/` and points `index.html` at it; `check` fails on a site that mixes revisions; `local --out <folder>` builds the site from the working tree as the deploy workflow does. |
+| `tests/design_runner.js` | Runs the design logic of the project editor (`docs/circuit-studio/design.js`) under Node for `tests/test_circuit_studio_editor.py`. |
 | `sync_with_github.ps1` | Windows helper for pushing local work. |
 
 Run order after any hardware or project change:
@@ -24,4 +27,5 @@ python tools/update_repository_index.py
 python tools/web_control.py --sync          # after a change in a web_control/ folder
 python tools/academic_package.py           # after a change in a graduation project (needs python-docx, python-pptx, pillow)
 python tools/source_index.py               # after a change in firmware or in a nanokit.trace.yaml
+python tools/parts_library.py              # after a change in registry/parts.yaml or tools/parts3d (needs numpy, pillow)
 ```

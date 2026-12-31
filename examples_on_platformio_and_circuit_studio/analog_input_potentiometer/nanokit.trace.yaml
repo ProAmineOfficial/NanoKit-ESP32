@@ -1,0 +1,120 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Trace definition of this project for Circuit Studio (Code panel, Guided Debug, Live Trace).
+# Places in the firmware are named by their text; tools/source_index.py finds the lines and fails when one is gone.
+# The values in a scenario are illustrative: they follow from the constants and formulas of the code and are
+# labelled as such in the panel. They are not measurements, and the example lines only show the format of a report.
+trace: 1
+anchors:
+  atten:
+    file: src/main.cpp
+    find: "analogSetPinAttenuation(POT_PIN, ADC_11db);"
+    title: Let the input measure up to the full 3.3 V
+    parts:
+    - potentiometer
+  wait:
+    file: src/main.cpp
+    find: "if (nowMs - lastSampleMs < SAMPLE_INTERVAL_MS) {"
+    title: One reading every 100 ms
+  sample:
+    file: src/main.cpp
+    find: rawSum += analogRead(POT_PIN);
+    title: Read the wiper 16 times
+    parts:
+    - potentiometer
+  average:
+    file: src/main.cpp
+    find: "rawAverage = static_cast<uint16_t>(rawSum / SAMPLE_COUNT);"
+    title: Average the 16 readings
+  percent:
+    file: src/main.cpp
+    find: "const uint8_t percent = static_cast<uint8_t>((raw * 100UL) / ADC_MAX);"
+    title: "Turn 0..4095 into 0..100 %"
+  duty:
+    file: src/main.cpp
+    find: "const uint8_t duty = static_cast<uint8_t>(raw >> (ADC_RESOLUTION_BITS - PWM_RESOLUTION_BITS));"
+    title: Turn 12 bits into an 8-bit duty
+  write:
+    file: src/main.cpp
+    find: "ledcWrite(BUILTIN_LED_PIN, duty);"
+    title: Write the duty to the onboard LED
+    parts:
+    - builtin_led
+  report:
+    file: src/main.cpp
+    find: "Serial.print(\"raw: \");"
+    title: "Report raw value, millivolts, percent and duty"
+    through: Serial.println(duty);
+variables:
+  raw:
+    unit: of 4095
+    note: Average of 16 readings of the 12-bit converter
+  percent:
+    unit: "%"
+    note: "raw x 100 / 4095, rounded down"
+  duty:
+    unit: of 255
+    note: "raw shifted right by 4 bits, which divides by 16"
+scenarios:
+- id: knob-to-brightness
+  parts:
+  - potentiometer
+  - builtin_led
+  title: From the knob to the brightness
+  summary: "The wiper voltage becomes a number from 0 to 4095. The program averages 16 readings, then scales the number twice: to a percentage for you and to a duty for the LED."
+  start: The knob stands near the middle.
+  outcome: "The duty is always the raw value divided by 16: the LED follows the knob in 256 steps."
+  start_values:
+    raw: 0
+    percent: 0
+    duty: 0
+  steps:
+  - at: atten
+    say: Without attenuation the converter only measures up to about 1 V. With 11 dB it covers the whole turn of a potentiometer fed from 3.3 V.
+  - at: sample
+    parts:
+    - potentiometer.Wiper (middle leg)
+    say: The wiper on Pin 2 / GPIO34 is read 16 times in a row. A single reading of this converter jitters by a few counts.
+  - at: average
+    set:
+      raw: 2048
+    say: "The average of the 16 readings is 2048 in this walk-through: half of 4095, the knob in the middle."
+  - at: percent
+    set:
+      percent: 50
+    say: "2048 x 100 / 4095 is 50.01, and the whole-number division keeps 50."
+  - at: duty
+    set:
+      duty: 128
+    say: "Shifting right by 4 bits divides by 16: 2048 / 16 is 128. A 12-bit reading becomes an 8-bit duty."
+    ask:
+      question: The knob is turned to three quarters and raw becomes 3072. Which duty is written?
+      options:
+      - '192'
+      - '75'
+      answer: 0
+      why: "3072 / 16 is 192. 75 is the percentage, which is only printed."
+  - at: write
+    parts:
+    - builtin_led.LED
+    signal:
+      builtin_led.LED: PWM 128/255
+    say: The onboard LED on Pin 17 / GPIO2 is on for half of every PWM period.
+  - at: average
+    set:
+      raw: 4095
+      percent: 100
+      duty: 255
+    say: "At the end of the turn the reading is 4095: 100 %, and 4095 / 16 is 255, full brightness."
+  - at: report
+    say: "Every 100 ms one line is printed with the raw value, the millivolts from the chip's calibration, the percentage, a bar and the duty. The walk-through gives no millivolt figure: that one is measured, not calculated."
+live:
+- id: reading
+  title: Potentiometer reading
+  match: "^raw: (?<raw>\\d+) \\| (?<mv>\\d+) mV \\| (?<percent>\\d+) % \\| \\[(?<bar>[#.]+)\\] \\| LED duty: (?<duty>\\d+)$"
+  text: "Raw {raw} of 4095 ({percent} %), {mv} mV, duty written {duty}."
+  anchor: report
+  part:
+    component: potentiometer
+  evidence: "Reported by the firmware every 100 ms: an average of 16 readings."
+  examples:
+  - "raw: 2048 | 1650 mV | 50 % | [##########..........] | LED duty: 128"

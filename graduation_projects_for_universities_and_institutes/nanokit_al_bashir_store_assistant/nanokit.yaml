@@ -1,0 +1,27 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Genius hardware manifest of the academic edition of Al-Bashir, the store assistant robot.
+#
+# The hardware is the one of the open-source project. `hardware_from` reads its buses, components, externals and
+# links, so the two projects share one electrical definition and cannot drift apart. The firmware target below is a
+# build entry: its platformio.ini compiles the sources named in `sources` without copying them.
+genius: 1
+name: Al-Bashir Store Assistant Robot - Academic Edition
+category: graduation
+status: bench-development
+board: nanokit-esp32
+summary: Graduation project on the open-source Al-Bashir store assistant robot - presence, a moving head, base motion classes and a local shop gateway - with an editable thesis and presentation.
+hardware_from: ../../open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant
+
+firmware:
+  - id: main
+    name: Al-Bashir robot
+    role: head · presence · climate · base motion · Web Control
+    path: firmware
+    sources: ../../open_source_projects_on_platformio_and_circuit_studio/nanokit_al_bashir_store_assistant/firmware
+    code_roots: [src, include]
+    wifi: true
+
+docs:
+  readme: README.md
+  wiring: docs/Wiring.md
+  images: images

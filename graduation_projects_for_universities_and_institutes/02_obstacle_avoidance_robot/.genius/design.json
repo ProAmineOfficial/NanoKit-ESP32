@@ -1,0 +1,242 @@
+{
+ "format": "nanokit-design",
+ "schema": 1,
+ "origin": "official",
+ "id": "graduation/02_obstacle_avoidance_robot",
+ "path": "graduation_projects_for_universities_and_institutes/02_obstacle_avoidance_robot",
+ "name": "Ultrasonic Obstacle-Avoidance Robot",
+ "summary": "Two-wheel robot that stops in front of an obstacle, scans left and right with a servo-mounted ultrasonic sensor and turns to the clearer side.",
+ "status": "bench-development",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "board": {
+  "id": "nanokit-esp32",
+  "revision": "V2020 SMD/THT"
+ },
+ "boards": [
+  {
+   "id": "main",
+   "title": "Ultrasonic Obstacle-Avoidance Robot",
+   "wifi": false
+  }
+ ],
+ "editable": true,
+ "reason": "",
+ "components": [
+  {
+   "id": "ultrasonic",
+   "board": "main",
+   "name": "HC-SR04 ultrasonic sensor",
+   "kind": "sensor",
+   "status": "proposed",
+   "part": "hc-sr04",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "TRIG",
+     "pin": 36,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "TRIGGER_PIN",
+     "note": "A 10 microsecond pulse starts one measurement"
+    },
+    {
+     "name": "ECHO",
+     "pin": 2,
+     "dir": "in",
+     "type": "gpio",
+     "level": "5V",
+     "level_shift": "divider",
+     "symbol": "ECHO_PIN",
+     "note": "5 V echo pulse reduced by a 1 kOhm / 2 kOhm divider"
+    },
+    {
+     "name": "VCC",
+     "pin": 11,
+     "rail": "5V",
+     "note": "Sensor supply from the regulator"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Sensor ground"
+    }
+   ],
+   "note": "Runs from 5 V, so ECHO is a 5 V signal and must pass a divider. Proposed until range and divider are measured."
+  },
+  {
+   "id": "scan_servo",
+   "board": "main",
+   "name": "SG90 scan servo",
+   "kind": "actuator",
+   "status": "proposed",
+   "part": "micro-servo",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Signal",
+     "pin": 20,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "SERVO_PIN",
+     "note": "50 Hz pulse, 0.5 to 2.4 ms sets the angle"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Servo ground joins the common ground"
+    }
+   ],
+   "note": "Fed from the 5 V regulator, never from a GPIO. Proposed until the pulse range of the servo is measured."
+  },
+  {
+   "id": "motor_driver",
+   "board": "main",
+   "name": "TB6612FNG dual motor driver",
+   "kind": "driver",
+   "status": "proposed",
+   "part": "tb6612fng",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "PWMA",
+     "pin": 3,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "LEFT_PWM_PIN",
+     "note": "Speed of the left motor"
+    },
+    {
+     "name": "AIN1",
+     "pin": 37,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "LEFT_IN1_PIN",
+     "note": "Left motor direction input 1"
+    },
+    {
+     "name": "AIN2",
+     "pin": 19,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "LEFT_IN2_PIN",
+     "note": "Left motor direction input 2"
+    },
+    {
+     "name": "STBY",
+     "pin": 8,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "DRIVER_STANDBY_PIN",
+     "note": "LOW puts both outputs to sleep; add a 10 kOhm pull-down so the driver sleeps during reset"
+    },
+    {
+     "name": "PWMB",
+     "pin": 15,
+     "dir": "out",
+     "type": "pwm",
+     "symbol": "RIGHT_PWM_PIN",
+     "note": "Speed of the right motor"
+    },
+    {
+     "name": "BIN1",
+     "pin": 38,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "RIGHT_IN1_PIN",
+     "note": "Right motor direction input 1"
+    },
+    {
+     "name": "BIN2",
+     "pin": 16,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "RIGHT_IN2_PIN",
+     "note": "Right motor direction input 2"
+    },
+    {
+     "name": "VCC",
+     "pin": 13,
+     "rail": "3V3",
+     "note": "Logic supply of the driver"
+    },
+    {
+     "name": "GND",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Common ground of board, driver and battery"
+    }
+   ],
+   "note": "Logic from 3.3 V, motors from the fused battery on VM. Proposed until speed, direction and standby are verified on the bench."
+  },
+  {
+   "id": "start_button",
+   "board": "main",
+   "name": "Start / stop push button",
+   "kind": "sensor",
+   "status": "confirmed",
+   "part": "push-button",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "Leg 1",
+     "pin": 10,
+     "dir": "in",
+     "type": "gpio",
+     "symbol": "START_BUTTON_PIN",
+     "note": "Internal pull-up keeps the pin HIGH; pressing reads LOW"
+    },
+    {
+     "name": "Leg 2",
+     "pin": 12,
+     "rail": "GND",
+     "note": "Pressing connects the GPIO to ground"
+    }
+   ]
+  },
+  {
+   "id": "status_led",
+   "board": "main",
+   "name": "Onboard LED",
+   "kind": "display",
+   "status": "confirmed",
+   "part": "nanokit-onboard-led",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "LED",
+     "pin": 17,
+     "dir": "out",
+     "type": "gpio",
+     "symbol": "STATUS_LED_PIN",
+     "note": "Shows the robot state without extra wiring"
+    }
+   ]
+  },
+  {
+   "id": "regulator",
+   "board": "main",
+   "name": "5 V step-down regulator",
+   "kind": "power",
+   "status": "proposed",
+   "part": "buck-regulator-5v",
+   "quantity": 1,
+   "terminals": [
+    {
+     "name": "OUT+ 5 V",
+     "pin": 32,
+     "rail": "5V",
+     "note": "Runs the board; USB power is switched off automatically while it is present"
+    },
+    {
+     "name": "OUT-",
+     "pin": 31,
+     "rail": "GND",
+     "note": "Regulator ground"
+    }
+   ],
+   "note": "Feeds the board from the motor battery. Size it for the board plus every 5 V part and verify 5.0 V before connecting the board."
+  }
+ ]
+}

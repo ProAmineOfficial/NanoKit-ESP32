@@ -30,14 +30,18 @@ def test_the_debug_module_cannot_reach_a_port_or_a_board():
                       "sendBeacon", "EventSource", "navigator.usb", "navigator.bluetooth", "nanokitBoardTools", "import("):
         assert not re.search(r"(?<![A-Za-z0-9_])" + re.escape(forbidden), code), f"code-debug.js must not use {forbidden}"
     assert '"serial" in navigator' in code, "it may only ask whether the browser has Web Serial, to explain what is missing"
-    requests = re.findall(r"fetch\(([^,)]+)", code)
+    # It reads two kinds of file, both through the release of the page (release.js): the index of the published
+    # source and the source of one project. It has no request of its own.
+    assert not re.search(r"(?<![A-Za-z0-9_.])fetch\(", code), "code-debug.js asks for its files through nanokitRelease.getJSON"
+    requests = re.findall(r"getJSON\(([^,)]+)", code)
     assert requests and all(argument.strip().startswith(('"code/', "`code/")) for argument in requests), requests
 
 
 def test_the_debug_module_only_listens_to_the_monitor():
     code = code_only(read("code-debug.js"))
     heard = set(re.findall(r'addEventListener\("(cs:[a-z-]+)"', code))
-    assert heard == {"cs:debug-toggle", "cs:project", "cs:select", "cs:detail", "cs:serial-line", "cs:serial-state", "cs:uploaded"}
+    # cs:design comes from the project editor: a design was edited, so what the panel says about it may have changed.
+    assert heard == {"cs:debug-toggle", "cs:project", "cs:design", "cs:select", "cs:detail", "cs:serial-line", "cs:serial-state", "cs:uploaded"}
     sent = set(re.findall(r'new CustomEvent\("(cs:[a-z-]+)"', code))
     assert sent == {"cs:debug-state"}, "the module reports its own state and asks the board tools for nothing"
 

@@ -22,6 +22,7 @@ docs:
 components:
   - id: pan_servo
     name: Pan servo
+    part: micro-servo
     kind: actuator
     status: confirmed
     power: { rail: external, note: External 5 V servo supply }
@@ -32,6 +33,7 @@ components:
 
   - id: tilt_servo
     name: Tilt servo
+    part: micro-servo
     kind: actuator
     status: confirmed
     power: { rail: external, note: External 5 V servo supply }
@@ -42,6 +44,7 @@ components:
 
   - id: builtin_led
     name: Onboard status LED
+    part: nanokit-onboard-led
     kind: display
     status: confirmed
     power: { rail: none }

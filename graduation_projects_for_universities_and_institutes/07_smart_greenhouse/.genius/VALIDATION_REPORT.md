@@ -3,8 +3,8 @@
 **© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 - Generator: NanoKit Genius Generator 1.1.0
-- Command: `python tools/genius/generate.py --project graduation_projects_for_universities_and_institutes/07_smart_greenhouse`
-- Generated: 2026-12-24 23:46:01 UTC
+- Command: `python tools/genius/generate.py`
+- Generated: 2026-12-31 01:38:32 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
@@ -12,7 +12,7 @@
 
 - `graduation_projects_for_universities_and_institutes/07_smart_greenhouse/include/irrigation_logic.h` · sha256 08543a483b47
 - `graduation_projects_for_universities_and_institutes/07_smart_greenhouse/include/web_files.h` · sha256 a5ce4d3b7507
-- `graduation_projects_for_universities_and_institutes/07_smart_greenhouse/nanokit.yaml` · sha256 d10ebef8cf42
+- `graduation_projects_for_universities_and_institutes/07_smart_greenhouse/nanokit.yaml` · sha256 69dfbd674517
 - `graduation_projects_for_universities_and_institutes/07_smart_greenhouse/src/main.cpp` · sha256 fd745be6ec62
 
 ## Hardware Classification

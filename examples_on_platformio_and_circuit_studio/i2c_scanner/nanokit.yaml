@@ -30,6 +30,7 @@ buses:
 components:
   - id: i2c_module
     name: "Any 3.3 V I2C module (OLED, BME280, MPU-6050, ...)"
+    part: i2c-module-generic
     kind: other
     status: proposed
     bus: i2c0

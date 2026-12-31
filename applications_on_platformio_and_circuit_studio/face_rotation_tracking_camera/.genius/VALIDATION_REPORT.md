@@ -4,14 +4,14 @@
 
 - Generator: NanoKit Genius Generator 1.1.0
 - Command: `python tools/genius/generate.py`
-- Generated: 2026-12-03 15:59:37 UTC
+- Generated: 2026-12-31 01:38:31 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
 ## Inputs
 
 - `applications_on_platformio_and_circuit_studio/face_rotation_tracking_camera/esp32/src/main.cpp` · sha256 3feae86c2525
-- `applications_on_platformio_and_circuit_studio/face_rotation_tracking_camera/nanokit.yaml` · sha256 12fc0e71e621
+- `applications_on_platformio_and_circuit_studio/face_rotation_tracking_camera/nanokit.yaml` · sha256 a81d5fcd2db8
 
 ## Hardware Classification
 

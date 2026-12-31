@@ -31,7 +31,9 @@ on:
       - "**/data/**"
       - "**/nanokit.yaml"
       - "**/nanokit.trace.yaml"
+      - "registry/**"
       - "tools/firmware_bundle.py"
+      - "tools/site_release.py"
       - "tools/source_index.py"
       - "tools/genius/manifest_reference.py"
       - ".github/workflows/deploy-documentation.yml"
@@ -137,6 +139,9 @@ jobs:
             target="_site/circuit-studio/views/${view%/images/circuit-view.svg}"
             mkdir -p "$target"
             cp "$view" "$target/circuit-view.svg"
+            # The same wiring as data: what the editor copies when a visitor makes an editable copy of the project.
+            design="${view%/images/circuit-view.svg}/.genius/design.json"
+            if [ -f "$design" ]; then cp "$design" "$target/design.json"; fi
           done
       - name: Add the firmware of every project that built
         uses: actions/download-artifact@v8
@@ -160,6 +165,14 @@ jobs:
           python tools/source_index.py --out _site/circuit-studio/code --commit "$GITHUB_SHA" \
             || echo "::warning::Some projects have no source index. See the log of this step."
           du -sh _site/circuit-studio/code
+      - name: Make Circuit Studio one coherent release
+        # Every script, style, data file, circuit view, code index and part of this deployment goes into
+        # circuit-studio/r/<commit>/ and the page points there, so a browser can never run the script of one
+        # deployment on the data of another (tools/site_release.py). The check fails the deployment when the
+        # page would ask for a file that is missing or that was built from another commit.
+        run: |
+          python tools/site_release.py build --site _site --release "$GITHUB_SHA"
+          python tools/site_release.py check --site _site
       - name: Upload documentation workstation
         uses: actions/upload-pages-artifact@v4
         with:

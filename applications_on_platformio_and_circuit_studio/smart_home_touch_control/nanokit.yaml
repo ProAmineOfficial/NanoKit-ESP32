@@ -22,6 +22,8 @@ docs:
 components:
   - id: touch_pads
     name: Four touch pads (coins)
+    part: touch-pad-coin
+    quantity: 4
     kind: sensor
     status: confirmed
     power: { rail: none }
@@ -34,6 +36,7 @@ components:
 
   - id: relay_module
     name: 4-channel 5 V relay module (HW-280)
+    part: relay-module-4ch-hw280
     kind: driver
     status: proposed
     power: { rail: 5V }
@@ -48,6 +51,7 @@ components:
 
   - id: builtin_led
     name: Onboard LED
+    part: nanokit-onboard-led
     kind: display
     status: confirmed
     power: { rail: none }

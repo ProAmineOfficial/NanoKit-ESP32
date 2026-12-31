@@ -1,0 +1,9 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Nothing of a real shop belongs in the repository: settings with a key, the list, the notices, the owner's record.
+.env
+*.sqlite3
+*.sqlite3-*
+owner.json
+data/
+__pycache__/
+.pytest_cache/

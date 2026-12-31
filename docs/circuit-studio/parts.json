@@ -1,0 +1,2724 @@
+{
+ "schema": 1,
+ "generated_by": "tools/parts_library.py",
+ "sources": "c6a04d75e4ccfb8f",
+ "credit": "© 2026 Pro_Amine LLC · Created & Developed by Amine Saoud ibn al-Bashir",
+ "parts": [
+  {
+   "id": "nanokit-onboard-led",
+   "name": "Onboard LED of the NanoKit board",
+   "aliases": [
+    "Onboard LED",
+    "Onboard status LED"
+   ],
+   "kind": "display",
+   "what": "The LED that is soldered on the board. The firmware switches it through Pin 17 / GPIO2, so it needs no wiring.",
+   "representation": "onboard",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Pin 17 / GPIO2 is from the board registry. The place of this LED on the board picture is not recorded in the registry yet, so Circuit Studio points at Pin 17 and says so.",
+   "terminals": [
+    {
+     "name": "LED",
+     "dir": "out",
+     "type": "gpio",
+     "fixed_gpio": 2
+    }
+   ],
+   "locate": "builtin_led"
+  },
+  {
+   "id": "esp32-hall-sensor",
+   "name": "Hall-effect sensor inside the ESP32",
+   "aliases": [
+    "Built-in Hall-effect sensor"
+   ],
+   "kind": "sensor",
+   "what": "A magnetic field sensor inside the ESP32 chip, under the metal lid of the module. It has no pins of its own.",
+   "representation": "onboard",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "The sensor is part of the ESP32 chip; Circuit Studio points at the module on the board picture (rectangle measured on the artwork).",
+   "locate": "module",
+   "terminals": []
+  },
+  {
+   "id": "relay-module-4ch-hw280",
+   "name": "4-channel 5 V relay module (HW-280)",
+   "aliases": [
+    "4-channel 5 V relay module (HW-280)"
+   ],
+   "kind": "driver",
+   "what": "Four relays on one board. Each relay is a switch that a board Pin opens and closes, so a 3.3 V signal can switch a separate circuit.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "motion": "The four channel LEDs light one after the other, as when IN1 to IN4 are switched in turn.",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "5V",
+    "note": "About 70 mA per energised relay: use a charger or a separate 5 V supply, not a computer's USB port, for four relays."
+   },
+   "terminals": [
+    {
+     "name": "IN1",
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "IN2",
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "IN3",
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "IN4",
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "DC+",
+     "rail": "5V"
+    },
+    {
+     "name": "DC-",
+     "rail": "GND"
+    }
+   ],
+   "cautions": [
+    "Whether HIGH or LOW switches a relay on depends on the module and its jumpers. Take it from the project, never from a picture.",
+    "The screw terminals can carry mains voltage. Mains wiring is work for a qualified person, with the supply disconnected."
+   ],
+   "asset": {
+    "model": "parts/relay-module-4ch-hw280.glb",
+    "preview": "parts/relay-module-4ch-hw280.webp",
+    "triangles": 2316,
+    "size_mm": [
+     76.0,
+     56.0,
+     18.4
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 92252,
+     "preview": 10342
+    }
+   }
+  },
+  {
+   "id": "micro-servo",
+   "name": "Micro servo (SG90 class)",
+   "aliases": [
+    "Pan servo",
+    "Tilt servo",
+    "SG90 scan servo",
+    "Pen-lift servo",
+    "Diverter gate servo",
+    "Camera tilt servo"
+   ],
+   "kind": "actuator",
+   "what": "A small motor that turns its horn to the angle the signal asks for and holds it there.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "motion": "The horn sweeps between two angles.",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "external",
+    "note": "Feed the servo from its own 5 V supply and join the grounds. A servo that starts to move can pull the board's supply down."
+   },
+   "terminals": [
+    {
+     "name": "Signal",
+     "dir": "out",
+     "type": "pwm"
+    },
+    {
+     "name": "VCC",
+     "rail": "external"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    }
+   ],
+   "cautions": [
+    "Start with small movements: the horn must never be driven against a mechanical stop."
+   ],
+   "asset": {
+    "model": "parts/micro-servo.glb",
+    "preview": "parts/micro-servo.webp",
+    "triangles": 520,
+    "size_mm": [
+     40.7,
+     12.0,
+     31.7
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 22268,
+     "preview": 5508
+    }
+   }
+  },
+  {
+   "id": "stepper-28byj-48",
+   "name": "28BYJ-48 stepper motor",
+   "aliases": [
+    "28BYJ-48 stepper motor"
+   ],
+   "kind": "actuator",
+   "what": "A geared stepper motor. It turns in small fixed steps, so the firmware knows how far it has turned.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "motion": "The output shaft turns.",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "external"
+   },
+   "cautions": [
+    "It plugs into its driver board; it is never wired to a board Pin directly."
+   ],
+   "terminals": [],
+   "asset": {
+    "model": "parts/stepper-28byj-48.glb",
+    "preview": "parts/stepper-28byj-48.webp",
+    "triangles": 624,
+    "size_mm": [
+     42.0,
+     44.6,
+     29.6
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 26464,
+     "preview": 5630
+    }
+   }
+  },
+  {
+   "id": "uln2003-driver-board",
+   "name": "ULN2003 driver board",
+   "aliases": [
+    "ULN2003 driver board"
+   ],
+   "kind": "driver",
+   "what": "Seven transistor switches in one chip. Four of them drive the four coils of a small stepper motor.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "motion": "The four coil LEDs light in the order of a full-step sequence.",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "external"
+   },
+   "terminals": [
+    {
+     "name": "IN1",
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "IN2",
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "IN3",
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "IN4",
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "VCC",
+     "rail": "external"
+    }
+   ],
+   "asset": {
+    "model": "parts/uln2003-driver-board.glb",
+    "preview": "parts/uln2003-driver-board.webp",
+    "triangles": 1044,
+    "size_mm": [
+     35.0,
+     32.0,
+     11.5
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 43944,
+     "preview": 7436
+    }
+   }
+  },
+  {
+   "id": "tb6612fng",
+   "name": "TB6612FNG dual motor driver",
+   "aliases": [
+    "TB6612FNG dual motor driver",
+    "TB6612FNG motor driver (belt)"
+   ],
+   "kind": "driver",
+   "what": "Drives two DC motors forwards and backwards, each with its own speed, from logic signals.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3",
+    "note": "VCC is the logic supply. The motors are fed through VM from their own supply."
+   },
+   "terminals": [
+    {
+     "name": "PWMA",
+     "dir": "out",
+     "type": "pwm"
+    },
+    {
+     "name": "AIN1",
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "AIN2",
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "STBY",
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "PWMB",
+     "dir": "out",
+     "type": "pwm"
+    },
+    {
+     "name": "BIN1",
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "BIN2",
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "VCC",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    }
+   ],
+   "asset": {
+    "model": "parts/tb6612fng.glb",
+    "preview": "parts/tb6612fng.webp",
+    "triangles": 676,
+    "size_mm": [
+     20.6,
+     20.6,
+     11.5
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 27464,
+     "preview": 9394
+    }
+   }
+  },
+  {
+   "id": "stepper-driver-step-dir",
+   "name": "STEP/DIR stepper driver carrier",
+   "aliases": [
+    "X stepper driver (STEP/DIR)",
+    "Y stepper driver (STEP/DIR)",
+    "Three STEP/DIR stepper drivers"
+   ],
+   "kind": "driver",
+   "what": "Turns one pulse on STEP into one step of a stepper motor; DIR chooses the direction.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3",
+    "note": "VDD is the logic supply. The motor supply is separate and must match the driver and the motor."
+   },
+   "terminals": [
+    {
+     "name": "STEP",
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "DIR",
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "ENABLE",
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "VDD",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    }
+   ],
+   "cautions": [
+    "Never connect or disconnect a motor while the driver is powered."
+   ],
+   "asset": {
+    "model": "parts/stepper-driver-step-dir.glb",
+    "preview": "parts/stepper-driver-step-dir.webp",
+    "triangles": 400,
+    "size_mm": [
+     20.3,
+     15.3,
+     14.6
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 17560,
+     "preview": 7444
+    }
+   }
+  },
+  {
+   "id": "mosfet-switch-module",
+   "name": "MOSFET switch module",
+   "aliases": [
+    "MOSFET switch module for the load",
+    "MOSFET switch module for the pump"
+   ],
+   "kind": "driver",
+   "what": "An electronic switch for a low-voltage DC load such as a pump or a lamp, controlled by one board Pin.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "motion": "The LED of the module shows when the load is switched on.",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "external"
+   },
+   "terminals": [
+    {
+     "name": "SIG",
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    }
+   ],
+   "asset": {
+    "model": "parts/mosfet-switch-module.glb",
+    "preview": "parts/mosfet-switch-module.webp",
+    "triangles": 916,
+    "size_mm": [
+     34.0,
+     17.0,
+     13.6
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 37400,
+     "preview": 7794
+    }
+   }
+  },
+  {
+   "id": "esc-4in1",
+   "name": "4-in-1 electronic speed controller",
+   "aliases": [
+    "4-in-1 ESC (signal inputs)"
+   ],
+   "kind": "actuator",
+   "what": "Four motor controllers on one board. Each takes a throttle signal and drives one brushless motor.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "external"
+   },
+   "terminals": [
+    {
+     "name": "M1",
+     "dir": "out",
+     "type": "pwm"
+    },
+    {
+     "name": "M2",
+     "dir": "out",
+     "type": "pwm"
+    },
+    {
+     "name": "M3",
+     "dir": "out",
+     "type": "pwm"
+    },
+    {
+     "name": "M4",
+     "dir": "out",
+     "type": "pwm"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    }
+   ],
+   "cautions": [
+    "Remove the propellers before any test on the bench."
+   ],
+   "asset": {
+    "model": "parts/esc-4in1.glb",
+    "preview": "parts/esc-4in1.webp",
+    "triangles": 920,
+    "size_mm": [
+     58.0,
+     41.0,
+     9.9
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 36156,
+     "preview": 7744
+    }
+   }
+  },
+  {
+   "id": "buzzer",
+   "name": "Buzzer",
+   "aliases": [
+    "Buzzer"
+   ],
+   "kind": "actuator",
+   "what": "Makes a tone when a board Pin drives it.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "motion": "Rings stand for the sound.",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "Signal",
+     "dir": "out",
+     "type": "pwm"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    }
+   ],
+   "asset": {
+    "model": "parts/buzzer.glb",
+    "preview": "parts/buzzer.webp",
+    "triangles": 544,
+    "size_mm": [
+     28.0,
+     28.0,
+     27.2
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 23256,
+     "preview": 1936
+    }
+   }
+  },
+  {
+   "id": "speaker-small",
+   "name": "Small loudspeaker",
+   "kind": "actuator",
+   "what": "Turns the output of an audio amplifier into sound. It is wired to an amplifier, never to a board Pin.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "motion": "Rings stand for the sound.",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "aliases": [],
+   "terminals": [],
+   "asset": {
+    "model": "parts/speaker-small.glb",
+    "preview": "parts/speaker-small.webp",
+    "triangles": 1016,
+    "size_mm": [
+     38.0,
+     38.0,
+     22.2
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 40416,
+     "preview": 5336
+    }
+   }
+  },
+  {
+   "id": "led-5mm",
+   "name": "LED, 5 mm",
+   "aliases": [
+    "External LED + 220 ohm resistor",
+    "Advisory LED + 220 ohm resistor"
+   ],
+   "kind": "display",
+   "what": "A light that a board Pin switches on. It always needs a resistor in series, or it draws too much current.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "motion": "The LED blinks.",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "terminals": [
+    {
+     "name": "Anode via 220 ohm",
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "Cathode",
+     "rail": "GND"
+    }
+   ],
+   "cautions": [
+    "The longer leg is the anode (plus). Without the series resistor the LED or the Pin can be damaged."
+   ],
+   "asset": {
+    "model": "parts/led-5mm.glb",
+    "preview": "parts/led-5mm.webp",
+    "triangles": 376,
+    "size_mm": [
+     5.8,
+     5.7,
+     27.5
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 15228,
+     "preview": 1556
+    }
+   }
+  },
+  {
+   "id": "rgb-led",
+   "name": "RGB LED, 5 mm",
+   "kind": "display",
+   "what": "Three LEDs (red, green, blue) in one housing. Each colour has its own leg and its own series resistor.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "terminals": [
+    {
+     "name": "Red via resistor",
+     "dir": "out",
+     "type": "pwm"
+    },
+    {
+     "name": "Green via resistor",
+     "dir": "out",
+     "type": "pwm"
+    },
+    {
+     "name": "Blue via resistor",
+     "dir": "out",
+     "type": "pwm"
+    },
+    {
+     "name": "Common",
+     "rail": "GND"
+    }
+   ],
+   "cautions": [
+    "RGB LEDs exist with a common cathode and with a common anode. Check which one you have before wiring the common leg."
+   ],
+   "aliases": [],
+   "asset": {
+    "model": "parts/rgb-led.glb",
+    "preview": "parts/rgb-led.webp",
+    "triangles": 400,
+    "size_mm": [
+     8.1,
+     5.7,
+     27.5
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 16088,
+     "preview": 1248
+    }
+   }
+  },
+  {
+   "id": "oled-ssd1306-128x64",
+   "name": "OLED display, 128 x 64, SSD1306 class",
+   "kind": "display",
+   "what": "A small graphic display on the I2C bus.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "motion": "Two eyes blink on the screen: an example of what a firmware can draw.",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "VCC",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "SDA",
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL",
+     "dir": "out",
+     "type": "i2c"
+    }
+   ],
+   "i2c_address": "0x3C",
+   "aliases": [],
+   "asset": {
+    "model": "parts/oled-ssd1306-128x64.glb",
+    "preview": "parts/oled-ssd1306-128x64.webp",
+    "triangles": 632,
+    "size_mm": [
+     27.3,
+     27.8,
+     11.5
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 25760,
+     "preview": 7450
+    }
+   }
+  },
+  {
+   "id": "push-button",
+   "name": "Push button",
+   "aliases": [
+    "Push button",
+    "Start / stop push button",
+    "Wake button + 10 kOhm pull-down"
+   ],
+   "kind": "sensor",
+   "what": "Connects its two sides while it is pressed. The firmware reads that as a level on a board Pin.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "motion": "The cap is pressed and released.",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "terminals": [
+    {
+     "name": "Leg 1",
+     "dir": "in",
+     "type": "gpio"
+    },
+    {
+     "name": "Leg 2",
+     "rail": "GND"
+    }
+   ],
+   "asset": {
+    "model": "parts/push-button.glb",
+    "preview": "parts/push-button.webp",
+    "triangles": 192,
+    "size_mm": [
+     7.2,
+     6.0,
+     8.7
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 9016,
+     "preview": 3332
+    }
+   }
+  },
+  {
+   "id": "potentiometer-10k",
+   "name": "Potentiometer, 10 kOhm",
+   "aliases": [
+    "10 kOhm potentiometer"
+   ],
+   "kind": "sensor",
+   "what": "A knob that divides a voltage. The middle leg gives a voltage between the two outer legs.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "motion": "The shaft turns from one end stop to the other.",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "Wiper (middle leg)",
+     "dir": "in",
+     "type": "adc"
+    },
+    {
+     "name": "Outer leg A",
+     "rail": "3V3"
+    },
+    {
+     "name": "Outer leg B",
+     "rail": "GND"
+    }
+   ],
+   "cautions": [
+    "Feed it from 3.3 V. With 5 V on an outer leg the middle leg can exceed what a board Pin tolerates."
+   ],
+   "asset": {
+    "model": "parts/potentiometer-10k.glb",
+    "preview": "parts/potentiometer-10k.webp",
+    "triangles": 308,
+    "size_mm": [
+     16.6,
+     16.8,
+     30.8
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 13684,
+     "preview": 3206
+    }
+   }
+  },
+  {
+   "id": "touch-pad-coin",
+   "name": "Touch pad (coin on a wire)",
+   "aliases": [
+    "Four touch pads (coins)"
+   ],
+   "kind": "sensor",
+   "what": "A piece of metal on a single wire. The ESP32 measures its capacitance, which changes when a finger comes near.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "terminals": [
+    {
+     "name": "Pad",
+     "dir": "in",
+     "type": "touch"
+    }
+   ],
+   "asset": {
+    "model": "parts/touch-pad-coin.glb",
+    "preview": "parts/touch-pad-coin.webp",
+    "triangles": 380,
+    "size_mm": [
+     38.1,
+     23.0,
+     2.8
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 15944,
+     "preview": 4880
+    }
+   }
+  },
+  {
+   "id": "touch-pad-foil",
+   "name": "Touch pad (foil on a jumper wire)",
+   "aliases": [
+    "Touch pad (jumper wire / foil)"
+   ],
+   "kind": "sensor",
+   "what": "A piece of foil on a jumper wire, read by a touch-capable board Pin.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "terminals": [
+    {
+     "name": "Pad wire",
+     "dir": "in",
+     "type": "touch"
+    }
+   ],
+   "asset": {
+    "model": "parts/touch-pad-foil.glb",
+    "preview": "parts/touch-pad-foil.webp",
+    "triangles": 36,
+    "size_mm": [
+     47.6,
+     30.0,
+     1.3
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 3192,
+     "preview": 3560
+    }
+   }
+  },
+  {
+   "id": "slide-switch",
+   "name": "Slide switch (two positions)",
+   "aliases": [
+    "Mic mute switch"
+   ],
+   "kind": "sensor",
+   "what": "A small switch that stays where it is pushed. The firmware reads its position as a level on a board Pin.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "motion": "The knob slides from one position to the other.",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "terminals": [
+    {
+     "name": "Middle leg",
+     "dir": "in",
+     "type": "gpio"
+    },
+    {
+     "name": "Outer leg",
+     "rail": "GND"
+    }
+   ],
+   "cautions": [
+    "A switch that the firmware only reads cannot cut a signal by itself. Where the switch must really disconnect something, its contact has to be in that line."
+   ],
+   "asset": {
+    "model": "parts/slide-switch.glb",
+    "preview": "parts/slide-switch.webp",
+    "triangles": 72,
+    "size_mm": [
+     8.6,
+     3.6,
+     9.5
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 4952,
+     "preview": 2866
+    }
+   }
+  },
+  {
+   "id": "limit-switch",
+   "name": "Limit switch (microswitch with lever)",
+   "aliases": [
+    "X and Y end switches"
+   ],
+   "kind": "sensor",
+   "what": "A switch with a lever. A moving part of a machine presses it at the end of its travel.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "motion": "The lever is pressed and released.",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "terminals": [
+    {
+     "name": "Contact",
+     "dir": "in",
+     "type": "gpio"
+    },
+    {
+     "name": "Common",
+     "rail": "GND"
+    }
+   ],
+   "asset": {
+    "model": "parts/limit-switch.glb",
+    "preview": "parts/limit-switch.webp",
+    "triangles": 208,
+    "size_mm": [
+     21.8,
+     6.5,
+     21.0
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 10028,
+     "preview": 3244
+    }
+   }
+  },
+  {
+   "id": "emergency-stop",
+   "name": "Emergency stop button (monitoring contact)",
+   "aliases": [
+    "Emergency stop monitoring contact"
+   ],
+   "kind": "sensor",
+   "what": "A latching push button. The firmware only reads its contact to know that it was pressed.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "motion": "The button is pressed.",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "terminals": [
+    {
+     "name": "Contact 1",
+     "dir": "in",
+     "type": "gpio"
+    },
+    {
+     "name": "Contact 2",
+     "rail": "GND"
+    }
+   ],
+   "cautions": [
+    "A contact that the firmware reads is not a safety function. The stop circuit of a machine must cut the power by itself, without software."
+   ],
+   "asset": {
+    "model": "parts/emergency-stop.glb",
+    "preview": "parts/emergency-stop.webp",
+    "triangles": 620,
+    "size_mm": [
+     68.0,
+     68.0,
+     67.0
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 24688,
+     "preview": 5566
+    }
+   }
+  },
+  {
+   "id": "float-switch",
+   "name": "Float switch",
+   "aliases": [
+    "Tank float switch"
+   ],
+   "kind": "sensor",
+   "what": "A switch that a float opens or closes when the liquid reaches it.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "motion": "The float rises and falls.",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "terminals": [
+    {
+     "name": "Contact 1",
+     "dir": "in",
+     "type": "gpio"
+    },
+    {
+     "name": "Contact 2",
+     "rail": "GND"
+    }
+   ],
+   "asset": {
+    "model": "parts/float-switch.glb",
+    "preview": "parts/float-switch.webp",
+    "triangles": 392,
+    "size_mm": [
+     23.0,
+     23.0,
+     76.8
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 16040,
+     "preview": 1964
+    }
+   }
+  },
+  {
+   "id": "hc-sr04",
+   "name": "HC-SR04 ultrasonic distance sensor",
+   "aliases": [
+    "HC-SR04 ultrasonic sensor",
+    "HC-SR04 bench ranger",
+    "Three HC-SR04 sensors"
+   ],
+   "kind": "sensor",
+   "what": "Measures distance with a short burst of ultrasound: TRIG starts it, and ECHO stays high for as long as the sound travels.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "motion": "Rings stand for the ultrasound leaving the sensor.",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "5V",
+    "note": "The common module needs 5 V and then answers with a 5 V pulse on ECHO."
+   },
+   "terminals": [
+    {
+     "name": "VCC",
+     "rail": "5V"
+    },
+    {
+     "name": "TRIG",
+     "dir": "out",
+     "type": "gpio"
+    },
+    {
+     "name": "ECHO",
+     "dir": "in",
+     "type": "gpio",
+     "level": "5V"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    }
+   ],
+   "cautions": [
+    "ECHO carries 5 V. It must reach the board through a divider (1 kOhm and 2 kOhm, as in the repository's robots) or a level shifter."
+   ],
+   "asset": {
+    "model": "parts/hc-sr04.glb",
+    "preview": "parts/hc-sr04.webp",
+    "triangles": 1192,
+    "size_mm": [
+     45.0,
+     35.6,
+     42.0
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 47432,
+     "preview": 7140
+    }
+   }
+  },
+  {
+   "id": "reflectance-array-5ch",
+   "name": "Reflectance sensor array, 5 channels",
+   "aliases": [
+    "5-channel reflectance array"
+   ],
+   "kind": "sensor",
+   "what": "Five infrared sensors in a row. Each one reports how much light the floor under it reflects, which is how a robot sees a line.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "OUT1",
+     "dir": "in",
+     "type": "adc"
+    },
+    {
+     "name": "OUT2",
+     "dir": "in",
+     "type": "adc"
+    },
+    {
+     "name": "OUT3",
+     "dir": "in",
+     "type": "adc"
+    },
+    {
+     "name": "OUT4",
+     "dir": "in",
+     "type": "adc"
+    },
+    {
+     "name": "OUT5",
+     "dir": "in",
+     "type": "adc"
+    },
+    {
+     "name": "VCC",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    }
+   ],
+   "asset": {
+    "model": "parts/reflectance-array-5ch.glb",
+    "preview": "parts/reflectance-array-5ch.webp",
+    "triangles": 972,
+    "size_mm": [
+     70.0,
+     16.0,
+     11.5
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 38632,
+     "preview": 3686
+    }
+   }
+  },
+  {
+   "id": "wheel-encoder-quadrature",
+   "name": "Quadrature wheel encoder",
+   "aliases": [
+    "Two quadrature wheel encoders"
+   ],
+   "kind": "sensor",
+   "what": "Gives two pulse trains while a wheel turns. Their order tells the direction, their count the distance.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "motion": "The slotted wheel turns through the sensor.",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "A",
+     "dir": "in",
+     "type": "gpio"
+    },
+    {
+     "name": "B",
+     "dir": "in",
+     "type": "gpio"
+    },
+    {
+     "name": "VCC",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    }
+   ],
+   "asset": {
+    "model": "parts/wheel-encoder-quadrature.glb",
+    "preview": "parts/wheel-encoder-quadrature.webp",
+    "triangles": 652,
+    "size_mm": [
+     24.0,
+     16.0,
+     31.4
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 26328,
+     "preview": 4366
+    }
+   }
+  },
+  {
+   "id": "ir-break-beam",
+   "name": "Infrared break-beam sensor",
+   "aliases": [
+    "Infrared break-beam sensor"
+   ],
+   "kind": "sensor",
+   "what": "An infrared light and a receiver facing each other. The output changes when something interrupts the beam.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "motion": "The beam between emitter and receiver is shown.",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "Receiver OUT",
+     "dir": "in",
+     "type": "gpio"
+    },
+    {
+     "name": "VCC",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    }
+   ],
+   "asset": {
+    "model": "parts/ir-break-beam.glb",
+    "preview": "parts/ir-break-beam.webp",
+    "triangles": 192,
+    "size_mm": [
+     52.0,
+     20.9,
+     20.3
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 9392,
+     "preview": 1886
+    }
+   }
+  },
+  {
+   "id": "soil-moisture-capacitive",
+   "name": "Capacitive soil moisture sensor",
+   "aliases": [
+    "Capacitive soil moisture sensor"
+   ],
+   "kind": "sensor",
+   "what": "Gives a voltage that falls as the soil around its blade gets wetter.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "AOUT",
+     "dir": "in",
+     "type": "adc"
+    },
+    {
+     "name": "VCC",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    }
+   ],
+   "cautions": [
+    "Keep the electronics at the top of the board out of the soil: only the blade below the line goes in."
+   ],
+   "asset": {
+    "model": "parts/soil-moisture-capacitive.glb",
+    "preview": "parts/soil-moisture-capacitive.webp",
+    "triangles": 300,
+    "size_mm": [
+     22.5,
+     92.0,
+     7.6
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 14336,
+     "preview": 2908
+    }
+   }
+  },
+  {
+   "id": "ntc-10k-probe",
+   "name": "NTC temperature probe, 10 kOhm",
+   "aliases": [
+    "NTC 10 kOhm temperature probe"
+   ],
+   "kind": "sensor",
+   "what": "A resistor whose value falls as it gets warmer. With a second, fixed resistor it forms a divider that an analog Pin reads.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "Divider middle",
+     "dir": "in",
+     "type": "adc"
+    },
+    {
+     "name": "Resistor top",
+     "rail": "3V3"
+    },
+    {
+     "name": "Probe bottom",
+     "rail": "GND"
+    }
+   ],
+   "asset": {
+    "model": "parts/ntc-10k-probe.glb",
+    "preview": "parts/ntc-10k-probe.webp",
+    "triangles": 136,
+    "size_mm": [
+     85.6,
+     5.0,
+     5.0
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 6776,
+     "preview": 2640
+    }
+   }
+  },
+  {
+   "id": "dht22",
+   "name": "DHT22 / AM2302 temperature and humidity sensor",
+   "kind": "sensor",
+   "what": "Measures air temperature and relative humidity and sends both on one data wire.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "VCC",
+     "rail": "3V3"
+    },
+    {
+     "name": "DATA",
+     "dir": "bidir",
+     "type": "gpio"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    }
+   ],
+   "cautions": [
+    "The data wire needs a pull-up resistor to the supply unless the module already carries one."
+   ],
+   "aliases": [],
+   "asset": {
+    "model": "parts/dht22.glb",
+    "preview": "parts/dht22.webp",
+    "triangles": 192,
+    "size_mm": [
+     15.1,
+     7.9,
+     32.2
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 9168,
+     "preview": 3278
+    }
+   }
+  },
+  {
+   "id": "sht31",
+   "name": "SHT31 temperature and humidity sensor",
+   "aliases": [
+    "SHT31 temperature-humidity sensor"
+   ],
+   "kind": "sensor",
+   "what": "Measures air temperature and relative humidity on the I2C bus.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "VIN",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "SDA",
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL",
+     "dir": "out",
+     "type": "i2c"
+    }
+   ],
+   "i2c_address": "0x44",
+   "asset": {
+    "model": "parts/sht31.glb",
+    "preview": "parts/sht31.webp",
+    "triangles": 168,
+    "size_mm": [
+     12.7,
+     12.7,
+     11.5
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 9188,
+     "preview": 5090
+    }
+   }
+  },
+  {
+   "id": "bme280",
+   "name": "BME280 environment sensor",
+   "aliases": [
+    "BME280 environment sensor"
+   ],
+   "kind": "sensor",
+   "what": "Measures air pressure, temperature and humidity on the I2C bus.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "VIN",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "SDA",
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL",
+     "dir": "out",
+     "type": "i2c"
+    }
+   ],
+   "i2c_address": "0x76",
+   "asset": {
+    "model": "parts/bme280.glb",
+    "preview": "parts/bme280.webp",
+    "triangles": 188,
+    "size_mm": [
+     13.0,
+     10.5,
+     11.5
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 9504,
+     "preview": 5036
+    }
+   }
+  },
+  {
+   "id": "dps310",
+   "name": "DPS310 barometer",
+   "aliases": [
+    "DPS310 barometer"
+   ],
+   "kind": "sensor",
+   "what": "Measures air pressure precisely enough to tell a change in height of a few centimetres.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "VIN",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "SDA",
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL",
+     "dir": "out",
+     "type": "i2c"
+    }
+   ],
+   "i2c_address": "0x77",
+   "asset": {
+    "model": "parts/dps310.glb",
+    "preview": "parts/dps310.webp",
+    "triangles": 724,
+    "size_mm": [
+     17.8,
+     15.3,
+     11.5
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 28800,
+     "preview": 7918
+    }
+   }
+  },
+  {
+   "id": "mpu6050",
+   "name": "MPU-6050 accelerometer and gyroscope",
+   "aliases": [
+    "MPU6050 accelerometer"
+   ],
+   "kind": "sensor",
+   "what": "Measures acceleration and rotation rate on three axes each.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "VIN",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "SDA",
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL",
+     "dir": "out",
+     "type": "i2c"
+    }
+   ],
+   "i2c_address": "0x68",
+   "asset": {
+    "model": "parts/mpu6050.glb",
+    "preview": "parts/mpu6050.webp",
+    "triangles": 780,
+    "size_mm": [
+     21.0,
+     16.0,
+     11.5
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 31568,
+     "preview": 8620
+    }
+   }
+  },
+  {
+   "id": "icm-20948",
+   "name": "ICM-20948 nine-axis motion sensor",
+   "aliases": [
+    "ICM-20948 IMU"
+   ],
+   "kind": "sensor",
+   "what": "Accelerometer, gyroscope and magnetometer in one chip.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "VIN",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "SDA",
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL",
+     "dir": "out",
+     "type": "i2c"
+    }
+   ],
+   "i2c_address": "0x68",
+   "asset": {
+    "model": "parts/icm-20948.glb",
+    "preview": "parts/icm-20948.webp",
+    "triangles": 792,
+    "size_mm": [
+     25.4,
+     17.8,
+     11.5
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 32068,
+     "preview": 6306
+    }
+   }
+  },
+  {
+   "id": "bh1750",
+   "name": "BH1750 ambient light sensor",
+   "aliases": [
+    "BH1750 ambient light sensor"
+   ],
+   "kind": "sensor",
+   "what": "Measures how bright the surroundings are, in lux.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "VIN",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "SDA",
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL",
+     "dir": "out",
+     "type": "i2c"
+    }
+   ],
+   "i2c_address": "0x23",
+   "asset": {
+    "model": "parts/bh1750.glb",
+    "preview": "parts/bh1750.webp",
+    "triangles": 692,
+    "size_mm": [
+     18.5,
+     13.9,
+     11.5
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 28068,
+     "preview": 7968
+    }
+   }
+  },
+  {
+   "id": "tcs34725",
+   "name": "TCS34725 colour sensor",
+   "aliases": [
+    "TCS34725 colour sensor"
+   ],
+   "kind": "sensor",
+   "what": "Measures red, green, blue and clear light, lit by its own white LED.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "motion": "The illumination LED of the board is shown lit.",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "VIN",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "SDA",
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL",
+     "dir": "out",
+     "type": "i2c"
+    }
+   ],
+   "i2c_address": "0x29",
+   "asset": {
+    "model": "parts/tcs34725.glb",
+    "preview": "parts/tcs34725.webp",
+    "triangles": 740,
+    "size_mm": [
+     20.4,
+     20.4,
+     11.5
+    ],
+    "animated": true,
+    "bytes": {
+     "model": 30956,
+     "preview": 7888
+    }
+   }
+  },
+  {
+   "id": "vl53l1x",
+   "name": "VL53L1X time-of-flight distance sensor",
+   "aliases": [
+    "6x VL53L1CX time-of-flight ring"
+   ],
+   "kind": "sensor",
+   "what": "Measures distance with the travel time of infrared laser light.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "VIN",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "SDA",
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL",
+     "dir": "out",
+     "type": "i2c"
+    }
+   ],
+   "i2c_address": "0x29",
+   "cautions": [
+    "Several of these on one bus share an address: they need a multiplexer or their shutdown pins to be told apart."
+   ],
+   "asset": {
+    "model": "parts/vl53l1x.glb",
+    "preview": "parts/vl53l1x.webp",
+    "triangles": 716,
+    "size_mm": [
+     17.8,
+     12.7,
+     11.5
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 28920,
+     "preview": 6244
+    }
+   }
+  },
+  {
+   "id": "ina219",
+   "name": "INA219 current and voltage sensor",
+   "aliases": [
+    "INA219 current and voltage sensor"
+   ],
+   "kind": "sensor",
+   "what": "Measures the current through its shunt resistor and the voltage of the supply it is inserted in.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "VIN",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "SDA",
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL",
+     "dir": "out",
+     "type": "i2c"
+    }
+   ],
+   "i2c_address": "0x40",
+   "asset": {
+    "model": "parts/ina219.glb",
+    "preview": "parts/ina219.webp",
+    "triangles": 780,
+    "size_mm": [
+     25.6,
+     22.3,
+     11.5
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 31620,
+     "preview": 8234
+    }
+   }
+  },
+  {
+   "id": "ina226",
+   "name": "INA226 current and power monitor",
+   "aliases": [
+    "INA226 battery monitor"
+   ],
+   "kind": "sensor",
+   "what": "Measures current, voltage and power of a supply through a shunt resistor.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "VIN",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "SDA",
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL",
+     "dir": "out",
+     "type": "i2c"
+    }
+   ],
+   "i2c_address": "0x40",
+   "asset": {
+    "model": "parts/ina226.glb",
+    "preview": "parts/ina226.webp",
+    "triangles": 804,
+    "size_mm": [
+     25.6,
+     20.4,
+     11.5
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 32520,
+     "preview": 8038
+    }
+   }
+  },
+  {
+   "id": "pmw3901",
+   "name": "PMW3901 optical flow sensor",
+   "aliases": [
+    "PMW3901 optical flow"
+   ],
+   "kind": "sensor",
+   "what": "A small downward camera that reports how far the ground has moved under it.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "VIN",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "CS",
+     "dir": "out",
+     "type": "spi"
+    }
+   ],
+   "asset": {
+    "model": "parts/pmw3901.glb",
+    "preview": "parts/pmw3901.webp",
+    "triangles": 760,
+    "size_mm": [
+     25.0,
+     25.0,
+     11.5
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 30448,
+     "preview": 5596
+    }
+   }
+  },
+  {
+   "id": "inmp441",
+   "name": "INMP441 I2S microphone",
+   "aliases": [
+    "INMP441 I2S microphone"
+   ],
+   "kind": "sensor",
+   "what": "A digital microphone. It sends sound as numbers on the I2S bus.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "VDD",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "SCK",
+     "dir": "out",
+     "type": "i2s"
+    },
+    {
+     "name": "WS",
+     "dir": "out",
+     "type": "i2s"
+    },
+    {
+     "name": "SD",
+     "dir": "in",
+     "type": "i2s"
+    }
+   ],
+   "asset": {
+    "model": "parts/inmp441.glb",
+    "preview": "parts/inmp441.webp",
+    "triangles": 420,
+    "size_mm": [
+     14.0,
+     14.0,
+     2.2
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 17380,
+     "preview": 6076
+    }
+   }
+  },
+  {
+   "id": "ov2640-camera",
+   "name": "OV2640 camera module",
+   "aliases": [
+    "OV2640 camera"
+   ],
+   "kind": "sensor",
+   "what": "A 2-megapixel camera on a flat cable. It plugs into a camera board, not into single board Pins.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "terminals": [],
+   "asset": {
+    "model": "parts/ov2640-camera.glb",
+    "preview": "parts/ov2640-camera.webp",
+    "triangles": 196,
+    "size_mm": [
+     8.6,
+     31.2,
+     7.9
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 9724,
+     "preview": 4292
+    }
+   }
+  },
+  {
+   "id": "gnss-ublox-m9n",
+   "name": "u-blox M9N GNSS receiver",
+   "aliases": [
+    "u-blox M9N GNSS"
+   ],
+   "kind": "sensor",
+   "what": "Receives satellite navigation signals and reports position and time over a serial line.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "VCC",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "TX (to board RX)",
+     "dir": "in",
+     "type": "uart"
+    },
+    {
+     "name": "RX (from board TX)",
+     "dir": "out",
+     "type": "uart"
+    }
+   ],
+   "asset": {
+    "model": "parts/gnss-ublox-m9n.glb",
+    "preview": "parts/gnss-ublox-m9n.webp",
+    "triangles": 612,
+    "size_mm": [
+     36.0,
+     26.0,
+     6.0
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 25104,
+     "preview": 7046
+    }
+   }
+  },
+  {
+   "id": "i2c-module-generic",
+   "name": "Any 3.3 V I2C module",
+   "aliases": [
+    "Any 3.3 V I2C module (OLED, BME280, MPU-6050, ...)"
+   ],
+   "kind": "other",
+   "what": "A stand-in for whichever I2C module is plugged in: the I2C Scanner example finds its address.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "A neutral board on purpose: the project works with any I2C module, so the picture shows none in particular.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "VCC",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "SDA",
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL",
+     "dir": "out",
+     "type": "i2c"
+    }
+   ],
+   "asset": {
+    "model": "parts/i2c-module-generic.glb",
+    "preview": "parts/i2c-module-generic.webp",
+    "triangles": 720,
+    "size_mm": [
+     20.0,
+     16.0,
+     11.5
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 29412,
+     "preview": 7636
+    }
+   }
+  },
+  {
+   "id": "tca9548a",
+   "name": "TCA9548A I2C multiplexer",
+   "aliases": [
+    "TCA9548A I2C multiplexer"
+   ],
+   "kind": "driver",
+   "what": "Connects one of eight I2C branches to the bus at a time, so parts with the same address can share it.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "VIN",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "SDA",
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL",
+     "dir": "out",
+     "type": "i2c"
+    }
+   ],
+   "i2c_address": "0x70",
+   "asset": {
+    "model": "parts/tca9548a.glb",
+    "preview": "parts/tca9548a.webp",
+    "triangles": 1152,
+    "size_mm": [
+     30.6,
+     17.8,
+     11.5
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 44628,
+     "preview": 9652
+    }
+   }
+  },
+  {
+   "id": "at24c256",
+   "name": "AT24C256 EEPROM",
+   "aliases": [
+    "AT24C256 EEPROM"
+   ],
+   "kind": "storage",
+   "what": "A small memory that keeps its content without power, on the I2C bus.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "VIN",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "SDA",
+     "dir": "bidir",
+     "type": "i2c"
+    },
+    {
+     "name": "SCL",
+     "dir": "out",
+     "type": "i2c"
+    }
+   ],
+   "i2c_address": "0x50",
+   "asset": {
+    "model": "parts/at24c256.glb",
+    "preview": "parts/at24c256.webp",
+    "triangles": 804,
+    "size_mm": [
+     27.0,
+     12.0,
+     11.5
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 32128,
+     "preview": 7302
+    }
+   }
+  },
+  {
+   "id": "microsd-spi",
+   "name": "microSD card module (SPI)",
+   "aliases": [
+    "microSD card (SPI)"
+   ],
+   "kind": "storage",
+   "what": "Holds a microSD card and connects it to the SPI bus.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "3V3"
+   },
+   "terminals": [
+    {
+     "name": "VCC",
+     "rail": "3V3"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "CS",
+     "dir": "out",
+     "type": "spi"
+    },
+    {
+     "name": "MOSI",
+     "dir": "out",
+     "type": "spi"
+    },
+    {
+     "name": "MISO",
+     "dir": "in",
+     "type": "spi"
+    },
+    {
+     "name": "SCK",
+     "dir": "out",
+     "type": "spi"
+    }
+   ],
+   "asset": {
+    "model": "parts/microsd-spi.glb",
+    "preview": "parts/microsd-spi.webp",
+    "triangles": 864,
+    "size_mm": [
+     45.5,
+     24.0,
+     11.5
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 33752,
+     "preview": 7468
+    }
+   }
+  },
+  {
+   "id": "max98357a",
+   "name": "MAX98357A I2S amplifier",
+   "aliases": [
+    "MAX98357A I2S speaker amplifier"
+   ],
+   "kind": "actuator",
+   "what": "Takes digital sound from the I2S bus and drives a loudspeaker directly.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "5V"
+   },
+   "terminals": [
+    {
+     "name": "VIN",
+     "rail": "5V"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    },
+    {
+     "name": "BCLK",
+     "dir": "out",
+     "type": "i2s"
+    },
+    {
+     "name": "LRC",
+     "dir": "out",
+     "type": "i2s"
+    },
+    {
+     "name": "DIN",
+     "dir": "out",
+     "type": "i2s"
+    }
+   ],
+   "cautions": [
+    "The two speaker outputs are a bridge: neither of them may touch ground."
+   ],
+   "asset": {
+    "model": "parts/max98357a.glb",
+    "preview": "parts/max98357a.webp",
+    "triangles": 892,
+    "size_mm": [
+     19.5,
+     18.2,
+     13.6
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 36424,
+     "preview": 7828
+    }
+   }
+  },
+  {
+   "id": "esp32-cam",
+   "name": "ESP32-CAM board",
+   "aliases": [
+    "ESP32-CAM vision node (OV2640)"
+   ],
+   "kind": "node",
+   "what": "A second ESP32 board with a camera. It runs its own firmware and talks to the NanoKit over a serial line.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "external"
+   },
+   "terminals": [
+    {
+     "name": "TX",
+     "dir": "in",
+     "type": "uart"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    }
+   ],
+   "asset": {
+    "model": "parts/esp32-cam.glb",
+    "preview": "parts/esp32-cam.webp",
+    "triangles": 420,
+    "size_mm": [
+     40.5,
+     27.0,
+     16.8
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 18972,
+     "preview": 6198
+    }
+   }
+  },
+  {
+   "id": "buck-regulator-5v",
+   "name": "5 V step-down regulator",
+   "aliases": [
+    "5 V step-down regulator"
+   ],
+   "kind": "power",
+   "what": "Turns a higher battery voltage into a steady 5 V for the board and its parts.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "external"
+   },
+   "terminals": [
+    {
+     "name": "OUT+ 5 V",
+     "rail": "5V"
+    },
+    {
+     "name": "OUT-",
+     "rail": "GND"
+    }
+   ],
+   "cautions": [
+    "Set and measure the output at 5 V before connecting the board. An adjustable regulator can deliver much more."
+   ],
+   "asset": {
+    "model": "parts/buck-regulator-5v.glb",
+    "preview": "parts/buck-regulator-5v.webp",
+    "triangles": 988,
+    "size_mm": [
+     43.0,
+     21.0,
+     12.7
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 39068,
+     "preview": 6552
+    }
+   }
+  },
+  {
+   "id": "bec-5v",
+   "name": "Regulated 5 V BEC",
+   "aliases": [
+    "Regulated 5 V BEC"
+   ],
+   "kind": "power",
+   "what": "A small regulator that feeds 5 V electronics from the flight battery.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "supply": {
+    "rail": "external"
+   },
+   "terminals": [
+    {
+     "name": "5V out",
+     "rail": "5V"
+    },
+    {
+     "name": "GND",
+     "rail": "GND"
+    }
+   ],
+   "asset": {
+    "model": "parts/bec-5v.glb",
+    "preview": "parts/bec-5v.webp",
+    "triangles": 96,
+    "size_mm": [
+     77.8,
+     16.0,
+     14.0
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 6084,
+     "preview": 3986
+    }
+   }
+  },
+  {
+   "id": "lipo-battery",
+   "name": "LiPo battery pack",
+   "aliases": [
+    "LiPo battery + rated PDB"
+   ],
+   "kind": "power",
+   "what": "The energy source of a mobile build. It never connects to the board directly: a regulator sits in between.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "cautions": [
+    "A lithium battery can burn when it is shorted, overcharged or damaged. Charge it only with a charger made for it, and never leave it charging unattended."
+   ],
+   "terminals": [],
+   "asset": {
+    "model": "parts/lipo-battery.glb",
+    "preview": "parts/lipo-battery.webp",
+    "triangles": 132,
+    "size_mm": [
+     105.0,
+     34.2,
+     20.1
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 7772,
+     "preview": 5656
+    }
+   }
+  },
+  {
+   "id": "power-distribution-board",
+   "name": "Power distribution board",
+   "kind": "power",
+   "what": "Spreads the battery supply to several consumers over thick copper.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "aliases": [],
+   "terminals": [],
+   "asset": {
+    "model": "parts/power-distribution-board.glb",
+    "preview": "parts/power-distribution-board.webp",
+    "triangles": 596,
+    "size_mm": [
+     36.0,
+     36.0,
+     1.9
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 23816,
+     "preview": 6762
+    }
+   }
+  },
+  {
+   "id": "resistor",
+   "name": "Resistor",
+   "kind": "other",
+   "what": "Limits a current or, in pairs, divides a voltage.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "aliases": [],
+   "terminals": [],
+   "asset": {
+    "model": "parts/resistor.glb",
+    "preview": "parts/resistor.webp",
+    "triangles": 312,
+    "size_mm": [
+     26.0,
+     2.6,
+     2.6
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 14000,
+     "preview": 3968
+    }
+   }
+  },
+  {
+   "id": "voltage-divider-1k-2k",
+   "name": "Voltage divider, 1 kOhm and 2 kOhm",
+   "kind": "other",
+   "what": "Two resistors in series. A 5 V signal across both gives about 3.3 V where they meet, which a board Pin may read.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "The pair of values is the one the repository's obstacle-avoidance and maze robots document for the ECHO line. It was not measured on a bench in this repository.",
+   "aliases": [],
+   "terminals": [],
+   "asset": {
+    "model": "parts/voltage-divider-1k-2k.glb",
+    "preview": "parts/voltage-divider-1k-2k.webp",
+    "triangles": 616,
+    "size_mm": [
+     44.0,
+     10.8,
+     2.6
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 25732,
+     "preview": 4638
+    }
+   }
+  },
+  {
+   "id": "level-shifter-4ch",
+   "name": "Bidirectional level shifter, 4 channels",
+   "kind": "other",
+   "what": "Lets a 3.3 V side and a 5 V side exchange signals in both directions, on four lines.",
+   "representation": "model",
+   "fidelity": "illustrative",
+   "origin": "Original drawing for this repository (tools/parts3d)",
+   "license": "AGPL-3.0-only",
+   "verification": "Original drawing of what this kind of part commonly looks like. Proportions are typical; nothing was measured on a specific unit, and it is not the exact model of any product.",
+   "aliases": [],
+   "terminals": [],
+   "asset": {
+    "model": "parts/level-shifter-4ch.glb",
+    "preview": "parts/level-shifter-4ch.webp",
+    "triangles": 516,
+    "size_mm": [
+     15.6,
+     13.4,
+     11.0
+    ],
+    "animated": false,
+    "bytes": {
+     "model": 21324,
+     "preview": 7050
+    }
+   }
+  }
+ ]
+}

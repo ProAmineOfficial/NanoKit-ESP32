@@ -1,0 +1,128 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Trace definition of this project for Circuit Studio (Code panel, Guided Debug, Live Trace).
+# Places in the firmware are named by their text; tools/source_index.py finds the lines and fails when one is gone.
+# The values in a scenario are illustrative: they follow from the constants and formulas of the code and are
+# labelled as such in the panel. They are not measurements, and the example lines only show the format of a report.
+trace: 1
+anchors:
+  baseline:
+    file: src/main.cpp
+    find: baseline = measureBaseline();
+    title: Measure the untouched pad once
+  ratio:
+    file: src/main.cpp
+    find: "const uint16_t ratioThreshold = static_cast<uint16_t>(base * TOUCH_RATIO);"
+    title: Seventy percent of the baseline
+  threshold:
+    file: src/main.cpp
+    find: threshold = computeThreshold(baseline);
+    title: Choose the level that counts as a touch
+  isr:
+    file: src/main.cpp
+    find: "touchAttachInterrupt(TOUCH_PIN, onTouchIsr, threshold);"
+    title: Also let the chip raise an interrupt below the threshold
+    parts:
+    - touch_pad
+  read:
+    file: src/main.cpp
+    find: lastValue = touchRead(TOUCH_PIN);
+    title: Read the pad 20 times per second
+    parts:
+    - touch_pad
+  compare:
+    file: src/main.cpp
+    find: touched = lastValue < threshold;
+    title: Below the threshold means touched
+  led:
+    file: src/main.cpp
+    find: "digitalWrite(LED_PIN, touched ? HIGH : LOW);"
+    title: Show the result on the LED
+    parts:
+    - led
+  report:
+    file: src/main.cpp
+    find: "Serial.print(\"value: \");"
+    title: "Report value, baseline, threshold and state"
+    through: Serial.println(isrEventCount);
+variables:
+  baseline:
+    unit: counts
+    note: Average of 32 readings of the untouched pad
+  threshold:
+    unit: counts
+    note: "The smaller of 70 % of the baseline and baseline - 10"
+  lastValue:
+    unit: counts
+    note: Latest reading; on this chip it falls when the pad is touched
+  touched:
+    note: True while the reading is below the threshold
+scenarios:
+- id: finger
+  parts:
+  - touch_pad
+  - led
+  title: A finger on the pad
+  summary: "A finger adds capacitance to the pad, and on the ESP32 that makes the touch reading fall. The program learns the untouched value at start-up and derives its threshold from it."
+  start: "The board has just started and nobody touches the pad. The numbers are examples: every pad and wire length gives its own baseline."
+  outcome: "The threshold moves with the baseline, so the same program works with a coin, a foil strip or a bare wire."
+  start_values:
+    baseline: 60
+    threshold: 42
+    lastValue: 60
+    touched: false
+  steps:
+  - at: baseline
+    say: During the first second 32 readings of the untouched pad are averaged. Here the result is 60.
+  - at: ratio
+    say: "Seventy percent of 60 is 42. The other candidate is the baseline minus 10 counts, which is 50."
+  - at: threshold
+    set:
+      threshold: 42
+    say: "The smaller of the two is used: 42. For a pad with a low baseline the fixed drop of 10 would decide instead."
+  - at: read
+    set:
+      lastValue: 58
+    parts:
+    - touch_pad.Pad wire
+    say: "Every 50 ms the pad on Pin 10 / GPIO4 is read. Untouched, the value stays near the baseline."
+  - at: compare
+    set:
+      touched: false
+    say: "58 is not below 42: not touched."
+  - at: read
+    set:
+      lastValue: 25
+    parts:
+    - touch_pad.Pad wire
+    say: A finger rests on the pad. The reading falls to 25.
+    ask:
+      question: Why does the reading fall instead of rise?
+      options:
+      - "The finger adds capacitance, and the chip counts fewer charge cycles in its measuring window"
+      - The finger shorts the pad to ground
+      answer: 0
+      why: "The finger does not need to conduct: even through a thin insulator it adds capacitance, which slows every charge cycle."
+  - at: compare
+    set:
+      touched: true
+    say: "25 is below 42: touched."
+  - at: led
+    parts:
+    - led.Anode via 220 ohm
+    signal:
+      led.Anode via 220 ohm: HIGH
+    say: Pin 37 / GPIO26 goes HIGH and the LED lights for as long as the finger stays.
+  - at: report
+    say: Four times per second the state is printed. The count of interrupt events at the end shows that the chip noticed the touch on its own as well.
+live:
+- id: status
+  title: Touch status
+  match: "^value: (?<value>\\d+) \\| baseline: (?<baseline>\\d+) \\| threshold: (?<threshold>\\d+) \\| state: (?<state>TOUCHED|released) \\| ISR events: (?<events>\\d+)$"
+  text: "Reading {value} against threshold {threshold}: {state}."
+  anchor: report
+  part:
+    component: touch_pad
+  evidence: Reported by the firmware four times per second.
+  examples:
+  - "value: 25 | baseline: 60 | threshold: 42 | state: TOUCHED | ISR events: 3"
+  - "value: 58 | baseline: 60 | threshold: 42 | state: released | ISR events: 0"

@@ -3,7 +3,7 @@
     "name": "NanoKit Genius Generator",
     "version": "1.1.0"
   },
-  "generated_at": "2026-12-03 15:59:37 UTC",
+  "generated_at": "2026-12-31 01:38:31 UTC",
   "project": "examples_on_platformio_and_circuit_studio/touch_sensor",
   "manifest": {
     "genius": 1,
@@ -32,6 +32,7 @@
       {
         "id": "touch_pad",
         "name": "Touch pad (jumper wire / foil)",
+        "part": "touch-pad-foil",
         "kind": "sensor",
         "status": "confirmed",
         "power": {
@@ -52,6 +53,10 @@
       {
         "id": "led",
         "name": "External LED + 220 ohm resistor",
+        "part": "led-5mm",
+        "also": [
+          "resistor"
+        ],
         "kind": "display",
         "status": "confirmed",
         "power": {

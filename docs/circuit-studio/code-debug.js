@@ -310,20 +310,59 @@
     window.clearInterval(state.timer);
     state.timer = 0;
     if (ui.play) { ui.play.textContent = "Play"; ui.play.setAttribute("aria-pressed", "false"); }
+    announce();
   }
 
+  // The one timer of a lesson. The Play button of the panel and the six controls above the dock both start and
+  // stop this one, so the two can never disagree about where the lesson is.
   function startPlaying() {
     const scenario = currentScenario();
     if (!scenario) return;
+    stopPlaying();
+    state.ended = false;
     showStep(state.step >= scenario.steps.length - 1 ? 0 : state.step + 1);
-    ui.play.textContent = "Pause";
-    ui.play.setAttribute("aria-pressed", "true");
+    if (ui.play) { ui.play.textContent = "Pause"; ui.play.setAttribute("aria-pressed", "true"); }
     state.timer = window.setInterval(() => {
       const step = currentStep();
       const waiting = step && step.ask && !state.answers.has(`${state.scenario}:${state.step}`);
-      if (state.step >= scenario.steps.length - 1 || state.stops.has(state.step) || waiting) stopPlaying();
+      if (state.step >= scenario.steps.length - 1) { state.ended = true; stopPlaying(); }
+      else if (state.stops.has(state.step) || waiting) stopPlaying();
       else showStep(state.step + 1);
     }, PLAY_INTERVAL_MS);
+    announce();
+  }
+
+  // Where the lesson is, in the words the dock shows. `available: false` comes with the reason, so the dock can
+  // explain instead of offering controls that would play nothing.
+  function guidedState() {
+    const scenario = currentScenario();
+    if (!scenario) {
+      const local = Boolean(state.project && state.project.kind === "local");
+      return { available: false, reason: local ? "design" : !state.project ? "no-project" : state.index === null ? "no-index" : state.data ? "no-lesson" : state.failed ? "failed" : "loading",
+        project: state.project ? state.project.name : "" };
+    }
+    const last = scenario.steps.length - 1;
+    const playing = Boolean(state.timer);
+    const step = currentStep();
+    return { available: true, project: state.project.name, lesson: scenario.title, lessons: state.data.scenarios.length, step: state.step, steps: scenario.steps.length, playing,
+      phase: playing ? "playing" : state.step < 0 ? "ready" : state.ended && state.step === last ? "finished" : "paused",
+      event: step ? state.data.anchors[step.at].title : "",
+      can: { restart: true, previous: state.step > 0, play: !playing, pause: playing, next: state.step < last, stop: playing || state.step >= 0 } };
+  }
+
+  // The six actions of a lesson. They move through the events of a written scenario and nothing else: this module
+  // has no way to a port or a board, so no action here can reset a board, write to it or start an upload.
+  function control(action) {
+    const scenario = currentScenario();
+    if (!scenario) return guidedState();
+    const can = guidedState().can;
+    if (action === "restart") { stopPlaying(); state.step = -1; startPlaying(); }               // back to the first event, and play
+    else if (action === "previous" && can.previous) { stopPlaying(); state.ended = false; showStep(state.step - 1); }
+    else if (action === "play" && can.play) startPlaying();
+    else if (action === "pause" && can.pause) stopPlaying();                                       // freezes; what is lit stays lit
+    else if (action === "next" && can.next) { stopPlaying(); state.ended = false; showStep(state.step + 1); }
+    else if (action === "stop" && can.stop) { stopPlaying(); state.ended = false; showStep(-1); }  // ends the replay and clears what the lesson lit
+    return guidedState();
   }
 
   function showStep(index) {
@@ -342,6 +381,7 @@
     }
     markLines();
     renderGuidedPane();
+    announce();
   }
 
   // On a narrow screen only one of circuit, code and steps is visible. This bar stays above all three while a
@@ -657,7 +697,7 @@
 
   function announce() {
     if (codeButton) codeButton.setAttribute("aria-pressed", String(state.open));
-    document.dispatchEvent(new CustomEvent("cs:debug-state", { detail: { open: state.open && state.tab !== "source", tab: state.tab } }));
+    document.dispatchEvent(new CustomEvent("cs:debug-state", { detail: { open: state.open && state.tab !== "source", tab: state.tab, guided: guidedState() } }));
   }
 
   function setOpen(open, tab) {
@@ -669,6 +709,7 @@
     document.body.classList.toggle("cd-open", open);
     if (!open) { stopPlaying(); state.focus = null; announce(); return; }
     if (state.index === undefined) loadIndex();
+    else if (state.project && state.project.kind === "local") loadProject(state.project);   // what is said about a design depends on its wiring now
     setTab(tab || state.tab);
   }
 
@@ -686,8 +727,7 @@
 
   async function loadIndex() {
     try {
-      const response = await fetch("code/index.json", { cache: "no-cache" });
-      state.index = response.ok ? await response.json() : null;
+      state.index = await window.nanokitRelease.getJSON("code/index.json");
     } catch (error) {
       state.index = null;
     }
@@ -697,25 +737,39 @@
   async function loadProject(project) {
     const request = ++state.request;
     stopPlaying();
-    Object.assign(state, { project, data: null, target: 0, file: 0, focus: null, selection: null, scenario: 0, step: -1 });
+    Object.assign(state, { project, data: null, target: 0, file: 0, focus: null, selection: null, scenario: 0, step: -1, ended: false, failed: false });
     state.stops.clear();
     state.answers.clear();
     const live = state.live;
     if (live.events.length) Object.assign(live, { events: [], other: 0, paused: null, chosen: null });
     live.rules = [];
+    announce();                                    // the lesson of the previous project is gone
     if (!state.open) return;                       // loaded when the panel is opened
     if (state.index === undefined) return loadIndex();
     if (!state.index) return message("This copy of Circuit Studio has no source index. On the published site it is generated with every deployment; for a local copy run ", h("code", { text: "python tools/source_index.py" }), " in the repository and reload the page.");
+    if (project.kind === "local") {
+      // A design has no published source. A copy says where it came from; once its wiring differs from the original,
+      // the source links and lessons of the original are stale for it and are never applied to it.
+      const own = window.nanokitEditor && window.nanokitEditor.describe ? window.nanokitEditor.describe(project.path) : null;
+      const official = own && own.parent && window.circuitStudio.data() ? window.circuitStudio.data().projects.find((item) => item.id === own.parent.id) : null;
+      const link = official ? h("button", { type: "button", class: "cs-linklike", "data-key": "open-original", text: `Open ${own.parent.name}`, onclick: () => window.circuitStudio.open(official.path) }) : null;
+      const say = (...pieces) => message(...pieces.filter((piece) => piece !== null && piece !== ""));
+      if (own && own.parent && own.stale) return say(h("strong", { "data-key": "stale", text: "Stale for this design. " }), `The wiring of this copy now differs from ${own.parent.name}, so the source links and lessons of the original no longer describe it and are not applied here. `, link, link ? ". " : "", "Export the design for PlatformIO & Circuit Studio to get starter code for your wiring.");
+      if (own && own.parent) return say(`This is your copy of ${own.parent.name}, with the same wiring so far. The source and the lessons belong to the official project: `, link, link ? ". " : "", "They become stale for this copy as soon as you change a wire.");
+      return message("This is your own design. It has no published source: the Code panel shows the firmware of the repository's projects. Export the design for PlatformIO & Circuit Studio to get its starter code.");
+    }
     if (!state.index.projects[project.path]) return message("No source is published for this project.");
     message(`Loading the source of ${project.name}.`);
     try {
-      const response = await fetch(`code/${project.path}/code.json`, { cache: "no-cache" });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data = await response.json();
+      const data = await window.nanokitRelease.getJSON(`code/${project.path}/code.json`);
       if (request !== state.request) return;
       state.data = data;
     } catch (error) {
-      if (request === state.request) message("The source of this project did not load. Check the connection and reload the page.");
+      if (request !== state.request) return;
+      const again = h("button", { type: "button", text: "Try again", onclick: () => loadProject(project) });
+      message("The source of this project did not load. ", again);
+      state.failed = true;
+      announce();
       return;
     }
     live.rules = state.data.live.map((rule) => { try { return { ...rule, expression: new RegExp(rule.match) }; } catch (error) { return null; } }).filter(Boolean);
@@ -730,6 +784,7 @@
     renderPickers();
     renderSource();
     setTab(state.tab);
+    announce();
   }
 
   function build() {
@@ -826,8 +881,12 @@
     if (state.open && state.tab !== "source") return setOpen(false);
     setOpen(true, state.live.monitor === "open" ? "live" : "guided");
     if (state.project && !state.data && state.index !== undefined) loadProject(state.project);
+    // Closing Debug paused the lesson and kept its event: opening it again shows that event in the code and the circuit.
+    else if (state.data && state.tab === "guided" && state.step >= 0) showStep(state.step);
   });
-  document.addEventListener("cs:project", (event) => { if (event.detail && event.detail.path) loadProject({ path: event.detail.path, name: event.detail.name }); });
+  document.addEventListener("cs:project", (event) => { if (event.detail && event.detail.path) loadProject({ path: event.detail.path, name: event.detail.name, kind: event.detail.kind || "official" }); });
+  // A design was edited: what the panel says about it (same wiring as its original, or stale) may have changed.
+  document.addEventListener("cs:design", () => { if (state.project && state.project.kind === "local") loadProject(state.project); });
   document.addEventListener("cs:select", (event) => {
     state.selection = event.detail;
     if (!state.data || !state.open) return;
@@ -857,7 +916,7 @@
   document.addEventListener("cs:uploaded", (event) => { state.live.build = event.detail || null; if (state.open && state.tab === "live") renderLivePane(); });
 
   const open = window.circuitStudio.current();
-  if (open) state.project = { path: open.path, name: open.name };
+  if (open) state.project = { path: open.path, name: open.name, kind: open.kind || "official" };
   // Reachable for the browser test of the repository tools: it reads the state, it cannot change the board.
-  window.nanokitCodeDebug = { state, setOpen, setTab, showStep };
+  window.nanokitCodeDebug = { state, setOpen, setTab, showStep, control, guided: guidedState };
 })();

@@ -1,0 +1,663 @@
+# © 2026 Pro_Amine LLC (https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir
+# Trace definition of this project for Circuit Studio (Code panel, Guided Debug, Live Trace).
+# Places in the firmware are named by their text; tools/source_index.py finds the lines and fails when one is gone.
+# The values in a scenario are illustrative: they follow from the constants and formulas of the code and are
+# labelled as such in the panel. They are not measurements, and the example lines only show the format of a report.
+# Nothing here was observed on the robot: the robot was not built when this file was written.
+trace: 1
+anchors:
+  burst:
+    file: src/main.cpp
+    find: "digitalWrite(RANGE_TRIG_PIN, HIGH);"
+    title: Start one ultrasonic burst
+    parts:
+    - range.TRIG
+  echo_edge:
+    file: src/main.cpp
+    find: if (digitalRead(RANGE_ECHO_PIN) == HIGH) echoRiseUs = nowUs;
+    title: The interrupt times the echo
+    parts:
+    - range.ECHO
+  range_filter:
+    file: src/main.cpp
+    find: "lastRange = rangeFilter.push(rangeFromEcho(done ? width : 0));"
+    title: "From an echo time to a distance, or to unknown"
+    parts:
+    - range
+  echo_to_cm:
+    file: include/presence_logic.h
+    find: "if (echoUs == 0) return {false, 0.0f};"
+    title: "No echo is unknown, never zero"
+    parts:
+    - range
+  head_still:
+    file: src/main.cpp
+    find: "if (!pan.moving() && nowMs - headStoppedMs >= HEAD_SETTLE_MS) {"
+    title: Only a head that stands still measures
+    parts:
+    - range
+    - pan_servo
+  presence:
+    file: src/main.cpp
+    find: "presenceState = presence.update(nowMs, sector, lastRange, scene);"
+    title: Is someone nearer than the empty scene?
+    parts:
+    - range
+  decide:
+    file: src/main.cpp
+    find: "const RobotOutputs &out = robot.step(inputs);"
+    title: The state machine decides
+  greet:
+    file: include/robot_logic.h
+    find: "if (mayGreet) { enter(State::Greet, in.nowMs); say(Phrase::Welcome);"
+    title: One greeting per approach
+  greet_report:
+    file: src/main.cpp
+    find: "if (out.greetings != greetingsBefore) { Serial.print(\"[EVENT] greeting \");"
+    title: Report the greeting
+  head_request:
+    file: src/main.cpp
+    find: else pan.request(out.panTargetDeg);
+    title: Ask the head to turn
+    parts:
+    - pan_servo.Signal
+  head_limit:
+    file: include/motion_limiter.h
+    find: "float update(uint32_t dtMs) {"
+    title: The limiter decides how fast
+    parts:
+    - pan_servo
+  servo_on:
+    file: src/main.cpp
+    find: "ledcWrite(PAN_SERVO_PIN, duty);"
+    title: The pulse for the servo
+    parts:
+    - pan_servo.Signal
+  servo_out:
+    file: src/main.cpp
+    find: (void)commandedDeg;
+    title: "Motion switched off: no pulse leaves the board"
+    parts:
+    - pan_servo.Signal
+  looking:
+    file: src/main.cpp
+    find: return sectorOfAngle(pan.commanded());
+    title: Which way the head looks
+    parts:
+    - pan_servo
+  light:
+    file: src/main.cpp
+    find: "writeLight(staffCalled ? Light::Attention : out.light, nowMs);"
+    title: The status LED shows the state
+    parts:
+    - status_led
+  talk_button:
+    file: src/main.cpp
+    find: "if (readDebounced(talkButton, nowMs) && !talkButton.level) inputs.talkPressed = true;"
+    title: The talk button
+    parts:
+    - talk_button.Leg 1
+  mute_switch:
+    file: src/main.cpp
+    find: "inputs.micMuted = !muteSwitch.level;"
+    title: The mute switch
+    parts:
+    - mute_switch.Middle leg
+  listen:
+    file: include/robot_logic.h
+    find: "enter(State::Listening, in.nowMs);"
+    title: Listening starts with the button
+  listen_end:
+    file: include/robot_logic.h
+    find: "if (!in.talkHeld || inState >= c_.listenMaxMs) {"
+    title: Listening has an end
+  offline:
+    file: include/robot_logic.h
+    find: "else { enter(State::Offline, in.nowMs); say(Phrase::Offline); }"
+    title: "Without the shop's computer"
+  cue:
+    file: src/main.cpp
+    find: "if (cue == \"thinking\") cueThinking = true;"
+    title: "A named cue from the shop's computer"
+  typed:
+    file: include/robot_logic.h
+    find: "if (!in.questionArrived || !in.gatewayOnline) return false;"
+    title: A typed question
+  reply:
+    file: include/robot_logic.h
+    find: "if (in.replyReady) { enter(State::Speaking, in.nowMs); break; }"
+    title: The reply arrived
+  think_timeout:
+    file: include/robot_logic.h
+    find: "if (inState >= c_.thinkMaxMs) { enter(State::Speaking, in.nowMs); say(Phrase::Timeout); }"
+    title: No reply in time
+  capture:
+    file: include/robot_logic.h
+    find: "out_.wantCapture = s == State::Listening && !in.micMuted;"
+    title: When the microphone may run
+    parts:
+    - microphone
+  climate_read:
+    file: src/main.cpp
+    find: "const ClimateStatus now = climate.update(nowMs, readDht22(CLIMATE_DATA_PIN));"
+    title: Read the air sensor
+    parts:
+    - climate.DATA
+  warm_since:
+    file: include/climate_logic.h
+    find: "if (sample.tempC >= config_.warmC) { if (!above_) { above_ = true; aboveSince_ = nowMs; } }"
+    title: "Warm, since when?"
+    parts:
+    - climate
+  warm_sustained:
+    file: include/climate_logic.h
+    find: "if (above_ && nowMs - aboveSince_ >= config_.sustainMs) warm_ = true;"
+    title: Warm for a whole minute
+    parts:
+    - climate
+  warm_report:
+    file: src/main.cpp
+    find: "if (now != before && now == ClimateStatus::Warm) Serial.println("
+    title: "Report it as ambient air, not as fire"
+    parts:
+    - climate
+  imu_read:
+    file: src/main.cpp
+    find: "const MotionState &m = motion.update(imu.read(nowMs));"
+    title: One sample of the base
+    parts:
+    - imu
+  self_motion:
+    file: src/main.cpp
+    find: "motion.setSelfMotion(pan.moving() || nowMs - headStoppedMs < HEAD_SETTLE_MS || sounding, nowMs);"
+    title: Is the robot itself moving or sounding?
+    parts:
+    - imu
+    - pan_servo
+  imu_event:
+    file: src/main.cpp
+    find: "Serial.print(\"[EVENT] base motion: \"); Serial.print(motionName(m.event));"
+    title: Report what the base did
+    parts:
+    - imu
+  pan_inhibit:
+    file: src/main.cpp
+    find: "inputs.panInhibited = m.panInhibit || motionDisabled;"
+    title: A leaning base holds the head still
+    parts:
+    - imu
+    - pan_servo
+  base_phrase:
+    file: include/robot_logic.h
+    find: "else if (in.tilted && !saidLeaning_) { say(Phrase::TiltMild); saidLeaning_ = true; }"
+    title: It says how it stands
+  public_state:
+    file: src/main.cpp
+    find: "json += \"},\\\"store\\\":{\\\"setupDone\\\":\"; json += setupDone ? \"true\" : \"false\";"
+    title: What the page may know about the shop
+  report:
+    file: src/main.cpp
+    find: "Serial.print(\"[STATE] \"); Serial.print(stateName(out.state));"
+    title: The report every two seconds
+variables:
+  echoUs:
+    unit: us
+    note: "How long ECHO stayed high: the sound's way there and back. 0 means no echo came."
+  range:
+    unit: cm
+    note: "echoUs x 0.0343 / 2, then the middle value of the last five bursts. 'unknown' when fewer than three of them are known."
+  emptyScene:
+    unit: cm
+    note: The distance the owner let the robot learn with nobody in front of it
+  present:
+    unit: ""
+    note: "Someone is at least 20 cm nearer than the empty scene and within 120 cm, for 700 ms"
+  state:
+    unit: ""
+    note: The state of the robot (robot_logic.h)
+  greetings:
+    unit: ""
+    note: Greetings since the start
+  panTarget:
+    unit: deg
+    note: "Where the state machine wants the head: 30, 0 or -30"
+  panCommanded:
+    unit: deg
+    note: "The angle the limiter has reached. Commanded, never measured: the servo gives no feedback."
+  micMayRun:
+    unit: ""
+    note: true only while the talk button holds the Listening state and the mute switch is off
+  tempC:
+    unit: C
+    note: "Air temperature near the robot, from the DHT22"
+  warmFor:
+    unit: s
+    note: How long the reading has stayed at or above the warm threshold of 40 C
+  climate:
+    unit: ""
+    note: "ok, warm, sensor-fault or unknown"
+  tilt:
+    unit: deg
+    note: Lean of the base against the upright position the owner calibrated
+  vibration:
+    unit: g rms
+    note: "Shaking of the base over the last 250 ms, gravity removed"
+  baseClass:
+    unit: ""
+    note: "rest, knock, shaking, tilt, severe-tilt, rotation or recovery. Never a cause."
+  selfInduced:
+    unit: ""
+    note: "true when the shaking fell together with the robot's own head movement or speech"
+scenarios:
+- id: approach-and-greeting
+  parts:
+  - range
+  - pan_servo
+  - status_led
+  title: "Someone comes near: one greeting"
+  summary: "The head measures a distance, the firmware compares it with the empty scene it learned, and after 700 ms of a steady nearer reading the robot turns to that side and greets once."
+  start: "This walk follows a build with motion switched on (AL_BASHIR_BENCH_MOTION=1), and the head is looking to the left during one of its occasional looks around. The owner let the robot learn the empty scene there: 180\
+    \ cm. The echo time is an example chosen to give a round distance."
+  outcome: "One approach, one greeting. The next greeting needs the person to leave first and 60 s to pass. In the delivered build motion is off: the head does not turn, every reading counts for the centre, the angle is calculated\
+    \ and reported, and no pulse reaches the servo."
+  start_values:
+    echoUs: 0
+    range: unknown
+    emptyScene: 180
+    present: false
+    state: scan
+    greetings: 0
+    panTarget: 30
+    panCommanded: 30
+  steps:
+  - at: burst
+    parts:
+    - range.TRIG
+    signal:
+      range.TRIG: HIGH for 10 us
+    say: Pin 10 / GPIO4 goes HIGH for 10 microseconds. The HC-SR04 on the head answers with a burst of ultrasound. One burst every 80 ms.
+  - at: echo_edge
+    set:
+      echoUs: 4898
+    parts:
+    - range.ECHO
+    signal:
+      range.ECHO: HIGH for 4898 us
+    say: "ECHO stays high while the sound travels. An interrupt on Pin 2 / GPIO34 notes the rise and the fall: 4898 microseconds in this example. The sensor runs from 5 V, so this signal passes a 1 kOhm / 2 kOhm divider before\
+      \ it reaches the board."
+  - at: head_still
+    say: "A reading counts only while the head stands still, and 250 ms after it stopped. A reading taken during a turn belongs to no direction and is dropped."
+  - at: looking
+    say: "The commanded angle is 30 degrees, so this reading belongs to the left direction. The firmware knows the angle it commanded, not the angle the servo reached."
+  - at: range_filter
+    set:
+      range: 84
+    say: "4898 x 0.0343 / 2 is 84 cm. The firmware keeps the middle value of the last five bursts, so one odd echo changes nothing."
+    ask:
+      question: Why is the echo time divided by 2?
+      options:
+      - The sound travels to the person and back
+      - Two sensors are averaged
+      answer: 0
+      why: ECHO is high for the whole round trip.
+  - at: presence
+    set:
+      present: true
+    say: "84 cm is more than 20 cm nearer than the empty scene of 180 cm, and inside the greeting range of 120 cm. After 700 ms of such readings the firmware believes that someone stands there. It knows a distance, not who\
+      \ it is."
+  - at: decide
+    set:
+      state: approach
+    say: "The state machine goes to Approach and keeps the head on the direction where the person stands: 30 degrees, to the left."
+  - at: head_request
+    say: "Every request for the head goes to the limiter, never straight to the servo."
+  - at: head_limit
+    say: "The limiter moves the commanded angle at no more than 60 degrees per second and 180 degrees per second squared, inside -45 to +45 degrees. A turn of 30 degrees takes it about 0.8 s. Here the head is already there."
+  - at: servo_on
+    parts:
+    - pan_servo.Signal
+    signal:
+      pan_servo.Signal: 1.8 ms pulse every 20 ms
+    say: "30 degrees is a pulse of 1.8 ms every 20 ms on Pin 37 / GPIO26: 1.5 ms for the centre plus 10 microseconds per degree."
+  - at: servo_out
+    parts:
+    - pan_servo.Signal
+    signal:
+      pan_servo.Signal: no pulse (motion off)
+    say: "The delivered build has AL_BASHIR_BENCH_MOTION=0 and compiles this line instead: Pin 37 / GPIO26 stays an input and no pulse is sent at all."
+  - at: greet
+    set:
+      state: greet
+      greetings: 1
+    say: "The head has had time to turn. The robot greets: one greeting, and the counter goes to 1."
+  - at: light
+    parts:
+    - status_led
+    signal:
+      status_led.Green: "PWM, steady"
+    say: "The status LED shows a steady green for a welcome. Every state also has its own rhythm, so colour is never the only sign."
+  - at: greet_report
+    say: "The firmware prints \"[EVENT] greeting 1 | sector 0\". Live Trace reads this line. It is a report by the firmware, not proof that anyone was greeted aloud."
+- id: question-and-reply
+  parts:
+  - talk_button
+  - mute_switch
+  - microphone
+  - status_led
+  title: A question and its reply
+  summary: "The microphone may run only while the talk button holds the robot in Listening. The answer is made on the shop's computer from the shop's list; the robot receives three named cues and nothing else."
+  start: "Someone was greeted and the robot waits. The shop's computer runs the local gateway and has sent a cue within the last 10 s."
+  outcome: "A question can also be typed on the page: then the robot shows Thinking and Speaking the same way and the microphone stays off the whole time."
+  start_values:
+    state: waiting
+    micMayRun: false
+  steps:
+  - at: mute_switch
+    parts:
+    - mute_switch.Middle leg
+    signal:
+      mute_switch.Middle leg: HIGH (not muted)
+    say: "Pin 4 / GPIO39 reads the mute switch: HIGH means the microphone is allowed. LOW would turn the LED red and end any listening at once."
+  - at: talk_button
+    parts:
+    - talk_button.Leg 1
+    signal:
+      talk_button.Leg 1: LOW (pressed)
+    say: The button pulls Pin 5 / GPIO36 to ground. After 40 ms of a steady level the press counts.
+  - at: listen
+    set:
+      state: listening
+    say: The robot goes to Listening. There is no wake word and no listening without this button.
+  - at: capture
+    set:
+      micMayRun: true
+    parts:
+    - microphone
+    say: "Only in this state, and only while the mute switch is off, may the microphone run. This firmware reads no more than a loudness number from it, and only in a build with AL_BASHIR_BENCH_AUDIO=1; it keeps no sound and\
+      \ sends none."
+  - at: listen_end
+    set:
+      state: thinking
+      micMayRun: false
+    say: "When the button is released, or after 8 s at the latest, listening ends. The shop's computer is reachable, so the robot shows Thinking."
+  - at: cue
+    say: "The shop's computer looks the product up in its own list and builds the sentence. To the robot it sends one word: thinking, reply or done. No text, no angle and no pin name can arrive here."
+  - at: reply
+    set:
+      state: speaking
+    say: "The cue \"reply\" moves the robot to Speaking: a talking face and a steady white LED. The words are shown by the page."
+  - at: typed
+    say: "A typed question enters here instead of the button: the cue \"thinking\" alone shows Thinking. Listening is never entered, so the microphone stays off."
+- id: no-answer
+  parts:
+  - talk_button
+  - status_led
+  title: "No reply, or no shop computer"
+  summary: "Every wait has an end, and the robot says which one it reached."
+  start: "The robot is listening. In the first half the shop's computer answers nothing; in the second it is not there at all."
+  outcome: "The robot never stays in a state for ever, and it never invents an answer."
+  start_values:
+    state: listening
+  steps:
+  - at: listen_end
+    set:
+      state: thinking
+    say: "The button was released while the shop's computer was still reachable: Thinking."
+  - at: think_timeout
+    set:
+      state: speaking
+    say: "No \"reply\" cue within 10 s. The robot shows the sentence for \"I did not catch that, please try again\" and goes on."
+  - at: offline
+    set:
+      state: offline
+    say: "On another try the shop's computer has sent no cue for more than 10 s. The robot says that it cannot reach the shop's list and asks the customer to see the staff. The LED blinks amber."
+- id: echo-missing
+  parts:
+  - range
+  title: "A missing echo is unknown, never zero"
+  summary: "When nothing reflects the sound, or the ECHO wire is loose, there is no distance. The firmware carries that as unknown through every step."
+  start: Nothing stands within range of the sensor.
+  outcome: "Unknown never becomes 0 cm, so a broken wire cannot look like a person standing at the robot."
+  start_values:
+    echoUs: 0
+    range: unknown
+    present: false
+  steps:
+  - at: burst
+    parts:
+    - range.TRIG
+    signal:
+      range.TRIG: HIGH for 10 us
+    say: A burst is sent as always.
+  - at: range_filter
+    say: "No fall of ECHO within 25 ms. The firmware passes 0 on as \"no echo\"."
+  - at: echo_to_cm
+    set:
+      range: unknown
+    say: "An echo time of 0 returns \"not known\". So does a result under 3 cm or over 350 cm. With fewer than three known readings among the last five, the filtered range is unknown too."
+    ask:
+      question: A loose ECHO wire gives no echo at all. What does the robot believe?
+      options:
+      - That the distance is unknown
+      - That someone stands at 0 cm
+      answer: 0
+      why: "No echo is carried as unknown, and unknown starts no greeting."
+  - at: presence
+    say: An unknown range is never a presence. Nobody is greeted.
+  - at: report
+    say: "The report says \"range unknown\"."
+- id: warm-air
+  parts:
+  - climate
+  title: A warm reading that lasts
+  summary: The DHT22 measures the air near the robot. One warm reading means nothing; a minute of them is shown and reported to the owner as warm air.
+  start: "The warm threshold is 40 C, the value in the firmware until the owner chooses another between 30 and 60 C. The temperatures are examples."
+  outcome: "The robot calls this warm ambient air. It is not a fire detector and never says so. A sensor that stops answering is a sensor fault after 15 s, never a temperature."
+  start_values:
+    tempC: 24.0
+    warmFor: 0
+    climate: ok
+  steps:
+  - at: climate_read
+    set:
+      tempC: 41.0
+    parts:
+    - climate.DATA
+    say: Every 2.5 s the firmware reads the sensor on Pin 19 / GPIO27. This reading is 41.0 C.
+  - at: warm_since
+    say: 41.0 is at or above 40. The firmware notes the time and does nothing else yet.
+  - at: warm_sustained
+    set:
+      warmFor: 60
+      climate: warm
+    say: After 60 s of such readings the status becomes warm. It clears again below 38 C.
+  - at: decide
+    say: A robot that is not busy with a person shows the warm face and a warm LED.
+  - at: warm_report
+    say: "The firmware prints the event with the words \"ambient air only; this is not fire detection\"."
+- id: base-leans
+  parts:
+  - imu
+  - pan_servo
+  title: "The base leans, and stands again"
+  summary: "The motion sensor is fixed to the base. When the base leans more than 8 degrees for 0.8 s, the robot holds its head still, says that it leans and waits to be set upright."
+  start: The owner calibrated the sensor with the robot standing upright. Someone lifts one side of the base. The angles are examples.
+  outcome: "The robot describes how it stands. It never drives the servo to balance itself, and it names no cause."
+  start_values:
+    tilt: 0.5
+    vibration: 0.004
+    baseClass: rest
+    panCommanded: 0
+  steps:
+  - at: imu_read
+    set:
+      tilt: 9.0
+    parts:
+    - imu
+    say: A hundred times per second the firmware reads acceleration and rotation over I2C (Pin 23 / GPIO21 and Pin 18 / GPIO22). The lean is 9.0 degrees now.
+  - at: imu_event
+    set:
+      baseClass: tilt
+    say: "9.0 is over the 8 degrees that start a tilt, and it lasted 0.8 s: the class becomes tilt. The firmware prints \"[EVENT] base motion: tilt | tilt 9.0 deg\"."
+  - at: pan_inhibit
+    say: "While the base leans the head does not turn: a moving head on a leaning base could tip the robot further."
+  - at: base_phrase
+    say: "The robot says once that it leans and asks to be set upright. A lean of more than 25 degrees asks for a level place instead and waits for the owner's confirmation."
+  - at: imu_read
+    set:
+      tilt: 1.0
+    say: "The base is set down again: 1.0 degree."
+  - at: imu_event
+    set:
+      baseClass: recovery
+    say: Under 5 degrees for 1.5 s counts as upright again. The robot says once that it stands well.
+- id: shaking-own-or-unknown
+  parts:
+  - imu
+  - pan_servo
+  title: "Shaking: its own, or of unknown cause"
+  summary: "The servo and the speaker shake the base too. Shaking that falls together with the robot's own movement or sound must last much longer to count and is marked as such; only lasting shaking without the robot's own\
+    \ doing becomes a notice for the owner."
+  start: "The base stands still. First the head turns, then something outside shakes the counter. The vibration values are examples."
+  outcome: "A lasting vibration becomes a private notice to the owner: \"cause unknown, please check\". It is never called an earthquake, and the robot never tells anyone to leave."
+  start_values:
+    vibration: 0.004
+    baseClass: rest
+    selfInduced: false
+  steps:
+  - at: self_motion
+    set:
+      selfInduced: true
+    say: "Before each sample the firmware tells the classifier whether the head is moving, has just stopped, or a clip is playing."
+  - at: imu_read
+    set:
+      vibration: 0.05
+    say: "The turning head shakes the base: 0.05 g. That is over the 0.035 g that counts, but during its own movement the firmware waits 4 s instead of 1.5 s, and a head turn is over in less than one. No event follows."
+  - at: self_motion
+    set:
+      selfInduced: false
+      vibration: 0.004
+    say: The head stands still again and the base is quiet.
+  - at: imu_read
+    set:
+      vibration: 0.06
+    say: "Now the counter shakes while the robot does nothing: 0.06 g."
+  - at: imu_event
+    set:
+      baseClass: shaking
+    say: "After 1.5 s of fresh shaking the class becomes shaking and the firmware prints \"[EVENT] base motion: shaking\". One knock, however hard, only rings down and is reported as a knock."
+    ask:
+      question: What does the robot know about this shaking?
+      options:
+      - "That its base shakes, and not why"
+      - That there is an earthquake
+      answer: 0
+      why: "One sensor on one counter measures that counter. A lorry, a door or a hand on the table look the same to it."
+- id: sale-and-private-notice
+  parts:
+  - status_led
+  title: "A sale, and a notice for the owner only"
+  summary: "The stock is kept by the gateway on the shop's computer, not by the robot. This walk shows what reaches the robot when the owner sells one item: nothing about the stock at all."
+  start: "The demonstration list: the red car has 4 pieces and a reorder level of 3. The owner, signed in on the shop's computer, records one sale."
+  outcome: "The count 4 to 3 and the notice \"low stock\" exist on the shop's computer only (gateway/al_bashir_gateway/catalog.py, outside the firmware shown here). The robot and its public page never hold a quantity."
+  start_values:
+    state: idle
+  steps:
+  - at: cue
+    say: "A sale is a request of the signed-in owner to the gateway. The gateway writes 3 into its own list and a private notice for the owner. No cue is sent for it: the robot is not told."
+  - at: public_state
+    say: "This is everything the robot's page may say about the shop: set up or not, open or closed, quiet mode, staff called. There is no field for a quantity, a price or a notice."
+  - at: report
+    say: "The robot's report stays what it was. A customer who asks \"how many are left?\" is told by the gateway whether the item is available, and to see the staff for more."
+live:
+- id: state
+  title: State of the robot
+  match: "^\\[STATE\\] (?<state>[a-z-]+) \\| face (?<face>[a-z-]+) \\| light (?<light>[a-z-]+) \\| pan commanded (?<pan>-?\\d+\\.\\d) deg(?<off> \\(motion off\\))? \\| range (?<range>\\d+ cm|unknown) \\| mic (?<mic>muted|listening|idle)$"
+  text: "State {state}, face {face}, head commanded to {pan} deg{off}, range {range}, microphone {mic}."
+  anchor: report
+  evidence: "Reported by the firmware every 2 s. The head angle is the commanded one: the servo gives no feedback, and with \"(motion off)\" no pulse is sent at all."
+  examples:
+  - "[STATE] idle | face happy | light idle | pan commanded 0.0 deg (motion off) | range unknown | mic idle"
+  - "[STATE] waiting | face attentive | light idle | pan commanded 30.0 deg | range 84 cm | mic idle"
+- id: greeting
+  title: Greeting
+  match: "^\\[EVENT\\] greeting (?<count>\\d+) \\| sector (?<sector>[0-2])$"
+  text: "Greeting number {count}, towards sector {sector}."
+  anchor: greet_report
+  part:
+    component: range
+  evidence: Reported when the state machine entered Greet. It does not prove that a sound was played or that the head turned.
+  examples:
+  - "[EVENT] greeting 1 | sector 0"
+- id: phrase
+  title: Phrase
+  match: "^\\[SAY\\] (?<phrase>[a-z-]+)$"
+  text: "The robot shows the phrase \"{phrase}\"."
+  anchor: decide
+  evidence: The name of a phrase the state machine chose. The words are in resources/ and are shown by the page; sound needs a build with audio and an approved clip.
+  examples:
+  - "[SAY] welcome"
+  - "[SAY] tilt-mild"
+- id: base
+  title: Base motion
+  match: "^\\[IMU\\] (?<class>[a-z-]+) \\| tilt (?<tilt>-?\\d+\\.\\d) deg \\| rate (?<rate>-?\\d+\\.\\d) dps \\| vibration (?<rms>\\d+\\.\\d{3}) g rms$"
+  text: "Base: {class}, lean {tilt} deg, turning {rate} deg/s, vibration {rms} g."
+  anchor: imu_read
+  part:
+    component: imu
+  evidence: Reported every 2 s from the MPU-6050 on the base. It describes the base. It cannot say why the base moved.
+  examples:
+  - "[IMU] rest | tilt 0.5 deg | rate 0.2 dps | vibration 0.004 g rms"
+  - "[IMU] uncalibrated | tilt 0.0 deg | rate 0.0 dps | vibration 0.000 g rms"
+- id: base-event
+  title: Base event
+  match: "^\\[EVENT\\] base motion: (?<class>[a-z-]+)(?<self> \\(while the robot itself moved or spoke\\))? \\| tilt (?<tilt>-?\\d+\\.\\d) deg$"
+  text: "The base changed to {class}{self}, lean {tilt} deg."
+  anchor: imu_event
+  part:
+    component: imu
+  evidence: Reported once when the class of the base motion changes. The cause is not known to the firmware.
+  examples:
+  - "[EVENT] base motion: tilt | tilt 9.0 deg"
+  - "[EVENT] base motion: shaking (while the robot itself moved or spoke) | tilt 0.6 deg"
+- id: climate
+  title: Air near the robot
+  match: "^\\[CLIMATE\\] (?<temp>-?\\d+\\.\\d) C \\| (?<humidity>\\d+) % \\| (?<status>ok|warm) \\| age (?<age>\\d+) s$"
+  text: "{temp} C, {humidity} % humidity, {status}; read {age} s ago."
+  anchor: climate_read
+  part:
+    component: climate
+  evidence: "Reported every 2 s with the age of the last valid reading of the DHT22. Ambient air only: not a fire detector."
+  examples:
+  - "[CLIMATE] 23.4 C | 41 % | ok | age 1 s"
+- id: climate-fault
+  title: Air sensor silent
+  match: "^\\[CLIMATE\\] (?<what>no reading yet|sensor fault: no valid reading)$"
+  text: "Air sensor: {what}."
+  anchor: climate_read
+  part:
+    component: climate
+  evidence: Reported while the DHT22 has given no valid reading. A silent sensor is never shown as a temperature.
+  examples:
+  - "[CLIMATE] no reading yet"
+  - "[CLIMATE] sensor fault: no valid reading"
+- id: warm
+  title: Warm air
+  match: "^\\[EVENT\\] ambient temperature stayed above the warm threshold \\(ambient air only; this is not fire detection\\)$"
+  text: The air near the robot stayed warm for a minute.
+  anchor: warm_report
+  part:
+    component: climate
+  evidence: Reported once when the reading stayed at or above the warm threshold for 60 s.
+  examples:
+  - "[EVENT] ambient temperature stayed above the warm threshold (ambient air only; this is not fire detection)"
+- id: head-mode
+  title: Head
+  match: "^\\[HEAD\\] (?<mode>restricted bring-up mode: motion is switched off at build time; the angle is calculated only|servo output on, centred, limits -45\\.\\.45 deg until calibrated)$"
+  text: "Head: {mode}."
+  anchor: servo_out
+  part:
+    component: pan_servo
+  evidence: "Printed once at the start. It says how the firmware was built, not what the servo did."
+  examples:
+  - "[HEAD] restricted bring-up mode: motion is switched off at build time; the angle is calculated only"

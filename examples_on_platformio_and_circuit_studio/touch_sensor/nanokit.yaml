@@ -21,6 +21,7 @@ docs:
 components:
   - id: touch_pad
     name: Touch pad (jumper wire / foil)
+    part: touch-pad-foil
     kind: sensor
     status: confirmed
     power: { rail: none }
@@ -30,6 +31,8 @@ components:
 
   - id: led
     name: External LED + 220 ohm resistor
+    part: led-5mm
+    also: [resistor]
     kind: display
     status: confirmed
     power: { rail: none }

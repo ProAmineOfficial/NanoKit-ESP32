@@ -3,8 +3,8 @@
 **© 2026 [Pro_Amine LLC](https://proamine.tech/) · Created & Developed by Amine Saoud ibn al-Bashir**
 
 - Generator: NanoKit Genius Generator 1.1.0
-- Command: `python tools/genius/generate.py --project graduation_projects_for_universities_and_institutes/03_vision_lane_following_robot`
-- Generated: 2026-12-24 23:46:00 UTC
+- Command: `python tools/genius/generate.py`
+- Generated: 2026-12-31 01:38:32 UTC
 - Board registry: `registry/nanokit-esp32.yaml` (NanoKit Integrated ESP32 V2020 SMD/THT)
 - Result: **PASSED** (0 errors, 0 warnings)
 
@@ -12,7 +12,7 @@
 
 - `graduation_projects_for_universities_and_institutes/03_vision_lane_following_robot/include/lane_logic.h` · sha256 2a2fbc9d1721
 - `graduation_projects_for_universities_and_institutes/03_vision_lane_following_robot/include/robot_base.h` · sha256 c0c9ea51672a
-- `graduation_projects_for_universities_and_institutes/03_vision_lane_following_robot/nanokit.yaml` · sha256 e777bce94f60
+- `graduation_projects_for_universities_and_institutes/03_vision_lane_following_robot/nanokit.yaml` · sha256 db6b6925844a
 - `graduation_projects_for_universities_and_institutes/03_vision_lane_following_robot/src/main.cpp` · sha256 ad2fd1916ecb
 
 ## Hardware Classification
